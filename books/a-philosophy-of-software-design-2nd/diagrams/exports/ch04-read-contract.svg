@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 380 252" width="380" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">第一次只读到三个字节，能返回版本号吗？</title>
+  <desc id="desc">导入端调用 readCatalogVersion。内部第一次只读到八字节文件头中的三个；再读到五个就给出版本号并停在文件头之后，再读返回零则报告文件头残缺，不给版本号。</desc>
+  <style>
+    :root{--paper:#fcfbf8;--ink:#292824;--line:#655f56;--box:#efede7;--accent:#8b482d;--mark:#f4ebdd;color-scheme:light dark}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bbb6aa;--box:#2c2b28;--accent:#e3ab8f;--mark:#332c25}}
+    text{fill:var(--ink);font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;text-anchor:middle}.edge{fill:none;stroke:var(--line);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.box{fill:var(--box);stroke:var(--line)}.out{fill:var(--mark);stroke:var(--accent)}.label{font-size:15px;fill:var(--line)}.result{fill:var(--accent);font-weight:650}
+  </style>
+  <rect width="380" height="252" fill="var(--paper)"/>
+  <rect class="box" x="24" y="7" width="332" height="38" rx="6"/>
+  <text x="190" y="32">导入端调用 readCatalogVersion</text>
+  <path class="edge" d="M190 46v17m-4-5 4 5 4-5"/>
+  <rect class="box" x="56" y="66" width="268" height="60" rx="6"/>
+  <text x="190" y="91">第一次只读到 3 个字节</text><text x="190" y="114">距完整文件头还差 5 个</text>
+  <path class="edge" d="M190 127v9H94v10M190 136h96v10M94 168v14m-4-5 4 5 4-5M286 168v14m-4-5 4 5 4-5"/>
+  <text class="label" x="94" y="163">再读到 5 个字节</text><text class="label" x="286" y="163">再读返回 0</text>
+  <rect class="out" x="8" y="185" width="172" height="60" rx="6"/><rect class="out" x="200" y="185" width="172" height="60" rx="6"/>
+  <text class="result" x="94" y="210">成功：给出版本号</text><text x="94" y="233">停在文件头之后</text>
+  <text class="result" x="286" y="210">失败：文件头残缺</text><text x="286" y="233">不给版本号</text>
+</svg>

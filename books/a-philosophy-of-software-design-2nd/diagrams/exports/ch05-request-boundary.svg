@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 380 306" width="380" height="306" role="img" aria-labelledby="title desc">
+  <title id="title">一条评论请求里的三种判断</title>
+  <desc id="desc">按长度收齐正文，再把表单里的备注解码给业务。协议库不决定谁能评论。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#68655d;--box:#efede7;--accent:#91492e;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#b0aaa0;--box:#2c2b28;--accent:#e6aa8d;--mark:#332c25}}
+    text{fill:var(--ink);font:17px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;text-anchor:middle}.key{font-weight:650}.mono{font-family:ui-monospace,monospace}.label{fill:var(--line);text-anchor:start;font-size:15px}.box{fill:var(--box);stroke:var(--line)}.edge{stroke:var(--line);stroke-width:2;fill:none}
+  </style>
+  <rect width="380" height="306" fill="var(--paper)"/>
+  <rect class="box" x="12" y="8" width="356" height="68" rx="7"/>
+  <text class="key" x="190" y="36">报文边界：正文收齐了吗？</text><text x="190" y="61">9 + 6 = 15 字节</text>
+  <path class="edge" d="M73 77v33m-5-6 5 6 5-6"/><text class="label" x="91" y="99">交出这一条的正文</text>
+  <rect class="box" x="12" y="115" width="356" height="68" rx="7"/>
+  <text class="key" x="190" y="143">表单解码：note 的值是什么？</text><text class="mono" x="190" y="168">Red+pen%21 → Red pen!</text>
+  <path class="edge" d="M73 184v34m-5-6 5 6 5-6"/><text class="label" x="91" y="207">按名给出备注</text>
+  <rect x="12" y="223" width="356" height="73" rx="7" fill="var(--mark)" stroke="var(--accent)"/>
+  <text class="key" x="190" y="253">评论业务：是否允许发布？</text><text x="190" y="279">结合照片与权限判断</text>
+</svg>

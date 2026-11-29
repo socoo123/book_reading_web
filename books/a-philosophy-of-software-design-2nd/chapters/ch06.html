@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 6 章中文导读：手算文本区间的删除与分组撤销，辨清通用机制、具体动作与界面策略各自该知道什么。">
+  <title>第 6 章｜通用模块更有深度 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 6 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#scope">§6.1　功能立足今天，接口不照抄按钮</a></li>
+<li><a href="#positions">§§6.2–6.4　删除的是区间，不是按键</a></li>
+<li><a href="#questions">§6.5　怎样看出通用得正好？</a></li>
+<li><a href="#placement">§6.6　按键规则往上，设备命令往下</a></li>
+<li><a href="#history">§6.7　撤销的顺序、内容和分组是三件事</a></li>
+<li><a href="#empty">§§6.8–6.9　没有高亮，也可以有两个端点</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html" aria-current="page">第 6 章｜通用模块更有深度</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 6 章｜通用模块更有深度</h1><p class="article-deck"><span lang="en">General-Purpose Modules are Deeper</span> · 撤销一次删除，谁负责把文字放回来，谁决定连选区也要恢复？</p></header>
+<p>在文本编辑器里选中两个字符，按下删除，再点一次“撤销”。字回来了，原来的高亮却没有回来。程序员说：“文本已经恢复了。”用户说：“我刚才选中的东西呢？”两人检查的不是同一件事。</p>
+<p>这是对书中编辑器作业的一次设问。Ousterhout 借这道题解释<strong>稍微通用</strong>的意思：不必让文本类预见所有编辑器功能；恰恰是把按键、选区和撤销分组这些具体决定留给需要它们的代码，文本类才能用几个操作做更多事。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#scope">§6.1　功能立足今天，接口不照抄按钮</a></li>
+<li><a href="#positions">§§6.2–6.4　删除的是区间，不是按键</a></li>
+<li><a href="#questions">§6.5　怎样看出通用得正好？</a></li>
+<li><a href="#placement">§6.6　按键规则往上，设备命令往下</a></li>
+<li><a href="#history">§6.7　撤销的顺序、内容和分组是三件事</a></li>
+<li><a href="#empty">§§6.8–6.9　没有高亮，也可以有两个端点</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html" aria-current="page">第 6 章｜通用模块更有深度</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="scope">
+<h2>§6.1　功能立足今天，接口不照抄按钮</h2>
+<p>作者原来也倾向于先按眼前的一种用法来写类，等第二种用途真的出现了再改。他在审阅学生项目时改变了想法：有些较通用的接口不仅以后可能复用，<strong>今天实现同一个功能</strong>就需要更少的代码，调用者要学的东西也更少。这是作者的教学观察，不是所有通用设计必然更短的定律。</p>
+<p>要分开问两件事：<strong>今天必须能做什么？调用者用什么概念表达这件事？</strong> 有删选区的需求，就实现删除一段文本；不要因为今天有一个名为“删除选区”的菜单项，就要求文本类认识菜单和选区。反过来，“以后说不定要支持别的编辑器”也不是今天要做插件框架、命令解释器的理由。即使永远只有这一个编辑器，较好的接口也应划算。</p>
+</section>
+<section id="positions">
+<h2>§§6.2–6.4　删除的是区间，不是按键</h2>
+<p>书中的 GUI 编辑器要允许同一文件在多个窗口中打开，还要支持编辑以及多级撤销、重做。有的学生团队让文本类分别接受“退格”“向右删除”“删除选区”，参数也是界面里的光标或选区。这很像菜单说明书，却不是很好的文本抽象：负责键盘行为的人仍要确认退格删哪一边，只能到文本类里翻；维护文本存储的人反而得懂键盘和选区。作者称退格方法为<strong>虚假抽象</strong>：它把信息藏在了需要它的人看不到的地方。</p>
+<p>书中改用与界面无关的 <code>Position</code>。<code>insert(position, text)</code> 在给定位置插入一段文字；<code>delete(start, end)</code> 删除半开区间 <code>[start,end)</code>；<code>changePosition(p, n)</code> 求相隔 n 个字符的位置，必要时跨行。UI 决定取哪两个端点，文本类负责解释位置、找到字符并修改存储。UI 不必知道行在内存中怎样拼接，文本类也不必知道这次调用源自哪个窗口的哪个键。</p>
+<p><strong>本站手算。</strong> 文本取四个 ASCII 字符 <code>CART</code>，位置数的是从开头已经越过几个字符，落在缝隙上。位置 0 在 C 前，4 在 T 后。示意用整数标号，不意味着真实编辑器应把任意字符位置都当字节偏移。下面三次操作各自从原文重新开始：</p>
+<pre><code>0   1   2   3   4
+| C | A | R | T |</code></pre>
+<ol>
+<li>光标在 2，未选中文字，按退格。UI 用 <code>changePosition(2, -1)</code> 得到 1，请求 <code>delete(1, 2)</code>。删去 A，不碰右端点之后的 R，结果是 <code>CRT</code>。</li>
+<li>光标仍从 2 起，按向右删除键。UI 把右端点定为 <code>changePosition(2, 1) = 3</code>，请求 <code>delete(2, 3)</code>。这次删 R，留下 <code>CAT</code>；文本类走的仍是刚才那条删除路径。</li>
+<li>选中位置 1 到 3 之间的文字，执行“删除选区”。UI 已有端点，请求 <code>delete(1, 3)</code>。拿掉 AR，保留左侧 C 与右侧 T，拼回 <code>CT</code>。文本类从未接收一个“选区对象”。</li>
+</ol>
+<p>表面上，UI 比调用一个退格方法多写了求端点的代码。可这正是负责交互的人要审查的决定。新增“删除到行首”时，如果已有行首位置，UI 只需给出这个区间，不必再教文本类一个菜单名。原书还设想不显示任何窗口的批量替换：若能找到下一处匹配，就可组合删除与插入。这个用途检验了接口是否绑在键盘上，并不要求为假想客户预做搜索功能。</p>
+</section>
+<section id="questions">
+<h2>§6.5　怎样看出通用得正好？</h2>
+<p>作者的三个问题可以连起来评审同一个改动：</p>
+<ol>
+<li><strong>不减掉今天的能力，接口最简单能到什么程度？</strong> 三种删除共享两个端点就够了；若为了号称“只有一个方法”而塞入按键类型、方向和可空的选区参数，调用者仍要学三套规则。</li>
+<li><strong>每个操作能用在几种情境？</strong> 退格专用方法只有一种用途是个信号；区间删除已在三个现有情境里成立，并非押注以后一定有人复用。只用一次本身不是判错条件。</li>
+<li><strong>眼下的事还好不好做？</strong> 只留“删一个字符”也很通用，但删掉一段选区，UI 就得写循环并反复调整位置，长段修改也可能低效。批量删除是文本类今天就该提供的能力，不是过度设计。</li>
+</ol>
+</section>
+<section id="placement">
+<h2>§6.6　按键规则往上，设备命令往下</h2>
+<p>上移和下移不是两条互相打架的规范。<strong>先找谁有理由知道这个差异，再让共用部分不用知道它。</strong> 退格删左边是界面承诺，把它上移到 UI，文本类就能做任何来源的区间修改。若明天更换快捷键映射，存储逻辑没有理由跟着改。</p>
+<p>反方向看原书的设备驱动例子：操作系统需要读、写一个存储块，不需要认识每种设备的命令。让各驱动在统一的块读写接口下面实现自己的命令序列，就是把专用知识下移。新设备只要能兑现接口，就不必往内核的通用读写路径里加一个型号判断。方向不同，判断依据相同：让真正不同的东西在能解释它的地方不同。</p>
+</section>
+<section id="history">
+<h2>§6.7　撤销的顺序、内容和分组是三件事</h2>
+<p>书中作业要求：选中文字并删除，再把窗口滚到别处，此时撤销删除，不仅要把文字补回，还要重新选中它，让它在窗口里可见。学生方案把历史表塞进文本类：文本修改自动入表，UI 另调文本类去登记选区、光标、视图的变化；撤销时文本类又回调 UI。哪怕只增加一种可撤销的界面动作，也得改文本类的入口。问题不在于历史表用了什么容器，而在于文本类被迫了解两套无关的变化。</p>
+<p>作者把工作拆给三个知道不同事实的角色：</p>
+<ul>
+<li><strong>通用机制在 <code>History</code>。</strong> 它用 <code>addAction</code> 登记已执行的动作，维护次序与分组边界，依方向调用动作的 <code>undo()</code> 或 <code>redo()</code>。它不解析动作里存的内容。</li>
+<li><strong>具体逆操作在 <code>History.Action</code> 的各个实现。</strong> 懂文本的代码记录从哪里删了什么；懂 UI 的代码记录怎样恢复选区或光标。它们只须兑现动作接口，不须决定一次按键相当于几步撤销。文本类对编辑操作可以是通用的，对撤销机制却可以提供专用于文本的动作；“专用”要指明是相对什么而言。</li>
+<li><strong>分组策略在上层 UI。</strong> 由了解用户命令的代码调用 <code>addFence()</code> 放入分隔标记（fence）。历史表提供“到边界停”的机制，不替 UI 猜“用户认为哪几步是一件事”。</li>
+</ul>
+<p><strong>把一次删除装进一组。</strong> 接着用本站的 <code>CART</code>。初始选区为 <code>[1,3)</code>，光标在 3。UI 先记住要删的端点；动作 S 收起选区并把光标移到 1，动作 T 删除原区间并保存起点 1 与被删的 <code>AR</code>。窗口在这个小例中不滚动。UI 为整次命令定界，历史中的这一段记作 <code>| S T |</code>：竖线是 fence，不是动作。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch06-fenced-delete.svg" target="_blank" rel="noopener" aria-label="放大查看：一组删除，撤销与重做向哪边走？"><img src="../diagrams/exports/ch06-fenced-delete.svg" width="360" height="300" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="同一个分组里，重做先收起选区再删除 AR；撤销先补回 AR，再恢复选区与光标。"></a><figcaption>图 6-1｜同一组动作，两个方向。向下读是重做 S、T，向上读是撤销 T、S。中间那一刻，文字已经完整，选区仍是空的；若先恢复旧选区，末端位置 3 在只有两个字符的 CT 中还不存在。图中位置、动作及其先后为本站算例，不是原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch06-fenced-delete.mmd">可编辑图源</a></figcaption></figure>
+<p><strong>对读原书的一处疑点。</strong> §6.7 写分组时把“向后遍历并撤销动作直到边界”归给了 <code>History.redo</code>。但同节接口把 <code>undo</code> 与 <code>redo</code> 分开，前文也分别说明撤销、重做向后、向前遍历；照这句字面意思，重做反而会再次撤销。本站据此按疑似方法名笔误理解，<strong>不是官方勘误</strong>：撤销一组时从后往前（本例 T、S），重做同一组才按原序（S、T）。两次都停在相应的组边界，而不是每次只处理一个动作。</p>
+</section>
+<section id="empty">
+<h2>§§6.8–6.9　没有高亮，也可以有两个端点</h2>
+<p>界面上看不到选区，有的学生实现便另存一个“选区是否存在”的标志，复制、删除等路径都先分支判断。作者换了一个表示：<strong>选区始终有起点、终点；两端相等就没有选中任何字符。</strong> 不是把“空”改名，而是给原来的区间运算一个可以照常处理的输入。</p>
+<p>仍看 <code>CART</code>。删除 <code>[2,2)</code>：左段是 <code>CA</code>，右段是 <code>RT</code>，拼起来还是 <code>CART</code>；不需要先问有没有选区。取这个区间的内容去复制，得到空串，在目标位置插入它，也不改变目标文本。这说的是区间运算的结果，并没有规定产品应如何处理系统剪贴板。更不要把“删除空选区不改文字”误解为“无高亮时按退格不改文字”：后者的 UI 规则选的是 <code>[1,2)</code>，并非 <code>[2,2)</code>。</p>
+<p>回看本章，可以用两次小改动检验边界：改变“哪几个动作算一步撤销”，应改放 fence 的策略，不应改文本逆操作；把非空选区换成空选区，应只换端点，不应另找一条删除路径。作者的结论不是代码里不能有专用行为，而是别让同一个差异逼着许多原本无关的地方一起分支。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB。第 6 章正文在包内 <code>OEBPS/part0010.xhtml</code>。下列 <code>#</code> 标识属于该文件，不是本站页面链接；本章没有原书插图。</p>
+<ul>
+<li>§6.1 <em lang="en">Make classes somewhat general-purpose</em>（<code>#a289</code>）：区分眼下所需的功能与可用于多种情境的接口。</li>
+<li>§6.2 <em lang="en">Example: storing text for an editor</em>（<code>#a28A</code>）、§6.3 <em lang="en">A more general-purpose API</em>（<code>#a28B</code>）、§6.4 <em lang="en">Generality leads to better information hiding</em>（<code>#a28C</code>）：编辑器作业、位置与半开区间，以及退格方法为何没有藏对信息。</li>
+<li>§6.5 <em lang="en">Questions to ask yourself</em>（<code>#a28D</code>）给出三个自问；§6.6 <em lang="en">Push specialization upwards (and downwards!)</em>（<code>#a28E</code>）对照编辑器与设备驱动。</li>
+<li>§6.7 <em lang="en">Example: editor undo mechanism</em>（<code>#a28F</code>）：<code>History</code>、<code>Action</code>、fence 与上层策略；疑点位于介绍 fence 的段落。§6.8 <em lang="en">Eliminate special cases in code</em>（<code>#a28G</code>）讨论空选区，§6.9 <em lang="en">Conclusion</em>（<code>#a28H</code>）收束全章。</li>
+<li>编辑器、驱动与撤销设计取自原书；<code>CART</code> 字符位置、S/T 分组与图 6-1 为本站手算和绘制，并非原书代码或图表。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch05.html" rel="prev"><span class="page-label">← 上一页 · 第 5 章</span><span class="page-title">信息隐藏与信息泄漏</span></a>
+  <a class="page-link next" href="../index.html#chapters" rel="next"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍概览与目录</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

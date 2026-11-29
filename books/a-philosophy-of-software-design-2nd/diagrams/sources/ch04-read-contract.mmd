@@ -1,0 +1,10 @@
+flowchart TB
+    accTitle: 第一次只读到三个字节，能返回版本号吗？
+    accDescr: 导入端调用 readCatalogVersion。内部第一次只读到八字节文件头中的三个；再读到五个就给出版本号并停在文件头之后，再读返回零则报告文件头残缺，不给版本号。
+    call["导入端调用 readCatalogVersion"]
+    short["第一次只读到 3 个字节<br/>距完整文件头还差 5 个"]
+    ok["成功：给出版本号<br/>停在文件头之后"]
+    eof["失败：文件头残缺<br/>不给版本号"]
+    call --> short
+    short -->|再读到 5 个字节| ok
+    short -->|再读返回 0| eof

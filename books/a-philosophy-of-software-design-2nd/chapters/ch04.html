@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 4 章中文导读：从一个八字节文件头辨别接口成本与功能收益，对照 Unix 顺序访问与书中 Java 对象输入流的组装。">
+  <title>第 4 章｜模块应该有深度 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 4 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#contract">§§4.1–4.2　签名读对了，程序仍然可能写错</a></li>
+<li><a href="#abstraction">§4.3　好抽象究竟丢掉什么？</a></li>
+<li><a href="#depth">§4.4　衡量深度的两笔账</a></li>
+<li><a href="#shallow">§§4.5–4.6　薄薄包一层，谁少做了什么？</a></li>
+<li><a href="#defaults">§§4.7–4.8　让常见用法少做决定</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html" aria-current="page">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 4 章｜模块应该有深度</h1><p class="article-deck"><span lang="en">Modules Should Be Deep</span> · 要读一个八字节的文件头，导入程序为什么得知道第一次只读到了三个字节？</p></header>
+<p>图书馆收到一份书目文件。本站给它规定一个简单的格式：开头八个字节是文件头，第八个字节是版本号，后面才是书目数据。馆员要知道该用哪个版本的导入规则。第一次向文件请求八个字节，只拿到三个：现在能报文件损坏吗？不能，余下五个可能在下一次读取时到达。能宣布读头成功吗？也不能，版本号还没到手。</p>
+<p>这不是要求馆员学会处理短读。恰恰相反，Ousterhout 的模块设计问题是：<strong>谁必须分辨这些情况，谁只需要一个可靠的答案？</strong></p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#contract">§§4.1–4.2　签名读对了，程序仍然可能写错</a></li>
+<li><a href="#abstraction">§4.3　好抽象究竟丢掉什么？</a></li>
+<li><a href="#depth">§4.4　衡量深度的两笔账</a></li>
+<li><a href="#shallow">§§4.5–4.6　薄薄包一层，谁少做了什么？</a></li>
+<li><a href="#defaults">§§4.7–4.8　让常见用法少做决定</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html" aria-current="page">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="contract">
+<h2>§§4.1–4.2　签名读对了，程序仍然可能写错</h2>
+<p>作者把有接口和实现的代码单元都叫<strong>模块</strong>：既可以是一个函数或类，也可以是文件系统这样的子系统。模块化不是把系统切成互不相干的碎片。导入程序要读文件，就得依赖读操作的某些承诺；目标是把依赖限制在这些承诺上，而不是让它顺便依赖文件系统的内部做法。作者举的平衡树就是这样：插入时要给键和值，但怎样分裂节点以维持平衡，不是插入方要做的决定。</p>
+<p>以 Unix 的 <code>read</code> 为例。C 声明 <code>ssize_t read(int fd, void *buffer, size_t count)</code> 明确了参数的次序和类型，以及返回类型。这是它的<strong>正式接口</strong>，编译器能据此发现实参数量不对等错误。但即使三个参数的类型都对，读完就不看返回值、直接拿第八个字节当版本号的程序，仍然是错的。</p>
+<p><strong>非正式接口</strong>不是“非必要接口”，而是不能光凭签名读出的约定。这里限定为从一个已打开、位置正确的普通文件顺序读取，请求长度大于零：正的返回值是本次实际交付的字节数，可以小于请求数；返回零表示已到文件末尾；失败返回 <code>-1</code>，由 <code>errno</code> 指明原因。调用者还得提供可容纳所请求字节数的可写空间。这些行为、前提和结果都是接口的一部分，应当在契约中说清，而不是留给读者翻实现猜测。返回类型说的是“这里有一个数”，并没有教会调用者如何使用这个数。</p>
+</section>
+<section id="abstraction">
+<h2>§4.3　好抽象究竟丢掉什么？</h2>
+<p>“抽象”不是把说明书写短，而是只留下<strong>完成这项任务仍然重要</strong>的信息。书中的文件系统例子有两面：应用通常不必知道数据落在哪个磁盘块；但是对要在崩溃后恢复的数据库，“写调用已返回”与“数据已持久保存”不能混为一谈。前者背后的块分配可以隐藏，后者所需的持久化保证必须说清。把无关选择塞给调用者会增加负担；把会改变结果的事实也省掉，就成了作者所说的虚假抽象。</p>
+<p><strong>本站接口草案：</strong> <code>readCatalogVersion(input) → Result&lt;Version, ImportError&gt;</code> 接受已打开、位于文件开头的输入。成功意味着已读完文件头，返回第八个字节里的版本号，下次将从第九个字节的位置继续读。如果头还不完整就到达末尾，报告“文件头残缺”；底层读取失败则报告读取错误。失败不承诺把输入退回开头。这个操作不负责判断该版本是否受导入程序支持，也不替调用者关闭输入。</p>
+<p>实现可以反复只请求尚缺的字节。先得到三个，再得到五个，就从完整文件头取出版本号；先得到三个，再读到末尾，就没有版本号可交付。调用者不需要知道循环次数，却仍要知道这两种结局。反过来，如果接口遇到错误就返回版本 <code>0</code>，签名还会更短，但合法的零号版本与失败就分不清了。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch04-read-contract.svg" target="_blank" rel="noopener" aria-label="放大查看：第一次只读到三个字节，能返回版本号吗？"><img src="../diagrams/exports/ch04-read-contract.svg" width="380" height="252" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="同样先拿到三个字节，接着得到五个就能返回版本号；若接着到达文件末尾，则报告文件头残缺，不给版本号。"></a><figcaption>图 4-1｜本站八字节文件头算例。从共同的第一次短读向下看：内部必须继续分辨两条路径；导入端只依赖成功或残缺的结果，不必按每次返回的长度安排下一次读取。图只展开这两条路径，底层读取错误另行报告。这不是原书图 4.1 的重绘。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch04-read-contract.mmd">可编辑图源</a></figcaption></figure>
+</section>
+<section id="depth">
+<h2>§4.4　衡量深度的两笔账</h2>
+<p>原书图 4.1 把模块画成矩形：<strong>上边的长度</strong>表示接口的复杂程度，也就是其他模块要学习、遵守的成本；<strong>矩形的面积</strong>表示它提供的功能，也就是收益。深模块以较低的调用成本交付相对丰富的功能。这里的“成本”不是一次调用耗时多少纳秒，“面积”也不是实现有多少行。为了显得深而把内部写复杂，没有增加任何收益。</p>
+<p>作者举 Unix 文件 I/O 为例。<code>open</code> 按路径打开文件，成功时给出一个文件描述符（<code>fd</code>）；随后的 <code>read</code>、<code>write</code> 用它读写数据，<code>close</code> 结束这次访问。对普通文件，顺序读时文件位置随实际读到的字节向前走，调用者无需每次先算偏移；需要跳读时才用 <code>lseek</code> 改位置。这是作者挑出的五个基本操作，不是 Unix 全部 I/O 能力的清单。路径如何逐层查找、权限如何核验、文件数据怎样缓存、底层设备如何访问，都不需要每个读文件的程序再实现一遍。</p>
+<p>换个层次就能看到深度是相对的。<code>read</code> 对文件系统的调用者已经很深，但它合理地保留了“实际读到多少”这一事实。面向书目导入的 <code>readCatalogVersion</code> 又跨了一步：它只承诺给版本，不提供任意位置的字节读取；作为交换，它替每个导入入口承担了凑齐文件头、辨认残缺、停在正确位置的责任。功能强不等于操作包罗万象，而是确实完成了调用者需要的工作。</p>
+</section>
+<section id="shallow">
+<h2>§§4.5–4.6　薄薄包一层，谁少做了什么？</h2>
+<p>作者在课程项目里见过一个方法：接收属性名，把该键在内部映射里的值设为 <code>null</code>。调用者为了读懂这个新方法，仍得理解映射、键以及空值的意义；方法名几乎就是对原操作的复述。它是<strong>浅模块</strong>，理由不是实现只有一行，而是新增的接口没替调用者省下相称的工作。反例是一个同样只有一行的调用入口：若它背后的协作者真的兑现了“要么给完整文件头的版本，要么区分错误”的契约，外部就少了一段判断。也不必为了消灭所有浅模块而取消有用的基本单元；作者明确说，链表这类封装可以浅而有用。</p>
+<p>回到算例：若造一个 <code>HeaderReader</code>，但每次调用只转发一次底层读取，再把原始字节数原样交回，那么改名并没有完成读头。假如导入器还要分别创建计数器、缓冲区管理器、版本提取器，亲自维护三者的次序，每个类也许都很好介绍，整体却比原来更难用。作者把追求“类越多越好”而累积这类接口的倾向叫作 <strong>classitis（小类泛滥）</strong>。问题不在实现内部不能分工，而在于那些接线工作是否被迫出现在每个调用处。不能用类、方法或代码的长短给深度打分。</p>
+</section>
+<section id="defaults">
+<h2>§§4.7–4.8　让常见用法少做决定</h2>
+<p>书中比较的是两种<strong>分配选择成本</strong>的设计，不是拿两个语言做速度测试。作者回顾的 Java 用例是“从文件读已经序列化的对象”：以 <code>FileInputStream</code> 取得文件字节，把它交给 <code>BufferedInputStream</code> 以加上显式缓冲，再把缓冲流交给 <code>ObjectInputStream</code>，之后从最外层读对象。文件从哪里来、要不要在这一层缓冲、如何解释字节，分别由不同对象负责。拆开使中间环节可以替换；代价是只想按惯例读对象的人也得知道去哪一层请求缓冲、按什么顺序连接。</p>
+<p><strong>这段例子的边界很要紧。</strong> 三个对象是书中为“文件＋显式缓冲＋对象读取”选用的组合，不是现代 Java 读取任意文件或对象都必须走的三层。省略 <code>BufferedInputStream</code> 是少了这层显式缓冲，不等于操作系统没有缓存，更不能据此保证某次读取一定快或慢。原书叙述对象流时把读写并称；具体到这条输入链，<code>ObjectInputStream</code> 负责读对象，写对象用的是 <code>ObjectOutputStream</code>。Unix 的字节读取也没有因此获得反序列化能力；这两个案例可比的是默认路径，而非两套操作交付了同样的功能。</p>
+<p>作者主张：如果一种选择几乎人人都要，宜让它成为默认行为，少数例外另有入口。Unix 普通文件顺序读者无需先了解 <code>lseek</code>，需要随机访问的人却有明确办法；同理，保留调整缓冲的能力，并不要求每个读者先学会组装缓冲流。好默认值不会抹掉有意义的结果：在书目算例里，调用者可以不管短读，却绝不能把残缺文件当成正常版本。</p>
+<p>拿一个待评审的 API，沿着一次真实调用问下去：<strong>调用者要的结果是什么？除了签名，他还得知道哪些顺序、默认值和失败含义？删掉这一层后，哪些判断会回到每一个调用处？</strong> 若去掉它只是少学一个名字，它可能太浅；若去掉它，多个导入器又得分别判断“三个字节之后还有没有五个”，就找到了它承担的工作。至于这些判断该放在哪个模块才不会散落到各处，<a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a>会接着讨论。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，Yaknyam Press，英文第 2 版（2021 年 7 月，v2.0）。本章为 EPUB 包内 <code>OEBPS/part0008.xhtml</code>；以下锚点指向包内章节，不是本站页面链接。</p>
+<ul>
+<li>§§4.1–4.3（<code>#a27N</code>、<code>#a27P</code>、<code>#a27R</code>）：模块与依赖、正式与非正式接口、抽象的两种失误；平衡树与持久化是原书例子。</li>
+<li>图 4.1（图注 <code>#a2CJ</code>；原图 <code>OEBPS/image_rsrc2H9.jpg</code>）与 §4.4（<code>#a27S</code>）：原图左深右浅，上边表示接口成本，面积表示功能收益；正文以 Unix 基本文件操作说明深度。</li>
+<li>§§4.5–4.6（<code>#a27T</code>、<code>#a27U</code>）：链表、课程项目中的空值方法、浅模块警讯与 classitis。§§4.7–4.8（<code>#a27V</code>、<code>#a27W</code>）：Java 对象输入流组装和 Unix 顺序访问的对照，以及常见用法的接口成本。</li>
+<li>现代规范对照（不是原书引文）：<a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html">POSIX.1-2024 的 <code>read</code></a> 区分实际字节数、末尾与错误；Java SE 21 的 <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html"><code>ObjectInputStream</code></a> 文档给出直接接文件流的示例，<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectOutputStream.html"><code>ObjectOutputStream</code></a> 则定义输出职责。</li>
+<li>八字节文件头、三加五的读数、版本接口、错误约定、导入器拆分和图 4-1 均为本站示例；不是原书文件格式、测试结果或 Java 版本评测。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch03.html" rel="prev"><span class="page-label">← 上一页 · 第 3 章</span><span class="page-title">仅有可运行的代码还不够</span></a>
+  <a class="page-link next" href="ch05.html" rel="next"><span class="page-label">下一页 · 第 5 章 →</span><span class="page-title">信息隐藏与信息泄漏</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

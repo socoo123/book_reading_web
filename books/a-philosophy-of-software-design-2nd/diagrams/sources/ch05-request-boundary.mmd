@@ -1,0 +1,8 @@
+flowchart TB
+    accTitle: 一条评论请求里的三种判断
+    accDescr: 按长度收齐正文，再把表单里的备注解码给业务。协议库不决定谁能评论。
+    frame["报文边界：正文收齐了吗？<br/>9 + 6 = 15 字节"]
+    form["表单解码：note 的值是什么？<br/>Red+pen%21 → Red pen!"]
+    app["评论业务：是否允许发布？<br/>结合照片与权限判断"]
+    frame -->|交出这一条的正文| form
+    form -->|按名给出备注| app

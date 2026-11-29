@@ -4,7 +4,10 @@
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
 
-**第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)、[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)记录底本、核查方法和下次关键词。
+**第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言与第 1–6 章。
+
+- 用一次预约规则变更诊断复杂性：[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。
+- 用文件 I/O、HTTP 请求和文本编辑器比较接口：[模块应该有深度](books/a-philosophy-of-software-design-2nd/chapters/ch04.html)、[信息隐藏与信息泄漏](books/a-philosophy-of-software-design-2nd/chapters/ch05.html)、[通用模块更有深度](books/a-philosophy-of-software-design-2nd/chapters/ch06.html)。
 
 **第六本《代码大全（第 2 版）》**（Steve McConnell，Microsoft Press 英文第二版，2004）：[书籍概览与七篇目录](books/code-complete-2nd/index.html)、[前言导读](books/code-complete-2nd/preface.html)及全部 35 章已收录。
 

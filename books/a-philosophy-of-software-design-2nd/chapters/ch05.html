@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 5 章中文导读：跟随课堂 HTTP 请求，分清报文边界、表单解码与业务语义，用按名取值检查隐藏与泄漏。">
+  <title>第 5 章｜信息隐藏与信息泄漏 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 5 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#knowledge">§§5.1–5.3　写了 private，为什么改格式还得改两处？</a></li>
+<li><a href="#framing">§§5.4–5.5　reader 不解析，怎么知道该停？</a></li>
+<li><a href="#parameters">§5.6　解出了表单，还需要交出整张表吗？</a></li>
+<li><a href="#defaults">§§5.7–5.9　哪些事应该代办，哪些事必须让人知道？</a></li>
+<li><a href="#depth">§5.10　带着哪一个问题去划下一道边界？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html" aria-current="page">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 5 章｜信息隐藏与信息泄漏</h1><p class="article-deck"><span lang="en">Information Hiding (and Leakage)</span> · 空行之后还要读多少字节，和照片能不能加评论，该由同一段代码回答吗？</p></header>
+<p>课堂作业里，一个对象负责从网络上读出一条 HTTP 请求，另一个对象才负责解析。分工听起来清楚，直到给第一个对象出一道题：连接还开着，空行已经到了，但正文只到了一半。它凭什么知道还要等？</p>
+<p><a href="ch04.html">第 4 章</a>把模块的深度放在接口和它提供的功能之间考察。Ousterhout 在本章给出一种划分办法：<strong>不要先列动作，而要先找出完成动作所依赖的知识。</strong> 在这道题里，不仅解析的人，连承诺“我已读完一条”的人也得懂报文格式。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#knowledge">§§5.1–5.3　写了 private，为什么改格式还得改两处？</a></li>
+<li><a href="#framing">§§5.4–5.5　reader 不解析，怎么知道该停？</a></li>
+<li><a href="#parameters">§5.6　解出了表单，还需要交出整张表吗？</a></li>
+<li><a href="#defaults">§§5.7–5.9　哪些事应该代办，哪些事必须让人知道？</a></li>
+<li><a href="#depth">§5.10　带着哪一个问题去划下一道边界？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html" aria-current="page">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="knowledge">
+<h2>§§5.1–5.3　写了 private，为什么改格式还得改两处？</h2>
+<p>这里的“信息”是一个<strong>设计决定</strong>，不是要保密的用户数据。B 树可以向调用者提供按键查询，却不要求调用者知道每个节点放多少个键、分裂后怎样保持平衡。这些决定可以体现在实现里，而不成为别人的功课。作者把这种划分称为<strong>信息隐藏</strong>，并追溯到 David Parnas 关于模块划分标准的论文。它省下两种不同的成本：今天使用时少学一件事，明天改变实现时少找一群人一起改。</p>
+<p><code>private</code> 只管谁能直接访问字段。如果公开方法把底层参数表原样交出去，字段虽然私有，调用者仍按那张表写代码。还有一种更隐蔽的<strong>信息泄漏</strong>：读文件的类和写文件的类各自把同一文件格式刻进了实现，对外接口连格式的名字都没提。改字段编码时，只改写端会怎样？它写出的新文件，原读端可能再也读不对。两类之间甚至不必相互调用，也已经有了依赖。</p>
+<p><strong>时间分解</strong>（temporal decomposition）不是“操作有先后”，而是<strong>因为动作先后发生，就把它们安置在不同模块</strong>。读、改、写当然仍要按顺序执行；可以由一个了解格式的模块先读出内容，业务修改内容，再由同一个格式模块写回。若各阶段确实依赖不同知识，分别实现也无妨。判断依据是：只改一个决定，有哪些地方不得不跟着改？关系紧密的小类可以合并；若要抽出独立能力，它的接口得真正藏住格式，而不是换个名字把格式交还给双方。</p>
+</section>
+<section id="framing">
+<h2>§§5.4–5.5　reader 不解析，怎么知道该停？</h2>
+<p><strong>书中案例。</strong> 原书图 5.1 是提交照片评论的 HTTP/1.1 POST 请求。请求行里的目标带查询参数 <code>photo_id=246</code>；它不是一个 HTTP 首部字段。请求行之后才是包括 <code>Content-Length</code> 在内的首部字段，空行结束首部区，后面是正文，含 <code>comment</code> 与 <code>priority</code>。图中没有列 <code>Content-Type</code>。本章只按课堂所示的 HTTP/1.x 报文和表单编码来推理；不是说所有 HTTP 请求都有正文、都靠同一首部划界，或都该当表单解释。</p>
+<p>有一组学生把网络读取器（reader）的产物定为“一条完整请求的字符串”，再让解析器（parser）拆解它。但 TCP 提供的是字节流；一次读取返回，不代表这条请求刚好到头。对图中这种有 <code>Content-Length</code>、按长度定界的请求，空行只能告诉 reader <strong>正文从哪里开始</strong>。要知道哪里结束，它还得认出长度字段，并按字节数取齐正文。parser 随后又要识别同一套请求行和首部结构。问题不在于两段代码都用了字符串，而在于两个类都得掌握请求格式；调用者还得记住先调用谁，再把什么交给谁。</p>
+<p><strong>本站算例。</strong> 仍是给照片写评论，改用查询参数 <code>photo_id=17</code>，约定正文是表单，完整内容为 <code>note=Red+pen%21</code>（全是 ASCII，15 字节）。如果空行后先收到 <code>note=Red+</code>，现在只有 9 字节，还差 6 字节 <code>pen%21</code>。这时既不能把空行当成整条请求的结束，也不用等到连接关闭。等这 6 字节到齐，本例正文就完整了；后面即便紧跟下一条请求，也不属于这一条。这个结论不需要知道备注是什么意思。</p>
+<p>作者建议把这组学生的读取和解析收回到一个请求接收入口：调用者索取一个已解析的请求，不负责传递半成品。底层仍可有只管搬运字节的读取工具；它不再声称自己能识别“一整条 HTTP 请求”。合并的是<strong>对报文格式负责的地方</strong>，不是把连接、表单、相册业务都塞进一个巨类。</p>
+</section>
+<section id="parameters">
+<h2>§5.6　解出了表单，还需要交出整张表吗？</h2>
+<p>图 5.1 的评论值里，按此处的表单编码，<code>+</code> 表示空格，<code>%21</code> 表示感叹号；不能把所有 URL 中的加号一概换成空格。学生们大多做对了两件事：还原参数值；在调用者不关心来源的这道题里，让查询串和表单正文的参数可以一并按名查找。这样，业务取到的是可用的值，而不是请求行、正文位置或转义串。<strong>解码不等于划界</strong>：算例的 <code>note</code> 解出 <code>Red pen!</code>，它短于传来的表示，但这不会改变线上正文应有的 15 个字节。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch05-request-boundary.svg" target="_blank" rel="noopener" aria-label="放大查看：一条评论请求里的三种判断"><img src="../diagrams/exports/ch05-request-boundary.svg" width="380" height="306" loading="lazy" style="min-width:0;max-width:480px;margin-inline:auto" alt="同一条评论请求，先按字节数认定正文完整，再把表单值解为 Red pen!；是否允许发表评论由业务判断。"></a><figcaption>图 5-1｜把判断还给有证据的一方。这里的 15 是编码后整个正文的字节数，不是备注的字符数。箭头是数据的去向，三个框不是三条建类指令；前两项可以在同一请求模块里完成。本站算例，非原书图 5.1。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch05-request-boundary.mmd">可编辑图源</a></figcaption></figure>
+<p>接着比较书中两种接口。<code>getParams()</code> 把内部的 <code>Map&lt;String, String&gt;</code> 引用交给调用者。业务要照片编号，得先拿表，再按键取字符串，再自己转整数。即使把表改成只读，调用者依然依赖“有一张键值表”的约定；若内部改用另一种表示，就得保留这层表视图，或改接口和调用代码。这是 <strong><code>private</code> 没有藏住表示</strong> 的具体后果，而不只是多点了一次方法。</p>
+<p>用作者建议的接口，本站算例只需 <code>getParameter("note")</code> 取得字符串 <code>Red pen!</code>，用 <code>getIntParameter("photo_id")</code> 取得整数 <code>17</code>。两者都<strong>按名</strong>查一个参数，后者还把按所需类型转换的工作收回来。按书中的契约，缺参数或不能转成所要求的类型会抛异常，不是默认为零。模块可以判断 <code>17</code> 是一个整数，却不知道库里有没有第 17 号照片，更不知道当前用户是否可以评论；那是业务该回答的问题。</p>
+<p>把同一字段从查询串移到正文来检验边界：在本站这个两处没有重名、业务也不区分来源的例子里，两次取值不必改。如果真实接口区分参数来源、允许同名多值，调用者所需的区别就必须有明确契约；不能用一张单值表悄悄替业务选一个。</p>
+</section>
+<section id="defaults">
+<h2>§§5.7–5.9　哪些事应该代办，哪些事必须让人知道？</h2>
+<p>回到这次评论的响应。有组学生让业务在创建响应时填写 HTTP 版本，但发送响应时本来就有请求对象，库比处理评论的人更具备选择合适版本的上下文。作者主张在这个课堂设计里由库根据请求处理版本，并为 <code>Date</code> 首部提供合理默认值；这不是让任何 HTTP 实现都机械回显请求版本的协议规则。对发送普通响应的人来说，<strong>不用填写的理由不是这个值无关紧要，而是已经有人更适合决定它</strong>。</p>
+<p>这是<strong>部分隐藏</strong>：一般用法根本不必了解某个选项，确有特殊需要时才走单独入口。相反，普通调用每次都得先学一组罕用选项，就是作者提醒的“过度暴露”（overexposure）。同样道理也适用于类里面（§5.8）：例如，让请求接收模块内部一个小方法负责表单值解码，其他方法就不必各自解释 <code>%21</code>；把只服务于读取进度的状态限制在需要它的地方。目标是少一些依赖这条规则的代码，不是多写几个 <code>private</code>。</p>
+<p>但代办有边界（§5.9）。作者举的是性能配置：不同用途确实需要不同设定，如果模块能自行适配，就不必让人调；若无法自行判断，而选择又会影响调用者的结果，就该明确暴露可调项。回到算例，协议库可以选择响应版本，却不能在照片不存在时替相册宣布“发布成功”。<strong>要隐藏的是业务不必知道的机制，而不是业务作决定所需的事实。</strong></p>
+</section>
+<section id="depth">
+<h2>§5.10　带着哪一个问题去划下一道边界？</h2>
+<p>假设评审桌上有两张变更单：一张要替换参数的内部存储，另一张要禁止给已归档照片加评论。按名取值让第一张单子不必找遍所有相册处理器；第二张则应去找知道照片状态的业务代码，不该动 HTTP 解码。这两个反向检查，比数一数这次合并后少了几个类更能说明问题：对内完成了更多工作，对外却只留下调用者真正要做的决定。这正是本章回到“深模块”的地方。</p>
+<p><a href="ch06.html">第 6 章</a>会换个角度追问：如果接口表达的不是某个界面的专用步骤，而是稍通用的能力，是否还能进一步减少调用者需要理解的东西？这里的按名、按类型取值已经给了一个提示：它为评论请求做事，却不需要会管理照片。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，Yaknyam Press，英文第 2 版（2021 年 7 月，v2.0），指定 EPUB。第 5 章正文在包内 <code>OEBPS/part0009.xhtml</code>；以下 <code>#</code> 标识属于该文件，不是本站页面链接。</p>
+<ul>
+<li>§§5.1–5.3（<code>#a27Y</code>、<code>#a27Z</code>、<code>#a280</code>）：信息隐藏、信息泄漏和时间分解；Parnas 论文见该章脚注 <code>#a2CB</code>。</li>
+<li>§§5.4–5.5（<code>#a281</code>、<code>#a282</code>）：课堂作业、两类接收器的分工问题。原书图 5.1（图注 <code>#a2D4</code>，原图 <code>OEBPS/image_rsrc2HC.jpg</code>）标出了方法、请求目标与查询参数、协议版本、首部和正文。</li>
+<li>§5.6（<code>#a283</code>）：汇合两处参数、隐藏表单编码、整表 getter 与按名及按类型取值的对照。§5.7（<code>#a284</code>）：响应版本、日期与合理默认值。</li>
+<li>§§5.8–5.10（<code>#a285</code>、<code>#a286</code>、<code>#a287</code>）：类内依赖、不能替调用者隐藏必要信息，以及按知识而非时间顺序划分模块。</li>
+<li>图 5-1、照片编号 17、分两次到达的 15 字节正文、归档与发布权限是本站的教学推演，不是原书图 5.1 的内容，也不是完整 HTTP 实现。</li>
+<li>协议补充：<a href="https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3">RFC 9112 §6.3</a> 明确了本例的前提：HTTP/1.1 请求有有效的 <code>Content-Length</code> 且没有 <code>Transfer-Encoding</code> 时，这个十进制数才给出预期的正文字节数。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch04.html" rel="prev"><span class="page-label">← 上一页 · 第 4 章</span><span class="page-title">模块应该有深度</span></a>
+  <a class="page-link next" href="ch06.html" rel="next"><span class="page-label">下一页 · 第 6 章 →</span><span class="page-title">通用模块更有深度</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
