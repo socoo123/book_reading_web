@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="352" height="446" viewBox="0 0 352 446" role="img" aria-labelledby="title desc">
+  <title id="title">一批导出清单，怎样复核？</title>
+  <desc id="desc">可以推迟，可以立即手核，也可以做工具。推迟不会交出清单。在验收要求相同且暂不计维护的假设下，手核每批八分钟；工具一次花二十四分钟，以后每批两分钟。四批打平，到第五批工具才累计省下六分钟。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#24342b;--sub:#475b4d;--line:#617869;--wait:#f4ede2;--now:#eaf0e6;--tool:#e3eeea;--sum:#eeeee5}
+    @media(prefers-color-scheme:dark){:root{--paper:#212723;--ink:#f1f4ed;--sub:#cedace;--line:#aec3b2;--wait:#403a2f;--now:#324033;--tool:#2d4039;--sum:#383c32}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.title{font-weight:700;font-size:21px}.head{font-weight:650;font-size:18px}.body{font-size:17px}.label{font-size:15px;fill:var(--sub)}.box{stroke:var(--line);stroke-width:1.4}.path{fill:none;stroke:var(--line);stroke-width:1.7}.arrow{marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="352" height="446" rx="12" fill="var(--paper)"/>
+  <text class="title" x="16" y="33">一批导出清单，怎样复核？</text>
+  <path class="path" d="M24 48V236"/>
+  <path class="path arrow" d="M24 80H45"/><path class="path arrow" d="M24 158H45"/><path class="path arrow" d="M24 236H45"/>
+  <rect class="box" x="50" y="49" width="267" height="62" rx="8" fill="var(--wait)"/>
+  <text class="head" x="64" y="74">拖延</text><text class="body" x="64" y="98">先整理目录，清单仍未核。</text>
+  <rect class="box" x="50" y="127" width="267" height="62" rx="8" fill="var(--now)"/>
+  <text class="head" x="64" y="152">当场手核</text><text class="body" x="64" y="176">每批 8 分钟。</text>
+  <rect class="box" x="50" y="205" width="267" height="62" rx="8" fill="var(--tool)"/>
+  <text class="head" x="64" y="230">做工具</text><text class="body" x="64" y="254">先花 24 分钟，再花每批 2 分钟。</text>
+  <path class="path" d="M317 158H332V236H317M332 236V288H182"/><path class="path arrow" d="M182 288V303"/>
+  <rect class="box" x="14" y="308" width="324" height="124" rx="8" fill="var(--sum)"/>
+  <text class="head" x="29" y="335">累计投入</text><text class="label" x="29" y="357">验收要求相同，暂不计维护</text>
+  <text class="body" x="29" y="386">4 批：手核 32，工具 32 分钟</text>
+  <text class="body" x="29" y="413">5 批：手核 40，工具 34 分钟</text>
+</svg>

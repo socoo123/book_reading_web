@@ -1,0 +1,11 @@
+flowchart TB
+    task["一批导出清单，怎样复核？"]
+    delay["拖延：先整理目录，清单仍未核"]
+    manual["当场手核：每批 8 分钟"]
+    automate["做工具：先花 24 分钟，再花每批 2 分钟"]
+    choice["同等验收要求，暂不计维护<br/>累计 4 批：手核 32，工具 32 分钟<br/>累计 5 批：手核 40，工具 34 分钟"]
+    task --> delay
+    task --> manual
+    task --> automate
+    manual --> choice
+    automate --> choice

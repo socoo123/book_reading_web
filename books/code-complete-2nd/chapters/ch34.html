@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 34 章中文导读：用三张点播单区分软件工艺的九个主题，从抽象的五种层次到设计预警、迭代与可判别的实验。">
+  <title>第 34 章｜软件工艺的主题 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 34 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#complexity">§34.1 管理复杂度：哪些细节不必由主持人记住？</a></li>
+<li><a href="#process">§34.2 选择过程：先解决哪一个分歧？</a></li>
+<li><a href="#people">§34.3 先写给人读：下一班敢不敢按这个按钮？</a></li>
+<li><a href="#language">§34.4 不被语言现成的功能限定：缺哪个操作就补哪个</a></li>
+<li><a href="#conventions">§34.5 用约定集中注意力：让同一种线索有同一个意思</a></li>
+<li><a href="#domain">§34.6 用问题域说话：五层不是五台机器</a></li>
+<li><a href="#warnings">§34.7 留心落石：先调查什么，而不是立即判谁有错</a></li>
+<li><a href="#iterate">§34.8 反复迭代：每一轮要学到上一轮不知道的事</a></li>
+<li><a href="#tradeoffs">§34.9 不把方法当信条：哪种结果会让你改选方案？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+<li><a href="ch31.html">第 31 章｜布局与风格</a></li>
+<li><a href="ch32.html">第 32 章｜自说明代码</a></li>
+<li><a href="ch33.html">第 33 章｜个人品格</a></li>
+<li><a href="ch34.html" aria-current="page">第 34 章｜软件工艺的主题</a></li>
+<li><a href="ch35.html">第 35 章｜从哪里获取更多信息</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 34 章｜软件工艺的主题</h1><p class="article-deck"><span lang="en">Themes in Software Craftsmanship</span> · 撤回的是一张点播单，还是一首曲子？</p></header>
+<p>唱片馆的点播台收了三张单：41 号点《潮声》，42 号点《夜车》，43 号也点《潮声》。41 号的听众撤单。主持人下一首应该播《夜车》。假如程序确实选中了《夜车》，能说撤单做对了吗？还不能：要再取一张，看 43 号的《潮声》是否还在。</p>
+<p>点播台是本站假设。<a href="ch33.html">上一章</a>谈的是程序员怎样面对自己的局限；本章把前面各章的技术收成九个主题。给变量换名、隔离队列、规定接口和做一次小实验，可能都与这张错单有关，但它们解决的不是同一件事：好名字能提醒人别混了曲名与单号，不能替程序找回已经删去的单。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#complexity">§34.1 管理复杂度：哪些细节不必由主持人记住？</a></li>
+<li><a href="#process">§34.2 选择过程：先解决哪一个分歧？</a></li>
+<li><a href="#people">§34.3 先写给人读：下一班敢不敢按这个按钮？</a></li>
+<li><a href="#language">§34.4 不被语言现成的功能限定：缺哪个操作就补哪个</a></li>
+<li><a href="#conventions">§34.5 用约定集中注意力：让同一种线索有同一个意思</a></li>
+<li><a href="#domain">§34.6 用问题域说话：五层不是五台机器</a></li>
+<li><a href="#warnings">§34.7 留心落石：先调查什么，而不是立即判谁有错</a></li>
+<li><a href="#iterate">§34.8 反复迭代：每一轮要学到上一轮不知道的事</a></li>
+<li><a href="#tradeoffs">§34.9 不把方法当信条：哪种结果会让你改选方案？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+<li><a href="ch31.html">第 31 章｜布局与风格</a></li>
+<li><a href="ch32.html">第 32 章｜自说明代码</a></li>
+<li><a href="ch33.html">第 33 章｜个人品格</a></li>
+<li><a href="ch34.html" aria-current="page">第 34 章｜软件工艺的主题</a></li>
+<li><a href="ch35.html">第 35 章｜从哪里获取更多信息</a></li>
+</ul></nav></details>
+<section id="complexity">
+<h2>§34.1 管理复杂度：哪些细节不必由主持人记住？</h2>
+<p>要求主持人的程序同时记住队首的位置、哪些单已撤、从哪一端取走、取后如何更新，意味着每个调用处都要重新证明这几件事配合无误。把它们放在一个接口后面：<code>take_next_request()</code> 每次交出最早的有效单并将其移出待播队列；没有则返回空。主持人仍须知道这个动作会消费一张单，却不必知道撤单是在收到时移除，还是取单时跳过。隐藏的是实现选择，不是调用的后果。</p>
+<p>这就是<a href="ch05.html">第 5 章所说的首要技术任务</a>：减少一个人同时要想的事，而非挑一个最聪明的人来硬记。类守住自己的数据，避免别的子系统随时改队首；为复杂条件写一个说得出用途的布尔函数，避免每个分支都重新解释；统一错误出口，避免读者追几条互不相干的控制路径。原书把“弹出栈顶”换成“取得最近的那位员工”，也是替读者省下一次心算。反过来，如果每次调用取单前都得先由主持人清理失效单，函数虽短，抽象并没有成立。</p>
+</section>
+<section id="process">
+<h2>§34.2 选择过程：先解决哪一个分歧？</h2>
+<p>先问馆员“同曲两单，撤一单后还播不播”，再让两名开发者分别做柜台与主持屏。如果反过来，柜台可能传单号，主持屏却按曲名删除；最后联调才发现两人实现了两种撤单。测试能把 43 号的失踪暴露出来，不能替馆员决定它原本该不该留下。即使每个人写的代码都没写错，两份工作的成果也可能彼此抵消。</p>
+<p>选择过程不等于在开工前冻结未来一年的需求。可以先交付只含登记、撤单、送播的一轮，和馆员签下这三张样单，再单独商量加急点播；这样当前所需的稳定性与下一轮的变动都有地方安放。作者还把先定架构后打磨局部、先写表达目的的伪代码再填实现列为同一主题：顺序影响你会不会在错误的基础上投入太多。追读<a href="ch03.html">第 3 章</a>看开工前什么必须澄清，<a href="ch09.html">第 9 章</a>看一个子程序也能用这种顺序工作。</p>
+</section>
+<section id="people">
+<h2>§34.3 先写给人读：下一班敢不敢按这个按钮？</h2>
+<p>设屏幕刷新时调用 <code>next()</code>。接班的人能猜它是“显示下一单”还是“取走下一单”吗？两种函数在第一次都可能交回 42，区别在第二次：连续两次预览应仍见 42，连续两次送播则应是 42、43。<code>peek_next_request()</code> 与 <code>take_next_request()</code> 把这个问题明示在调用处；用例才能说明实现是否配得上名字。让同事不读实现便说出第二次的结果，比让他评价“这些名字漂亮吗”更能检查可读性。</p>
+<p>作者强调读的人不只是一位未来的维护者：此刻做审查的人、下周回来排错的自己，都得付出理解成本。书中借 Comer 区分私人程序和公共程序：只供作者自己用的小工具，与别人要使用或修改的程序，承担的可靠性、局限说明和可修改性责任不同。一份个人试听脚本一旦交给值班同事，它已经不是私人程序；一次写时省下的说明，可能变成每一班都要猜的副作用。<a href="ch32.html">第 32 章</a>可追读代码表达什么、还应在哪里留下理由。</p>
+</section>
+<section id="language">
+<h2>§34.4 不被语言现成的功能限定：缺哪个操作就补哪个</h2>
+<p>先写出想要的动作“取最早的有效单”，再看手头的队列库。库也许只有“从左边弹出”：撤单仍留在队首时，它会先交出 41。无需因此改变馆员的规则，也不必换语言；把“弹出、检查单号、遇撤单继续、队空报告无单”封装成一个操作。上层调用这一个操作，下层仍然用普通队列。这是作者说的 <em>program into your language</em>：语言给出积木，不是替你列出可表达问题的清单。</p>
+<p>原书还举了缺少内建断言时自写检查例程、缺少枚举时用命名约定表达有限取值的例子。自写例程未必有内建断言的全部行为，给整数常量起名字也不等于编译器从此会拒绝别的数。反过来，语言允许全局变量，不代表柜台就该公开一份谁都能改的撤单集合。选自己需要的能力，也要计算补足它的成本；如果为了模仿另一种语言而写出比问题更难维护的一套设施，作者允许向工具的限制让步。对照<a href="ch04.html">第 4 章</a>的构建决策与<a href="ch08.html">第 8 章</a>的断言边界。</p>
+</section>
+<section id="conventions">
+<h2>§34.5 用约定集中注意力：让同一种线索有同一个意思</h2>
+<p>若理由相当的缩进方式有两种，每一次审查都重新表决，消耗的是本来可以拿来审查撤单行为的时间。约定也可以传递较有分量的信息：在这套接口里，<code>peek_</code> 开头只查看，<code>take_</code> 开头会取走。这样审核刷新程序的人看到 <code>take_</code>，就有理由停下来问为什么在读屏时改账。这是认得约定的读者获得的一条线索，不是前缀给运行时施了禁写术。</p>
+<p>原书归纳的好处既有少做任意决定，也有统一错误处理、揭示作用域、限制危险写法、弥补语言表达不足。好的约定让下一处行为可预测；坏的约定得另带一本手册才能读一行程序。若两班对同一个 <code>peek_</code> 有不同理解，先统一它；若争的是“同曲撤一单还是撤全部”，那是需求分歧，不能让命名规范代为裁决。这一点把本节同上一节分开：前者补缺少的能力，这里减轻的是读者逐处猜测的负担。</p>
+</section>
+<section id="domain">
+<h2>§34.6 用问题域说话：五层不是五台机器</h2>
+<p>原书图 34-1 把程序按<strong>表达问题所用的词汇</strong>从 0 到 4 分层。以本站点播台为例，从底向上读：</p>
+<ul>
+<li><strong>0｜操作系统操作与机器指令。</strong> 从文件读取一批字节，处理器执行指令。高层代码一般不必逐条操心；若工作工具很低级，也可以自己在上面建立较高层的操作。</li>
+<li><strong>1｜编程语言结构与工具。</strong> 整数、比较、条件分支、循环和库调用。这里有“若相等就继续”，并没有“撤单”这个概念。</li>
+<li><strong>2｜低层实现结构。</strong> 有序队列保留先来后到，集合回答某个号是否已撤。队列和集合是算法与数据结构的词，在点播之外也成立；某门语言已经内置集合，不会使它变成点播业务的概念。</li>
+<li><strong>3｜低层问题域词汇。</strong> 点播单有单号和曲名；撤回针对一张单；取下一单会跳过已撤的单。这一层用下面的结构做出可以组合的业务积木，是桥梁，不是给每个库函数冠上“点播”二字。</li>
+<li><strong>4｜高层问题域规则。</strong> 主持人需要“将最早的有效点播单送播，若没有则报空”。写这条规则时应当能和馆员说同一种话，用第 3 层的积木说明它，而不必谈字节、队列头或文件打开模式。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch34-request-levels.svg" target="_blank" rel="noopener" aria-label="放大查看：点播单的五层词汇（在新标签页打开）"><img src="../diagrams/exports/ch34-request-levels.svg" width="368" height="454" style="min-width:0" alt="从上往下看点播台的五种词汇：送播最早的有效点播单；点播单、撤单和取下一单；队列与撤单号集合；整数、比较和分支；系统读取与机器指令。" loading="lazy"></a><figcaption>图 34-1｜沿同一张点播单往下追，问题从“轮到谁”变成“怎样实现”。箭头表示换一个层次解释，不是五次调用或五台服务器。本站据 §34.6 绘制，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch34-request-levels.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>试着把“撤单立即从队列删除”改成“取到时才跳过”，并保持送播结果不变。若还要改主持人的送播规则，说明低层细节漏到了上面。反过来，馆员把规则改成“加急单先播”，上面的规则就应该变；分层的目的不是让业务变化对业务代码毫无影响。作者还特意区分了这种概念分层与常说的三层架构：两种划分可以交叉，不要求建五个服务、配五个类，甚至不要求每个小函数拆成五段。</p>
+</section>
+<section id="warnings">
+<h2>§34.7 留心落石：先调查什么，而不是立即判谁有错</h2>
+<p>“这段代码很巧”、同一个类反复出错、改撤单要在三个屏幕改类似判断、为单独测试取单却非得启动整套广播设备，这些迹象分别提示理解困难、缺陷集中、规则可能分散、耦合可能过紧。全项目把大量时间花在调试上，还应回查架构、设计、代码审查分别漏过了什么，不要只让调试最快的人多加一班。</p>
+<p>原书列举的数值也只是<strong>启动调查的尺度</strong>：一个类多于七个成员、一个子程序超过约十个判定点或逻辑嵌套超过三层，都值得再看。它们不是三条验收红线，成员数也不是判定点数。八个彼此相关的成员值得走查，不等于应拆成两个各四项的类；一个只有一次比较的撤单函数若按曲名删，照样会漏掉 43。重复出现的修改是预警，重现“41 撤回却使 43 消失”才是违反这项规则的证据。<a href="ch19.html">第 19 章</a>讲如何数与解释判定，<a href="ch23.html">第 23 章</a>讲如何用不同预期区分原因。</p>
+<p>作者也建议主动制造不易忽略的信号：认真处理编译器警告，让失败出现在能看见的地方。<strong>本站补充一个语言边界：</strong> 原书以释放后置空指针为例；若 <code>q</code> 先复制了 <code>p</code> 的指针值，释放对象再把 <code>p</code> 置空，不会改写 <code>q</code>，也不会让对象复活。在 C++ 中用空指针读取对象是未定义行为，<a href="https://eel.is/c++draft/expr.unary.op#1">工作草案的间接访问规则</a>不保证它当场给出可预测的报错。想把问题变得显眼，不等于已经有了可靠的检测机制。参见<a href="ch13.html#pointers">第 13 章的别名与生命周期</a>。</p>
+</section>
+<section id="iterate">
+<h2>§34.8 反复迭代：每一轮要学到上一轮不知道的事</h2>
+<p>第一轮只给馆员看 41、42 两张不同曲的单，撤掉 41，再听 42。按单撤和按曲撤都能通过；再演十次也分不出对错。第二轮才增加一张同曲的 43，要求馆员先写下两次送播的预期。第一轮说明单次撤单的大意谈拢了，第二轮把“撤的对象”说清了。改纸单比改两个已经上线的屏幕便宜；这就是为什么书里鼓励在高成本承诺以前试不同的需求与原型。</p>
+<p>迭代也发生在已有工作的检查点：用不同办法估算，再据实际进展修订；用另一种设计画草图，看第一种漏了什么；一次只改一个可疑性能瓶颈，重测而非相信直觉。评审若发现 43 失踪，就带着这个反例返工；若通过了本轮约定的行为检查，就不必仅为“还要迭代”把方案推倒重来。它回答的是如何取得和使用反馈，不是规定每周要改几遍。可接读<a href="ch21.html">第 21 章</a>的审查返工和<a href="ch25.html">第 25 章</a>的先测后调。</p>
+</section>
+<section id="tradeoffs">
+<h2>§34.9 不把方法当信条：哪种结果会让你改选方案？</h2>
+<p>若有人主张“队列里绝不可保留撤单”，也有人说“中间绝不能删除”，先别为队列的纯洁性争论。第一种实现收到撤单就删指定单号；第二种先记撤单号，到队首才跳过。数组或队列里残留 41 这一事实，在两种设计里意义不同。真正的要求是 41 不送播、42 与 43 按序送播。下面的 Python 3 只考察三张已登记的单和一次已经发生的撤单，不模拟并发、插播或设备故障。</p>
+<pre><code class="language-python">from collections import deque
+
+requests = [(41, &quot;潮声&quot;), (42, &quot;夜车&quot;), (43, &quot;潮声&quot;)]
+withdrawn = {41}
+
+def take_next_request(queue, withdrawn_numbers):
+    while queue:
+        number = queue.popleft()
+        if number not in withdrawn_numbers:
+            return number
+    return None
+
+def send_three(queue, withdrawn_numbers):
+    return [take_next_request(queue, withdrawn_numbers) for _ in range(3)]
+
+# 错版：从被撤单的曲名推断哪些单应消失。
+withdrawn_titles = {title for n, title in requests if n in withdrawn}
+by_title = deque(n for n, title in requests if title not in withdrawn_titles)
+print(send_three(by_title, set()))
+
+# 两种按单号的方案：一个预先移除，一个到队首才跳过。
+removed = deque(n for n, _ in requests if n not in withdrawn)
+marked = deque(n for n, _ in requests)
+print(send_three(removed, set()))
+print(send_three(marked, withdrawn))
+</code></pre>
+<p>预期第一行是 <code>[42, None, None]</code>，后两行都是 <code>[42, 43, None]</code>。只看第一首《夜车》，三者毫无区别；再送一单，就能淘汰按曲名删的方案，却还不能在另两种之间决胜。若主持屏在撤单后、第一次送播前要显示有效单数，立即移除版的队列长度是 2，留标记版的队列长度是 3；后者若直接显示长度，就会把已撤的 41 号也算进去。若争的是两者的速度，得按实际撤单比例、队列长度和允许的送播等待分别量，不能拿这三次输出当跑分。</p>
+<p>原书的工具箱比喻不是“大家随便挑”。它要求同时给成熟方法和新方法公平的机会，先说清问题、备选和取舍，再设计一种结果可能推翻自己偏好的实验。一次试验即使淘汰了最中意的办法，只要分清了原先不能分清的问题，仍有价值。<a href="ch02.html">第 2 章</a>提供这个比喻，<a href="ch24.html">第 24 章</a>说明怎样在不改变外部行为的前提下换内部设计；若缺的是一种备选方法，而不是第三次争论，可转到<a href="ch35.html">第 35 章</a>找阅读入口。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 34 章 <em>Themes in Software Craftsmanship</em>。以下按指定 PDF 从封面起计，不是纸书页码。章首 1432；各节如下：</p>
+<ul>
+<li>§34.1 <em>Conquer Complexity</em>，1433–1435；§34.2 <em>Pick Your Process</em>，1436–1438；§34.3 <em>Write Programs for People First, Computers Second</em>，1439–1441。</li>
+<li>§34.4 <em>Program into Your Language, Not in It</em>，1442–1443；§34.5 <em>Focus Your Attention with the Help of Conventions</em>，1444–1445；§34.6 <em>Program in Terms of the Problem Domain</em>，1446–1450。图 34-1 在 1447，五层说明在 1447–1449。</li>
+<li>§34.7 <em>Watch for Falling Rocks</em>，1451–1453；§34.8 <em>Iterate, Repeatedly, Again and Again</em>，1454–1455；§34.9 <em>Thou Shalt Rend Software and Religion Asunder</em>，1456–1460；1461 为本章要点。</li>
+<li><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=7">出版社第二版首印勘误第 7 页</a>从纸书 779 的素数示例跳到纸书 858 的 ACM 地址，后者属于第 35 章；未列第 34 章条目。指针说明是本站对语言边界的补充，不是官方勘误。勘误与 C++ 工作草案核对日期：2026-11-29。</li>
+<li>点播台、三张单、程序与图均为本站假设和原创说明，不是原书案例或实测性能数据；原书的抽象层次与预警例子分别出自 §34.6、§34.7。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch33.html" rel="prev"><span class="page-label">← 上一页 · 第 33 章</span><span class="page-title">个人品格</span></a>
+  <a class="page-link next" href="ch35.html" rel="next"><span class="page-label">下一页 · 第 35 章 →</span><span class="page-title">从哪里获取更多信息</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

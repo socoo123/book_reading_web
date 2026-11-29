@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 33 章中文导读：用录音选取的反例、估算前提和复核工时，辨别谦逊、好奇、诚信、协作与纪律如何体现在具体选择中。">
+  <title>第 33 章｜个人品格 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 33 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#character">§33.1 为什么讨论写代码的人？</a></li>
+<li><a href="#humility">§33.2 谦逊：让谁都不必把所有细节记在脑中</a></li>
+<li><a href="#curiosity">§33.3 好奇：找出哪张样单能区分两种解释</a></li>
+<li><a href="#honesty">§33.4 求知上的诚信：证据多大，报告就说多大</a></li>
+<li><a href="#cooperation">§33.5 协作：把下一位维护者也当成读者</a></li>
+<li><a href="#discipline">§33.6 纪律：什么应当一致，什么留给设计</a></li>
+<li><a href="#laziness">§33.7 三种懒惰：到底省了哪一次工？</a></li>
+<li><a href="#experience">§33.8 坚持、经验与苦干：什么时候该换办法？</a></li>
+<li><a href="#habits">§33.9 习惯：给原来的动作找一个替身</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+<li><a href="ch31.html">第 31 章｜布局与风格</a></li>
+<li><a href="ch32.html">第 32 章｜自说明代码</a></li>
+<li><a href="ch33.html" aria-current="page">第 33 章｜个人品格</a></li>
+<li><a href="ch34.html">第 34 章｜软件工艺的主题</a></li>
+<li><a href="ch35.html">第 35 章｜从哪里获取更多信息</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 33 章｜个人品格</h1><p class="article-deck"><span lang="en">Personal Character</span> · 第十遍明明已经签收，为什么交出去的还是第九遍？</p></header>
+<p>有声书录到第十遍，导演终于签了字。导出程序也报成功，可剪辑师听到的还是第九遍。最值得问的不是“谁这么粗心”，而是“哪张清单能让两种选法得出不同答案”。找到了这张清单，写程序的人、验收的人和接夜班的人才有同一个问题可谈。</p>
+<p>录音棚是本站假设。制片单约定：对同一句台词，只在已签收的录音中取遍号最大的一条；都没签收，就不交付。原书说的“个人品格”，在这里体现为一个个可以重做的选择：是背住细节还是把规则写下来，是猜原因还是找反例，是报喜还是说明还没查过什么。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#character">§33.1 为什么讨论写代码的人？</a></li>
+<li><a href="#humility">§33.2 谦逊：让谁都不必把所有细节记在脑中</a></li>
+<li><a href="#curiosity">§33.3 好奇：找出哪张样单能区分两种解释</a></li>
+<li><a href="#honesty">§33.4 求知上的诚信：证据多大，报告就说多大</a></li>
+<li><a href="#cooperation">§33.5 协作：把下一位维护者也当成读者</a></li>
+<li><a href="#discipline">§33.6 纪律：什么应当一致，什么留给设计</a></li>
+<li><a href="#laziness">§33.7 三种懒惰：到底省了哪一次工？</a></li>
+<li><a href="#experience">§33.8 坚持、经验与苦干：什么时候该换办法？</a></li>
+<li><a href="#habits">§33.9 习惯：给原来的动作找一个替身</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+<li><a href="ch31.html">第 31 章｜布局与风格</a></li>
+<li><a href="ch32.html">第 32 章｜自说明代码</a></li>
+<li><a href="ch33.html" aria-current="page">第 33 章｜个人品格</a></li>
+<li><a href="ch34.html">第 34 章｜软件工艺的主题</a></li>
+<li><a href="ch35.html">第 35 章｜从哪里获取更多信息</a></li>
+</ul></nav></details>
+<section id="character">
+<h2>§33.1 为什么讨论写代码的人？</h2>
+<p>写代码有一部分工夫，旁观者是看不见的。一个下午都在调导出界面的颜色，和坐着不动、在纸上推演签收规则，哪个在推进交付？要看挡住剪辑师的究竟是什么。主管可以看到界面变了，却未必知道有人把最不确定的那条规则一直留到最后。作者把这个选择交还给程序员：知道自己精力下降、只是在反复试改时，可以停下来交接，不必凑足一段看似忙碌的工时。</p>
+<p>原书援引 1968–1989 年间的多项研究，概括说特定任务中，编写或调试所用的时间等指标曾出现约十比一的差异。耗时、程序大小、错误率是不同指标，不能合成一个“能力倍数”；观察到差异也没有测出差异由品格造成了多少。这里值得带走的是改进工作方式的余地，不是一把给同事打分的尺。</p>
+</section>
+<section id="humility">
+<h2>§33.2 谦逊：让谁都不必把所有细节记在脑中</h2>
+<p>原书借 Dijkstra 的<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html">图灵奖演讲</a>说明：难题不在某个人记性差，而在于程序的细节多到不能同时握住。分解系统、缩短子程序、用业务概念命名、约定一套写法，都是让当前判断少依赖几件事。走查和测试则承认还有自己没想到的情况，引入第二双眼睛和独立的预期。</p>
+<p>假设一行制片单列着 9、10、11，前两遍签了字，第 11 遍没签。“先挑最大号，再看有没有签”会挑中 11 然后空手而归；“先排除未签的，再在余下的号里取最大”应交第 10 遍。请剪辑师只看制片单，先写下预期，再拿程序输出核对。作者就算能背下每一行，也不能靠重述实现来独立检查实现。谦逊在这里不是在会上说“我可能不行”，而是让自己的实现有机会被推翻。</p>
+</section>
+<section id="curiosity">
+<h2>§33.3 好奇：找出哪张样单能区分两种解释</h2>
+<p>假定导入后遍号是文本。为什么前几天交的都是对的？若只录到第 9 遍，按数字选和按文本选会碰巧一致。要检验这两个解释，先预测它们在哪里分叉，不必把整本有声书再导出一遍。下面是本站的 Python 3 小实验：输入限于同一句台词，遍号为不重复、无前导零的正整数十进制文本，签收状态只有真、假。它只选遍号，不复制音频。</p>
+<pre><code class="language-python">def choose_take(rows, key):
+    signed = (number for number, approved in rows if approved)
+    return max(signed, key=key, default=None)
+
+for rows in (
+    [("8", True), ("9", True)],
+    [("9", True), ("10", True), ("11", False)],
+    [("12", False)],
+):
+    print(choose_take(rows, str), choose_take(rows, int))
+</code></pre>
+<p>每行左列按文本比，右列转成整数比。预期依次是 <code>9 9</code>、<code>9 10</code>、<code>None None</code>。第二张才分得出两种解释：文本比较先看首字符，<code>"9"</code> 排在 <code>"10"</code> 后；按数值则是 10 更大。第三张没有候选，两个版本都不该交录音。这组结果能推翻“只要签收了，按文本挑也一样”，却不能凭空决定业务想要哪一遍；那要查制片单。</p>
+<p>原书鼓励的实验，和“改一改，能跑就算好”差在这里：小实验有一个想弄清的问题，反例就是收获。学习不止是摸索语法。可以查库文档，读别人怎样解决相似的问题，请同事指出自己的代码哪里读不通，再把有依据的意见和个人风格偏好分开。书中举的四级成长阶梯，从能用一种语言、能用几种语言、精通环境，到能为其他人写清楚程序，是作者所在公司等机构的例子，不是行业职级标准。</p>
+</section>
+<section id="honesty">
+<h2>§33.4 求知上的诚信：证据多大，报告就说多大</h2>
+<p>“因为文本排序所以交错了”起初只是猜测。小实验说明这种错法可能发生，不能证明录音棚正在运行的版本就走了这条路径。要下那个结论，还得看到那次导入的字段和值、实际经过的比较逻辑与所选遍号。如果文件选对了、交付目录里却还留着旧音频，修比较器不会奏效。承认“我先前归因太早”，给接手的人一条能继续查的线索，比坚持自己第一句话更有用。</p>
+<p>书里的同类提醒是编译器已经报了警告，开发者却对求助对象说编译很干净；另一个例子是在 <code>&lt;</code> 和 <code>&lt;=</code> 之间切换，看哪次样例能过。前者把有用证据从交谈中删掉了；后者让眼前的输出替接口决定端点。先问等号成立时业务应该怎样，再想哪个输入能够反驳自己的理解。把握不足可以明说；如实说出警告，并不等于已经查清它就是这次故障的原因。</p>
+<p>估算也有这种边界。原书的 Bert 起先估计需要八个人做六个月，在压力下改报六人四个月，心里指望加班，主管随后却要求不加班。改变数字没改变任务，连赖以缩短工期的前提也没有取得共识。可以谈条件：若先交付单句台词的选取，把批量回填旧工程列入下一次，再按新范围估；也可以因取得新证据而修正原估。不能在范围和依据都没变时，只把数字改成大家爱听的。技术人员解释工作量和不确定性，是否值得做由有决策权的人权衡。</p>
+</section>
+<section id="cooperation">
+<h2>§33.5 协作：把下一位维护者也当成读者</h2>
+<p>同事说“把最新的一条给我”，导出程序的参数也叫 <code>latest</code>。一个按文件复制时间理解，一个按最后录制理解，机器对两个版本都不会表示异议。交接时改说“同一句台词，已签收的最高遍号”，并把上面那张有未签第 11 遍的单子递过去。若接手的人能解释为什么不选 11，为什么不选 9，且知道没有签收时不能偷偷挑一条，沟通才对准了同一件事。</p>
+<p>这是<a href="ch32.html">上一章的自说明代码</a>和原书这一小节的交点：代码的读者还包括要修改它的人。评审时，“我喜欢另一个变量名”和“这个名字没有说按什么算最新”是两种意见；后者能用一张结果不同的单子来讨论。协作不要求大声附和作者，也不能用谁在会上说得最多来衡量。</p>
+</section>
+<section id="discipline">
+<h2>§33.6 纪律：什么应当一致，什么留给设计</h2>
+<p>原书设想一个网站：每页的字体、导航线索、排版规则都由各自的作者重新发明。每页看似有个性，访问者却得反复学习同一个动作。约定的价值是省掉没有收益的选择；从个人练习换到多人项目，记住自己那一页的写法已经不够。作者转述 NASA 软件工程实验室的十五年回顾，作为强调执行纪律的方法和工具在该环境中有用的例子，不是要求所有团队复制同一套流程。</p>
+<p>录音棚可以约定所有导出入口都用同一条签收规则，都拿同一组交接样单验收；不必规定每个入口都把整批排好序。若只需一个结果，逐条保留迄今最大的已签遍号也是一种设计。有人若想让导演手动指定某一遍，即使它不是最高号，那是变更交付规则，应先取得同意；它和在既有规则下改进选取办法不同。纪律留下的，正是可以放心尝试后一种改动的地方。</p>
+</section>
+<section id="laziness">
+<h2>§33.7 三种懒惰：到底省了哪一次工？</h2>
+<p>原书用自己不愿手录几页数字的经历区分三种做法。换成本站的例子：眼前有一批导出清单，要对照签收单复核。若只为躲开核对而先整理文件夹，到下班清单原封未动，这是拖延。若这批只需做一次，花八分钟直接核完，不再惦记，是作者说的“开明的懒惰”；省下的是绕来绕去的工夫，不是因为少查了一半。若每晚都要重复，可以写个比对工具，让人只看差异和抽样结果，这是面向长远的懒惰，是否划算仍要算账。</p>
+<p>假设两种办法达到约定的验收要求。手核每批 8 分钟；写好并验证工具一次用 24 分钟，以后运行与人工复核每批合计 2 分钟，暂不计维护。做 4 批，手核是 32 分钟，工具也是 32 分钟；到第 5 批才是 40 对 34，净省 6 分钟。若清单格式下周就要废弃、只余一批，用工具反而花 26 分钟。如果工具漏掉未签项，比较的已不是同一项工作，再便宜也不能用这笔账论证交付合格。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch33-laziness-cost.svg" target="_blank" rel="noopener" aria-label="放大查看：三种懒惰与复核工时（在新标签页打开）"><img src="../diagrams/exports/ch33-laziness-cost.svg" width="352" height="446" style="min-width:0" alt="三种做法：推迟核对不会交出清单；手工每批 8 分钟；做工具先用 24 分钟，之后每批 2 分钟。做 4 批时打平，到第 5 批工具才累计省时。" loading="lazy"></a><figcaption>图 33-1｜都想少做苦工，少掉的是今天的工作、无谓的等待，还是以后重复花的时间？三条分支是替代选择，不是三个步骤。时间为本站假设。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch33-laziness-cost.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+</section>
+<section id="experience">
+<h2>§33.8 坚持、经验与苦干：什么时候该换办法？</h2>
+<p><strong>坚持的是问题，还是一个已经失灵的猜测？</strong> 手上的样单已表明选中的遍号是 10，继续换排序方向便很难提供新信息。现在更值得分开检查“选了谁”和“写出了哪个文件”。书中举的做法是：调试有一段时间毫无进展，就给当前方法设期限，届时起身、请人看看，或画出另一条路径。作者提到的十五分钟是“无进展”的举例，不是到点就必须丢下故障。</p>
+<p><strong>经验有没有带上成立条件？</strong> 旧清单恰好把遍号补成同样宽的 <code>09</code>、<code>10</code>，在这个范围内，两种比较结果一致；新清单改成 <code>9</code>、<code>10</code>，原来的判断就不再成立。有价值的经验是能指出旧办法为什么有效、什么变化会让它失效，再用新样单复查；报出做过几年导出程序不能替代这一步。原书也按毕业年代概括过新老程序员的知识差异。那是作者观察当时行业的视角，不是凭年龄判断个人能力的证据；这张制片单能检验的是旧经验的前提还在不在。</p>
+<p><strong>苦干的痕迹能不能当成交付证据？</strong> 作者把连续熬夜、凭一股劲清除“最后一个 bug”的英雄叙事称作 <em>Gonzo Programming</em>，反问事后要花多久修复疲劳中添进去的错。若夜班结束，交下一张可重现错选的样单、已排除的原因和未查的出口，比留下“我盯了六小时”更能让下一班继续。不能从一个人坐在屏幕前多久，推断他交出了什么。</p>
+</section>
+<section id="habits">
+<h2>§33.9 习惯：给原来的动作找一个替身</h2>
+<p>“以后细心点”没有告诉人下一次该做什么。原书提议用具体的新习惯替换旧的，例如先写伪代码，再写类；编译前通读一次，而不是盲目指望编译器指出意图上的错误。习惯也可能遮掉真正的选择：每次都把可读性让给速度，即使从来没有发现那段程序慢，已经不是在比较两者的代价。</p>
+<p>拿下一张录音故障单练一次：原来的动作是改一行、导出整批、听听看；新动作是<strong>先给一条台词写下预期遍号和理由，再挑一张会区分两种解释的单子</strong>。把预期给同事看，等双方同意再跑。若后来允许导演指定非最高遍号，先改约定和样单，而不是把昨天的答案当成永远正确。回看留下的样单，就能判断自己是在改进选取规则，还是只练熟了点击“重新导出”。这比给自己定一个“有好品格”的目标更容易检验。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 33 章 <em>Personal Character</em>。下列为指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>章首 1402–1403；§33.1 <em>Isn't Personal Character Off the Topic?</em>，1404；§33.2 <em>Intelligence and Humility</em>，1405–1406；§33.3 <em>Curiosity</em>，1407–1412。职业发展阶梯在 1411–1412。</li>
+<li>§33.4 <em>Intellectual Honesty</em>，1413–1416；§33.5 <em>Communication and Cooperation</em>，1417；§33.6 <em>Creativity and Discipline</em>，1418–1419；§33.7 <em>Laziness</em>，1420–1421。</li>
+<li>§33.8 <em>Characteristics That Don't Matter As Much As You Might Think</em>，1422–1426，其中坚持在 1423、经验在 1424–1425、<em>Gonzo Programming</em> 在 1426；§33.9 <em>Habits</em>，1427–1428。延伸阅读 1429–1430，要点 1431。</li>
+<li>十比一的历史观察、Bert 的估算故事和 NASA 回顾按原书转述，未复做研究。Dijkstra 的论点见其 <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html">1972 年演讲原文</a>；本站的录音制片单、Python 小实验、复核工时和图 33-1 均为讲解假设。文本比较依据 <a href="https://docs.python.org/3/reference/expressions.html#value-comparisons">Python 语言参考 §6.10.1</a>。</li>
+<li><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=7">出版社第二版首印勘误第 7 页</a>从纸书 779 直接跳到 858；未列第 33 章条目。858 的 ACM 联系地址属于<a href="ch35.html">第 35 章</a>，不是本章更正。外部资料核对日期：2026-11-29。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch32.html" rel="prev"><span class="page-label">← 上一页 · 第 32 章</span><span class="page-title">自说明代码</span></a>
+  <a class="page-link next" href="ch34.html" rel="next"><span class="page-label">下一页 · 第 34 章 →</span><span class="page-title">软件工艺的主题</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

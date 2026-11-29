@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" role="img" aria-labelledby="title desc" width="350" height="470" viewBox="0 0 350 470">
+  <title id="title">排练室的下一份读物怎么选？</title>
+  <desc id="desc">先问场馆规则是否已经说清。没有规则，先读需求材料，请排练者和场务判同一张预约卡，再按已确定的规则读构建与测试材料。已有规则则直接检查相接和重叠，让另一人复判。在不留缓冲的约定下，相接可订而重叠拒绝。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#24342b;--line:#506255;--prompt:#f3eee1;--rule:#f2ecdc;--work:#e4eeea;--result:#edf0e7}
+    @media(prefers-color-scheme:dark){:root{--paper:#212723;--ink:#f1f4ed;--line:#b6c9bb;--prompt:#413b2f;--rule:#443c2c;--work:#2d4039;--result:#353f33}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:var(--ink)}.title{font-size:21px;font-weight:700}.head{font-size:18px;font-weight:650}.body{font-size:16px}.edge{font-size:15px;fill:var(--line)}.box{stroke:var(--line);stroke-width:1.4}.arrow{fill:none;stroke:var(--line);stroke-width:1.8;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="350" height="470" rx="12" fill="var(--paper)"/>
+  <text x="175" y="33" class="title">排练室 10:00 能否交接？</text>
+  <path class="arrow" d="M175 44v20"/>
+  <rect class="box" x="40" y="68" width="270" height="51" rx="23" fill="var(--prompt)"/>
+  <text x="175" y="100" class="head">场馆规则说清了吗？</text>
+  <path class="arrow" d="M175 119v36"/><text x="201" y="143" class="edge">没有</text>
+  <path class="arrow" d="M310 93h20v214h-17"/><text x="329" y="211" class="edge" style="paint-order:stroke;stroke:var(--paper);stroke-width:5">有</text>
+  <rect class="box" x="25" y="159" width="278" height="72" rx="8" fill="var(--rule)"/>
+  <text x="164" y="188" class="head">读需求材料</text><text x="164" y="213" class="body">请排练者和场务判定同一张卡</text>
+  <path class="arrow" d="M175 231v37"/><text x="222" y="255" class="edge">确定规则后</text>
+  <rect class="box" x="18" y="273" width="293" height="74" rx="8" fill="var(--work)"/>
+  <text x="164" y="302" class="head">读构建与测试材料</text><text x="164" y="328" class="body">用规则给相接和重叠两张卡定预期</text>
+  <path class="arrow" d="M175 347v31"/>
+  <rect class="box" x="18" y="383" width="314" height="71" rx="8" fill="var(--result)"/>
+  <text x="175" y="411" class="head">交给另一人复判</text><text x="175" y="437" class="body">无缓冲：相接可订，重叠拒绝</text>
+</svg>

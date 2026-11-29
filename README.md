@@ -4,7 +4,7 @@
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
 
-**第六本《代码大全（第 2 版）》**（Steve McConnell，Microsoft Press 英文第二版，2004）：[书籍概览与七篇目录](books/code-complete-2nd/index.html)、[前言导读](books/code-complete-2nd/preface.html)及第 1–32 章已收录。
+**第六本《代码大全（第 2 版）》**（Steve McConnell，Microsoft Press 英文第二版，2004）：[书籍概览与七篇目录](books/code-complete-2nd/index.html)、[前言导读](books/code-complete-2nd/preface.html)及全部 35 章已收录。
 
 - 打好基础：[认识软件构建](books/code-complete-2nd/chapters/ch01.html)、[用隐喻理解软件开发](books/code-complete-2nd/chapters/ch02.html)、[动手之前，准备到什么程度](books/code-complete-2nd/chapters/ch03.html)、[关键构建决策](books/code-complete-2nd/chapters/ch04.html)。
 - 创建高质量代码：[构建中的设计](books/code-complete-2nd/chapters/ch05.html)、[设计能工作的类](books/code-complete-2nd/chapters/ch06.html)、[高质量子程序](books/code-complete-2nd/chapters/ch07.html)、[防御式编程](books/code-complete-2nd/chapters/ch08.html)、[伪代码编程过程](books/code-complete-2nd/chapters/ch09.html)。
@@ -12,9 +12,9 @@
 - 语句：[组织顺序执行的代码](books/code-complete-2nd/chapters/ch14.html)、[使用条件语句](books/code-complete-2nd/chapters/ch15.html)、[控制循环](books/code-complete-2nd/chapters/ch16.html)、[不常用的控制结构](books/code-complete-2nd/chapters/ch17.html)、[表驱动方法](books/code-complete-2nd/chapters/ch18.html)、[一般控制问题](books/code-complete-2nd/chapters/ch19.html)。
 - 改善代码：[软件质量全景](books/code-complete-2nd/chapters/ch20.html)、[协同构建](books/code-complete-2nd/chapters/ch21.html)、[开发者测试](books/code-complete-2nd/chapters/ch22.html)、[调试](books/code-complete-2nd/chapters/ch23.html)、[重构](books/code-complete-2nd/chapters/ch24.html)、[代码调优策略](books/code-complete-2nd/chapters/ch25.html)、[代码调优技术](books/code-complete-2nd/chapters/ch26.html)。
 - 系统层面：[程序规模如何影响构建](books/code-complete-2nd/chapters/ch27.html)、[管理构建](books/code-complete-2nd/chapters/ch28.html)、[集成](books/code-complete-2nd/chapters/ch29.html)、[编程工具](books/code-complete-2nd/chapters/ch30.html)。
-- 软件工艺：[布局与风格](books/code-complete-2nd/chapters/ch31.html)、[自说明代码](books/code-complete-2nd/chapters/ch32.html)。
+- 软件工艺：[布局与风格](books/code-complete-2nd/chapters/ch31.html)、[自说明代码](books/code-complete-2nd/chapters/ch32.html)、[个人品格](books/code-complete-2nd/chapters/ch33.html)、[软件工艺的主题](books/code-complete-2nd/chapters/ch34.html)、[从哪里获取更多信息](books/code-complete-2nd/chapters/ch35.html)。
 
-底本、页界、勘误与交付记录见[本书计划](books/code-complete-2nd/PLAN.md)；下一关键词：`代码大全2-第11批`。
+全书可[按问题选读](books/code-complete-2nd/index.html#reading-routes)、查[术语对照](books/code-complete-2nd/index.html#terms)或[纠错索引](books/code-complete-2nd/index.html#errata)。底本、页界、各批核查与交付记录见[本书计划](books/code-complete-2nd/PLAN.md)；第 11 批为最后一批。
 
 **第五本《The Staff Engineer’s Path》**（Tanya Reilly，O’Reilly 英文第一版，2022）：[引言导读](books/the-staff-engineers-path/introduction.html)与[三部九章](books/the-staff-engineers-path/index.html#chapters)已收录。可[按手头的问题选读](books/the-staff-engineers-path/index.html#reading-routes)，或查阅[术语对照](books/the-staff-engineers-path/index.html#terms)。
 
