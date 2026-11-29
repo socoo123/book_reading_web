@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 19 章中文导读：从一张 0 号封签辨别布尔判断与副作用，核读空语句、嵌套和结构化控制，复算表 19-2 并区分复杂度与测试用例数。">
+  <title>第 19 章｜一般控制问题 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 19 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#predicates">听到“是”，先问答的是哪个问题</a></li>
+<li><a href="#short-circuit">检查盒子，不等于伸手取签</a></li>
+<li><a href="#blocks">循环体里空着，工作在哪里发生？</a></li>
+<li><a href="#nesting">去掉缩进时，要保住什么？</a></li>
+<li><a href="#structure">单入口、单出口，是说哪一块？</a></li>
+<li><a href="#complexity">数出 5，到底数的是什么？</a></li>
+<li><a href="#exercise">四张发签单，三条求值路线</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html" aria-current="page">第 19 章｜一般控制问题</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 19 章｜一般控制问题</h1><p class="article-deck"><span lang="en">General Control Issues</span> · 领到 0 号封签，为什么不能算作失败？</p></header>
+<p>装框室给验收完的照片袋发封签。柜员复核了一袋，取走最上面的 0 号签，登记簿却写着“未发”。如果只查盒里少没少一张，或只查程序报没报错，两样都发现不了这笔错账。</p>
+<p><strong>本站假设：</strong>每次只处理一个袋子。通过复核且盒子非空才发签，一次取一张；否则不动盒子。签号是含 0 在内的非负整数，<code>None</code> 才表示未发。这里没有并发领签或物理设备。先分清“可以发吗”“发的是哪一张”，再问这段代码有几条路值得走一遍。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#predicates">听到“是”，先问答的是哪个问题</a></li>
+<li><a href="#short-circuit">检查盒子，不等于伸手取签</a></li>
+<li><a href="#blocks">循环体里空着，工作在哪里发生？</a></li>
+<li><a href="#nesting">去掉缩进时，要保住什么？</a></li>
+<li><a href="#structure">单入口、单出口，是说哪一块？</a></li>
+<li><a href="#complexity">数出 5，到底数的是什么？</a></li>
+<li><a href="#exercise">四张发签单，三条求值路线</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html" aria-current="page">第 19 章｜一般控制问题</a></li>
+</ul></nav></details>
+<section id="predicates">
+<h2>听到“是”，先问答的是哪个问题</h2>
+<p>§19.1 的例 19-1 至 19-3 中，打印机出错是一个真假状态，选第几份报告却是一个类别。都写成“等于 1”，就看不出该把 1 换成“真”还是“第一份”。麦康奈尔建议：确实是布尔量的，直接问 <code>if checked</code>；不是布尔量的，就说明比什么。签号要问“是不是 <code>None</code>”，不能问“这个数为真吗”。同样，C 字符串的结束符、余额为零、指针为空，即使底层表示相似，读者需要知道的也不是同一个事实。</p>
+<ul>
+<li><strong>先给事实取名，再组合。</strong> 例 19-4 至 19-6 把“数据读完且输入无错”和“行数在范围内”分别命名，再让调用者只问“文档有效吗”。范围按数轴读：下界 ≤ 行数 ≤ 上界，两端是否包含看符号。在比较与逻辑混合时，用括号标出组合，不叫读者背优先级。</li>
+<li><strong>用正反例检查否定。</strong> “未复核或没有签”等价于“并非既已复核又有签”，是德摩根律；只把“或”改成“且”就漏掉了已复核但没签的袋子。如果正常分支读起来更顺，就把肯定条件放在前面；若失败即可返回，一句否定守卫也很清楚。</li>
+<li><strong>选对比较对象。</strong> 对两个 Java 引用，<code>==</code> 问是不是指向同一对象（或均为空），不等于问内容是否相同；后者取决于该类的 <code>equals</code> 契约。这不适用于基本数值的 <code>==</code>。规则组合多而稳定时，可以像<a href="ch18.html">上一章</a>那样查决策表，但“取得规则结果”和“按规则发签”仍要分开。</li>
+</ul>
+</section>
+<section id="short-circuit">
+<h2>检查盒子，不等于伸手取签</h2>
+<p>短路规定的是<strong>哪些操作根本不执行</strong>。例 19-17 至 19-20 先查分母再做除法。按 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.23">Java 语言规范 §15.23</a>，<code>A &amp;&amp; B</code> 在 A 为假时不算 B；把整数除法移到左边，检查就来不及了。对布尔操作数用 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.22.2"><code>&amp;</code></a> 则不是短路。这里说的除零异常针对<strong>整数除法</strong>，不能照搬给 Java 浮点除法。</p>
+<p>发签同理，但有两种不同的错法。若写 <code>if checked and seals.pop():</code>，未复核时不会取签；已复核时却可能在空盒上取签，或已经取走 0 号又因 0 为假走进失败分支。若把 <code>pop()</code> 挪到左边，连未复核的袋子也可能消耗一张。按 <a href="https://docs.python.org/3.11/reference/expressions.html#boolean-operations">Python 的布尔运算规则</a>，<code>and</code> 和 <code>or</code> 短路且返回操作数，空列表、数值零和 <code>None</code> 都可判假。这里应在条件中<strong>读</strong>状态，成功分支才<strong>改</strong>状态。即使取签操作起了一个漂亮的布尔函数名，副作用也不会消失。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch19-seal-paths.svg" target="_blank" rel="noopener" aria-label="放大查看：发签的三条路线（在新标签页打开）"><img src="../diagrams/exports/ch19-seal-paths.svg" width="416" height="284" style="min-width:0" alt="先看照片是否复核。未复核就不查签盒、不发签；已复核但盒空也不发；已复核且盒非空才取一张，0 号照发。" loading="lazy"></a><figcaption>图 19-1｜两条路都不发签，但只有一条查过空盒。第三条路才改变库存。本站按发签案例绘制，非原书插图。</figcaption></figure>
+</section>
+<section id="blocks">
+<h2>循环体里空着，工作在哪里发生？</h2>
+<p>§19.2 说的块，是控制结构当作一条语句执行的一组语句。若成功后要“取签、登记”，这两步必须都受同一条件控制。在 C++ 或 Java 中，给单行分支也写成对的大括号：维护者明天增加登记时，不会看着缩进误以为第二句也在条件里。Python 用缩进划定这组语句，不能用大括号的经验推断它的边界。</p>
+<p>§19.3 的 C++ 例 19-23 恰好相反：<code>while</code> 后面单独的分号已经是一条完整的<a href="https://eel.is/c++draft/stmt.expr">空语句</a>。循环体什么也不做，但每次<strong>测试</strong>都读取记录，并把索引递增一次；读到结束标记的那一次也会递增。例 19-26 把首读以及后续的读取、前进写成独立语句，使进度不再藏在条件里。若真需要空循环体，可写带解释的空块；若不小心在 <code>while (ready);</code> 后面另起一个块，那块并不属于循环，只有循环退出后才会执行。</p>
+</section>
+<section id="nesting">
+<h2>去掉缩进时，要保住什么？</h2>
+<p>§19.4 的例 19-27、19-28 把打印处理的四层嵌套压到两层：后一段重新测试前一段的部分条件。代价是复合条件更长，而且重测只有在相关状态没有被前面的代码改变时才是同一个判断。在柜台上，“盒里有签”可以查两次（假设其间无人取放）；“再取一张看看”不可重做。守卫、<code>else if</code>、按类别分派、抽出小函数，都要沿着原来各条出口核对哪些动作做了几次。</p>
+<p>两种常见的拆法各省了什么？例 19-30、19-31 的折扣按数量分档：从最高门槛往下找，第一个命中就结束，不必进最深的一层才知道折扣。条件写的是严格大于，所以数量正好 100 仍在 2.5% 档，不是 5%。例 19-34 至 19-39 的银行交易则把“下一笔是什么”和“这种交易怎样办”分开：循环可以读得很短，存取款的细节仍有人负责。抽出函数、工厂或多态没有取消任何业务选择；只有当新边界能独立说清职责时，才真省了理解的工夫。</p>
+</section>
+<section id="structure">
+<h2>单入口、单出口，是说哪一块？</h2>
+<p>§19.5 回到结构化程序设计：<strong>顺序</strong>把取签放在确认之后；<strong>选择</strong>决定此次发不发；<strong>迭代</strong>让柜员逐袋处理一批照片。把这些局部单入口、单出口的构件嵌套起来，外面只需知道从哪里进、办完从哪里接下去。这里讨论的是语句怎样接起来，不是整个项目一定要自顶向下设计。</p>
+<p>三种构件在表达能力上足够，不等于每个函数都必须硬凑成最后一行才 <code>return</code>。作者要求审视 <code>break</code>、<code>continue</code>、提前返回和异常带来的出口，并非一概禁用。柜台拒发后若直接返回，整批循环还会接着办下一袋；若返回写在外层批处理里，同一句“拒发”就可能让余下所有袋子都被跳过。能否指出返回到谁那里，比只数缩进格数更有用。</p>
+</section>
+<section id="complexity">
+<h2>数出 5，到底数的是什么？</h2>
+<p>§19.6 表 19-2 给的是子程序的手算口径：直行起点算 1，遇到 <code>if</code>、<code>while</code>、<code>repeat</code>、<code>for</code>、<code>and</code>、<code>or</code> 或对应结构各加 1，<code>case</code> 按分支计。作者的示例可缩写为 <code>if (S and D) or ((not D) and L)</code>：S 表示状态成功，D 表示完成，L 表示行数已达上限。<strong>1 个起点 + 1 个 if + 2 个 and + 1 个 or = 5</strong>。<code>not</code>、比较符和括号不另加；起点也不是第五个需要取真假的条件。</p>
+<p>换个问题，数字就变了。若把整个条件当作一个不展开的判断节点，则控制流图是一处分叉，圈复杂度为 2；按短路逐项建图则保留复合判断的内部岔路。<a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-235.pdf">NIST 对圈复杂度的定义</a>对单个连通模块按边数减节点数再加 2 计算，表示一组独立路径的规模，不是所有可走路径的条数。要比较团队报告，先问是在同一种图上数的吗？</p>
+<p>再用同一原例选输入：只要求整个条件真、假各出现一次，两次调用就可以；若 S、D、L 三个事实均可独立设置，穷举它们则有 8 组，不是 5 组。两处 D 是同一份稳定状态，不能给它们随意填两个不同的值。若要检查“已达上限”，还要特意选行数恰等于上限的输入，并让 D 为假，这个比较才有机会改变结论。<strong>覆盖目标、数据边界和可观察的副作用，才决定选哪些用例。</strong></p>
+<p>原书把 0–5、6–10、大约 10 以上分别作为通常可接受、考虑简化、考虑拆分的提醒；章末清单问的是“超过 10，有没有不改的理由”。不是第十个点就必须拆。把一排用途相同的 <code>case</code> 随意切成两个函数，数字降了，读者未必省事；反过来，深嵌套、许多变量要同时记住、输入输出牵连太广，也可能让一个分支数不高的函数难懂。</p>
+<p>作者转述 Ward 在惠普的 1989 年报告：两个规模分别为 77,000 行和 125,000 行的程序，发布后每千行分别记录 0.31 和 0.02 个缺陷。项目用度量定位可疑子程序；这不是给同一程序拆分前后做的对照试验，不能用两个数推算本项目降低一个决策点会少几个缺陷。</p>
+</section>
+<section id="exercise">
+<h2>四张发签单，三条求值路线</h2>
+<p>下面只数 <code>issue_seal</code>，不把演示循环、断言也算进去。按表 19-2，它是 <code>1 + if + and = 3</code>。只让整个条件真、假各一次，最少两次调用；走完图中的三条短路路线，最少三次；复核与盒子空满的四种输入组合各试一次，就用四次。前两张单虽走同一条路线，第二张却特别适合抓出“拒绝了还消耗一张”的错误。</p>
+<pre><code class="language-python">def issue_seal(checked, seals):
+    if checked and len(seals) &gt; 0:
+        return seals.pop()
+    return None
+
+
+cases = [
+    (&quot;unchecked-empty&quot;, False, [], None, []),
+    (&quot;unchecked-stock&quot;, False, [4, 0], None, [4, 0]),
+    (&quot;checked-empty&quot;, True, [], None, []),
+    (&quot;checked-stock&quot;, True, [4, 0], 0, [4]),
+]
+for label, checked, seals, expected_no, expected_left in cases:
+    number = issue_seal(checked, seals)
+    assert type(number) is type(expected_no) and number == expected_no, label
+    assert seals == expected_left, label
+    print(label, number, seals)
+</code></pre>
+<p>用 Python 3 将代码保存为 <code>issue_seal.py</code>，运行 <code>python3 issue_seal.py</code>。每行最后一列是发签后的盒子，末项是最上面一张；逐行手算，预期输出如下：</p>
+<pre><code class="language-text">unchecked-empty None []
+unchecked-stock None [4, 0]
+checked-empty None []
+checked-stock 0 [4]
+</code></pre>
+<p>最后一行必须同时报 0 号且只剩 4 号，不能只查库存少了一张。断言还核对类型，因为在 Python 中仅比较相等，布尔值 <code>False</code> 也会等于整数 0。反过来，若把成功分支改为只看最上面一张却不取走，签号正确，剩余列表仍能揭露错误。这四次调用检查的是约定的结果和状态，不是给任意发签程序开的“四个测试足够”的处方。</p>
+</section>
+<section id="errata">
+<h2>底本核读与首印勘误</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社首印勘误</a>第 5 页从纸书 423 的第 18 章示例跳到纸书 512 的测试案例，未列第 19 章。不能把相邻章节的更正移到本章，也不能把“未列”解释为底本处处正确。以下两处是<strong>本站按指定 PDF 核读</strong>，不是出版社已发布的更正（核对日期：2026-11-29）。</p>
+<ul>
+<li>PDF 768，例 19-24 第一种空块写法在 <code>Read(index++)</code> 后多了一个右括号，提前结束了 <code>while</code> 的条件。应先将读到的记录与结束标记比较，再关最外层括号；问题不是空块 <code>{}</code> 不合法。</li>
+<li>PDF 778，例 19-39 遇到未知交易类型就记录错误并返回 <code>NULL</code>，而例 19-38 的调用者没有检查就执行 <code>transaction-&gt;Complete()</code>。未知类型并未因为引入工厂而消失。若约定工厂可返回空，调用者必须先处理空值；若约定不返回空，工厂就要用另一条明确的失败路径，不能把一次日志当作阻止后续执行。</li>
+</ul>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 19 章 <em>General Control Issues</em>。下列均为指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>745 为章首。§19.1 <em>Boolean Expressions</em>，746–765：布尔量、拆分表达式、正向条件与德摩根律、括号、求值次序、数轴顺序及比较陷阱。</li>
+<li>§19.2 <em>Compound Statements (Blocks)</em>，766–767。§19.3 <em>Null Statements</em>，768–769。§19.4 <em>Taming Dangerously Deep Nesting</em>，770–780：重测、改写分支、拆分交易处理与设计替代方案。</li>
+<li>§19.5 <em>A Programming Foundation: Structured Programming</em>，781–784。§19.6 <em>Control Structures and Complexity</em>，785–789；表 19-2 与计数示例在 787–788，控制结构检查表在 789，全章要点在 790；791 是下一篇扉页。</li>
+<li>照片袋、0 号封签、图 19-1 和 Python 程序为本站原创；将原书条件缩写为 S、D、L 以对照度量与选例，也属本站推演。<code>equals</code> 和短路的语言边界参照 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3">Java 语言规范第 15 章</a>，不把示例外推到所有语言。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch18.html" rel="prev"><span class="page-label">← 上一页 · 第 18 章</span><span class="page-title">表驱动方法</span></a>
+  <a class="page-link next" href="../index.html#chapters"><span class="page-label">返回目录 →</span><span class="page-title">本书章节目录</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

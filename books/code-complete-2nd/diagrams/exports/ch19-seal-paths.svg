@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="284" viewBox="0 0 416 284" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">哪一步才会动盒里的签？</title>
+  <desc id="desc">先看照片是否复核。未复核就不查签盒、不发签；已复核但盒空也不发；已复核且盒非空才取一张，0 号照发。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#27362e;--line:#596b5c;--soft:#f3f0e7;--edge:#697466;--action:#e3f0e9;--strong:#214633;--accent:#43775a}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--line:#bdcdbf;--soft:#303830;--edge:#a6b7a6;--action:#2c4235;--strong:#deeee1;--accent:#99c7a8}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.heading{font-size:23px;font-weight:650}.label{font-size:20px;font-weight:560;text-anchor:middle}.answer{font-size:17px;fill:var(--line)}.flow{fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#tip)}.test,.skip,.act{stroke-width:1.7}.test{fill:var(--soft);stroke:var(--edge)}.skip{fill:var(--paper);stroke:var(--edge)}.act{fill:var(--action);stroke:var(--accent)}.act-label{fill:var(--strong)}
+  </style>
+  <defs><marker id="tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9z" fill="var(--line)"/></marker></defs>
+  <rect width="416" height="284" rx="11" fill="var(--paper)"/>
+  <text x="20" y="34" class="heading">哪一步才会动盒里的签？</text>
+  <rect x="20" y="57" width="144" height="44" rx="10" class="test"/><text x="92" y="86" class="label">照片已复核？</text>
+  <path d="M164 79h79" class="flow"/><text x="194" y="72" class="answer">否</text>
+  <rect x="247" y="57" width="149" height="44" rx="5" class="skip"/><text x="321" y="86" class="label">不发，不查盒</text>
+  <path d="M92 101v35" class="flow"/><text x="103" y="125" class="answer">是</text>
+  <rect x="20" y="140" width="144" height="44" rx="10" class="test"/><text x="92" y="169" class="label">盒子非空？</text>
+  <path d="M164 162h79" class="flow"/><text x="194" y="155" class="answer">否</text>
+  <rect x="247" y="140" width="149" height="44" rx="5" class="skip"/><text x="321" y="169" class="label">不发，盒已空</text>
+  <path d="M92 184v35" class="flow"/><text x="103" y="208" class="answer">是</text>
+  <rect x="20" y="223" width="376" height="44" rx="5" class="act"/><text x="208" y="252" class="label act-label">取最上面一张，0 号也发</text>
+</svg>

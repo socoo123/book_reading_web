@@ -1,0 +1,14 @@
+---
+title: 哪一步才会动盒里的签？
+---
+flowchart TD
+    checked{"照片已复核？"} -->|否| skipped["不发，不查盒"]
+    checked -->|是| stock{"盒子非空？"}
+    stock -->|否| empty["不发，盒已空"]
+    stock -->|是| issue["取最上面一张，0 号也发"]
+    classDef check fill:#f3f0e7,color:#27362e,stroke:#697466
+    classDef skip fill:#fcfbf7,color:#27362e,stroke:#697466
+    classDef action fill:#e3f0e9,color:#214633,stroke:#43775a
+    class checked,stock check
+    class skipped,empty skip
+    class issue action

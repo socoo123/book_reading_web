@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 404" width="420" height="404" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">查找《潮声》时的调用与打开记录</title>
+  <desc id="desc">调用栈的栈底在左。依次打开 A、B；B 回指 A 时有 A、B、A 三个调用，却只打开 A、B 两个文件。旧卡返回，B 关闭。A 打开 C 并命中，先关 C 再关 A，不查 D。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fbfaf5;--ink:#242d28;--muted:#4d6258;--line:#a7b7ae;--wash:#e8f3ef;--accent:#79501c;--focus:#faefe0}
+    @media(prefers-color-scheme:dark){:root{--paper:#1f2824;--ink:#edf3ee;--muted:#bfcec5;--line:#60746a;--wash:#293c34;--accent:#ffcf83;--focus:#40372b}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.title{font-size:22px;font-weight:680}.sub,.head{font-size:16px;fill:var(--muted)}.head{font-weight:650}.cell{font-size:19px;font-weight:570}.where{font-size:17px}.em{fill:var(--accent);font-weight:650}.sep{stroke:var(--line);stroke-width:1}
+  </style>
+  <rect width="420" height="404" rx="12" fill="var(--paper)"/>
+  <text x="16" y="32" class="title">查找《潮声》</text>
+  <text x="16" y="58" class="sub">从上往下读；栈底、最先打开的卡都在左端。</text>
+  <text y="93" class="head"><tspan x="16">走到哪一步</tspan><tspan x="181">调用栈</tspan><tspan x="310">打开的卡</tspan></text>
+  <path d="M14 104H406" class="sep"/>
+  <rect x="9" y="107" width="402" height="40" rx="5" fill="var(--wash)"/>
+  <text y="133"><tspan x="16" class="where">打开总目</tspan><tspan x="181" class="cell">A</tspan><tspan x="310" class="cell">A</tspan></text>
+  <text y="177"><tspan x="16" class="where">A 指向 B</tspan><tspan x="181" class="cell">A · B</tspan><tspan x="310" class="cell">A · B</tspan></text>
+  <rect x="9" y="194" width="402" height="42" rx="5" fill="var(--focus)"/>
+  <text y="221"><tspan x="16" class="where em">B 回指 A</tspan><tspan x="181" class="cell em">A · B · A</tspan><tspan x="310" class="cell em">A · B</tspan></text>
+  <text y="265"><tspan x="16" class="where">旧卡退回，B 关</tspan><tspan x="181" class="cell">A</tspan><tspan x="310" class="cell">A</tspan></text>
+  <rect x="9" y="282" width="402" height="42" rx="5" fill="var(--focus)"/>
+  <text y="309"><tspan x="16" class="where em">A 查 C，命中</tspan><tspan x="181" class="cell em">A · C</tspan><tspan x="310" class="cell em">A · C</tspan></text>
+  <text y="353"><tspan x="16" class="where">先关 C，再关 A</tspan><tspan x="181" class="cell">空</tspan><tspan x="310" class="cell">无</tspan></text>
+  <path d="M14 368H406" class="sep"/>
+  <text x="16" y="392" class="sub">结果是 C；后面的 D 一次也没打开。</text>
+</svg>

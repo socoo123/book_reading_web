@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 18 章中文导读：从一张磁带试听单区分直接、索引与阶梯访问，再逐项核对浮标消息的字段下标、循环推进和首印勘误。">
+  <title>第 18 章｜表驱动方法 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 18 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#keys">三种查法：先看手里的键能说明什么</a></li>
+<li><a href="#endpoints">表可改，取键的约定不能跟着猜</a></li>
+<li><a href="#tickets">手算两张试听单，再试坏带号</a></li>
+<li><a href="#message">原书的浮标消息：表里放字段说明，不放二十套程序</a></li>
+<li><a href="#errata">纸书 422、423：究竟哪一个下标要加一？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html" aria-current="page">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 18 章｜表驱动方法</h1><p class="article-deck"><span lang="en">Table-Driven Methods</span> · 拿到一个带号，怎样查出该用哪台机器、排多长的试听场？</p></header>
+<p>音像馆收到两张试听申请，一张写新带号 <code>T-907</code>，一张写旧带号 <code>A-07</code>。馆藏主表里只有一条《潮声》的记录，两张申请都得查到它。馆员还得选对放音机，把恰好 45 分钟的录音排进正确的场次。带号、制式和时长都是查找的依据，它们各该怎样用？</p>
+<p><strong>本站假设：</strong>馆藏记录存带号（含旧号）、片名、制式码和时长。制式码 1、2 分别对应盘带机和盒带机；时长以正整数分钟计，15 分钟起排常规场，45 分钟起排长场。下面先区分三种查法，再用原书的浮标消息说明：表里除了结果，还能放什么。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#keys">三种查法：先看手里的键能说明什么</a></li>
+<li><a href="#endpoints">表可改，取键的约定不能跟着猜</a></li>
+<li><a href="#tickets">手算两张试听单，再试坏带号</a></li>
+<li><a href="#message">原书的浮标消息：表里放字段说明，不放二十套程序</a></li>
+<li><a href="#errata">纸书 422、423：究竟哪一个下标要加一？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html" aria-current="page">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+</ul></nav></details>
+<section id="keys">
+<h2>三种查法：先看手里的键能说明什么</h2>
+<p>麦康奈尔在 §18.1 把两个决定分开：<strong>怎么找到那一项？找到以后要取什么？</strong> 例 18-1、18-2 把“哪些字符是数字、字母或标点”从判断链移到一张预先填好的表，用字符编码取类别。那一行查表之所以短，是因为编码范围和每一项的含义已经确定；不是把未列出的字符都猜成标点。若原来只有一个清楚的判断，也不必为它维护一张表。</p>
+<ul>
+<li><strong>直接访问：键本身就指明位置。</strong> 制式码是连续的 1、2；先确认它在范围内，再减一，便可从两个机型里取一个。2 取下标 1 的盒带机，0 要拒绝，不能减一后把 Python 的最后一项错当成答案。原书 §18.2 用月份减一查天数，正是这种固定平移；要计入闰年，表还需区分平年和闰年。</li>
+<li><strong>索引访问：键先找到另一把键。</strong> 带号不是行号。索引里 <code>T-907</code> 和 <code>A-07</code> 都指向主表的第 1 行（从 0 数）；到那里才读到《潮声》的制式和时长。索引只存行号，不存两份片名。只有一张“带号 → 完整记录”的字典就不是这里要说明的两步了。未知号应报未收录，不能默认指向第 0 行。</li>
+<li><strong>阶梯访问：键落在一段范围里。</strong> 14 和 15 只差一分钟，却分属短场和常规场；16 和 44 相距甚远，却同属常规场。表中写每档含在本档的下限 1、15、45。找不超过时长的最大下限，所以 45 要进长场，不必专设第 45 个槽。给定正整数时长，三个区间 <code>[1, 15)</code>、<code>[15, 45)</code>、<code>[45, +∞)</code> 无空隙也不重叠。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch18-tape-ticket.svg" target="_blank" rel="noopener" aria-label="放大查看：试听单的三种键（在新标签页打开）"><img src="../diagrams/exports/ch18-tape-ticket.svg" width="432" height="342" style="min-width:0" alt="带号 T-907 和 A-07 先经索引到主表第 1 行《潮声》。该行的制式码 2 直接取机型表下标 1，得盒带机；时长 45 分钟达到最高一档的下限，得长场。" loading="lazy"></a><figcaption>图 18-1｜一次开单，三种键。带号要先换成行号；制式码减一就能取机型；时长不是场次编号，要拿它和下限比较。本站按假设案例绘制，非原书插图。</figcaption></figure>
+
+<p>原书 §18.3 的仓库只有 100 种零件，四位件号却有 10,000 个可能值。假定主记录每条 100 字节，索引每项 2 字节，给每个件号预留一条完整记录需 1,000,000 字节；用索引则是 <code>10,000 × 2 + 100 × 100 = 30,000</code> 字节。这里算的是作者假定的槽位成本，不含容器开销，更不是 Python 字典的实测大小。索引还有别的用处：按姓名或入职日期排两份索引，都不必搬动员工主记录。</p>
+</section>
+<section id="endpoints">
+<h2>表可改，取键的约定不能跟着猜</h2>
+<p>§18.2 的保费例有一个选择：未满 18 岁费率相同，超过 65 岁也只有一档。可以给每个合法年龄都留一格，容许重复；也可以先用 <code>max(17, min(age, 66))</code> 把两端归并，再查压缩后的年龄档。前者容易看懂却要同步改多格，后者必须说清 17、18、65、66 各落在哪里。这里假定年龄已合法；把负年龄夹到 17 并不能替代输入检查。把换键放进一处，别让两段报价代码各自记忆端点。</p>
+<p>原书 §18.4 的成绩表用的是另一种约定：从低到高找第一个<strong>严格大于</strong>分数的上限。对于合法的 0 至 100 分，低于 50 为 F，恰好 50 为 D，65 为 C，75 为 B，90 和 100 都为 A。例 18-17 预先把结果设为 A，只查前四个上限；没有一项命中才保留 A，并非用 <code>分数 &lt; 100</code> 来决定能否得 A。这个默认值不能顺便充当对超范围分数的校验。</p>
+<p>试听表改用<strong>含下限</strong>，就要从高往低找第一项 <code>下限 &lt;= 时长</code>。按 45、15、1 试 44：45 不行，15 可以，停在常规场；改成 45，第一次就命中长场。若从 1 开始找第一项，所有合法时长都会变成短场。表很短，顺序查已经够用；档很多且经常查询时，才值得在有序下限上二分找插入位置，而不是只查有没有与时长恰好相等的键。</p>
+</section>
+<section id="tickets">
+<h2>手算两张试听单，再试坏带号</h2>
+<p>下面是一份完整的 Python 3 程序，无第三方依赖。主表每行只写一次片名；程序按当前行序建索引，拒绝重复带号。档位表是同一份规则的另一种数据：每行把下限和场次绑在一起，启用前检查从 1 开始且严格递增。示例里的制式码和分钟数均为整数，不包含文本输入的解析。</p>
+<pre><code class="language-python">TAPES = (
+    ((&quot;T-302&quot;,), &quot;钟声&quot;, 1, 14),
+    ((&quot;T-907&quot;, &quot;A-07&quot;), &quot;潮声&quot;, 2, 45),
+)
+DECKS = (&quot;盘带机&quot;, &quot;盒带机&quot;)
+SLOTS = ((1, &quot;短场&quot;), (15, &quot;常规场&quot;), (45, &quot;长场&quot;))
+
+
+def build_index(tapes):
+    by_id = {}
+    for row, (ids, _, _, _) in enumerate(tapes):
+        for tape_id in ids:
+            if tape_id in by_id:
+                raise ValueError(&quot;带号重复: &quot; + tape_id)
+            by_id[tape_id] = row
+    return by_id
+
+
+BY_ID = build_index(TAPES)
+starts = [lower for lower, label in SLOTS]
+if starts[:1] != [1] or any(a &gt;= b for a, b in zip(starts, starts[1:])):
+    raise ValueError(&quot;场次下限须从 1 开始且严格递增&quot;)
+
+
+def deck_for(code):
+    if not 1 &lt;= code &lt;= len(DECKS):
+        raise ValueError(&quot;未知制式&quot;)
+    return DECKS[code - 1]
+
+
+def slot_for(minutes):
+    for lower, label in reversed(SLOTS):
+        if minutes &gt;= lower:
+            return label
+    raise ValueError(&quot;时长不足 1 分钟&quot;)
+
+
+def ticket(tape_id):
+    _, title, code, minutes = TAPES[BY_ID[tape_id]]
+    return title, deck_for(code), slot_for(minutes)
+
+
+for tape_id in (&quot;T-302&quot;, &quot;T-907&quot;, &quot;A-07&quot;):
+    print(tape_id, *ticket(tape_id))
+print(&quot;端点&quot;, *(slot_for(m) for m in (1, 14, 15, 44, 45, 46)))
+for lookup, key, error in ((deck_for, 0, ValueError),
+                           (slot_for, 0, ValueError),
+                           (ticket, &quot;T-000&quot;, KeyError)):
+    try:
+        lookup(key)
+    except error:
+        print(&quot;拒绝&quot;, lookup.__name__, key)
+    else:
+        raise AssertionError(key)
+</code></pre>
+<p>保存为 <code>tapes.py</code>，运行 <code>python3 tapes.py</code>。先算《钟声》：带号对应第 0 行，制式码 1 取盘带机，14 分钟只够第一档。《潮声》新旧号都取第 1 行，45 分钟刚好够第三档。预期输出：</p>
+<pre><code class="language-text">T-302 钟声 盘带机 短场
+T-907 潮声 盒带机 长场
+A-07 潮声 盒带机 长场
+端点 短场 短场 常规场 常规场 长场 长场
+拒绝 deck_for 0
+拒绝 slot_for 0
+拒绝 ticket T-000
+</code></pre>
+<p>可以再改一张单：把长场的下限从 45 改成 46。《潮声》的新旧带号应该同时改排常规场，46 分钟仍是长场；不用改索引或查询代码。反过来，若要根据两盘带的合计时长排一场，光改这三个数就不够了：程序原来一次只看一盘。</p>
+</section>
+<section id="message">
+<h2>原书的浮标消息：表里放字段说明，不放二十套程序</h2>
+<p>§18.2 的浮标文件通常约有 500 条消息、约 20 种格式，记录次序不固定。每条先读消息头里的 ID，才知道后面各字段怎样读。若按消息种类各写一个打印函数（或每种建一个子类），客户只要调整某种消息的布局，相应代码就得改。麦康奈尔并不是反对使用类：他把需要区别对待的单位从“整条消息”换成了“字段类型”。</p>
+<p>以例 18-11 的浮标温度消息为准，头之后的描述依次是：<strong>平均温度（浮点）、温度范围（浮点）、样本数（整数）、位置（字符串）、测量时刻（时刻）</strong>。例如读完样本数，下一步必须按字符串规则读位置，不能按前一格的整数规则再读一次。头里的消息 ID 选整份描述，不算这五个字段之一。</p>
+<p>例 18-10 共列六种字段类型；除了这条消息用到的四种，还有布尔标志和位域。第一张表把消息 ID 对应到消息名称和有先后次序的“类型、标签”描述；同一种浮点读取动作在前两格复用，但打印的标签不同。第二张表可以把类型码对应到实现 <code>ReadAndPrint</code> 的处理对象，也可以保留一个按字段类型分支的通用例程。<strong>移进数据的是字段的组合、顺序、标签及所选动作；消耗多少输入、怎样把它读成值，仍是代码的职责。</strong> 表若从文件加载，新增一种只由已有类型组成的消息，只改描述即可；若新增一种以前不会读的字段，必须实现并登记新的读取动作。</p>
+<p><strong>本站补充：</strong>启用描述前应核对声明的字段数与描述项数一致、每种类型都有处理器；读取时还要检查消息 ID 和读取状态。陌生类型不等于零字节字段，不能不消费输入就去读下一格，否则后续字段会错位。若协议没有给出可靠的消息边界，也不能假定遇到未知 ID 就能安全跳过整条。</p>
+</section>
+<section id="errata">
+<h2>纸书 422、423：究竟哪一个下标要加一？</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=5">出版社第二版首印勘误，第 5 页</a>按纸书页码列项。以下按例号对到指定 PDF 的页序；“已改／未改”指这份底本的文本，不是勘误表的发布日期。核对日期：2026-11-29。</p>
+<ol>
+<li><strong>纸书 422 → PDF 731，例 18-13，两处类定义结尾。</strong> 出版社要求第 4 行和第 10 行的类结尾从 <code>}</code> 改为 <code>};</code>。底本的 <code>AbstractField</code>、<code>FloatingPointField</code> 结尾都仍是 <code>}</code>，两处均未改。后者内部还有一个结束成员函数体的 <code>}</code>，不是要修改的那一个。</li>
+<li><strong>纸书 422 → PDF 731，例 18-14，指针声明的空格。</strong> 出版社另列一项排版更正，把 <code>AbstractField*field</code> 写成 <code>AbstractField* field</code>。底本已有这个空格，排版上已改；增加空格不会改变声明的类型，也不等于下面的容量问题已改。</li>
+<li><strong>同页同例，处理器数组的长度。</strong> 勘误把 <code>field[Field_Last]</code> 改为 <code>field[Field_Last+1]</code>；底本仍只有 <code>Field_Last</code>，未改。按例 18-10，最后值是位域类型，不是元素个数：六种类型的有效下标是 <strong>0 到 5</strong>。若最后值为 5，声明长度 5 只能访问 0 到 4；长度 6 才有位置 5。这个加一是给表分配位置，不是让类型码查表前加一。</li>
+<li><strong>纸书 423 → PDF 732，例 18-16，继续条件。</strong> 勘误把 <code>and</code> 写为 <code>&amp;&amp;</code>；底本仍为 <code>and</code>，拼写未改。条件要求“还有字段，<strong>并且</strong>文件状态为 OK”两者都成立才读下一项。按 <a href="https://eel.is/c++draft/lex.digraph#2">C++ 的替代记号规则</a>，<code>and</code> 与 <code>&amp;&amp;</code> 等义；这里比较整数和状态得到布尔值，换写不改变条件结果或短路行为，更不能替循环推进位置。</li>
+<li><strong>同页同例，循环末尾漏了 <code>fieldIdx++</code>。</strong> 勘误要求在调用处理器后、离开循环体前递增；底本未改。按例子从 1 开始、以 <code>fieldIdx &lt;= numFieldsInMessage</code> 继续，五个字段应依次用描述 1、2、3、4、5，增到 6 才因越过末项而停；若读取失败，下一轮因状态非 OK 而停。漏加时，只要状态保持 OK，就会反复用<strong>第一项描述</strong>解释后续输入，不是文件读指针也必定不动。补回增量还假定描述表的 1 至 5 都有效；若用恰好五项的零基数组，应从 0 开始并用 <code>&lt; 5</code>，不能只改起点或只改比较符。</li>
+</ol>
+<p><strong>本站核读，非出版社条目：</strong>例 18-10 的枚举名以 <code>FieldType_</code> 开头，例 18-14、18-15 却改用 <code>Field_</code>。若合成一段 C++，须统一为实际声明的名字，例如 <code>FieldType_Last + 1</code>。另外例 18-14 的表项类型是 <code>AbstractField*</code>，例 18-16 和勘误所列改后代码却仍用点号调用。对已正确初始化的非空指针，应写成 <code>field[fieldType]-&gt;ReadAndPrint(fieldName, fileStatus)</code>，见 <a href="https://eel.is/c++draft/expr.ref#2">C++ 成员访问规则</a>。消息内的位置、字段类型的编号、处理器指针各有自己的含义；这不是把每处下标都加一就能修好的。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 18 章 <em>Table-Driven Methods</em>。以下都是指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>715 为章首；§18.1 <em>General Considerations in Using Table-Driven Methods</em>，716–717：怎么查、查什么。</li>
+<li>§18.2 <em>Direct Access Tables</em>，718–735：月份、保费、浮标消息（724–733）、查找键的转换（734–735）。例 18-10、18-11 同在 729；例 18-13、18-14 在 731；例 18-15、18-16 在 732。</li>
+<li>§18.3 <em>Indexed Access Tables</em>，736–738：稀疏件号与紧凑主记录。§18.4 <em>Stair-Step Access Tables</em>，739–742：成绩和理赔金额示意、端点与查找成本。</li>
+<li>§18.5 <em>Other Examples of Table Lookups</em>，743：回指本书其他例子，包括寿险费率、替代复杂条件的决策表、分页成本与预计算还贷表。章末检查表也在 743，要点在 744；二者不是新的编号小节。</li>
+<li>浮标、成绩线和仓库字节数来自原章；音像馆、图 18-1 与 Python 程序为本站原创，不是实际场次规定或性能测量。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch17.html" rel="prev"><span class="page-label">← 上一页 · 第 17 章</span><span class="page-title">不常用的控制结构</span></a>
+  <a class="page-link next" href="ch19.html" rel="next"><span class="page-label">下一页 · 第 19 章 →</span><span class="page-title">一般控制问题</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

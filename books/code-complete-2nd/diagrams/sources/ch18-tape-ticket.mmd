@@ -1,0 +1,11 @@
+---
+title: 同一盘《潮声》，两种带号
+---
+flowchart TD
+    record["索引访问 · 带号 → 行号 → 主记录<br/>T-907 / A-07 → 第 1 行《潮声》"]
+    record --> deck["直接访问 · 制式码 2<br/>2 − 1 → 下标 1<br/>盒带机"]
+    record --> slot["阶梯访问 · 时长 45 分钟<br/>最大适用下限：45<br/>长场"]
+    classDef index fill:#e5f1ec,color:#203c31,stroke:#427362
+    classDef lookup fill:#f4f1e8,color:#2d332e,stroke:#737767
+    class record index
+    class deck,slot lookup

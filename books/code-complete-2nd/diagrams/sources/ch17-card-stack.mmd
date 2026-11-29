@@ -1,0 +1,13 @@
+---
+title: 查找《潮声》时的调用与打开记录
+---
+flowchart TD
+    a["打开总目 A<br/>调用：A ｜ 打开：A"] --> b["顺着第一条引用打开 B<br/>调用：A · B ｜ 打开：A · B"]
+    b --> back["B 回指 A，旧卡不重开<br/>调用：A · B · A ｜ 打开：A · B"]
+    back --> resume["旧卡立即返回；B 读尽并关闭<br/>调用：A ｜ 打开：A"]
+    resume --> hit["A 改查 C，题名命中<br/>调用：A · C ｜ 打开：A · C"]
+    hit --> done["先关 C，再关 A；不查 D<br/>调用：空 ｜ 打开：无"]
+    classDef state fill:#e8f3ef,color:#183e36,stroke:#5c887a
+    classDef focus fill:#faefe0,color:#50371b,stroke:#946329
+    class a,b,resume,done state
+    class back,hit focus

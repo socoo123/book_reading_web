@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="342" viewBox="0 0 432 342" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同一盘《潮声》，两种带号</title>
+  <desc id="desc">带号 T-907 或 A-07 经索引找到主表第 1 行《潮声》。制式码 2 减一，取下标 1 的盒带机。时长 45 分钟，能达到的最高下限是 45，排长场。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#252c28;--line:#53695d;--soft:#f4f1e8;--edge:#737767;--wash:#e5f1ec;--accent:#427362}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#eef2e9;--line:#bbc9bb;--soft:#30362f;--edge:#a1b09c;--wash:#293e34;--accent:#93c9ae}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:24px;font-weight:650}.name{font-size:21px;font-weight:650}.value{font-size:20px}.detail{fill:var(--line);font-size:18px}.record{fill:var(--wash);stroke:var(--accent)}.lookup{fill:var(--soft);stroke:var(--edge)}.record,.lookup{stroke-width:1.6}.wire{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+  </style>
+  <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8z" fill="var(--line)"/></marker></defs>
+  <rect width="432" height="342" rx="11" fill="var(--paper)"/>
+  <text x="18" y="34" class="title">同一盘《潮声》，两种带号</text>
+  <rect x="15" y="51" width="402" height="85" rx="8" class="record"/>
+  <g text-anchor="middle">
+    <text x="216" y="83" class="name">索引访问 · 带号 → 行号 → 主记录</text>
+    <text x="216" y="115" class="value">T-907 / A-07 → 第 1 行《潮声》</text>
+  </g>
+  <path class="wire" d="M216 137v16"/><path class="wire" d="M216 153H111v18" marker-end="url(#tip)"/><path class="wire" d="M216 153h105v18" marker-end="url(#tip)"/>
+  <rect x="15" y="175" width="192" height="148" rx="8" class="lookup"/><rect x="225" y="175" width="192" height="148" rx="8" class="lookup"/>
+  <g text-anchor="middle">
+    <text x="111" y="205" class="name">直接访问</text><text x="321" y="205" class="name">阶梯访问</text>
+    <text x="111" y="237" class="value">制式码 2</text><text x="321" y="237" class="value">时长 45 分钟</text>
+    <text x="111" y="264" class="detail">2 − 1 → 下标 1</text><text x="321" y="264" class="detail">最大适用下限：45</text>
+    <text x="111" y="303" class="name">盒带机</text><text x="321" y="303" class="name">长场</text>
+  </g>
+</svg>
