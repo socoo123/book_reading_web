@@ -1,0 +1,8 @@
+flowchart TB
+    agreement["工单约定：从 1 编号，首尾都验收"]
+    note["局部注释：保留末帧供签字核对"]
+    bounds["命名与切片：第 2 到第 3 帧取下标 1、2，停在 3 前"]
+    sample["验收样张：A B C D 中应取 B、C"]
+    agreement -->|为什么包含末帧| note
+    note -->|检查转换的边界| bounds
+    bounds -->|按工单核结果| sample

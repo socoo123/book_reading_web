@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 32 章中文导读：用选帧工单区分代码表达的意图、注释留下的理由和外部文档，逐处核对素数示例的首印勘误与因子边界。">
+  <title>第 32 章｜自说明代码 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 32 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#external">§32.1 外部文档：去哪里查当初为什么这样定？</a></li>
+<li><a href="#style">§32.2 编程风格：先让代码说出对象和动作</a></li>
+<li><a href="#errata">纸书 779 的两条勘误：改哪一圈，没改哪一圈？</a></li>
+<li><a href="#debate">§32.3 要不要注释？请下一个读者来判断</a></li>
+<li><a href="#comments">§32.4 好注释多告诉了读者什么？</a></li>
+<li><a href="#techniques">§32.5 把说明放在需要作决定的地方</a></li>
+<li><a href="#frame-order">工单实验：留下哪一行说明，才能保住最后一帧？</a></li>
+<li><a href="#standards">§32.6 IEEE 标准：什么时候该走出源文件？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+<li><a href="ch31.html">第 31 章｜布局与风格</a></li>
+<li><a href="ch32.html" aria-current="page">第 32 章｜自说明代码</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 32 章｜自说明代码</h1><p class="article-deck"><span lang="en">Self-Documenting Code</span> · 为什么选第 2 到第 3 帧，代码只在一端减 1？</p></header>
+<p>修复师在工单上圈出第 2 到第 3 帧。查看器本来显示 B、C，接手的人看见起点减了 1，便把终点也减了 1，让两边写得“对称”。这次只剩 B；再选最后一帧，画面竟空了。假如旧代码只留下“这里减 1”，它没说错，却保不住那一帧。</p>
+<p><a href="ch31.html">上一章</a>讲排版怎样把语句之间的关系显出来。这一章换了一个问题：不去找原作者，接手的人能否分辨什么是必须保留的行为，什么只是目前的写法？选帧工单是本站假设；原书用两段没有注释的 Java 素数筛法说明编程风格如何影响理解。两个例子都要把“读懂意图”和“验证做对”分开。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#external">§32.1 外部文档：去哪里查当初为什么这样定？</a></li>
+<li><a href="#style">§32.2 编程风格：先让代码说出对象和动作</a></li>
+<li><a href="#errata">纸书 779 的两条勘误：改哪一圈，没改哪一圈？</a></li>
+<li><a href="#debate">§32.3 要不要注释？请下一个读者来判断</a></li>
+<li><a href="#comments">§32.4 好注释多告诉了读者什么？</a></li>
+<li><a href="#techniques">§32.5 把说明放在需要作决定的地方</a></li>
+<li><a href="#frame-order">工单实验：留下哪一行说明，才能保住最后一帧？</a></li>
+<li><a href="#standards">§32.6 IEEE 标准：什么时候该走出源文件？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+<li><a href="ch31.html">第 31 章｜布局与风格</a></li>
+<li><a href="ch32.html" aria-current="page">第 32 章｜自说明代码</a></li>
+</ul></nav></details>
+<section id="external">
+<h2>§32.1 外部文档：去哪里查当初为什么这样定？</h2>
+<p>在工单、查看器、验收单上，“第 3 帧”必须是同一幅画。约定可以只有几行：纸单从 1 编号，圈选首尾均算在内，修复师用圈到的末帧核对并签字。曾考虑让纸单也采用程序的半开区间，但这会让签字人填写一帧并未验收的画面，所以没有采用。若将来改成数字签字，复查的是这个前提，不是盲目保留纸张年代的一次减法。</p>
+<p>这些信息不属于某一行切片代码。原书的<strong>单元开发文件夹</strong>（unit-development folder，UDF）以一个类、包或组件为单位，把相关需求、设计和施工时的决定串起来，关键是留下别处没有的决策经过。<strong>详细设计文档</strong>则关注类或子程序层面的方案、备选项和取舍理由，可以单列，也可以是文件夹中的设计笔记；原书也承认小设计往往就留在代码里。两者并非每个函数必须再交两份表。本站工单只需一处共享规则，界面和测试指向同一份；若交付合同要求正式记录，则不能拿一行注释代替。</p>
+</section>
+<section id="style">
+<h2>§32.2 编程风格：先让代码说出对象和动作</h2>
+<p>原书例 32-1 里，读者得跟着 <code>i</code>、<code>j</code> 和一个“符合条件”的标志跑三段循环，才知道什么条件被筛掉了。例 32-2 用 <code>primeCandidate</code>、<code>factor</code> 和 <code>isPrime</code> 把候选数、因子、标记分开，初始化、划掉倍数、输出也被空行分开。读者现在可以直接问“这个因子的倍数都划掉了吗”，不必一边查下标一边猜题目。名字揭示了预期的含义，却不会让数组里的值自动符合这个含义。</p>
+<p>工单也是如此：<code>a</code> 和 <code>b</code> 看不出是帧号还是数组下标；<code>first_frame_no</code> 与 <code>first_index</code> 是两种量，<code>past_last_index</code> 更明确地说出它指向所选范围之后。于是调用者用纸单的词提问，只有转换处需要操心下标。自说明不等于把变量都换成长名字：一个变量若同时充当游标、查找结果和失败标志，先把角色分开；外部调用者若要研究类的私有布局才会调用，先修接口。</p>
+</section>
+<section id="errata">
+<h2>纸书 779 的两条勘误：改哪一圈，没改哪一圈？</h2>
+<p><strong>出版社更正。</strong> <a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=7">第二版首印勘误第 7 页</a>在纸书 779 分列两条，都是末段<strong>输出循环</strong>的候选起点，不是开头给候选置真的循环。逐处对照指定底本：</p>
+<ul>
+<li>例 32-1（PDF 1342）：初始化已经从 <code>i = 2</code> 开始；末段仍从 <code>i = 1</code> 检查 <code>meetsCriteria[i]</code>。勘误要求末段改为 <code>i = 2</code>。</li>
+<li>例 32-2（PDF 1343）：初始化已经从 <code>primeCandidate = 2</code> 开始；末段仍从 <code>primeCandidate = 1</code> 检查 <code>isPrime[primeCandidate]</code>。勘误要求末段改为 <code>primeCandidate = 2</code>。</li>
+</ul>
+<p>从 2 开始是因为 1 不属于素数候选，不该读取第 1 号标志。<strong>读取不等于必然输出。</strong> 如果是新建的 Java <code>boolean[]</code>，<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.12.5">Java 语言规范 §4.12.5</a>规定元素默认为 <code>false</code>，此时从 1 读也碰巧不会打印它。片段未展示数组来源；若该槽原有 <code>true</code>，才会多报 1。勘误表在同页还列纸书 770 的 <code>maximum</code> → <code>minimum</code>，那是<a href="ch31.html">第 31 章</a>例 31-67 中 <code>Math::Min</code> 前的注释（PDF 1330–1331），不是第三条素数更正。</p>
+<p><strong>本站另核，不是出版社勘误。</strong> 原文把第二例介绍为第一例的风格改写，但中段因子循环的上界也变了：例 32-1 用 <code>i &lt;= num / 2</code>，例 32-2 用 <code>factor &lt; (num / 2)</code>。令整数 <code>num = 4</code>：前者会取因子 2，把 4 划掉；后者第一次就问 <code>2 &lt; 2</code>，直接结束。即使两例都按勘误从 2 输出，第二例仍把 4 报作素数。若要保持第一例在这个边界的行为，第二例的因子上界也要含等号。这是另一个循环的问题，不是把 1 改成 2 的附带效果。</p>
+<p>下面的 Python 3 小实验只取上限 4，把“扫不扫 1”和“试不试因子 2”分开。前两次故意把下标 1 污染成真；第三次用干净的假值，单看另一个边界。它是本站的对照，不是原书清单或通用素数库。</p>
+<pre><code class="language-python">def probe_four(output_from, *, include_half, mark_one):
+    limit = 4
+    marked = [False, mark_one, True, True, True]
+    past_last_factor = limit // 2 + int(include_half)
+    for factor in range(2, past_last_factor):
+        for multiple in range(2 * factor, limit + 1, factor):
+            marked[multiple] = False
+    return [n for n in range(output_from, limit + 1) if marked[n]]
+
+for first in (1, 2):
+    print(probe_four(first, include_half=True, mark_one=True))
+print(probe_four(2, include_half=False, mark_one=False))
+</code></pre>
+<p>预期三行依次为 <code>[1, 2, 3]</code>、<code>[2, 3]</code>、<code>[2, 3, 4]</code>。第一行多 1，第三行多 4，不能用同一处修订解释。</p>
+</section>
+<section id="debate">
+<h2>§32.3 要不要注释？请下一个读者来判断</h2>
+<p>书里的模拟辩论让维护者和原作者争的，其实不是同一件事。作者担心要维护两份会逐渐分歧的程序：一份能执行，另一份用自然语言复述它。维护者却是来找一段特定的逻辑，没有必要先读完每条语句才知道该改哪儿。对前者，删掉逐行复述是减负；对后者，一句指出意图的段首说明能省去无目标的追踪。</p>
+<p>与其争论“好代码从不需要注释”，不如让一位没写过这段代码的人接单：“纸单改成不含末帧，先看哪处？现在哪条验收规则会被改变？”若他找不到代码，先看命名和分解；若找得到，却只好猜为什么保留末帧，缺的是理由；若注释说不含而例子显示包含，去查工单约定，别默认文字或实现一定有一方正确。这也是用走查评估注释质量，而不是给作者规定行数。</p>
+</section>
+<section id="comments">
+<h2>§32.4 好注释多告诉了读者什么？</h2>
+<p>原书用三段程序作对照：把斐波那契数列说成逐项求和的注释会把人领错方向；在乘方循环旁逐句说“乘一下”，即使句句正确，也没提供读程序以外的线索；点明一段迭代是在用牛顿法求平方根，才让读者知道该用什么知识来检查它。判断标准不是注释本身通不通顺，而是读者因此多知道了什么。</p>
+<p>作者区分六类：<strong>重复</strong>语句没有收益；<strong>解释</strong>晦涩技巧常提醒你该先改写；<strong>标记</strong>未完工作要能统一搜出并在发布前处理。另三类适合留在完成的代码中：<strong>摘要</strong>让维护者跳到要读的段落，<strong>意图</strong>说明这里在解决什么问题，<strong>代码不能表达的信息</strong>包括契约依据、受限环境、算法来源和必要的法律声明。例如“计算停止位置”只是摘要；“末帧是核对签字的凭据”解释了为何不能顺手少一帧。名称已能完整说清的摘要，可以删掉。</p>
+<p>把解释留在作决定的时候。用<a href="ch09.html">第 9 章的伪代码</a>先写意图，再填实现；完工时删除那些已经被函数名说清的句子。少用改一个字就要重排整面星号墙的格式，否则最先过时的就是最难改的注释。作者经 Jones（2000）转述 IBM 的观察：在所研究的代码中，大约每十条<strong>语句</strong>一条注释时最容易理解。那不是每十个物理行的指标，也不是删到或凑够某个比例就能提高可读性。</p>
+</section>
+<section id="techniques">
+<h2>§32.5 把说明放在需要作决定的地方</h2>
+<ul>
+<li><strong>语句、段落、控制结构。</strong> 几步合起来才有意义，就在它们前面写目的，不要让最末一句的行尾注释貌似只属于那一行。原书用查找 <code>$</code> 来区分“遍历字符”和“定位命令词结束符”；有了叫得准的常量与查找函数，前一层说明便不必留下。需要在长循环尾标明“哪个循环到此结束”时，也值得先问能不能把内层工作提取出去；短而不嵌套的循环不必成对贴标签。</li>
+<li><strong>数据和接口。</strong> 单位、坐标原点、端点是否包含、特殊值、位域的含义，都可能比赋值动作本身重要。能用类型、枚举、清晰的参数名或实际检查约束的，别只写在人类可读的注释里。子程序入口要说调用者需要知道的前提、结果、错误和副作用；参数声明附近的短注释有时比远处的大段文件头更好。Javadoc 一类工具能从接口附近提取说明，不能证明文字为真。</li>
+<li><strong>特殊处理与遗留代码。</strong> 书中举库函数偏偏在块大小等于 500 时出错的例子。若无法修库，就在绕行处写明为什么偏偏避开这个值；以后换库才能判断能否删除。新代码若只是写得曲折，优先简化；维护旧系统不获准重构时，准确记下已知危险反倒比什么都不留好。哪一天谁改了几行交给版本历史，当前位置留的是约束为什么今天还成立。</li>
+<li><strong>类、文件、程序。</strong> 类的公开说明应让人不读内部实现也能正确调用，别把当前的数组布局写成接口保证。对多个职责相关的文件，说明它们怎样分工，而不是给每个文件手抄一份类名清单。作者借“像书一样组织程序”的研究解释了这个尺度：全局概要像前言，模块入口像目录，局部名称与交叉引用让人既能自上而下浏览，也能直接追查一个问题。</li>
+</ul>
+<p>历史材料要看分母。原书转述 Oman 与 Cook（1990）的维护实验：有经验的程序员在约一千行的程序上完成同一维护任务，使用整套“书式组织”的平均用时约为传统清单的四分之三，维护评分平均高约 20%。用时、评分不是一个指标；比较的也是一组组织和排版手段，不是加一行注释就节约四分之一时间。</p>
+</section>
+<section id="frame-order">
+<h2>工单实验：留下哪一行说明，才能保住最后一帧？</h2>
+<p>本站约定：四格底片从左至右为 A、B、C、D，纸面帧号是 1–4，端点都是整数，不接受倒序、越界或空选。程序用一个字符代表一帧，不处理真实影像。切片右端不包含在结果中：工单圈 2–3 号，要取下标 1、2；右端应停在下标 3，而不是取到下标 3。将下面的程序交给 Python 3，无需安装其他包。</p>
+<pre><code class="language-python">def frames_for_order(reel, first_frame_no, last_frame_no):
+    if not 1 &lt;= first_frame_no &lt;= last_frame_no &lt;= len(reel):
+        raise ValueError(&quot;invalid frame range&quot;)
+
+    first_index = first_frame_no - 1
+    # 工单末帧是签字核对的画面，不能把它当作第一张不选的画面。
+    past_last_index = last_frame_no
+    return reel[first_index:past_last_index]
+
+for first, last in [(2, 3), (4, 4), (0, 2), (3, 2), (3, 5)]:
+    try:
+        print(frames_for_order(&quot;ABCD&quot;, first, last))
+    except ValueError:
+        print(&quot;rejected&quot;)
+</code></pre>
+<p>预期前两行是 <code>BC</code>、<code>D</code>，随后三行都是 <code>rejected</code>。同一张纸单若两端都减 1，第一例只剩 <code>B</code>，第二例连 <code>D</code> 都没有；若只删掉范围检查，末号 5 会被切片悄悄截到卷尾，而不是拒单。这两种改动分别违反了“末帧要验收”和“坏单不部分交付”，不是注释写得长一点就能防住的。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch32-frame-order-contract.svg" target="_blank" rel="noopener" aria-label="放大查看：选帧工单的边界（在新标签页打开）"><img src="../diagrams/exports/ch32-frame-order-contract.svg" width="376" height="432" style="min-width:0" alt="纸工单从 1 编号且首尾都要验收；局部注释解释要保留签字核对的末帧；代码把第 2 到第 3 帧换成下标从 1 到不含 3；用例应得到 B、C。" loading="lazy"></a><figcaption>图 32-1｜从签字凭据追到一个边界用例。文档保留两班人共同的约定，旁注留下局部决定的理由，切片和用例则能实际执行。本站原创。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch32-frame-order-contract.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>交接时可以遮住实现再问一次：操作员从工单约定能否知道 4–4 不是空选？维护者从局部名称能否分辨帧号和停止下标？若有人提议现在起可以截短坏单，哪项预期要跟着改？三个问题分属约定、实现、验收，不必把一份完整设计说明粘贴到三个地方。</p>
+</section>
+<section id="standards">
+<h2>§32.6 IEEE 标准：什么时候该走出源文件？</h2>
+<p>读者若要批准需求、移交设计或复核测试，通常既不会也不该从某个函数的注释里拼出整份交付材料。本节把生命周期框架以及开发、质量保证、管理等方面的标准当作外部文档的参照：需求说明应回答什么，测试记录需要留下哪些证据，谁对变更负责。对工单查看器，一份范围约定加几张验收样张可能足够；对有合同交付义务的项目，则要核对约定采用的标准和版本。填满模板不等于满足要求，更不能把 2004 年列出的版本径直当作今天的合规清单。</p>
+<p><strong>本站据 IEEE 书目核读，非首印勘误。</strong> PDF 1393 用 <em>Software Life Cycle Processes</em> 举例，却把该题名所指的编号解释成 <code>12207.2</code>。<a href="https://standards.ieee.org/ieee/12207/2374/">IEEE 的生命周期过程标准书目</a>说明 ISO/IEC 12207 给出共同框架，IEEE/EIA 12207.0 是当时的美方采标文本；<a href="https://standards.ieee.org/ieee/12207.2/2377/">IEEE 12207.2-1997 的书目</a>则明确它为实施指南，针对 <code>.0</code> 的规范性条款提供实施考虑。不能把过程框架与“怎样实施它”的指南视为同一份文件。这两个历史条目均已标为被取代；这里核的是原书引用，不是替项目选择现行版本。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 32 章 <em>Self-Documenting Code</em>。指定 PDF 从封面起算，以下并非纸书页码。</p>
+<ul>
+<li>章首 1339；§32.1 <em>External Documentation</em>，1340–1341；§32.2 <em>Programming Style as Documentation</em>，1342–1345，素数例 32-1、32-2 分别在 1342、1343，自说明代码检查表在 1344–1345。</li>
+<li>§32.3 <em>To Comment or Not to Comment</em>，1346–1350；§32.4 <em>Keys to Effective Comments</em>，1351–1361，三段程序在 1351–1352，注释分类在 1353–1355，数量讨论在 1361。</li>
+<li>§32.5 <em>Commenting Techniques</em>，1362–1392：段落自 1367，数据自 1376，控制结构自 1379，子程序自 1381，类、文件和程序自 1388；书式组织的研究在 1390–1392。</li>
+<li>§32.6 <em>IEEE Standards</em>，1393–1397。1398 起是延伸阅读，1399–1400 有注释检查表，1401 为本章要点，1402 已是下一章。首印勘误、Java 规范与 IEEE 书目核对日期：2026-11-29。</li>
+<li>选帧约定、图 32-1 和两段 Python 对照均由本站为本章编写。它们只说明端点与输入条件，不代表实际修复台测试，也未复做原书引述的理解度实验。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch31.html" rel="prev"><span class="page-label">← 上一页 · 第 31 章</span><span class="page-title">布局与风格</span></a>
+  <a class="page-link next" href="../index.html#chapters"><span class="page-label">返回目录 →</span><span class="page-title">本书章节目录</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

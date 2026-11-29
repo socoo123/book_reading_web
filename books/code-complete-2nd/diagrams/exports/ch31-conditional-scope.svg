@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" role="img" aria-labelledby="title desc" width="366" height="408" viewBox="0 0 366 408">
+  <title id="title">缺页时，还会不会入库？</title>
+  <desc id="desc">乐谱点收旧版把盖章和入库缩进到同一列，但条件只管盖章。缺页时旧版仍记录入库、已查；把两步放入同一块后，缺页只记已查。齐页时两版都依次记录盖章、入库、已查。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#faf9f5;--ink:#24332d;--muted:#4c6056;--line:#829588;--base:#edf0e9;--old:#f5ead5;--fixed:#e1eee5}
+    @media(prefers-color-scheme:dark){:root{--paper:#202722;--ink:#f1f4ef;--muted:#c1cec4;--line:#899f91;--base:#313d35;--old:#443a29;--fixed:#2c4234}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.title{font-weight:700;font-size:21px}.head{font-weight:650;font-size:18px}.label{font-size:16px;fill:var(--muted)}.step{font-size:17px}.code{font:16px ui-monospace,"PingFang SC",monospace}.card{stroke:var(--line);stroke-width:1.4}
+  </style>
+  <rect width="366" height="408" rx="12" fill="var(--paper)"/>
+  <text class="title" x="183" y="29" text-anchor="middle">缺页时，还会不会入库？</text>
+  <rect class="card" x="12" y="43" width="342" height="129" rx="9" fill="var(--base)"/>
+  <text class="head" x="28" y="68">旧代码的视觉分组</text>
+  <g class="code"><text x="29" y="91">if (齐页)</text><text x="56" y="114">盖章;</text><text x="56" y="136">入库;</text><text x="29" y="159">已查;</text></g>
+  <path d="M112 101h10v37h-10 M122 119h13" fill="none" stroke="var(--line)" stroke-width="1.8"/>
+  <text class="step" x="144" y="125">同一列，不一定同属一块</text>
+  <rect class="card" x="12" y="185" width="342" height="99" rx="9" fill="var(--old)"/>
+  <text class="head" x="28" y="211">旧排法／只退格：只有盖章受控</text>
+  <text class="label" x="29" y="241">缺页</text><text class="step" x="96" y="241">入库 → 已查</text>
+  <text class="label" x="29" y="267">齐页</text><text class="step" x="96" y="267">盖章 → 入库 → 已查</text>
+  <rect class="card" x="12" y="297" width="342" height="99" rx="9" fill="var(--fixed)"/>
+  <text class="head" x="28" y="323">按规则补块：盖章、入库均受控</text>
+  <text class="label" x="29" y="353">缺页</text><text class="step" x="96" y="353">已查</text>
+  <text class="label" x="29" y="379">齐页</text><text class="step" x="96" y="379">盖章 → 入库 → 已查</text>
+</svg>
