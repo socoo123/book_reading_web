@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" role="img" aria-labelledby="title desc" viewBox="0 0 384 298">
+  <title id="title">熔断器：冷却结束，先试一次</title>
+  <desc id="desc">沿实线往下：闭合时照常发请求，累计失败达到阈值后断开；冷却期过后半开，仅放一次试探。虚线回路：试探失败则回到断开，成功才回到闭合。</desc>
+  <style>
+    :root { color-scheme:light dark; --ink:#302b26; --edge:#895033; --fill:#f6f0e7; }
+    @media(prefers-color-scheme:dark) { :root { --ink:#eee9e2; --edge:#e7ad85; --fill:#302b26; } }
+    text {fill:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px}
+    .name {font-size:17px;font-weight:650} rect {fill:var(--fill);stroke:var(--ink)}
+    .edge {fill:none;stroke:var(--edge);stroke-width:2;marker-end:url(#tip)} .return {stroke-dasharray:5 3}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--edge)"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="15" y="11" width="214" height="62" rx="8"/><text x="122" y="36" class="name">闭合 · 正常调用</text><text x="122" y="59">请求发往库存</text>
+    <rect x="15" y="116" width="214" height="62" rx="8"/><text x="122" y="141" class="name">断开 · 就地拒绝</text><text x="122" y="164">不发库存请求</text>
+    <rect x="15" y="222" width="214" height="62" rx="8"/><text x="122" y="247" class="name">半开 · 一次试探</text><text x="122" y="270">只让探测调用通过</text>
+  </g>
+  <path class="edge" d="M48 75v37"/><text x="62" y="100">失败达到阈值</text>
+  <path class="edge" d="M48 180v38"/><text x="62" y="205">冷却期过后</text>
+  <path class="edge return" d="M231 246h39v-99h-37"/><text x="278" y="203">试探失败</text>
+  <path class="edge return" d="M231 267h139V42H233"/><text x="263" y="32">试探成功</text>
+</svg>

@@ -25,16 +25,16 @@
 <p class="book-description">数据库切换结束时，状态页没有报错。两小时后，旅客却办不了自助值机。为什么应用还在运行，业务已经停了？ Nygard 用亲历的事故解释：硬件有备份、服务有监控，并不等于用户的工作有退路。要知道系统会不会一起倒下，得沿着一次请求，找出谁在等谁、等待占住了什么。</p>
 <p class="book-description">写给开发、架构与值守分布式系统的人。刚准备上线，可以先算<a href="chapters/ch01.html">反复停机的账</a>；正在做复盘，可以对照<a href="chapters/ch02.html">航司当时拿得到的证据</a>；想评审一个共享服务，则从<a href="chapters/ch03.html">一次调用可以牵连哪些工作</a>入手。</p>
 <p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览目录</a></p>
-<dl class="metadata"><dt>作者</dt><dd lang="en">Michael T. Nygard</dd><dt>底本</dt><dd>The Pragmatic Bookshelf，英文第二版 P1.0，2018 年 1 月</dd><dt>ISBN-13</dt><dd>978-1-68050-239-8</dd><dt>已收录</dt><dd>前言与第 1–4 章（全书 17 章）</dd></dl>
+<dl class="metadata"><dt>作者</dt><dd lang="en">Michael T. Nygard</dd><dt>底本</dt><dd>The Pragmatic Bookshelf，英文第二版 P1.0，2018 年 1 月</dd><dt>ISBN-13</dt><dd>978-1-68050-239-8</dd><dt>已收录</dt><dd>前言与第 1–5 章（全书 17 章）</dd></dl>
 <p class="source-note">版本据 PDF 书名页、版权页及<a href="https://pragprog.com/titles/mnee2/release-it-second-edition/">出版社首印记录</a>。中文章名为笔记译名，不据中译本。页码为本版印刷页码；原书匿名案例与本站自拟练习分别标注。</p></section>
-<section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>前言 · 导入章 · 四部</span></div><p class="directory-note">前言和第 1–4 章可读。后续章节按原书顺序列出起始页与计划批次，收录后再开放链接。</p>
+<section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>前言 · 导入章 · 四部</span></div><p class="directory-note">前言和第 1–5 章可读。后续章节按原书顺序列出起始页与计划批次，收录后再开放链接。</p>
 <a class="chapter-entry" href="preface.html"><span class="entry-number">序</span><span><strong>监控绿灯是谁的绿灯？</strong><small lang="en">Preface</small><small>先分清用户要完成的工作，以及探测请求实际证明了什么。· pp. xiii–xiv</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch01.html"><span class="entry-number">01</span><span><strong>在生产环境中运行</strong><small lang="en">Living in Production</small><small>验收通过后，每次发布的五分钟停机由谁买单？ · p. 1</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <h3>第一部 · 建立稳定性</h3>
 <a class="chapter-entry" href="chapters/ch02.html"><span class="entry-number">02</span><span><strong>一次异常为何让航司停摆</strong><small lang="en">Case Study: The Exception That Grounded an Airline</small><small>同一次事故里，为什么状态页正常、电话却打不进值机流程？ · p. 9</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch03.html"><span class="entry-number">03</span><span><strong>让系统保持稳定</strong><small lang="en">Stabilize Your System</small><small>哪一项工作必须继续？共享资源怎样把一次等待放大成一串等待？ · p. 23</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch04.html"><span class="entry-number">04</span><span><strong>稳定性反模式</strong><small lang="en">Stability Antipatterns</small><small>是副本接走了负载，还是调用方被等待拖住？用现场证据区分 12 个反模式。 · pp. 31–90</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
-<div class="chapter-entry"><span class="entry-number">05</span><span><strong>稳定性模式</strong><small lang="en">Stability Patterns</small><small>第 03 批待收录 · p. 91</small></span></div>
+<a class="chapter-entry" href="chapters/ch05.html"><span class="entry-number">05</span><span><strong>稳定性模式</strong><small lang="en">Stability Patterns</small><small>库存不答时，什么时候该停止等待，什么时候连下一次调用也不该发？ · pp. 91–125</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <h3>第二部 · 面向生产设计</h3>
 <div class="chapter-entry"><span class="entry-number">06</span><span><strong>案例：本领非凡，空间却不够</strong><small lang="en">Case Study: Phenomenal Cosmic Powers, Itty-Bitty Living Space</small><small>第 04 批待收录 · p. 129</small></span></div>
 <div class="chapter-entry"><span class="entry-number">07</span><span><strong>基础设施</strong><small lang="en">Foundations</small><small>第 04 批待收录 · p. 141</small></span></div>
