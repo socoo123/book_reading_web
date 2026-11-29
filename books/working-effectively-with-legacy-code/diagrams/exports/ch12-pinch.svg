@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="264" viewBox="0 0 386 264" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">什么改动会越过账单这个观察点？</title>
+  <desc id="desc">承运商变化影响账单分项，不改变库存补货判断。若同时改变账单与库存都要使用的供应商信息，账单与库存各需一个观察点。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --rule:#647d6d; --field:#f3f0e7; --method:#e2ede4; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --rule:#a5b9aa; --field:#35392f; --method:#2b4436; } }
+    text { fill:var(--ink); font:15px system-ui,"PingFang SC",sans-serif; }
+    .label { font-weight:650; } .fn { font:13px ui-monospace,monospace; } .note { font-size:14px; }
+    rect.action { fill:var(--field); stroke:var(--rule); } rect.result { fill:var(--method); stroke:var(--rule); }
+    .arrow { stroke:var(--rule); fill:none; stroke-width:1.8; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="386" height="264" fill="var(--paper)"/>
+  <text x="12" y="26" class="label">本次改动</text><text x="214" y="26" class="label">观察点</text>
+  <rect class="action" x="12" y="48" width="136" height="51" rx="6"/><rect class="action" x="12" y="145" width="136" height="51" rx="6"/>
+  <rect class="result" x="213" y="47" width="161" height="60" rx="6"/><rect class="result" x="213" y="141" width="161" height="60" rx="6"/>
+  <path class="arrow" d="M148 73h61"/><path class="arrow" d="M148 170h61"/><path class="arrow" d="M151 155q22 0 28-24t30-35"/>
+  <g text-anchor="middle"><text x="80" y="80">记录承运商</text><text x="80" y="177">再加入供应商</text><text x="293" y="72">生成的账单</text><text x="293" y="94" class="fn">makeStatement()</text><text x="293" y="166">库存处理后的状态</text><text x="293" y="188" class="fn">run() 的影响</text></g>
+  <text x="12" y="232" class="note">箭头表示改动可能影响右侧结果。</text><text x="12" y="253" class="note">只看账单，不能证明库存使用了正确的供应商。</text>
+</svg>

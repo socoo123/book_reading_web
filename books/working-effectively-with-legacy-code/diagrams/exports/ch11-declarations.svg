@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="301" viewBox="0 0 386 301" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">共享声明列表：哪些变化能从哪里看见？</title>
+  <desc id="desc">列表末尾追加一项，可从声明数观察。替换第 i 项而不改变长度时，可以按 i 取回另一个对象；如果它生成的声明不同，选中 i 的接口文本也会不同。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --rule:#647d6d; --field:#f3f0e7; --method:#e2ede4; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --rule:#a5b9aa; --field:#35392f; --method:#2b4436; } }
+    text { fill:var(--ink); font:15px system-ui,"PingFang SC",sans-serif; }
+    .label { font-weight:650; } .fn { font:13px ui-monospace,monospace; } .note { font-size:14px; }
+    rect.action { fill:var(--field); stroke:var(--rule); } rect.result { fill:var(--method); stroke:var(--rule); }
+    .arrow { stroke:var(--rule); fill:none; stroke-width:1.8; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="386" height="301" fill="var(--paper)"/>
+  <text x="12" y="25" class="label">外部通过同一列表写入</text><text x="211" y="25" class="label">调用者能观察什么？</text>
+  <rect class="action" x="12" y="52" width="145" height="48" rx="6"/><rect class="result" x="211" y="45" width="163" height="62" rx="6"/>
+  <path class="arrow" d="M157 76h50"/>
+  <rect class="action" x="12" y="164" width="145" height="62" rx="6"/><rect class="result" x="211" y="128" width="163" height="59" rx="6"/><rect class="result" x="211" y="204" width="163" height="59" rx="6"/>
+  <path class="arrow" d="M157 195h25v-38h25"/><path class="arrow" d="M182 195v38h25"/>
+  <g text-anchor="middle"><text x="84" y="82">在末尾追加一项</text><text x="292" y="71" class="fn">getDeclarationCount()</text><text x="292" y="93">声明数增加</text>
+    <text x="84" y="189">替换第 i 项</text><text x="84" y="212" class="note">列表长度不变</text><text x="292" y="152" class="fn">getDeclaration(i)</text><text x="292" y="174">取到另一个对象</text>
+    <text x="292" y="228" class="fn">getInterface(…, [i])</text><text x="292" y="250">接口文本可能改变</text></g>
+  <text x="12" y="289" class="note">箭头：这一变化可在右侧显现，不是方法调用顺序。</text>
+</svg>

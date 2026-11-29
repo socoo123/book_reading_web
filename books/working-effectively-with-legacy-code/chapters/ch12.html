@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章｜要在一个区域做许多改动 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="改运费时只看账单够不够？把供应商也纳入改动后，还要去哪里观察？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 12 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">章首：要把每个类的依赖都解开吗？（I Need to Make Many Changes in One Area，pp. 173–174）</a></li><li><a href="#section-2">拦截点：从改动向外走（Interception Points，pp. 174–182）</a></li><li><a href="#section-3">从收束点看设计：谁应该拥有这份状态？（Judging Design with Pinch Points，pp. 182–183）</a></li><li><a href="#section-4">收束点的陷阱：临时保护不能变成唯一的测试方式（Pinch Point Traps，p. 184）</a></li><li><a href="#section-5">本站可运行练习：报价都对，为什么仍会领错纸？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li aria-current="page">要在一个区域做许多改动</li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / I NEED TO MAKE MANY CHANGES IN ONE AREA</p><h1>第 12 章｜要在一个区域做许多改动</h1><p class="article-deck">改运费时只看账单够不够？把供应商也纳入改动后，还要去哪里观察？</p></header>
+<p>纽约州的运费要变。改完以后，该检查运费计算器给的数字、整张发票的金额，还是寄给客户的账单？书中对这个问题给了两次不同的答案：只改运费时，测<strong>发票金额</strong>；如果商品也要记录承运商，账单还要按承运商分项，测<strong>账单</strong>反而划算。不是作者对测试粒度改了主意，而是两次需要保护的行为不一样。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">章首：要把每个类的依赖都解开吗？（I Need to Make Many Changes in One Area，pp. 173–174）</a></li><li><a href="#section-2">拦截点：从改动向外走（Interception Points，pp. 174–182）</a></li><li><a href="#section-3">从收束点看设计：谁应该拥有这份状态？（Judging Design with Pinch Points，pp. 182–183）</a></li><li><a href="#section-4">收束点的陷阱：临时保护不能变成唯一的测试方式（Pinch Point Traps，p. 184）</a></li><li><a href="#section-5">本站可运行练习：报价都对，为什么仍会领错纸？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li aria-current="page">要在一个区域做许多改动</li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>章首：要把每个类的依赖都解开吗？（I Need to Make Many Changes in One Area，pp. 173–174）</h2>
+<p>一个功能牵涉三四个相邻的类，每个类单独放进测试夹具都要几个小时。Feathers 建议先试试“退一层”：几个私有方法都参与一个公开操作，可以从这个操作测；几个对象共同完成一件事，可以从持有它们的对象所提供的接口测。这样做不只省去几套夹具。只要测试钉住的是观察得到的行为，下面究竟有几个类、计算放在哪个方法里，就还有调整余地。</p>
+<p>这不是“一条大测试比一组小测试好”。p. 174 的侧栏提醒：即使接口要改，也可以让细粒度测试和代码配合着分小步迁移。高层测试适合为一片尚无保护的旧代码取得第一道保障，不应当成为不再写单元测试的理由。具体退到哪里，要接着用<a href="ch11.html">第 11 章</a>的<strong>影响草图（effect sketch）</strong>来判断。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>拦截点：从改动向外走（Interception Points，pp. 174–182）</h2>
+<p><strong>拦截点（interception point）是能察觉某一项改动效果的程序位置。</strong> 这里的“拦截”不是替换实现，也不一定是插入一个钩子；读取一个公开方法的返回值就可以。先写下准备动的地方，再沿着“它的变化会让谁的值或行为不同”向外追。在调用关系上是账单调用发票，在影响关系上却是<strong>发票金额的变化影响账单</strong>。草图用的是后一个方向。</p>
+<h3>只改纽约运费：为什么就在发票测？（The Simple Case，pp. 174–178；图 12.1–12.3）</h3>
+<p>原书的 Java 类 <code>Invoice</code> 用 <code>getValue()</code> 算总额：先取商品小计，再加运费，最后加税。运费不是一个常数。当 <code>billingDate</code> 晚于 <code>Date.yearEnd(openingDate)</code> 时，佛州和纽约州走 <code>getLocalShipping()</code>，其他州走 <code>getDefaultShipping()</code>；日期条件不成立时则走 <code>getSpanningShipping()</code>。现在纽约的运输业务多了一笔税负，要把成本计入向客户收取的运费。作者还打算抽出 <code>ShippingPricer</code>，让发票构造器创建掌握发票日期信息的定价对象，而 <code>getValue()</code> 改为把 <code>shippingPricer.getPrice()</code> 加进总额。末尾原有的 <code>getTax()</code> 仍在；不要把这两笔计算混为一谈。</p>
+<p>因此有<strong>两个改动点</strong>：构造器要接好新对象，<code>getValue()</code> 要使用它。书中查到，<code>Invoice</code> 没有别的方法调用 <code>getValue()</code>，外面却有 <code>BillingStatement.makeStatement()</code> 使用它；新建的 <code>shippingPricer</code> 则只被 <code>getValue()</code> 使用。沿着图 12.1–12.3 比较三个候选位置：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>在哪里观察</th>
+<th>看得出什么，又会漏什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发票里的 <code>shippingPricer</code></td>
+<td>它是私有字段。即使能取出来，确认对象创建正确、报价正确，也不能证明整张发票真的把这笔报价加到了总额里。位置近，却罩不住两个改动。</td>
+</tr>
+<tr>
+<td><code>Invoice.getValue()</code></td>
+<td>正常构造发票，用不同日期、州和商品调用公开方法。构造器给错信息、运费走错分支，或者报价虽对却没有计入总额，都有机会在这里显出差别。</td>
+</tr>
+<tr>
+<td><code>BillingStatement.makeStatement()</code></td>
+<td>也可能在账单上看到错误金额，但需要再构造账单，并知道如何从它的输出辨认这张发票的运费。此时并不打算改账单，没有必要只为了测运费多走这一步。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本站选例：</strong> 固定商品小计和其他税额，在触发本地运费的日期分别放入纽约与佛州发票，另选一个走默认运费的州，再选日期等于年末的发票。这样能区分“只改纽约”与“连原本同走本地运费的佛州也改了”，还不会把严格的“晚于”误读为“晚于或等于”。这是按书中分支设计用例，不是书中给出了这些地区的费率。</p>
+<p>p. 178 给出就近观察的两个理由。第一，影响链每多一环，就多了一个“这件事一定能在下一环看出来”的假设；第二，想让深处某个分支真的执行，远端夹具往往要多布置一层输入。拿不准时，可以在副本里暂时改坏目标行为，看看选定的断言是否真会失败，再撤销。一次失败能证实这条输入与断言有辨别力，不能替未走到的其他路径作保证。</p>
+<h3>多处改动：同一份账单什么时候够用？（Higher-Level Interception Points，pp. 178–182；图 12.4–12.7）</h3>
+<p><strong>第一种范围：运费、承运商、账单分项一起改。</strong> 现在除了改变 <code>Invoice</code> 的运费规则，还要给 <code>Item</code> 加 <code>shippingCarrier</code> 字段，<code>BillingStatement</code> 要按承运商分项列示。账单持有多张发票，每张发票可以有多件商品。只断言 <code>Invoice.getValue()</code> 已经不够：两家承运商的运费即使列反，发票总数额仍可能正确。而 <code>makeStatement()</code> 的输出既能体现发票金额，也能体现承运商分项。图 12.5 中，这两条影响在此相遇。</p>
+<p>书中 p. 179 的起手式很小：造一张发票，放入一个编号 0、金额 10 的 <code>Item</code>，将发票加入账单，再把 <code>makeStatement()</code> 的结果与空串比较。<strong>空串是用来让现有输出显形的探针，不是账单规格。</strong> 看清实际产生的账单，再把预期改为要保护的现有值；随后尝试不同的发票与商品组合，特别照顾准备引入接缝的地方。这是从现状取得<strong>刻画测试（characterization test）</strong>，并不是把尚不存在的承运商分项当成旧行为。本站的补充用例是：新增分项时，给两位承运商放入不同金额的项目，既查每项归属也查总额。只查总额，或样例里从来只有一家承运商，都不足以识别分错组。</p>
+<p>书中把这种影响在图上变窄的地方叫<strong>收束点（pinch point）</strong>：针对一组改动，用少数观察位置就有可能察觉许多地方的变化。付出一次把这组对象放进夹具的成本，就可以在账单行为的保护下调整 <code>Invoice</code> 和 <code>Item</code> 的内部结构。“一个点”不等于“一条断言”或“一个输入”；有可能观察到，更不等于已经测出来了。</p>
+<p><strong>第二种范围：发现还有库存客户，但承运商改动没流向它。</strong> 图 12.6 多画了 <code>InventoryControl</code>。它要决定是否下单时调用 <code>Item.needsReorder()</code>。乍看 <code>Item</code> 有两个客户，好像必须测两边；但<strong>添加承运商字段没有改变是否需要补货</strong>。对象有另一个使用者，不代表这次改动的效果也会到达那里。针对原来那组改动，账单仍是收束点。</p>
+<p><strong>第三种范围：商品又要记录供应商，这次库存真的受影响。</strong> 新增的 <code>Item.getSupplier()</code> 和 <code>Item.setSupplier()</code> 所涉及的供应商名称，账单和库存控制都会使用。承运商与供应商是两个概念：前者解释运送与账单分项，后者在这个新情境中有两条去路。只检查账单，不能知道库存流程是否用了对的供应商。图 12.7 的做法是在 <code>makeStatement()</code> 观察账单，再观察 <code>InventoryControl.run()</code> <strong>所影响的变量</strong>；不是假定 <code>run()</code> 会返回一个可供比较的名字。这两个位置放在一起，仍比逐个处理图上要触及的八个方法和变量窄。可见收束点是<strong>相对于改动集合</strong>说的，不是永久授予某个类的称号。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch12-pinch.svg" title="打开原尺寸图示"><img alt="承运商影响账单分项，供应商还影响库存" src="../diagrams/exports/ch12-pinch.svg" width="386" height="264" style="min-width:0;max-width:386px;margin-inline:auto"></a><figcaption>本站图 12-1｜只改承运商时，观察账单分项即可；把供应商也列入改动后，要再观察库存运行留下的结果。让观察点从一处变为两处的，是新增的影响路径，不是 <code>Item</code> 的客户数。</figcaption></figure>
+<p>有时草图从一个方法散成几十条枝，怎么画也不收窄。书中给两条退路：试着把任务拆小，一次只为一两项改动找收束点；仍然找不到，就在各改动附近分别测。p. 182 还讨论了一个更细的判断：假设这次要重构的是 <code>needsReorder()</code> 本身，追踪后有账单和库存两处可观察。如果两端<strong>以相同方式使用它，而且对象取值可比</strong>，才有理由与同事讨论只测一端是否够。作者没有给出该方法代码，也没有断言两端确实等价。要问的是“我把这里改坏，那一边能看见吗”，而非“两个客户是不是调了同名方法”。这也不是用一端的测试去证明另一端的接线正确。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>从收束点看设计：谁应该拥有这份状态？（Judging Design with Pinch Points，pp. 182–183）</h2>
+<p>收束点还提示了<strong>自然的封装边界</strong>。调用 <code>makeStatement()</code> 不必知道发票和商品怎样协作；反过来，在书中这张草图的范围里，如果给定输入的账单不对，就先查账单、发票和商品组成的这一组，不必向无关的外部客户追查。好的边界既让使用者不操心内部，也让维护者能圈定去哪儿找原因。</p>
+<p>p. 183 侧栏 <strong>Using Effect Sketches to Find Hidden Classes</strong> 把同一思路移到 Java <code>Parser</code> 的内部。公开的 <code>parseExpression()</code> 用 <code>getToken()</code> 和 <code>hasMoreTokens()</code>，但不直接操纵 <code>stringToParse</code> 与 <code>currentPosition</code>；用这两份状态的是那两个词法方法。因此可以把两个方法连同两个字段抽成 <code>Tokenizer</code>，让解析器通过“还有词吗”“取下一个词”与它协作，<code>root</code> 仍归解析器。这里不过是两个方法挡住两个字段，数量上并没有很窄，<strong>状态总由谁一起使用</strong>才是拆分的理由。</p>
+<p>书中的练法是先遮住影响草图各节点的名字，单看节点如何成组；再给整组取名字，也看看原来的方法名是否合适。名字里都带 <code>Token</code> 是线索，不是证据。和同事一起给这组行为命名，得到的不只是一个新类，还有对这片代码应该承担什么责任的共同判断。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>收束点的陷阱：临时保护不能变成唯一的测试方式（Pinch Point Traps，p. 184）</h2>
+<p>对没有测试的旧代码，把几个真实对象一起装入夹具，先保护它们交付的结果，往往是开始动手的好办法。对新写的代码，如果每次只想检查一个类，都把它和一串真实协作者搬进来，所谓单元测试便会逐渐变成小型集成测试：夹具越来越重，运行越来越慢。本站再补一个诊断上的差别：一句“整份账单不相等”能报警，却不直接告诉你是日期判断、定价、分项还是排版出了错。</p>
+<p>所以前后两步不要颠倒：<strong>旧代码先靠收束点取得能改动的空间；改到某一类时，再为它补窄而快的测试。</strong> 新代码尽量让各类独立可测；夹具一再膨胀时，检查被测类是否该拆成更小的职责，必要时用替身协作者来观察这个对象自身的行为。书中说收束点测试最终<strong>可以</strong>退役，不是“有了单元测试就一律删除”。一个实用判断是：如果删去账单层的检查后，再也没有测试能发现“报价对了却没有被加进账单”，那条协作行为仍值得保护。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>本站可运行练习：报价都对，为什么仍会领错纸？</h2>
+<p>这是自拟的打印店例子，不是原书代码。打印任务按<strong>每一份</strong>的页数换算纸张数，再乘份数。报价按纸种计价，领料单则按纸种汇总实际张数。先想两个问题：如果只整理单双面换算，最近的观察点在哪儿？如果今天既要整理换算又要改费率查找，哪个公开结果会经过两段逻辑？把下面保存为 <code>print_shop_test.py</code>，用 <code>python3 print_shop_test.py -v</code> 运行（Python 3.7 及以上，仅用标准库）。</p>
+<pre><code class="language-python">import unittest
+from collections import Counter
+from dataclasses import dataclass
+
+
+CENTS_PER_SHEET = {&quot;plain&quot;: 2, &quot;card&quot;: 5}
+
+
+@dataclass(frozen=True)
+class Job:
+    pages: int
+    copies: int
+    duplex: bool
+    stock: str
+
+    def sheets(self):
+        per_copy = (self.pages + 1) // 2 if self.duplex else self.pages
+        return per_copy * self.copies
+
+
+def quote(jobs):
+    return sum(job.sheets() * CENTS_PER_SHEET[job.stock] for job in jobs)
+
+
+def pick_list(jobs):
+    needed = Counter()
+    for job in jobs:
+        needed[job.stock] += job.sheets()
+    return dict(needed)
+
+
+class PrintShopTest(unittest.TestCase):
+    def setUp(self):
+        self.jobs = [Job(3, 2, True, &quot;plain&quot;), Job(2, 1, False, &quot;card&quot;)]
+
+    def test_round_each_copy_before_multiplying(self):
+        self.assertEqual(self.jobs[0].sheets(), 4)
+
+    def test_quote_for_mixed_jobs(self):
+        self.assertEqual(quote(self.jobs), 18)
+
+    def test_pick_list_keeps_stock_separate(self):
+        self.assertEqual(pick_list(self.jobs), {&quot;plain&quot;: 4, &quot;card&quot;: 2})
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre>
+<p>预期三项通过。三页双面要两张，两份要四张；不能把两份合成六页再除以二。第一项在 <code>sheets()</code> 就能抓住这个区别。第二项在 <code>quote()</code> 一处同时经过换算与计价：四张普通纸加两张卡纸，应收 <code>4 × 2 + 2 × 5 = 18</code> 分。但如果还打算整理领料单的分组，就多了一条<strong>不经过报价</strong>的路径。</p>
+<p><strong>只改一处的失败对照：</strong> 将 <code>needed[job.stock] += job.sheets()</code> 改为 <code>needed["plain"] += job.sheets()</code>。预期只有第三项失败：实际变成 <code>{"plain": 6}</code>，不再是四张普通纸和两张卡纸。前两项仍绿是合理的，因为出错的是领料归属，不是张数换算或报价。即使第三项调用了正确的方法，若只断言领料总数是六，也照样漏报。选择拦截点解决“去哪里看”，输入和断言还要解决“看得出哪一种错”。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 12 章，印刷 pp. 173–184。目录与本站采用短标题 <em>I Need to Make Many Changes in One Area</em>（要在一个区域做许多改动）。p. 173 章首页的完整题名是 <em>I Need to Make Many Changes in One Area. Do I Have to Break Dependencies for All the Classes Involved?</em>；后半句“必须逐一解开所有相关类的依赖吗？”正是本章要回答的问题。</p>
+<p>章首 pp. 173–174；<em>Interception Points</em> 自 p. 174 开始，内含 <em>The Simple Case</em>（pp. 174–178）和 <em>Higher-Level Interception Points</em>（pp. 178–182）；<em>Judging Design with Pinch Points</em> 在 pp. 182–183，含 p. 183 的 <code>Parser</code> 侧栏；<em>Pinch Point Traps</em> 在 p. 184。</p>
+<p>发票、承运商与供应商引出的不同影响路径、库存控制、<code>Parser</code> 与 <code>Tokenizer</code> 均为原书例子。日期与分项的区分用例、退役测试前的判断、打印店程序和失败推演是本站讲解，不是书中的业务规范。回到<a href="ch11.html">第 11 章</a>可复习影响草图怎样画；接下来的<a href="ch13.html">第 13 章</a>专门解释如何在不熟悉现有行为时写刻画测试。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch11.html"><span class="page-label">← 上一页</span><span class="page-title">要做一处改动，该测哪些方法？</span></a><a class="page-link next" rel="next" href="ch13.html"><span class="page-label">下一页 →</span><span class="page-title">想改代码，却不知道写什么测试</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

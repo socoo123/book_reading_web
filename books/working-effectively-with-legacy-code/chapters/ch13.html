@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 13 章｜想改代码，却不知道写什么测试 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="第一次失败告诉你旧程序做了什么。下一次该选什么输入，才能看出重构丢掉了行为？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 13 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">章首：测试要发现哪一次错误？（pp. 185–186）</a></li><li><a href="#section-2">刻画测试：让一次故意的失败给出读数（Characterization Tests，pp. 186–189）</a></li><li><a href="#section-3">刻画一个类：先问它负责什么（Characterizing Classes，pp. 189–190）</a></li><li><a href="#section-4">针对性测试：让错误的改法算出不同的数（Targeted Testing，pp. 190–195）</a></li><li><a href="#section-5">三步收口：按本次改动决定何时停（A Heuristic for Writing Characterization Tests，p. 195）</a></li><li><a href="#section-6">本站可运行练习：偶数节拍掩盖了什么？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li aria-current="page">想改代码，却不知道写什么测试</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / I NEED TO MAKE A CHANGE, BUT I DON’T KNOW WHAT TESTS TO WRITE</p><h1>第 13 章｜想改代码，却不知道写什么测试</h1><p class="article-deck">第一次失败告诉你旧程序做了什么。下一次该选什么输入，才能看出重构丢掉了行为？</p></header>
+<p>一个燃料计费方法准备搬家。改动前，给月租合同记一笔读数，得到 12；改动后，仍然得到 12。这样能放心吗？书中有个坏掉的版本也会得 12：它丢掉了小数部分，偏偏这笔费用是 12.0，本来就没有小数部分可丢。<strong>一条好测试不仅要能跑到准备改的代码，还要选到这样一笔输入：假如改错了，它看得出来。</strong></p>
+<p><a href="ch11.html">第 11 章</a>沿着影响草图（effect sketch）寻找可观察的结果，<a href="ch12.html">第 12 章</a>讨论几处变化共同的拦截点（interception point）和收束点（pinch point）。本章假定有了可以调用和观察的入口，接着问：给它什么输入？凭什么把某个结果写在等号另一边？什么时候测试已经够这次改动用了？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">章首：测试要发现哪一次错误？（pp. 185–186）</a></li><li><a href="#section-2">刻画测试：让一次故意的失败给出读数（Characterization Tests，pp. 186–189）</a></li><li><a href="#section-3">刻画一个类：先问它负责什么（Characterizing Classes，pp. 189–190）</a></li><li><a href="#section-4">针对性测试：让错误的改法算出不同的数（Targeted Testing，pp. 190–195）</a></li><li><a href="#section-5">三步收口：按本次改动决定何时停（A Heuristic for Writing Characterization Tests，p. 195）</a></li><li><a href="#section-6">本站可运行练习：偶数节拍掩盖了什么？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li aria-current="page">想改代码，却不知道写什么测试</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>章首：测试要发现哪一次错误？（pp. 185–186）</h2>
+<p>手工试用一套旧系统，往往很快就能发现错误；难的是每改一次，都有人把那些操作不差一步地做一遍。Feathers 并不指望自动化在第一次运行时就比人更会挑毛病。他区分了测试的两个用途：开发新行为时，测试可以<strong>规定要达到的目标</strong>；行为已经存在时，测试可以<strong>守住不打算改变的部分</strong>。同一条测试也会从前一种角色转成后一种：新功能实现之后，以后哪次修改悄悄改变了它，测试就能报警。</p>
+<p>这解释了为什么翻出旧需求、把上面的句子一一变成断言，并不是改遗留代码时最合适的第一步。如果文档和实现不一致，你得到的是一张待判定的问题清单，还不知道刚做的重构改坏了什么。反过来，也不用先找出并修好全系统的缺陷。眼前的任务是给<strong>即将动的那一带</strong>装上一把尺：先量出它现在怎样，再谈哪些差异是本次修改有意引入的。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>刻画测试：让一次故意的失败给出读数（Characterization Tests，pp. 186–189）</h2>
+<p><strong>刻画测试（characterization test）记下的是：在这个起始状态、这组输入下，现有程序实际做了什么。</strong> 书中给出的做法有五步：① 把现有代码放进测试夹具并调用它；② 写一个明知会失败的断言；③ 运行，从失败信息读出实际行为；④ <strong>只改测试的期望</strong>，让它等于刚才观察到的结果；⑤ 换一个想问的问题，重复。这里的红灯是临时的测量手段，不是要求马上修改生产代码。最后留下的是一个独立的、可重复比较的期望值；若每次都调用同一个实现来计算“期望”，新旧行为就无从比较了。</p>
+<p><strong>原书的 Java 例子（pp. 186–187）。</strong> 新建一个 <code>PageGenerator</code>，立即调用 <code>generate()</code>，先故意期待字符串 <code>"fred"</code>。JUnit 的差异信息显示实际是空串。因此第一条刻画是“刚创建的生成器，没有关联任何数据时，生成空字符串”。第二个问题不是“再猜一个字符串”，而是换起始条件：先执行 <code>generator.assoc(RowMappings.getRow(Page.BASE_ROW))</code>，再调用 <code>generate()</code>。临时的 <code>"fred"</code> 又失败，这次读到的是 <code>&lt;node&gt;&lt;carry&gt;1.1 vectrai&lt;/carry&gt;&lt;/node&gt;</code>。测试应保留这次关联，只把期望换成这段文本。<strong>首印 p. 187 最后一个片段漏印了 <code>assoc(...)</code></strong>；照最后一个片段孤立地抄，会把有输入时的输出错安在刚创建的空对象上。这两条测试之所以都值得留，恰是因为前提不同。</p>
+<p><strong>测到很古怪的结果，要不要保留？（pp. 187–188；p. 190 侧栏 <em>When You Find Bugs</em>）</strong> 要把两种主张分开：“这个版本这么做”可以有运行证据；“产品就该这么做”还需要需求和使用者的证据。可疑行为仍可以写进测试，明确标为可疑，尽快请了解业务的人澄清。尚未部署且已确认为错，作者主张修掉它；已经部署过，则要查有没有客户、报表或别的程序依赖这个结果，再决定如何修、如何处理连带影响。作者倾向尽早修明确的错误，不是为了让整套测试保持绿色就让错误永久合法化。反之，<strong>单凭自己的惊讶就刷新期望或顺手修正，也会让团队失去讨论前后的基线。</strong></p>
+<p>可能输入多到列不完，什么时候停？Feathers 不要求把源代码盖住做黑盒猜谜。可以读实现，让其中看不懂的地方提出下一个问题，用一次实际运行代替反复在脑中模拟执行。先测到自己理解这一区域，再回头问：<strong>就这次具体改法而言，可能犯的错，我的断言能报出来吗？</strong> 不够就补；仍说不清楚，就换条路，或先做原计划中更小的一步。p. 189 的 <em>The Method Use Rule</em> 还给了一个日常习惯：在遗留系统里，打算使用一个方法之前先查它有没有测试；没有就给它写。这样留下的例子既给今天的调用者做实验，也告诉下一个人什么行为已有证据支持。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>刻画一个类：先问它负责什么（Characterizing Classes，pp. 189–190）</h2>
+<p>从能说明类的主要用途的最简单情形开始，然后有目的地追问。p. 189 的四个选例提示回答的是不同的问题：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>原书提示</th>
+<th>用它回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找纠缠的逻辑</td>
+<td>我以为这组输入会走进那段很难读的代码，实际进去了吗？必要时可引入<strong>感知变量</strong>（sensing variable，书中指向 p. 301），让测试观察该处是否执行。证明“到了这里”和证明“这里算对了”不是同一件事。</td>
+</tr>
+<tr>
+<td>给已发现的职责列出可能出错之处</td>
+<td>与其按方法名凑例子，不如先说清失误是什么，再找能把它触发出来的调用。</td>
+</tr>
+<tr>
+<td>考虑输入的极端值</td>
+<td>通常值说明了主用途；最小、最大或其他极端输入下，那条解释还成立吗？极端值也要对眼前这类输入有意义。</td>
+</tr>
+<tr>
+<td>寻找在对象整个生命周期都应成立的条件（不变量）</td>
+<td>不是只看新建时的快照，而是尝试一串操作，再检查关系是否仍成立。有时要在有保护的小重构之后，才看清究竟有什么关系值得验证。不要把猜测直接当成已证实的不变量。</td>
+</tr>
+</tbody>
+</table></div>
+<p>测试也是写给下一个读代码的人看的文档。可把说明类主要意图的例子放在前面，特别条件、反常现象放在后面；这是<strong>阅读顺序</strong>，不是要让后一条测试依赖前一条执行的结果。它也和“把所有分支平均分配几个例子”不同：接下来要改的地方，往往已经在引导你的好奇心。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>针对性测试：让错误的改法算出不同的数（Targeted Testing，pp. 190–195）</h2>
+<p><strong>原书的变更目标（pp. 190–192）。</strong> Java 类 <code>FuelShare</code> 的 <code>addReading(gallons, readingDate)</code> 负责记录租用油罐的读数。片段中，月租才进入计费分支：<code>gallons &lt; Lease.CORP_MIN</code> 时把 <code>corpBase</code> 加入已有 <code>cost</code>，否则加 <code>1.2 * priceForGallons(gallons)</code>。后面还有省略的代码，以及 <code>lease.postReading(readingDate, gallons)</code>。计划并非调整费率，而是把外层月租判断连同内部计费逻辑提取成方法，移到 <code>ZonedHawthorneLease</code>；原对象调用 <code>lease.computeValue(gallons, priceForGallons(gallons))</code>，把返回的增量加到自己的 <code>cost</code>，仍由原入口登记读数。</p>
+<p>依据这次<strong>实际会动的东西</strong>选择输入：</p>
+<ul>
+<li>低于下限时加基础费用的那行没有换算式。作者说为它写测试当然好，但若眼前只担心下面这次表达式替换，它不是最直接的证据。这不是说低档分支永远不用测。</li>
+<li>真正变形的是另一支：原先就地调用 <code>priceForGallons(gallons)</code>，移过去后使用调用者传入的 <code>totalPrice</code>。要用<strong>月租</strong>并取<strong>不低于下限</strong>的加仑数；等于下限也走 <code>else</code>，原书选的是 <code>CORP_MIN + 1</code>。p. 192 的测试走公开的 <code>addReading</code>，再断言 <code>getCost()</code> 为 <code>12</code>。只直接调用新方法，就算它算对了，也看不出旧入口是否仍接着它。反过来，只见最终费用为 12，也不能断定一定走了目标分支：如果别的路径也能算出 12 呢？可以用调试器或感知变量确认命中，再挑一个结果不容易碰巧相等的输入。</li>
+<li><strong>本站读码提示：</strong> 在所示的原片段中，只有 <code>else</code> 分支会求 <code>priceForGallons(gallons)</code>；在拟议的调用中，它是实参，进入 <code>computeValue</code> 前就会求值。若它有副作用或对某些输入会抛异常，费用相等也未必表示整个调用等价。书中没给出它的完整实现，不能断言这里真的有缺陷，但可以指出应当核查的前提。</li>
+</ul>
+<p><strong>第二个危险不是没走到，而是走到了也看不出差别（pp. 192–194）。</strong> 书中另设一个变体：原来的 <code>cost</code> 是 <code>double</code>，初值 0；假定下限为 10，基础费用为 12.0。月租输入 <code>1</code>，走低档，得到 12.0。现在假设提取出来的方法误用了 <code>long cost</code>，也返回 <code>long</code>。拿 12.0 存进整数累加器，得到 12，原断言照样通过。于是“执行过转换”不等于“检验过转换的后果”。要暴露小数丢失，必须使<strong>经过这个转换的量</strong>确有非零小数部分，而且在调用者的可观察结果上还能分辨；不是随便把加仑数换成一个更大的整数就行。</p>
+<p><strong>Java 校勘。</strong> p. 193 把 <code>double</code> 到 <code>int</code> 泛称为自动截断，不能照字面推广：Java 的普通赋值和方法传参都不会把 <code>double</code> 隐式窄化为 <code>int</code> 或 <code>long</code>。例中真正会静默丢小数的是 pp. 193–194 的<strong>复合赋值</strong>：若 <code>cost</code> 是 <code>long</code>、<code>corpBase</code> 是 <code>double</code>，<code>cost += corpBase</code> 会把求和结果窄化回左操作数类型，再存回 <code>cost</code>；<code>cost += 1.2 * totalPrice</code> 同理。执行 <code>return cost</code> 时变量已经是 <code>long</code>，不是在返回这一步才截断。可对照 Java 语言规范的<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.2">赋值上下文 §5.2</a>、<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.3">调用上下文 §5.3</a>及<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.26.2">复合赋值 §15.26.2</a>。另外，p. 192 的前后片段交替写 <code>valueInCents</code> 和 <code>cost</code>，门槛也出现不同限定名；原文借这些片段比较的是计费表达式及其接线，并未交付一份可直接编译的完整程序。</p>
+<p><strong>怎样知道这笔输入够不够？（p. 194）</strong> 可以手算一次并跟踪每道类型转换；可以单步调试，看赋值前后的值；也可以用感知变量检查路径和经过转换的值。另一条路是用可靠的重构工具把范围再切小，在更小的片段上刻画。许多刻画测试只是“正常情况”，仍然有价值：搬动代码时，我们首先想知道的是<strong>原行为还在不在、从原入口还能不能到达并使用它</strong>。有价值的正常输入也应能穿透这次改动的路径和类型转换，而不只是让方法顺利返回。</p>
+<p>p. 195 的侧栏 <em>Refactoring Tool Quirks</em> 解释了为什么不能把判断全交给工具：<code>A.b()</code> 里，<code>x</code> 是实例字段，<code>y</code> 是局部变量。想提取 <code>x + y</code> 得到一个显式接收两个数的 <code>add(x, y)</code>，某工具却会生成 <code>add(y)</code>，让新方法继续读本对象的 <code>x</code>。两者在原位置都能算出和，<strong>依赖留在哪里</strong>却不同，尤其影响下一步能否把方法搬走。安全的自动提取很有用，但不等于它替你选好了目标接口。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>三步收口：按本次改动决定何时停（A Heuristic for Writing Characterization Tests，p. 195）</h2>
+<ol>
+<li><strong>先理解要动的区域。</strong> 用足够的例子回答“它平常做什么，哪里让我意外”，保留可复查的行为记录。</li>
+<li><strong>再瞄准具体的改动。</strong> 指出哪一行、哪一个判断或传值方式要变；对可能出现的错误，找得到会变红的例子吗？理解整个类的几个好例子，不一定正好满足这次需要。</li>
+<li><strong>遇到提取、搬移，逐项查行为和接线。</strong> 既查旧行为保留下来，又查真实调用者还在正确使用它；让测试经过要搬的路径，用能暴露差异的数据检验沿途的转换。三个步骤不是三个覆盖率指标，而是三个可以拿着具体例子回答的问题。</li>
+</ol>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>本站可运行练习：偶数节拍掩盖了什么？</h2>
+<p>一台旧播放器对外给出每段结束时的<strong>累计节拍位置</strong>。常速片段占用原有节拍数，双倍速占一半。我们打算把时长计算移出去，不打算改变播放器拿到的位置清单。先从公开操作 <code>append</code> 刻画；用标准库 <code>Fraction</code> 精确表示半拍，不让浮点舍入干扰所研究的问题。保存为 <code>cue_sheet_test.py</code>，运行 <code>python3 cue_sheet_test.py -v</code>。</p>
+<pre><code class="language-python">import unittest
+from fractions import Fraction
+
+
+class CueSheet:
+    def __init__(self):
+        self.ends = []
+
+    def append(self, ticks, *, fast=False):
+        start = self.ends[-1] if self.ends else 0
+        span = Fraction(ticks, 2) if fast else ticks
+        self.ends.append(start + span)
+
+
+class CueSheetTest(unittest.TestCase):
+    def test_even_fast_segment_uses_half_duration(self):
+        sheet = CueSheet()
+        sheet.append(4)
+        sheet.append(2, fast=True)
+        self.assertEqual(sheet.ends, [4, 5])
+
+    def test_odd_fast_segment_keeps_half_tick_at_public_output(self):
+        sheet = CueSheet()
+        sheet.append(4)
+        sheet.append(3, fast=True)
+        self.assertEqual(sheet.ends, [4, Fraction(11, 2)])
+
+    def test_zero_duration_currently_repeats_end(self):
+        sheet = CueSheet()
+        sheet.append(4)
+        sheet.append(0)
+        self.assertEqual(sheet.ends, [4, 4])
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre>
+<p><strong>怎样得到期望。</strong> 例如写第三条时，先故意期望空清单，观察失败差异给出的 <code>[4, 4]</code>，然后把这个固定值写进断言。名字里的 <code>currently</code> 是有意的：零时长片段竟然也产生一个结束标记。测试记录旧版本的表现；播放器是否需要为每个片段保留一个位置，还是该丢弃重复标记，要问消费这张清单的人。前两条只比较位置的数值，没有要求“整拍也必须用 <code>Fraction</code> 存”。</p>
+<p><strong>预期与单点失败对照。</strong> 原样三条都应通过。只把 <code>self.ends.append(start + span)</code> 改成 <code>self.ends.append(start + int(span))</code>，模拟搬移时把精确时长交给了一个只能接整数的边界。预期<strong>只第二条失败</strong>：双倍速的 3 拍应占 1.5 拍，从 4 累加到 5.5，错误版本却停在 5。第一条也走了双倍速路径，但 2 拍减半正好是 1 拍，没有半拍可丢；第三条只经过常速。只在一个孤立的“双倍速时长”函数上断言 1.5，也未必看得见把结果交回位置清单时发生的截断。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 13 章 <em>I Need to Make a Change, but I Don’t Know What Tests to Write</em>。章首印刷 p. 185；正文到 p. 195；p. 196 有意留白。<em>Characterization Tests</em> 始于 p. 186，<em>Characterizing Classes</em> 始于 p. 189，<em>Targeted Testing</em> 始于 p. 190，<em>A Heuristic for Writing Characterization Tests</em> 在 p. 195。若卡在“调用不了或观察不到”，可回看<a href="ch10.html">第 10 章</a>；若还没选定由哪个入口保护多处修改，可回看<a href="ch12.html">第 12 章</a>。</p>
+<p><code>PageGenerator</code>、<code>FuelShare</code> 和 <code>A.b()</code> 均为原书示例；本文区分了首印清单的省略、Java 语言规则与作者要说明的测试策略。实参求值的提醒、节拍清单及其单点失败对照是本站讲解，不是原书程序，也没有凭这些片段反推出未给出的计费公式或实际业务规则。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch12.html"><span class="page-label">← 上一页</span><span class="page-title">要在一个区域做许多改动</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读完 →</span><span class="page-title">回到全书目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
