@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 360 270" width="360" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">同一个 2，两套块号</title>
+  <desc id="desc">文件 A 中偏移 9 的字节在文件内第 2 块。正确走法查 A 的映射，清零物理块 12，也就是 A 的逻辑块 2。错误走法不查映射，物理块号直接用 2，结果清零了 B 的逻辑块 0。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft Yahei',sans-serif;fill:var(--ink);text-anchor:middle}.label{font-weight:650}.note{font-size:14px;fill:var(--line)}.mono{font:17px ui-monospace,'SFMono-Regular',Consolas,monospace}.hot{fill:var(--accent)}.path{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round}.wrong{stroke:var(--accent);stroke-dasharray:4 4}.card{fill:var(--box);stroke:var(--line)}
+  </style>
+  <rect width="360" height="270" rx="7" fill="var(--paper)"/>
+  <text class="label" x="180" y="25">文件 A：字节偏移 9</text>
+  <text class="note" x="180" y="48">块长 4 字节，编号从 0 起</text>
+  <path class="path" d="M180 55v16m-5-5 5 5 5-5"/>
+  <rect class="card" x="53" y="75" width="254" height="58" rx="4"/>
+  <text x="180" y="98">9 除以 4：商 2，余 1</text>
+  <text class="mono" x="145" y="121">fileBlock = 2</text><text class="note" x="247" y="121">（文件内）</text>
+  <path class="path" d="M179 134v13H90v12m0 23v11m-5-5 5 5 5-5"/>
+  <path class="path wrong" d="M181 134v13h89v12m0 23v11"/>
+  <path class="path" style="stroke:var(--accent)" d="m265 188 5 5 5-5"/>
+  <text x="90" y="176">查 A 的映射</text><text class="hot" x="270" y="176">跳过映射</text>
+  <rect class="card" x="8" y="197" width="163" height="63" rx="4"/>
+  <rect x="189" y="197" width="163" height="63" rx="4" fill="var(--mark)" stroke="var(--accent)"/>
+  <text class="label" x="90" y="223">应清零物理块 12</text><text class="note" x="90" y="247">属于 A：逻辑块 2</text>
+  <text class="label hot" x="270" y="223">误清零物理块 2</text><text class="note" x="270" y="247">属于 B：逻辑块 0</text>
+</svg>

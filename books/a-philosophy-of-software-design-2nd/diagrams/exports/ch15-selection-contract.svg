@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="360" height="284" viewBox="0 0 360 284" role="img" aria-labelledby="title desc">
+  <title id="title">旧开关的歧义与两个明确的新调用</title>
+  <desc id="desc">原文 bed 换行 and，键入 X。旧调用给出起点 2、光标 5、未选中。按开关理解，是在 5 插入；新接口用相同端点 5、5，结果为 bed 换行 aXnd，光标 6。按两端理解，是替换 2 到 5；新接口用 2、5，结果为 beXnd，光标 3。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}.label{font-weight:650}.note{font-size:14px;fill:var(--line)}.mono{font:19px ui-monospace,'SFMono-Regular',Consolas,monospace}.center{text-anchor:middle}.hot{fill:var(--accent)}.rule{stroke:var(--line);fill:none;stroke-width:1.4;stroke-linejoin:round}.card{stroke:var(--line);fill:var(--box)}
+  </style>
+  <rect width="360" height="284" rx="7" fill="var(--paper)"/>
+  <text class="label" x="12" y="25">同一条旧调用</text><text class="note" x="348" y="25" text-anchor="end">↵ 表示一个 LF</text>
+  <rect class="card" x="12" y="38" width="336" height="59" rx="4"/>
+  <text class="center" x="180" y="62">原文 bed↵and，键入 X</text><text class="center label" x="180" y="85">起点 2，光标 5，未选中</text>
+  <path class="rule" d="M180 97v12M92 122v-13h176v13M87 117l5 5 5-5M263 117l5 5 5-5"/>
+  <rect class="card" x="12" y="128" width="160" height="143" rx="4"/><rect class="card" x="188" y="128" width="160" height="143" rx="4"/>
+  <text class="label center" x="92" y="153">按开关理解：插入</text><text class="label center" x="268" y="153">按两端理解：替换</text>
+  <text class="center" x="92" y="181">新调用传 (5, 5)</text><text class="center" x="268" y="181">新调用传 (2, 5)</text>
+  <path class="rule" d="M22 193h140m36 0h140"/>
+  <text class="mono center hot" x="92" y="222">bed↵aXnd</text><text class="mono center hot" x="268" y="222">beXnd</text>
+  <text class="center" x="92" y="251">新光标 6</text><text class="center" x="268" y="251">新光标 3</text>
+</svg>

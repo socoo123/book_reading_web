@@ -1,0 +1,11 @@
+flowchart LR
+    accTitle: 就绪不等于还有下一项
+    accDescr: 对一次索引查询，如果已有匹配对象，getNext 立即返回该对象；如果已知查询耗尽，它立即返回 NULL。这两种状态的 isReady 都为 true。若进度尚不足以保证取值不阻塞，isReady 为 false。
+    object["已有匹配对象<br/>立即返回该对象"]
+    ended["已知查询耗尽<br/>立即返回 NULL"]
+    pending["进度尚不足<br/>下一次取值可能阻塞"]
+    ready["true<br/>不阻塞"]
+    unready["false<br/>可能阻塞"]
+    object --> ready
+    ended --> ready
+    pending --> unready

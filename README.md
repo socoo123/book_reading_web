@@ -4,12 +4,13 @@
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
 
-**第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言与第 1–11 章。
+**第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言与第 1–15 章。
 
 - 用一次预约规则变更诊断复杂性：[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。
 - 用文件 I/O、HTTP 请求和文本编辑器比较接口：[模块应该有深度](books/a-philosophy-of-software-design-2nd/chapters/ch04.html)、[信息隐藏与信息泄漏](books/a-philosophy-of-software-design-2nd/chapters/ch05.html)、[通用模块更有深度](books/a-philosophy-of-software-design-2nd/chapters/ch06.html)。
 - 沿一次调用判断职责：[不同的层次，不同的抽象](books/a-philosophy-of-software-design-2nd/chapters/ch07.html)区分转发与分派；[把复杂性往下放](books/a-philosophy-of-software-design-2nd/chapters/ch08.html)追问谁更有条件决定重试间隔；[放在一起还是分开？](books/a-philosophy-of-software-design-2nd/chapters/ch09.html)用光标、选区与错误日志比较两种相反的选择。
 - 用同一项需求检验接口：[通过定义消除错误](books/a-philosophy-of-software-design-2nd/chapters/ch10.html)区分“早已清空”和“清理失败”；[设计两次](books/a-philosophy-of-software-design-2nd/chapters/ch11.html)让按行、按字符和按区间的接口都走一遍跨行删除。
+- 把代码交给下一位读者：[为什么要写注释？四种借口](books/a-philosophy-of-software-design-2nd/chapters/ch12.html)问清读者还缺什么信息；[注释应该说明从代码中看不出的事](books/a-philosophy-of-software-design-2nd/chapters/ch13.html)区分调用者需要的契约和维护者需要的理由；[选择名称](books/a-philosophy-of-software-design-2nd/chapters/ch14.html)追踪一次写错盘块的事故；[先写注释](books/a-philosophy-of-software-design-2nd/chapters/ch15.html)在写实现前用契约检验设计。
 
 **第六本《代码大全（第 2 版）》**（Steve McConnell，Microsoft Press 英文第二版，2004）：[书籍概览与七篇目录](books/code-complete-2nd/index.html)、[前言导读](books/code-complete-2nd/preface.html)及全部 35 章已收录。
 

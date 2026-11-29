@@ -1,0 +1,10 @@
+flowchart TD
+    accTitle: 旧开关的歧义与两个明确的新调用
+    accDescr: 在 bed 换行 and 中键入 X。旧草案传入起点 2、光标 5 和未选中；按开关理解，是用相同端点 5、5 插入，结果为 bed 换行 aXnd、光标 6。按两端理解，是用 2、5 替换，结果为 beXnd、光标 3。
+    old["旧调用：起点 2，光标 5，未选中<br/>文本 bed↵and，键入 X（↵ 是 LF）"]
+    empty["按开关理解：插入<br/>两端 (5, 5)"]
+    selected["按两端理解：替换<br/>两端 (2, 5)"]
+    inserted["bed↵aXnd<br/>新光标 6"]
+    replaced["beXnd<br/>新光标 3"]
+    old --> empty --> inserted
+    old --> selected --> replaced

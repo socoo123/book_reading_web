@@ -1,0 +1,14 @@
+flowchart TD
+    accTitle: 同一张旧单，只有截止瞬间能区分两个条件
+    accDescr: 截止时刻为 6 月 3 日 09:00:00。在 08:59:59，两个比较式都返回真；在 09:00:00，严格小于返回假，小于等于返回真；在 09:00:01，两者都返回假。本站示例约定到点即到期，因此应取严格小于。
+    deadline["6 月 3 日 · 截止时刻 09:00:00"]
+    before["08:59:59 · 截止前一秒"]
+    instant["09:00:00 · 截止瞬间"]
+    after["09:00:01 · 截止后一秒"]
+    bothYes["两式都可取"]
+    split["严格小于：不可取<br/>小于等于：可取"]
+    bothNo["两式都不可取"]
+    deadline --> before --> bothYes
+    deadline --> instant --> split
+    deadline --> after --> bothNo
+    split --> contract["馆方约定：到点即到期<br/>选严格小于"]

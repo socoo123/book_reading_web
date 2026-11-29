@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 14 章中文导读：手算 Sprite 文件块号误用的原理，从精确、一致、去冗余到 Go 短名争论，看名字能否让读者第一次就猜对用途。">
+  <title>第 14 章｜选择名称 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 14 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#blocks">同一个 2，两套编号</a></li>
+<li><a href="#precision">精确到足以排除哪种误读？</a></li>
+<li><a href="#consistency">一致的不是拼法，是读者可以沿用的判断</a></li>
+<li><a href="#extra-words">删掉一个词，再看看会不会选错</a></li>
+<li><a href="#go">Go 的短名争论：循环走了几步，数的又是什么？</a></li>
+<li><a href="#review">下次评审，先听第一眼的答案</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html" aria-current="page">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 14 章｜选择名称</h1><p class="article-deck"><span lang="en">Choosing Names</span> · 文件 A 的第 2 块，为什么会清掉文件 B 的第 0 块？</p></header>
+<p>假设你在审一行代码：把编号为 <code>block</code> 的磁盘块清零。你会先检查“清零”做得对不对，还是会倒回去找：这个编号是谁给的？作者和几位同事反复读过类似的代码，都觉得编号没问题。让他们放下戒心的，恰恰是 <code>block</code> 这个看起来很合适的名字。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#blocks">同一个 2，两套编号</a></li>
+<li><a href="#precision">精确到足以排除哪种误读？</a></li>
+<li><a href="#consistency">一致的不是拼法，是读者可以沿用的判断</a></li>
+<li><a href="#extra-words">删掉一个词，再看看会不会选错</a></li>
+<li><a href="#go">Go 的短名争论：循环走了几步，数的又是什么？</a></li>
+<li><a href="#review">下次评审，先听第一眼的答案</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html" aria-current="page">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="blocks">
+<h2>同一个 2，两套编号</h2>
+<p><strong>作者的亲历。</strong> Sprite 分布式操作系统曾偶发文件损坏：用户没有改文件，其中一块数据却全变成了零。文件系统里有的 <code>block</code> 表示某块在<strong>一个文件内</strong>的逻辑序号，有的 <code>block</code> 表示它在<strong>磁盘上</strong>的物理块号。故障点拿到的是前者，用它的地方需要的却是后者，于是一个不相干的物理块被零覆盖。不是算术把编号算错了，而是程序把一个问题的答案，当成了另一个问题的答案。</p>
+<p><strong>把故障缩到纸上（本站自拟）。</strong> 块长取 4 字节，偏移和块号从 0 起。文件 A 的逻辑块 0、1、2 分别存在物理块 6、9、12；物理块 2 单独分给了文件 B 的逻辑块 0。要把 A 中包含字节偏移 9 的<strong>整块</strong>清零：<code>9 ÷ 4 = 2 余 1</code>，所以目标是 A 的逻辑块 2，字节在块内的偏移是 1。至此只算出了“文件里的哪块”，还没查出“盘上的哪块”。</p>
+<pre><code class="language-text">fileBlock = 9 // 4           # 整除，得 2
+diskBlock = A.map[fileBlock] # 查文件 A 的映射，得 12
+zeroDiskBlock(diskBlock)     # 只接受物理块号；清零 12
+</code></pre>
+<p>如果末行交的是 <code>fileBlock</code>，磁盘并不知道你指的是 A，它只看到合法的物理块号 2。结果 B 的逻辑块 0 被清零，A 本应清零的块 12 反而保持原样。只查“编号越没越界”抓不住这个错；如果测试里的逻辑块 2 恰好映射到物理块 2，连结果都会碰巧正确。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch14-block-numbers.svg" target="_blank" rel="noopener" aria-label="放大查看：同一个 2，两套块号"><img src="../diagrams/exports/ch14-block-numbers.svg" width="360" height="270" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="从 A 的字节偏移 9 算出逻辑块 2。查 A 的映射，应清零物理块 12；跳过映射误清物理块 2，受损的是 B 的逻辑块 0。"></a><figcaption>本站示意｜先盖住下半图：只知道块号是 2，你还需要问谁的映射？左右是两种走法，并非连续两次写盘。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch14-block-numbers.mmd">可编辑图源</a></figcaption></figure>
+<p>书中故障之所以难查，是因为读者从<strong>用途</strong>反推了<strong>来历</strong>：既然这里要用物理块号，那 <code>block</code> 里面一定是物理块号。作者报告花了六个月，靠加监测把损坏定位到一条语句，才回溯值的来源。换成 <code>zeroDiskBlock(fileBlock)</code>，矛盾在调用现场就看得出来。名字是给人看的防线；作者还建议为两类编号定义不同的类型。若类型系统不允许二者隐式互换，传错参数甚至不能通过编译；给同一种整数起两个可互换的别名则没有这个保障。</p>
+</section>
+<section id="precision">
+<h2>精确到足以排除哪种误读？</h2>
+<p>作者建议做一次小试验：把声明和注释遮住，让人只看名字，讲出它指什么，<strong>也讲出它不指什么</strong>。好名字是抽象，不是压缩后的规格书。<code>fileBlock</code> 排除了盘上地址，却没有说明 A 的映射表是怎么存的；调用者要区分前者，不必为后者付出注意力。</p>
+<p>书里一个编辑器用 <code>blinkStatus</code> 表示光标此刻是否可见。如果它是 <code>true</code>，究竟是“启用了闪烁”，还是“现在画出光标”？启用闪烁时，光标也有不显示的半个周期。这两种解释会给绘制代码不同的答案。<code>cursorVisible</code> 把布尔值变成一个可以判真假的陈述；光标为什么忽隐忽现，可以留给旁边的说明，不必再塞回名字里。类似地，<code>getCount()</code> 没说数的是什么；书中用 <code>numActiveIndexlets</code> 点出对象和统计范围，而不只强调“这是个数”。</p>
+<p>名字也会<strong>过于具体</strong>。还记得<a href="ch11.html#range">第 11 章的区间删除</a>吗？文本类接受任意 <code>range</code>，把参数叫 <code>selection</code> 却暗示必须先由用户选中。查找替换命中的区间并没有不合接口，是名字给它加了一条假条件。反过来，如果一个变量有时存文件块号、有时又被就地改为物理块号，想不出简短而准确的名字，先考虑保留 <code>fileBlock</code>、另用 <code>diskBlock</code> 接住转换结果。前者是假限制，删词就够；后者是同一个变量担了两种职责，光换词解决不了。</p>
+<p><strong>源码核对：相似的名字不能证明继承关系。</strong> §14.3 说 Linux 的 <code>struct sock</code> 把 <code>struct socket</code> 放在首成员，因而相当于后者的子类。以 Linux v5.13 为例，<a href="https://github.com/torvalds/linux/blob/v5.13/include/net/sock.h#L349-L354"><code>sock</code> 的定义</a>写明首成员是 <code>struct sock_common __sk_common</code>；<a href="https://github.com/torvalds/linux/blob/v5.13/include/linux/net.h#L114-L125"><code>socket</code> 的定义</a>里则有一个指向 <code>struct sock</code> 的 <code>sk</code> 指针。<strong>持有指针不等于把另一个结构嵌在首部。</strong> 两个名字的确容易混淆，但不能按原书所述推断这个版本的内存布局。此处只校核具名版本，不推断所有历史版本（核对：2026-11-29）。</p>
+</section>
+<section id="consistency">
+<h2>一致的不是拼法，是读者可以沿用的判断</h2>
+<p>在复制文件的例程里，读到 <code>srcFileBlock</code> 和 <code>dstFileBlock</code>，可以先推断两者都是文件内序号，再分别问源文件、目标文件“它在盘上是哪块”。两个值就算都等于 2，也不能共用源文件的查询结果。<code>src</code> 和 <code>dst</code> 留下的是同类值的不同角色；共同的 <code>fileBlock</code> 词根留下的是同一套解释。</p>
+<p>原书把一致性拆成三个条件。第一，遇到同一种用途就用约定的名字，不要让读者猜 <code>fileBlock</code> 和 <code>logicalChunk</code> 是不是两种东西。第二，那个名字不给别的用途借用，查表后的物理块号不能也叫 <code>fileBlock</code>。第三，约定的用途要窄到<strong>所有同名的值都可以按同一规则来用</strong>。“所有跟块有关的整数都叫 <code>block</code>”看似执行得最一致，却连哪些值必须先查映射都分不出来。读者一旦学会这种假规律，会比完全不认识它时更容易看漏错处。</p>
+</section>
+<section id="extra-words">
+<h2>删掉一个词，再看看会不会选错</h2>
+<p>书中的 <code>fileObject</code> 如果没有与另一种“非对象的文件”相区别，写成 <code>file</code> 并不损失信息。<code>filePtr</code> 则告诉读者表示手段而非用途；类型已在声明里，IDE 也能显示，若表示方式改了，名字还会过时。作者以曾在 C 代码中使用的匈牙利记法为例，反对把完整的机器类型搬进每个名字。这个理由不能反过来用来删掉 <code>fileBlock</code> 的 <code>file</code>：两个块号恰好都能表示成整数，查类型未必知道是哪套编号。</p>
+<p>这也解释了书里乍看矛盾的一条建议：<code>File</code> 类如果只持有一种块号，读 <code>file.block</code> 已经知道是谁的块；写成 <code>file.fileBlock</code> 只是把 <code>file</code> 说了两遍。但若类内同时操作文件内序号和磁盘地址，所属类并不能告诉你手上的是哪一个。删词前不妨问：在<strong>读者实际会看到的那一行</strong>，删前删后，他会给同一个问题不同的答案吗？</p>
+</section>
+<section id="go">
+<h2>Go 的短名争论：循环走了几步，数的又是什么？</h2>
+<p>§14.6 借 <code>RuneCount</code> 讨论 Andrew Gerrand 对 Go 局部变量名的偏好，不是介绍语言规定。<strong>按书中呈现</strong>，短版用 <code>b</code>、<code>i</code>、<code>n</code>，另一版用 <code>buffer</code>、<code>index</code>、<code>count</code>。Gerrand 认为短名让循环本身更显眼；Ousterhout 却要先通读循环才能确定 <code>n</code> 的含义，<code>count</code> 给了他一点有用的提示。他也承认：若团队总用 <code>n</code> 表示计数且不作他用，熟悉约定的读者可能毫不费力。他担心的是同一个短名如 <code>ch</code> 在不同地方既是字符又是通道，读者把昨天学到的含义套到今天。</p>
+<p><strong>讲稿和书里的 <code>n</code> 不是同一个量。</strong> <a href="https://go.dev/talks/2014/names.slide#6">Gerrand 的讲稿（第 6–8 张）</a>把累计码点数从 <code>runeCount</code> 缩为 <code>count</code>：函数已经叫 <code>RuneCount</code>，不必再说一次 <code>rune</code>。讲稿短版的 <code>n</code> 是本次解码消耗的字节数。书中短版却用 <code>size</code> 表示这次的字节数，<code>n</code> 才是累计码点数。下面按<strong>书中短版</strong>走一遍。</p>
+<p><strong>拿输入判别，不比字符数（本站自拟）。</strong> 有效 UTF-8 字符串 <code>A水</code> 占 4 字节：<code>A</code> 占 1 字节，<code>水</code> 占 3 字节。处理前 <code>(i, n) = (0, 0)</code>；读完 <code>A</code> 是 <code>(1, 1)</code>；再读完 <code>水</code> 是 <code>(4, 2)</code>。<code>i</code> 指向下一个待读字节，按编码长度推进；<code>n</code> 数已读的 Unicode 码点，每次只加 1。返回值是 2，不是 4。如果只拿纯 ASCII 当例子，两个数字始终一样，名字选错了也看不出差别。</p>
+<p>请实际维护这段代码的人回答：返回哪个数？哪一个数可以当作下一次切字节串的下标？三四行内就能答对，<code>i</code> 没必要为“更正式”而改长。若两个值要传到更远的地方，<code>byteOffset</code> 和 <code>runeCount</code> 会比笼统的 <code>index</code> 和 <code>count</code> 更能区分单位。两位作者认同的尺度是<strong>声明与使用相隔多远</strong>：循环短、用法一眼可见时，<code>i</code>、<code>j</code> 无妨；离开现场还能不能读对，应听读者，不靠作者投票。</p>
+</section>
+<section id="review">
+<h2>下次评审，先听第一眼的答案</h2>
+<p>让一个没写过这段代码的人只看调用：<code>zeroDiskBlock(fileBlock)</code>。如果他说“要先查这个文件的映射”，名字已经帮评审发现了问题。再只给 <code>zeroDiskBlock(block)</code>，如果他答“看起来没问题，但我得去翻定义”，欠下的是以后每个人都要做的追查。与<a href="ch03.html">第 3 章的设计投入</a>一样，§14.7 把命名看作前期花一点时间，让将来的阅读少绕路。目标不是不许翻文档，而是让读者对<strong>关键行为的第一猜测</strong>就靠谱；表结构、分配策略等不属于名字的承诺。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB。第 14 章 <em>Choosing Names</em> 位于 <code>OEBPS/part0018.xhtml</code>。</p>
+<ul>
+<li>§14.1 <code>#a2A6</code>：Sprite 故障的现象、追踪时间、错用逻辑块号的方向，以及不同名字／不同类型的建议，均来自作者回忆；并非给出了当时的实际代码。</li>
+<li>§14.2 <code>#a2A7</code>、§14.3 <code>#a2A8</code>：名字让人想到什么、精确与过度具体的区别。§14.3 内的 <code>#a2DW</code> 和 <code>#a2DF</code> 分别提示名字太含糊、难以命名这两种设计信号。</li>
+<li>§14.4 <code>#a2A9</code>、§14.5 <code>#a2AA</code>：一致性的三条件、源与目标角色、删冗词与类型标记；§14.6 <code>#a2AB</code>：Gerrand 的 Go 短名观点、两版码点计数及作者的回应。相关演讲列于章末脚注 <code>#a2CF</code>。§14.7 <code>#a2AC</code> 回到设计投入。</li>
+<li>4 字节块、A 与 B 的块号映射、伪代码、图和 <code>A水</code> 的计数轨迹均为本站教学推演，不是 Sprite 的磁盘布局、原书插图或 Go 演讲的测试数据。本章 EPUB 图片为红旗标记及脚注分隔线，未在此复用。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch13.html" rel="prev"><span class="page-label">← 上一页 · 第 13 章</span><span class="page-title">注释应该说明从代码中看不出的事</span></a>
+  <a class="page-link next" href="ch15.html" rel="next"><span class="page-label">下一页 · 第 15 章 →</span><span class="page-title">先写注释</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

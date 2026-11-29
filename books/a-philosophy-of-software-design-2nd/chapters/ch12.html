@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 12 章中文导读：用取书截止瞬间辨别实现与承诺，逐一回应四种不写注释的理由，并解释作者与《代码整洁之道》的分歧。">
+  <title>第 12 章｜为什么要写注释？四种借口 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 12 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#self-documenting">借口一：好代码会自己说话</a></li>
+<li><a href="#no-time">借口二：现在没时间，等有空再补</a></li>
+<li><a href="#staleness">借口三：注释迟早过时，还会误导人</a></li>
+<li><a href="#worthless">借口四：见过的注释都没用</a></li>
+<li><a href="#benefits">写下来以后，读者少查了什么？</a></li>
+<li><a href="#clean-code">与《代码整洁之道》真正的分歧</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html" aria-current="page">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 12 章｜为什么要写注释？四种借口</h1><p class="article-deck"><span lang="en">Why Write Comments? The Four Excuses</span> · 取书通知写着 09:00 到期。到了 09:00 整，维护者凭什么决定该用小于还是小于等于？</p></header>
+<p>沿用<a href="ch01.html#reservations">第 1 章的图书馆预约</a>：一张旧单在 5 月 31 日 09:00 确认，按当时的规则保留 3 天，通知上的截止时刻是 6 月 3 日 09:00。新规则虽已延长保留期，馆方并没有给这位读者发过新通知。假如有人提议让读者在 09:00 整仍能取书，把 <code>&lt;</code> 改成 <code>&lt;=</code> 只动一个符号。你怎样知道这是修复缺陷，还是悄悄改了馆方的承诺？</p>
+<p>Ousterhout 讨论的不是每个比较符旁边要不要附一句中文。这里有两份不同的信息：<strong>程序现在怎么判，以及馆方答应怎样判。</strong> 好的代码应当让第一件事容易读；第二件事若只留在当初设计者的记忆里，读者看见哪个符号都不敢改。下面四种不写注释的理由，各自漏算了一件不同的事。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#self-documenting">借口一：好代码会自己说话</a></li>
+<li><a href="#no-time">借口二：现在没时间，等有空再补</a></li>
+<li><a href="#staleness">借口三：注释迟早过时，还会误导人</a></li>
+<li><a href="#worthless">借口四：见过的注释都没用</a></li>
+<li><a href="#benefits">写下来以后，读者少查了什么？</a></li>
+<li><a href="#clean-code">与《代码整洁之道》真正的分歧</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html" aria-current="page">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="self-documenting">
+<h2>借口一：好代码会自己说话</h2>
+<p>先接受这句话有用的一半。若旧代码写成 <code>return not (t &gt;= r.d)</code>，在本例的有效时间戳上，直接比较两个有意义的名字就能说清同一件事。不必在绕口的否定式上方再贴一张翻译。下面是本站的 Python 示意；只讨论确认以后、未取未取消也未续期的预约，时刻采用同一时区。</p>
+<pre><code class="language-python">def within_pickup_window(hold, now):
+    &quot;&quot;&quot;以确认时承诺的截止时刻为准；从该时刻起不再保留。&quot;&quot;&quot;
+    return now &lt; hold.pickup_deadline
+</code></pre>
+<p>遮住函数体，只给调用者看名字和接口说明。他可以回答：旧单看确认时的承诺，不按查询日的政策重算；6 月 3 日 08:59:59 仍可取，09:00:00 起就不可取。再遮住说明，只看实现：<code>&lt;</code> 固然能算出今天的结果，却不能证明原通知也这样承诺，更不能证明上游没有按新政策改写 <code>pickup_deadline</code>。<strong>说明给出了校核代码的依据，而不是把代码再念一遍。</strong></p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch12-deadline-instant.svg" target="_blank" rel="noopener" aria-label="放大查看：同一截止时刻的两种判法"><img src="../diagrams/exports/ch12-deadline-instant.svg" width="360" height="230" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="同一截止时刻，严格小于和小于等于都在 08:59:59 允许取书，在 09:00:01 拒绝取书；只有 09:00:00 整，前者拒绝、后者允许。"></a><figcaption>本站示意｜遮住中间一行，只检查截止前后一秒，两种实现都能通过。放回截止瞬间，再用馆方“从该时刻起不再保留”的约定判选。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch12-deadline-instant.mmd">可编辑图源</a></figcaption></figure>
+
+<p>书中用提取子串提出同一个问题：签名里有 <code>start</code> 和 <code>end</code>，结果含不含 <code>end</code> 指向的字符？若起点大于终点又会怎样？作者没有替所有库指定一种答案，而是说这些是调用者需要知道、单凭这两个参数又不知道的事。把 <code>end</code> 改名为 <code>end_exclusive</code> 可以解决第一个疑问，解决不了第二个。让每个调用者顺着一串小方法自己猜，虽有可能猜对，却失去了抽象本应给他的好处：不读实现也能正确使用。</p>
+</section>
+<section id="no-time">
+<h2>借口二：现在没时间，等有空再补</h2>
+<p>新增功能今天就能交付，说明却可以下周再写；问题在于下周同样会有新功能。等原作者忘了当时讨论的两个候选规则，写下“为什么取不到”就变成了查通知、问馆员、翻旧改动的一次调查。作者把注释视为设计投入，而不是一定要等实现结束才开始的誊写工作。若在定接口时连“截止瞬间算哪一边”都写不下去，需要的是现在问清规则，不是先挑一个符号上线。</p>
+<p>§12.2 的约一成是<strong>有前提的估算</strong>。作者猜测敲代码在开发总时间里所占的比例不高于约 10%，再假设敲注释与敲代码耗时相当。换成便于核算的数：原工作用 100 分钟，其中 8 分钟在敲代码；若另用 8 分钟敲注释，其他工作不变，总时间便是 108 分钟，比原计划多 8%。这不是对项目做过计时的实验，也没证明澄清含糊的需求只要 8 分钟。作者主张的是值得前置这项投入；真正的回报取决于以后有谁需要这份信息，以及有没有因此少走一次弯路。</p>
+</section>
+<section id="staleness">
+<h2>借口三：注释迟早过时，还会误导人</h2>
+<p>这次反驳不能靠相信注释。假如馆方正式允许在截止瞬间取书，而实现改为 <code>&lt;=</code>，旧说明仍写着“从该时刻起不再保留”，两者就确实矛盾。反过来，如果馆方没改约定，某次整理比较式却意外引入 <code>&lt;=</code>，错的是实现。<strong>发现不一致时不能机械地以任何一边为准</strong>：先核对已确认的业务决定，再让接口说明、实现和边界用例一致。</p>
+<p>作者给的维护办法很具体：把解释放在它所说明的代码附近，避免多处重复，评审行为变更时把说明一起读。本例里可让页面与到期任务使用同一个时间窗判断，接口处说明截止规则，两处调用点就不必各贴一份规则。若只换了截止时刻的存储方式而承诺不变，这句说明不用改；若改的是承诺，即使只动一个比较符，也得重新审查说明。小改动未必是小语义，判断依据不是改了几行。</p>
+</section>
+<section id="worthless">
+<h2>借口四：见过的注释都没用</h2>
+<p>前一个借口担心的是昨天正确、今天失实；这个借口说的是<strong>从第一天起就没增加信息</strong>。在 <code>return now &lt; hold.pickup_deadline</code> 上写“比较当前时间和截止时间”，即使十年不失实也没帮上忙。作者承认劣质注释很常见，并没有把“有注释”本身当成优点。</p>
+<p>评审时可以做个删句试验：拿掉那句逐字翻译，读者仍能判断代码做了什么，就删掉；拿掉“以确认时承诺的截止时刻为准”，接手人便得另找依据才能判断旧单是否应该跟着新政策延期，这一句就值得留。若规则本身还没定，两句话都救不了接口：先找能决定的人把承诺定下来，别把猜测写成权威口吻。</p>
+</section>
+<section id="benefits">
+<h2>写下来以后，读者少查了什么？</h2>
+<p>§12.5 把注释与<a href="ch02.html">第 2 章的复杂性症状</a>接在了一起。一位维护者只想改读者页面的到期提示。有了接口约定，他不用先读完日期计算、数据存储和后台扫描才能判断该显示哪种状态。这减轻的是<strong>认知负担</strong>：知道哪些细节可以安全略过，而不只是少看了几行。</p>
+<p>再换个任务：维护者要改保留期政策。在说明中读到“确认时承诺”，他就有理由检查<strong>新单确认</strong>与<strong>旧单通知</strong>是否被混为一谈，而不是只找一个天数常量。原来甚至不知道要问的问题，现在能指出去哪里问。这减少的是<strong>未知的未知</strong>。不过，若页面与后台仍各写一份比较，写明规则并不会把两份代码自动合并；要免除到处改的<strong>变更放大</strong>，仍得动设计。作者说文档有助于看清依赖、补上晦涩之处，不等于它能删掉依赖。</p>
+<p>这类知识既可能是作者举的底层例子——某个看似多余的步骤是在迁就硬件的特殊行为——也可能是为什么要有这个类。接手人不必重做当年的调查；隔了几周再回来的原作者也一样受用。这里值得保存的是当初判断所依据的事实，不是开发日记。</p>
+</section>
+<section id="clean-code">
+<h2>与《代码整洁之道》真正的分歧</h2>
+<p>在 §12.6 对 Robert C. Martin 的讨论中，双方都不主张让注释替难懂的代码收拾残局。例如，把能独立命名的一段计算提取成方法，让调用处直接读出它在做什么，常能省去方法体内的一段解释。预约例子里求反的比较式就应优先改写，不必为了保留一条解释而保留绕口的表达。</p>
+<p>分歧在于：<strong>剩下的注释，是表达失败的补偿，还是接口本身不可少的部分？</strong> 按本章转述，Martin 倾向把不得不用注释看成代码未能充分表达意图，并建议让有意义的方法名承担更多说明；这不是说他断言任何注释都该删。Ousterhout 则认为，供人使用的抽象与供机器执行的步骤是在做两种工作。只为替换一句解释而拆方法，可能迫使读者多跟一次调用；把条件、返回意义和设计理由都塞进名字，又迫使每个调用点重复它们，却仍可能说不清。</p>
+<p>回到开头那次改动：若评审意见是“这段否定太难读”，就改代码，让做法一眼可见；若意见是“为什么 09:00 整就不再为读者保留”，就拿出时间窗的约定和通知依据。在这个约定下，08:59:59 与 09:00:01 两个用例都分不出 <code>&lt;</code> 和 <code>&lt;=</code>，该加的是 09:00:00 这一例。用例可以守住这个结果，接口说明则告诉后来的人为什么不该轻易更新这个预期。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0）。指定 EPUB 的本章为 <code>OEBPS/part0016.xhtml</code>，下列锚点均在该文件内。本章无原书插图。</p>
+<ul>
+<li>§12.1 <code>#a29N</code>：形式签名与非形式接口信息、子串端点与反向区间、为读懂行为而沿小方法追踪的代价。</li>
+<li>§12.2 <code>#a29P</code>：持续的交付压力、时间投入的假设估算、接口说明参与设计。§12.3 <code>#a29R</code>：说明可能陈旧；就近放置、避免重复并在评审中核对。</li>
+<li>§12.4 <code>#a29S</code>：承认大量注释缺少价值，写得好与维护得好是可以学的。§12.5 <code>#a29T</code>：保存设计者掌握的知识，辨明依赖，重点减轻认知负担与未知的未知。</li>
+<li>§12.6 <code>#a29U</code>：作者转述并回应 <em>Clean Code</em> 的立场；本文仅讨论这里呈现的分歧，不据此概括 Martin 的整本书。</li>
+<li>图书馆预约、时间窗代码、三个时刻的对照图、100 分钟的替代算例及评审提问是本站推演，不是书中案例或项目实测。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch11.html" rel="prev"><span class="page-label">← 上一页 · 第 11 章</span><span class="page-title">设计两次</span></a>
+  <a class="page-link next" href="ch13.html" rel="next"><span class="page-label">下一页 · 第 13 章 →</span><span class="page-title">注释应该说明从代码中看不出的事</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

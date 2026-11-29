@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 360 252" width="360" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">就绪不等于还有下一项</title>
+  <desc id="desc">对一次索引查询，如果已有匹配对象，getNext 立即返回该对象；如果已知查询耗尽，它立即返回 NULL。这两种状态的 isReady 都为 true。若进度尚不足以保证取值不阻塞，isReady 为 false。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}.label{font-weight:650}.note{font-size:14px;fill:var(--line)}.mono{font:18px ui-monospace,'SFMono-Regular',Consolas,monospace}.center{text-anchor:middle}.hot{fill:var(--accent)}.card{fill:var(--box);stroke:var(--line)}.result{fill:var(--mark);stroke:var(--accent)}.link{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <rect width="360" height="252" rx="7" fill="var(--paper)"/>
+  <text x="12" y="26" class="label">就绪不等于还有下一项</text>
+  <text x="12" y="52" class="note">下一次 getNext() 的行为</text><text x="285" y="52" class="note center">isReady()</text>
+  <rect x="12" y="62" width="170" height="47" rx="4" class="card"/><text x="24" y="83" class="label">已有匹配对象</text><text x="24" y="101" class="note">立即返回该对象</text>
+  <rect x="12" y="121" width="170" height="47" rx="4" class="card"/><text x="24" y="142" class="label">已知查询耗尽</text><text x="24" y="160" class="note">立即返回 NULL</text>
+  <path d="M182 85h18v60h-18M200 115h24m-6 -5 6 5-6 5" class="link"/>
+  <rect x="230" y="89" width="118" height="52" rx="4" class="result"/><text x="289" y="110" class="mono center hot">true</text><text x="289" y="132" class="center">不阻塞</text>
+  <path d="M12 181h336" class="link" stroke-dasharray="2 5"/>
+  <rect x="12" y="193" width="170" height="47" rx="4" class="card"/><text x="24" y="214" class="label">进度尚不足</text><text x="24" y="232" class="note">下一次取值可能阻塞</text>
+  <path d="M182 216h42m-6 -5 6 5-6 5" class="link"/>
+  <rect x="230" y="192" width="118" height="49" rx="4" class="card"/><text x="289" y="212" class="mono center">false</text><text x="289" y="233" class="center">可能阻塞</text>
+</svg>

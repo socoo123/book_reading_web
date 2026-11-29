@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 360 230" width="360" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">同一张旧单，只有截止瞬间能区分两个条件</title>
+  <desc id="desc">截止时刻为 6 月 3 日 09:00:00。在 08:59:59，严格小于和小于等于都允许取书；在 09:00:00，严格小于不允许，小于等于允许；在 09:00:01，两者都不允许。本例约定到点即到期，选严格小于。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}.label{font-weight:650}.note{font-size:14px;fill:var(--line)}.clock{font:16px ui-monospace,'SFMono-Regular',Consolas,monospace}.center{text-anchor:middle}.hot{fill:var(--accent);font-weight:650}.rule{stroke:var(--line);stroke-width:1;fill:none}
+  </style>
+  <rect width="360" height="230" rx="7" fill="var(--paper)"/>
+  <text class="label" x="13" y="25">6 月 3 日 · 截止时刻 09:00:00</text>
+  <text class="note" x="13" y="49">若仅改变比较符，哪一次判断会翻转？</text>
+  <text class="label" x="14" y="78">查询时刻</text><text class="label center" x="181" y="78">现在 &lt; 截止</text><text class="label center" x="292" y="78">现在 ≤ 截止</text>
+  <path class="rule" d="M13 88h334"/>
+  <text class="clock" x="14" y="112">08:59:59</text><text class="center" x="181" y="112">可取</text><text class="center" x="292" y="112">可取</text>
+  <rect x="8" y="122" width="344" height="35" rx="4" fill="var(--mark)" stroke="var(--accent)"/>
+  <text class="clock hot" x="14" y="145">09:00:00</text><text class="center hot" x="181" y="145">不可取</text><text class="center hot" x="292" y="145">可取</text>
+  <text class="clock" x="14" y="181">09:00:01</text><text class="center" x="181" y="181">不可取</text><text class="center" x="292" y="181">不可取</text>
+  <path class="rule" d="M13 193h334"/>
+  <text class="note" x="13" y="216">本例的馆方承诺：到点即到期，选严格小于。</text>
+</svg>
