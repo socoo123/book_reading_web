@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章｜基础设施 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="顾客查不到配送时段，管理网却报正常：这两个请求走的是同一条路吗？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 7 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#responsibility">先找有权行动的人</a></li>
+<li><a href="#network-path">从哪个网络看</a></li>
+<li><a href="#physical-hosts">物理机共享哪些设备</a></li>
+<li><a href="#virtual-machines">虚拟机隔开了什么</a></li>
+<li><a href="#containers">容器隔离与替换</a></li>
+<li><a href="#cloud-identity">云上地址与连接</a></li>
+<li><a href="#field-exercise">现场题 · 先找哪一层</a></li>
+<li><a href="#wrapping-up">章末 · 留给接班人的记录</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li aria-current="page">第 7 章 · 基础设施</li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / FOUNDATIONS</p><h1>第 7 章｜基础设施</h1><p class="article-deck">顾客查不到配送时段，管理网却报正常：这两个请求走的是同一条路吗？</p></header>
+<p><a href="../chapters/ch06.html">第 6 章的假日事故</a>有一条清楚的权责分界：作者不能修复配送排期服务器，却能看见网店在等什么，并让值守人员调节专用连接池。能改的是自己这边发出的负载，不是对方的处理能力。第 7 章把这个问题带到部署现场：如果告警只说“服务器慢”，接班的人能不能指出是哪一台机器、哪一条路、谁手里有下一份证据？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#responsibility">先找有权行动的人</a></li>
+<li><a href="#network-path">从哪个网络看</a></li>
+<li><a href="#physical-hosts">物理机共享哪些设备</a></li>
+<li><a href="#virtual-machines">虚拟机隔开了什么</a></li>
+<li><a href="#containers">容器隔离与替换</a></li>
+<li><a href="#cloud-identity">云上地址与连接</a></li>
+<li><a href="#field-exercise">现场题 · 先找哪一层</a></li>
+<li><a href="#wrapping-up">章末 · 留给接班人的记录</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li aria-current="page">第 7 章 · 基础设施</li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="responsibility"><h2><span class="section-number">01</span>从机房到值班席：每一层谁能改？（印刷页 141–142）</h2>
+<p>作者说，运维人员也是用户。他们看到的“界面”不是结账按钮，而是运行状态、配置和控制入口。书中把生产系统分成五层。<strong>基础设施</strong>提供机器、地址和链路；<strong>实例</strong>这一层关心一份程序在单台机器上的安装，以及运行起来的进程和组件；<strong>互连</strong>决定一笔流量送给哪个实例以及故障时如何改派；<strong>控制平面</strong>负责观察、部署并调整系统；<strong>运营与值守</strong>对安全、可用性、容量和对外沟通负责。这是五类责任，不是五个部门，更不是请求依次经过的五跳。</p>
+<p>自拟交接例：业务需要在一台节点离线时仍能查配送时段。应用团队能给出“已能查询”的就绪信号；平台团队能证明入口只派给就绪副本，并给出副本实际落在哪些节点；基础设施团队能说明两台节点是否共用一台物理宿主。谁验证少一台之后业务仍能按时返回，也要约定。把产品叫作 IaaS 或 PaaS，并没有回答这些问题。即使底层只能由供应商操作，交接单也应写明你能看到什么、看不到什么，以及该带着哪些实例标识和时间窗交给谁。</p>
+</section>
+<section id="network-path"><h2><span class="section-number">02</span>一个名字、一台机器、一个入口？（印刷页 142–146）</h2>
+<p>主机名是操作系统对自己的称呼；客户端则使用它所在网络的 DNS 解析服务名。两个名称可以指向同一地址，一个服务名也可以给出多个地址，或者指向负载均衡入口。再往下，一台主机可以有多个网络接口，一个接口也可以有多个地址。因此，从主机自己的名字猜业务监听地址，或拿开发机一次解析的结果当作所有用户的入口，都可能找错对象。</p>
+<p>原书页 144 的机器有四个接口：两条生产链路连到不同交换机，另两条用于管理和备份。这是示例，不是生产主机的标准配额。双生产接口可能各有地址用于分流或切换，也可能由主机把多条链路绑定成一个逻辑接口，共用地址；看到两根线并不能证明已有两条独立的端到端路径。管理网隔开的是允许接触管理服务的路径；备份网分担的是突发传输。若备份与业务仍从同一组盘读数据，网络分段也救不了已经排长队的磁盘。</p>
+<p><strong>从三个观察点核对一次访问。</strong> 客户端记录当时解析出的目标和连接结果；入口记录该请求实际选中的后端地址；实例一侧核对进程实际监听的本地地址、端口和收到的请求。业务与管理的监听范围应能分别配置，不能因为省略地址很方便，就意外在所有接口接收管理连接。反过来，监听地址正确也不等于包能到达：入站要看入口转发和网络策略，回程还要看路由。权限、监听与路由分别由谁维护，就分别找谁核对。以上是本站建议的交接方式；“管理网能连”只回答了从管理网出发的那个问题。</p>
+</section>
+<section id="physical-hosts"><h2><span class="section-number">03</span>物理机：新增副本搬走了什么负载？（印刷页 146–147）</h2>
+<p>作者描述了从追求每台机器都不坏，到用多台普通主机共同提供服务的转变。横向增加主机适合能拆分的工作，不等于每种任务都适合小机器。书里举了需要大内存的图计算和适用 GPU 的并行计算。选机器的依据应是工作集能否装下、计算能否拆开，而不是把书中当年的处理器市场描述当成硬件要求。</p>
+<p>磁盘在应用里只是一个目录，背后却可能是本地设备、经存储网络提供的块设备（SAN）或网络文件服务（NAS）。自拟例：夜间备份时，分布在两台物理机的查询一起变慢。若两台访问同一存储卷，备份期间卷的等待时间与应用读延迟同步上涨，而各自网络链路仍有余量，应请存储负责人核实共享设备上的排队。两条曲线还不是定论；比较同一时段使用独立卷的同类查询，有助于判断“每台机器都该加 CPU”是否说得通。</p>
+</section>
+<section id="virtual-machines"><h2><span class="section-number">04</span>虚拟机：分配的核数不是已获得的算力（印刷页 147–148）</h2>
+<p>VM 有自己的来宾操作系统和内核，底下仍可能共用物理 CPU、内存、网络或存储。页 148 的例子是 16 个物理核分出合计 32 个虚拟核：分配量是物理核数的 200%，超出 100%。这不是 CPU 正在忙 200%，更不表示每笔工作必然慢一倍；要到多个来宾同时需要那份资源时，竞争才显现。</p>
+<p>要检验宿主争用，让平台按事发时的放置记录，把慢实例按物理宿主分组；对照同窗的宿主调度等待、存储延迟，以及别的宿主上同版同负载的实例。来宾内某个进程 CPU 不高，不能排除它想运行却没被调度。公有云若不提供物理机映射，就如实记录不可见，用平台开放的指标与事件缩小范围，不把猜想写成“相邻租户抢光了 CPU”。设计上，等所有节点都答复才能前进、只有一台不可接替的协调者，都会把一台慢机器放大成整个服务的等待。</p>
+<p>暂停或迁移还会打破“日志时间戳就是事件顺序”的假设。对齐多机日志用校时后的日历时间，辨认同一笔操作还要有请求标识；测一次本地耗时则应选适合该语义的单调时钟。例见 <a href="https://man7.org/linux/man-pages/man3/clock_gettime.3.html">Linux 时钟手册</a>：CLOCK_REALTIME 可以跳变；CLOCK_MONOTONIC 不因调日历时间而倒退，但不计系统挂起，CLOCK_BOOTTIME 则计入。不能把 Linux 系统挂起直接等同于所有虚拟化平台暂停来宾，也不能用 NTP 校时证明两台机器上的因果先后。</p>
+</section>
+<section id="containers"><h2><span class="section-number">05</span>容器：相同的镜像为什么仍有不同的表现？（印刷页 149–152）</h2>
+<p>常见 Linux 容器让进程看到受隔离的环境，但同一宿主上的这类容器仍共享内核；它们可以再运行在一台 VM 里。镜像固定了程序和打包进去的依赖，并没有固定运行时获得的 CPU、挂载的卷和所在的网络。不要从“节点很闲”推出“容器可以用完整台机器”。例如在启用了 CPU 控制器的 Linux cgroup v2 上，平台人员可将本组的 CPU 带宽上限与同窗限流计数的增量一起看；只有旧的累计计数不能解释这一分钟的延迟。见 <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html#cpu">Linux 内核 cgroup v2 文档</a>。</p>
+<p>容器之间怎样互通、谁补足缺少的副本，是两个控制问题。覆盖网络可以把不同主机上的工作负载接入同一逻辑网络，却仍依赖底层链路。页 150 的协议细节须纠正：VLAN 标记区分以太网广播域；VXLAN 是在三层网络上封装二层帧，24 位网络标识在 <strong>VXLAN 首部</strong>，不是加在 IP 首部里（<a href="https://www.rfc-editor.org/rfc/rfc7348.html#section-5">RFC 7348 §5</a>）。这只是覆盖网络的一种实现。以 <a href="https://kubernetes.io/docs/concepts/services-networking/">Kubernetes 的网络模型</a>为例，通常同一 Pod 内的容器共享网络命名空间，跨 Pod 通信也不要求逐个将端口发布到宿主机。因此“本地能连”必须注明是同一 Pod、同节点，还是从真实服务入口连。</p>
+<p>页 151 引用的<a href="https://12factor.net/">十二要素应用</a>可以用一次替换来理解：同一构建产物在启动时取得各环境的配置和凭据，而不是把生产密钥或会变的对端地址写进镜像；必须在替换后保留的数据放在寿命合适的存储上，日志送出实例。并非容器一重启所有卷就丢失，例如 <a href="https://kubernetes.io/docs/concepts/storage/volumes/#how-volumes-work">Kubernetes 卷</a>能跨同一 Pod 内的容器重启；临时卷随 Pod 删除，持久卷的寿命则可超过 Pod。交接时该问的是“换个 Pod、换台节点，还能读到哪份数据”，而不是“这里是不是能写文件”。</p>
+<p>编排器可以根据期望数量补副本，但“已经创建”不是“已能接单”。记录镜像标识、实例标识、实际节点、启动到就绪的耗时，以及第一次成功查询；替换后仍须能查到旧实例的遥测。页 152 的一秒启动是作者的设计目标，并非容器平台的承诺。若服务每次启动要预热很久，恢复预算就得算到它真正接得住流量为止。</p>
+</section>
+<section id="cloud-identity"><h2><span class="section-number">06</span>云上：谁给新实例派活？（印刷页 152–153）</h2>
+<p>把原先的 VM 搬上云可以运行，但维护事件、实例替换和动态地址会改变运维方式。作者所谓让新机器“自愿”工作，重点是不让每个调用者维护一份永远不变的机器名单：HTTP 副本就绪后被纳入负载均衡池，异步工作进程可以到共享队列取任务。云上容器再多一层映射：服务对应哪些健康实例，这些实例落在哪些节点和可用区？期望三个副本与三个都挤在同一故障域并不矛盾。验收要看实际分布与剩余容量，不要用单台云 VM 或物理机哪一个“必定更可靠”替代测量。</p>
+<p><strong>更正一：不是每次开机都会换 IP。</strong> 原书页 152 对 AWS 的说法过宽。<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-reboot.html">EC2 reboot 文档</a>明确普通重启保留公私 IPv4；<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html">地址生命周期</a>则区分停止再启动：主私有 IPv4 保留在网络接口上，自动分配的公有 IPv4 通常释放后另配，Elastic IP 又有不同语义。整台实例被替换与在原机重启不是同一事件。值班交接要留实例标识、操作类型、地址类别和前后池成员记录，不能只写“重启后地址变了”。</p>
+<p><strong>更正二：一张网卡没有“约 64,000 条 TCP 连接”的协议上限。</strong> 页 153 混淆了端口与连接。<a href="https://www.rfc-editor.org/rfc/rfc9293.html#section-3.4.1">RFC 9293 §3.4.1</a>定义一条 TCP 连接由两端的套接字确定，即本地地址和端口、对端地址和端口。同一监听端口可以服务许多不同的对端。反例是固定一个源 IP，大量并发连接到同一个目标 IP 和端口，此时可用的本地临时端口确实可能先耗尽。应区分源端口用尽、进程文件描述符额度、连接跟踪或带宽限制，再决定改哪里，不能把加网卡当成通用修复。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">07</span>现场题：两张“正常”报告够不够？</h2>
+<p><strong>本站自拟，不是第 6 章的事故续集。</strong> 两个配送时段查询副本 A、B 刚完成更新；顾客报告部分请求超时，管理网对两台的存活检查都成功。值守人员准备把两台机器一起重启。先问：若问题在入口选错目标、在物理宿主的共享资源、或在进程内部等待，各应补哪份记录？</p>
+<p><strong>先看请求到了哪里。</strong> 对一笔已超时的查询，入口记录显示选中了更新前的 B 地址，而当时的服务端点清单里已经是新 B；新 B 没收到这笔请求。值得交给互连负责人的是入口还在使用旧成员的这组证据，而不只是“新 B 没日志”。接下来要核实端点变更何时被入口采用、成功查询能否抵达新 B。管理探测既没有经过顾客的入口，也没有查时段，故它一直为绿并不矛盾。</p>
+<p><strong>若目标没错，再区分资源和等待。</strong> 换一组证据：入口选中新 B，B 已记录接收该查询。此时若同宿主上的其他 VM 也同时变慢，且宿主的调度等待上升，而别处的同版实例正常，应让平台核对共同竞争的资源。若 B 已接收的慢查询都在等可用的下游连接、同机其他服务没有对应的慢段，就先让应用团队核对连接何时借出、何时归还。前者不能仅靠重启后变快来证明；后者也只定位了等待处，不能据此断定下游宕机。两种证据都比“顾客超时，因此网络坏了”更能指导下一步。</p>
+</section>
+<section id="wrapping-up"><h2><span class="section-number">08</span>章末：机器消失之后，还剩什么证据？（印刷页 153–154）</h2>
+<p>原书收束在三个问题：有几张承担不同工作的网？机器身份能沿用多久？若机器会自动创建和销毁，镜像由谁管理？把答案落在一次真实交接上：留下带时间的实例、宿主或可见故障域、服务端点和镜像版本的对应关系。只有当前清单，没有事发时的对应关系，就很难解释已经消失的那台机器。</p>
+<p>走到这里，最多能证明请求抵达了某一实例，还不能证明它办完了业务。<a href="../chapters/ch08.html">第 8 章《机器上的进程》</a>把观察点移进这台机器：运行的究竟是哪份构建，进程实际使用了什么配置，连接在哪一步等待？这些证据决定值守人员该改一个进程、一个组件，还是把问题交回基础设施层。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary><ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 7 章 <em>Foundations</em>，印刷页 141–154。Wrapping Up 始于页 153，末段在页 154；第 8 章从页 155 开始。</li>
+<li>四接口拓扑、16 个物理核分配 32 个虚拟核、一秒启动目标来自原书；备份卷排查、值守交接及 A/B 查询题为本站推演，不是实测。沙箱式运行时、其他云和网络实现可能有不同边界，不能套用这里具体平台的行为。</li>
+<li>协议、时钟、资源控制、卷与 EC2 地址行为已对照正文所链的一手资料（核对：2026-11-29）。平台比较和编排器市场判断属于 2018 年背景，不据此排列今天的产品优劣。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch06.html"><span class="page-label">← 上一章</span><span class="page-title">案例：本领非凡，空间却不够</span></a><a class="page-link next" rel="next" href="ch08.html"><span class="page-label">下一章 →</span><span class="page-title">机器上的进程</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

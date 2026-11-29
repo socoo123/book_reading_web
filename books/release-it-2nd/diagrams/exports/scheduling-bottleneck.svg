@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" role="img" aria-labelledby="title desc" viewBox="0 0 384 336">
+  <title id="title">免费配送促销：等待从哪一层传回来？</title>
+  <desc id="desc">从上到下跟随排期查询。商店前端和订单管理层 CPU 都低，大量线程却在等待；仅存的排期实例 CPU 满载。连接池是上游能控制排期并发的位置。</desc>
+  <style>
+    :root {color-scheme:light dark;--ink:#302b26;--line:#895033;--face:#f6f0e7}
+    @media (prefers-color-scheme:dark) {:root {--ink:#eee9e2;--line:#e7ad85;--face:#302b26}}
+    text {fill:var(--ink);font:15px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+    .name {font-weight:650;font-size:17px} rect {fill:var(--face);stroke:var(--ink)}
+    .edge {fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line)"/></marker></defs>
+  <rect x="12" y="10" width="360" height="70" rx="8"/>
+  <text x="28" y="38" class="name">网店前端 · 3,000 个请求线程</text>
+  <text x="28" y="63">CPU 低；多数线程在等订单连接</text>
+  <path class="edge" d="M36 81v47"/><text x="53" y="110">排期有独立连接池：值守团队能在这里限流</text>
+  <rect x="12" y="132" width="360" height="70" rx="8"/>
+  <text x="28" y="160" class="name">订单管理 · 450 个共享线程</text>
+  <text x="28" y="185">CPU 也低；等待排期牵连订单处理</text>
+  <path class="edge" d="M36 203v47"/><text x="53" y="232">当时估计约 90 个请求同时压向排期服务</text>
+  <rect x="12" y="254" width="360" height="70" rx="8"/>
+  <text x="28" y="282" class="name">配送排期 · 只剩 1 台可用</text>
+  <text x="28" y="307">可承担约 25 个并发；现场 CPU 为 100%</text>
+</svg>

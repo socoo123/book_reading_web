@@ -33,6 +33,9 @@
 <li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
 <li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
 <li aria-current="page">第 5 章 · 稳定性模式</li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / STABILITY PATTERNS</p><h1>第 5 章｜稳定性模式</h1><p class="article-deck">库存查询超时后，下一单还要再等一次吗？</p></header>
 <p><a href="../chapters/ch04.html#field-exercise">第 4 章的收据查询</a>没有访问库存，却和下单请求一起排在结算线程池外。现在可以把修复目标写得更准确：即使库存不答，下单也要在约定时间内告诉顾客“暂不能确认”，收据则应照常可查。这两条承诺不同：给库存读取加超时，能限制一次等待，却不能保证一群同时到达的下单请求给收据留出线程。</p>
@@ -60,6 +63,9 @@
 <li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
 <li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
 <li aria-current="page">第 5 章 · 稳定性模式</li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <p>作者在章首（印刷页 91）提醒：用了多少种模式，不是质量指标。读下面十二节时，先定故障发生在哪里，再问设计改变了什么：是这一次等待的期限、下一次调用能否发出，还是别的业务可用的容量？若故障来自管理机器的自动化，就该约束它的动作，而不是给顾客的请求限流。</p>
 <section id="timeouts"><h2><span class="section-number">01</span>超时（Timeouts，印刷页 91–95）</h2>
@@ -139,6 +145,6 @@
 <li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 5 章 <em>Stability Patterns</em>，印刷页 91–125。各节注明原书位置；交界页可能包含上一节小结。</li>
 <li>章末请求总数来自印刷页 125，按书中口径复算。库存与收据推演、图 5-1 的场景以及各节的验收建议属于本站讲解；时间、阈值和池大小不是推荐配置。</li>
 </ul></details>
-<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch04.html"><span class="page-label">← 上一章</span><span class="page-title">稳定性反模式</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍目录</span></a></nav></article></div></main>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch04.html"><span class="page-label">← 上一章</span><span class="page-title">稳定性反模式</span></a><a class="page-link next" rel="next" href="ch06.html"><span class="page-label">下一章 →</span><span class="page-title">案例：本领非凡，空间却不够</span></a></nav></article></div></main>
 <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
 </body></html>

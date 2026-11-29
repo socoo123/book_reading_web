@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章｜案例：本领非凡，空间却不够 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="黑色星期五，三千个前台线程都有人占着，为什么 CPU 却很闲？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 6 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#baseline">观察 · 周四通过了哪场考验</a></li>
+<li><a href="#waiting">排除 · 忙线程在等什么</a></li>
+<li><a href="#constraint">约束 · 排期只剩多少余量</a></li>
+<li><a href="#choice">取舍 · 在哪里少发请求</a></li>
+<li><a href="#outcome">结果 · 探针转绿保住了什么</a></li>
+<li><a href="#rehearsal">复盘 · 下次怎样提前看到</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li aria-current="page">第 6 章 · 案例：本领非凡，空间却不够</li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / HOLIDAY INCIDENT</p><h1>第 6 章｜案例：本领非凡，空间却不够</h1><p class="article-deck">黑色星期五，三千个前台线程都有人占着，为什么 CPU 却很闲？</p></header>
+<p>纽约和旧金山的探针模拟顾客访问商店，两地都买不了东西。运营中心已经在轮流重启应用服务器，新起来的实例却立刻失去响应。此刻要找的不是哪台机器最忙，而是哪一步没有回来，以至于后来的人连发出请求的机会都没有。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#baseline">观察 · 周四通过了哪场考验</a></li>
+<li><a href="#waiting">排除 · 忙线程在等什么</a></li>
+<li><a href="#constraint">约束 · 排期只剩多少余量</a></li>
+<li><a href="#choice">取舍 · 在哪里少发请求</a></li>
+<li><a href="#outcome">结果 · 探针转绿保住了什么</a></li>
+<li><a href="#rehearsal">复盘 · 下次怎样提前看到</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li aria-current="page">第 6 章 · 案例：本领非凡，空间却不够</li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="baseline"><h2><span class="section-number">01</span>周四的订单是真的，周五的考题却变了（印刷页 129–133）</h2>
+<p>这家零售商的网店在夏天上线，迎来第一个年末旺季。团队把生产服务器数量增至接近原来的两倍；利用几次标错价格引来的访问高峰，量过页面延迟从什么负载起开始上升。平时由异地运营中心值守，这个周末本地工程师也安排了全天候支援。大家有理由乐观，但他们测过的是当时那种购物方式下的容量。</p>
+<p>负载发生器能告诉工程师一次购物花了多久，看不到时间耗在店内哪一步。作者把当初用于压测的采样工具也用到线上：从应用服务器管理界面定期收集各实例的会话数、占用的请求线程、堆剩余空间与页面延迟，再与订单量一起看。感恩节一早，会话数已赶上平时一周最忙时段。订单多得让作者请数据库管理员核查是否重复提交；核查结果是否定的。到中午，半天的订单已抵平时一周；到午夜，一天抵整个十月。页面延迟虽比平日吃紧，却没有一路恶化。</p>
+<p>周五早上，会话与订单还在增加，页面延迟仍在正常的约 <strong>250 毫秒</strong>。过不久，模拟顾客购物的 SiteScope 探测全红。前者是较早一次采样，后者是此刻业务已经走不通的证据，并不矛盾。作者当时估计，停摆意味着每小时约有 <strong>100 万美元的订单额</strong>无法承接；这不是结算后的利润损失。</p>
+</section>
+<section id="waiting"><h2><span class="section-number">02</span>低 CPU 排除不了拥塞，平均延迟看不见没做完的请求（印刷页 133–135）</h2>
+<p>运营中心没有看到带宽打满；Web、应用、数据库的 CPU 使用率都很低，惯常可疑的搜索服务也能正常应答。另一方面，页面线程几乎全被占用，其中许多处理同一请求已超过 <strong>5 秒</strong>。当时的页面平均延迟只统计已完成请求：一笔请求等到探针超时，可能始终不进这个平均数。看着延迟曲线再等一会儿，恰好会错过最该解释的一批请求。</p>
+<p><strong>先看网店。</strong> 在当时的 ATG 平台上，DRP 原指 Web 层调用应用服务器的协议，现场也用它代称专门处理页面的应用实例。多个 DRP 的线程快照呈现同一分工：少数线程已经拿到连接，在等后端订单管理系统答复；大多数线程连连接都没拿到，在一个没有借用超时的资源池里等名额。先进去的请求不回来，后来者就轮不上。这解释了为什么三千个页面处理线程全被占住，前端却没在做多少计算。</p>
+<p><strong>再看订单管理。</strong> 这一层也出现了长时间忙碌的线程和很低的 CPU。快照显示，它的 <strong>450 个线程</strong>既承担前端请求，也处理订单；有的在等待外部送货排期服务，其余在等机会调用它。到这里，已经有证据解释两层等待怎样相连，却还不能说排期服务为什么不答。工程师因此找它的值班团队，而不是继续重启网店。</p>
+</section>
+<section id="constraint"><h2><span class="section-number">03</span>免配送费遇上只剩一台的排期服务（印刷页 135–137）</h2>
+<p>配送团队的值班工程师补上了最后一段证据：平时四台排期服务器，节日期间两台在维护、另一台异常，余下一台最多能同时处理约 <strong>25 个请求</strong>，再多就会变慢甚至卡住。现场估计，订单管理系统当时送往它的并发请求约有 <strong>90 个</strong>；值班工程师实际看到的是那一台 <strong>CPU 占用率 100%</strong>。此前他收过高 CPU 告警，但短暂尖峰造成的误报太多，已经很难凭这种报警判断何时真要介入。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/scheduling-bottleneck.svg" title="打开原尺寸排期瓶颈图"><img src="../diagrams/exports/scheduling-bottleneck.svg" width="384" height="336" style="min-width: 0; max-width: 32rem; margin-inline: auto;" loading="lazy" alt="网店三千个页面线程等待订单管理，订单管理的四百五十个线程受排期调用牵制；仅存的一台排期机约能承受二十五个并发请求。"></a><figcaption>图 6-1｜沿请求方向读：网店和订单管理的线程被等待占住，CPU 满载的是末端排期机。前两层的线程总数，不是同时到达排期服务的请求数。</figcaption></figure>
+<p>为什么偏偏在周五？会上业务方才说，周五早报的广告承诺周一前下的网购订单免配送费。即使总访问量相同，询问配送时段的顾客占比也可能大不相同。周四能扛住十月一整月的订单量，不等于周五这条路径也扛得住。<strong>约 90 对约 25 比的是并发数</strong>，不是每秒订单数；90 是事中估计，25 是该排期机的经验承受量，两者都不是全站吞吐率。</p>
+</section>
+<section id="choice"><h2><span class="section-number">04</span>能救全店的，是一类请求专用的连接池（印刷页 133、137–138）</h2>
+<p>滚动重启确实试过，没能解围。启动一台主机上的全部应用实例约需 <strong>10 分钟</strong>；同时启动四五台尚可，再多会拖慢数据库，启动反而更久。更关键的是，新实例一接流量，就会走回同一条排期路径。继续重启改变的是等待者，不是等待的理由。</p>
+<p>在排期服务前减少调用才对症。促销要持续到周一，不能指望顾客自行散去；订单管理系统又没有调节这类调用的开关。开发人员查看网店代码，发现前端通往订单管理的连接中，<strong>查询配送时段有自己的池</strong>。限制这个池，减少的只是从这里送出去的排期查询；不必断开网店与订单系统的一切往来。它能派上用场，不只是因为资源分开了，还因为开发人员确认了拿不到连接时的业务行为：告诉顾客暂时不能安排配送，不是假装预约成功。</p>
+<p>限池有两个条件：不能再从这里借出连接，也不能让请求线程在空池前继续等。作者先在一个 DRP 把这个池的上限 <code>max</code> 和借用等待参数 <code>checkoutBlockTime</code> 都调为零，行为没有变化。原因是这个池只在启动时读取上限。停启的是该实例里的<strong>连接池组件</strong>，不是整台应用服务器；组件重新启动后，这个 DRP 才开始答复请求。这是当时 ATG 组件及其调用代码的行为，不是别的平台也会遵守的“设零即关闭”约定。</p>
+</section>
+<section id="outcome"><h2><span class="section-number">05</span>单个实例能答，不代表全站已恢复（印刷页 138–139）</h2>
+<p>唯一能响应的 DRP 随即被负载均衡器选中承接全部页面请求，很快又被压垮。这次试验说明改动能让请求走出等待，却没有证明一个实例能接住全站流量。团队把同样的设置和连接池重启动作应用到所有 DRP，流量才重新通过，页面延迟下降；脚本结束后约 <strong>90 秒</strong>，SiteScope 的页面探测转绿。</p>
+<p>从知道改什么算起，动态调整并重启各连接池花了<strong>不到 5 分钟</strong>。作者估计，若只能改配置文件再重启所有服务器，在当时负载下会超过 <strong>6 小时</strong>。前者不是事故总时长，后者也不是实测停机时长。书中以此说明恢复导向计算（ROC）的一项思路：如果组件可单独恢复，就不必打断整台服务器上的其他工作。</p>
+<p>转绿保住了顾客继续使用网店的能力，没把配送服务修好。上限定为零时，送货到家实际上不可用。整个周末，值守者用脚本照业务方要求调节池上限：负载轻时提高，重时降到 <strong>1 而非 0</strong>，尽量保留部分配送机会。这里的 1 是<strong>每个相应池</strong>的上限，不是全站只准一笔。原书没有给出恢复后的排期成功率，不能把探针转绿写成促销承诺已经全面兑现。</p>
+</section>
+<section id="rehearsal"><h2><span class="section-number">06</span>如果在周三做一次旺季评审（本站复盘）</h2>
+<p><strong>把活动日历和维护日历放在同一张桌上。</strong> 不只问“预计几倍访问量”，还要问“广告鼓励顾客多做哪一步，那一步周末实际有几台能接单”。若配送团队能报出可用实例数、同时在途的排期查询数与完成数，营销团队能报出活动触发的业务动作，就能提前发现集中在同一条窄路上的需求和维护。不能提前算准是 90 个请求，不妨碍先约定只剩一台时由谁决定限制配送。</p>
+<p><strong>同一幅图上放等待者与完成者。</strong> 分开记录网店借排期连接的等待数、最久已等多久、订单层等排期答复的在途数，再对照末端已完成的排期量和一次真实业务流程的模拟探测。若前两项升高，而排期完成量不再增长，低 CPU 不应让告警解除。反过来，若只是排期机 CPU 短暂上升，借连接没有排队、探测按时完成，就不是书中这条故障链。</p>
+<p><strong>在受控演练里试一次“只关配送”。</strong> 选一条不需要送货到家的购物流程，再选一条明确要约配送时段的流程：前者应能完成，后者应及时说明不能预约；同时确认排期端实际收到的调用变少，恢复限额后也确有新预约成功。只验配置值变过，会漏掉“池还没重启”；只验页面绿了，会漏掉“配送仍关着”。即使每池只留一个连接，若有 30 个池各发一个未完成的请求，末端仍可能同时面对 30 个。这是本站算例，不是当年的实例清单。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary><ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 6 章 <em>Case Study: Phenomenal Cosmic Powers, Itty-Bitty Living Space</em>，印刷页 129–139。末节 <em>Winding Down</em> 在页 139 收束；本地 PDF 对应物理页 139–149，下一张已是第 7 章。</li>
+<li>数字口径：印刷页 135 的示意图标出 20 台前端主机、75 个 DRP，紧邻的正文却写 100 个 DRP。不能据此反推出每实例线程数或全店连接上限；图 6-1 只采两处一致的前端线程总数。事故经过、时间与受影响订单额出自作者回顾；示意图与最后一节的演练是本站整理。</li>
+<li>历史背景：<a href="https://www.usenix.org/legacy/events/osdi04/tech/candea.html">Candea 等人的原论文《Microreboot—A Technique for Cheap Recovery》</a>（OSDI 2004）在实验性网上拍卖系统中研究可单独重启的应用组件，区分进程恢复与数据恢复。这为页 138 的术语提供背景，不是本次零售事故的独立测量。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch05.html"><span class="page-label">← 上一章</span><span class="page-title">稳定性模式</span></a><a class="page-link next" rel="next" href="ch07.html"><span class="page-label">下一章 →</span><span class="page-title">基础设施</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
