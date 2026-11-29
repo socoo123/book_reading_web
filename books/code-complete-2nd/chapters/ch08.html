@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 8 章中文导读：用三张领纸单区分外部坏输入、正常业务拒绝与内部不变式，解释断言、异常、隔离和发布时该保留的保护。">
+  <title>第 8 章｜防御式编程 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M18.8 12H21M12 18.8V21M3 12h2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M16.8 7.2l1.6-1.6M5.6 18.4l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 8 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#inputs">坏输入：数字能算，不代表申请有效</a></li>
+<li><a href="#assertions">断言：是在退一张单，还是在报一个程序缺陷？</a></li>
+<li><a href="#responses">错误处理：不记这笔账，能不能继续开门？</a></li>
+<li><a href="#exceptions">异常：把决定交给确有上下文的一层</a></li>
+<li><a href="#barricades">隔离：哪些数字能走到扣账那一行？</a></li>
+<li><a href="#debugging">调试辅助：让第一笔错账当场现形</a></li>
+<li><a href="#production">生产取舍：留下能保护用户的检查</a></li>
+<li><a href="#limits">防御的限度：检查本身也会写错</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html" aria-current="page">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 8 章｜防御式编程</h1><p class="article-deck"><span lang="en">Defensive Programming</span> · 同样没领到纸，什么时候退单，什么时候修程序？</p></header>
+<p>印刷室明明只剩 12 张纸，接到一张写着 <code>-3</code> 的领纸单，电脑却显示“领纸成功，余 15 张”。库房没有进货，那三张纸是减去负数“变”出来的。如果程序直接把负数改成零，账面虽然不再凭空增加，领纸人拿到的仍是一张什么也没领却显示成功的回执。</p>
+<p><a href="ch07.html">上一章</a>算的是计划用纸，本章改看领纸台的账。这里是<strong>本站假设</strong>：领纸单每次只能领 1–99 张，库房不得欠账；失败的一笔不能改变余量。程序只模拟一名库管依次登记，不控制出纸，不处理并发。原书借防御性驾驶开篇：别人的错误也会伤到自己。对领纸台来说，任务不只是发现负数，还要保证有人知道这一单没记、下一单仍可以办。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#inputs">坏输入：数字能算，不代表申请有效</a></li>
+<li><a href="#assertions">断言：是在退一张单，还是在报一个程序缺陷？</a></li>
+<li><a href="#responses">错误处理：不记这笔账，能不能继续开门？</a></li>
+<li><a href="#exceptions">异常：把决定交给确有上下文的一层</a></li>
+<li><a href="#barricades">隔离：哪些数字能走到扣账那一行？</a></li>
+<li><a href="#debugging">调试辅助：让第一笔错账当场现形</a></li>
+<li><a href="#production">生产取舍：留下能保护用户的检查</a></li>
+<li><a href="#limits">防御的限度：检查本身也会写错</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html" aria-current="page">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+</ul></nav></details>
+<section id="inputs">
+<h2>坏输入：数字能算，不代表申请有效</h2>
+<p>§8.1 把问题分为三步：检查外部数据，检查子程序收到的参数，决定检查失败后做什么。文件、表单、网络都可能带来坏数据；连同事写的另一段程序也可能误解参数。领纸台不该问“能不能把它变成整数”就收工。<code>-3</code> 能转成整数，却不是领纸量；<code>15</code> 既能转换又是合法的申请量，只是在余量为 12 时办不了。把这两种失败都报成“格式不对”，库管就会让第二位申请人反复重填一张没填错的单子。</p>
+<p>给字段定一个可执行的约定：这里要求字符串恰好是 <code>1</code> 到 <code>99</code> 的十进制写法，只用半角数字，不带符号、空格或前导零。纸张数必须在入口按这条规则转换；库存够不够则要等读到当前余量才能判断。<strong>识别输入的含义、核对业务条件、提交改动</strong>是三件先后有别的事。现实中的表单允许去掉首尾空格也完全合理，但两个入口必须同意究竟允不允许，不能靠各自选用的转换函数碰运气。</p>
+</section>
+<section id="assertions">
+<h2>断言：是在退一张单，还是在报一个程序缺陷？</h2>
+<p>断言（assertion）是可执行的假设。原书 §8.2 区分的不是“常见”与“罕见”，而是<strong>正确的程序有没有义务应付这种情况</strong>。一年才出现一次的错填也是入口的正常职责；反之，入口已经把申请转为正整数、也确认余量够用，私有扣账函数竟还收到负数，才是调用代码违约。给前者一条能改正的提示，给后者一个开发者能定位的失败；不要把程序自己的缺陷说成用户填错了。</p>
+<p>在这笔账上，调用扣账前要保证 <code>1 ≤ 申请量 ≤ 旧余量</code>（前置条件）；返回后要保证 <code>新余量 + 申请量 = 旧余量</code>（后置条件）。每一笔办完，余量都必须是非负整数，这是跨操作维持的不变式。仅断言非负抓不住开头那个错误：15 也是非负数。把条件安在入口、调用点和返回点，各自说明是谁欠谁一个保证，远比在每一行都写“余额不能为负”有用。</p>
+<p><strong>别把动作放进断言。</strong> 把扣账写成 <code>assert save_issue(...)</code>，一旦断言被关闭，连保存都不会执行。在 Python 中，命令行选项 <code>-O</code> 会让当前实现不为 <code>assert</code> 生成代码（见 <a href="https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement">Python 语言参考</a>）。保存应该是正常语句，失败要有发布版的处理路径。原书也谈到长期演进的大系统可以两者并用：开发时用断言暴露约定冲突，发布时用独立的保护逻辑挡住严重后果；不是靠保留一个断言代替处理。</p>
+<p><strong>原书例 8-6 的一个边界值。</strong> PDF 361 中，经度的断言要求 <code>0 ≤ 经度 &lt; 360</code>，后面的修正却只在超过 360 时才进入上界分支。输入正好为 360，断言不成立，关掉断言后又会穿过已展示的修正条件。不能只把 <code>&gt;</code> 改为 <code>&gt;=</code> 却仍返回 360；应先确定约定。若一圈回到起点且采用半开区间，整圈可归一到 0；若接口只接收已经规范化的数，就拒绝 360。这是本站按例中条件作的对读，不是出版社勘误。</p>
+</section>
+<section id="responses">
+<h2>错误处理：不记这笔账，能不能继续开门？</h2>
+<p>原书 §8.3 说的正确性（correctness）是宁可不给结果也不交付错误结果；健壮性（robustness）是遇到问题仍尽量提供服务，有时容许结果退化。<strong>先问“哪一种结果给谁用”</strong>。领纸凭证会改变下一位能领到的数量，不能用猜的；等候区的屏幕只作提示，暂时读不到余量时，可以显示“上次更新 10:02：余 12 张”，但不能拿这条旧数批准一张新单。拒办一笔而仍能办理其他单据，既守住了这笔账的正确性，也保护了整间库房的服务。</p>
+<ul>
+<li><strong>替代值必须有业务含义。</strong> 原书允许某些显示用默认颜色、采样流等待下一次有效读数，也提醒不要把上一位用户的数据当成本次交易的答案。领 15 张时，擅自改成“能给的 12 张”同样不行：申请人没同意少领，且按原申请准备的工作仍做不了。若要支持部分领用，应另列实际数量并重新确认，不是偷偷截断。</li>
+<li><strong>错误状态要有人接。</strong> 返回“库存不足”适合柜台这样的直接调用者，前提是柜台真的检查结果、不给成功回执。底层只写一条警告然后正常返回，会留下“日志里说失败，用户手里是成功单”的两份事实。日志供追查，不是业务结果。</li>
+<li><strong>决定停多大范围。</strong> 一张错单可以当场退，不必关店；若连余量本身都已损坏，就应停办受影响纸种的出库，先核账。原书以游戏画面与医疗设备对照：同样的替代值，在一个地方只是颜色不理想，在另一个地方可能交付错误治疗。恢复还是停止，是按后果作的设计决定，不是某种错误码与生俱来的属性。</li>
+</ul>
+</section>
+<section id="exceptions">
+<h2>异常：把决定交给确有上下文的一层</h2>
+<p>§8.4 的异常（exception）使失败可以越过若干层调用，直到有人能够处理，不必让每个中间层都转抄错误码；代价是读正常路径时不再一眼看得到控制会跳到哪里。库存已知且不够，是柜台天天要回答的问题，一个明确的状态就足够。相反，假设库房改用文件台账，读取文件时发现存储设备不可用：读文件的函数知道原因，却不知道应让哪张单停办；柜台知道本单不能登记，却不应知道纸数原来存在哪一种文件里。</p>
+<p>原书例 8-7、8-8 将“文件提前结束”改成接口所说的“员工资料不可用”。同理，台账接口可以把特定的读取故障转换为“库存资料不可用”，保留原始原因供诊断；柜台只捕获它会处理的失败，答复“未登记，请稍后查询”，不要显示文件路径。这里特指<strong>写账之前的读取失败</strong>。如果写请求发出后只丢了回执，是否已经扣账并不清楚，不能照搬“未登记”或未经核对就再扣一次。异常能传递失败，不能自动撤销此前的动作。</p>
+<p>空的 <code>catch</code>，或者抓住所有异常后一律返回“缺纸”，都会把程序缺陷、存储故障和真正缺纸混为一谈。项目应统一哪些错误就地处理、哪些按接口含义上抛、在哪里向用户与支持人员分别报告。能在当前层完整恢复就不必上抛；只知道怎样加一条日志，并不等于已经恢复。</p>
+<p><strong>表 8-1 对读。</strong> PDF 369 把 Java 未捕获的运行时异常写成“没有影响”。<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html#jls-11.3">Java 语言规范 §11.2–11.3</a>区分的是编译时检查与运行时结果：运行时异常不强制声明或捕获；真抛出了且没有匹配的 <code>catch</code>，抛出它的线程仍会终止，并进入未捕获异常的处理流程，不等于所有线程都终止。表中 C++ 一栏也不应当作现行规则：找不到匹配的处理者时调用的是 <code>std::terminate</code>，不是先调用 <code>std::unexpected</code>（<a href="https://eel.is/c++draft/except.handle#8">C++ 工作草案</a>）。这两处是本站规范对读，不是首印勘误条目。</p>
+</section>
+<section id="barricades">
+<h2>隔离：哪些数字能走到扣账那一行？</h2>
+<p>§8.5 的隔离栏（barricade）是一个接口约定，不是网络防火墙。在外面，一切表单值都要核对；经过这道门，传递的已是满足约定的整数，内部不必重新学习表单语法。库存在另一张单登记后会变，所以“格式有效”可以随数值带进去，“现在有纸”却不能在昨天进门时判断一次就永远作数。把守门放在既能看清条件、又能阻止坏结果的地方。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch08-paper-issue.svg" target="_blank" rel="noopener" aria-label="放大查看：哪一张领纸单能入账（在新标签页打开）"><img src="../diagrams/exports/ch08-paper-issue.svg" width="490" height="504" style="min-width:0" loading="lazy" alt="起始库存为 12 张。文本 -3 在格式检查处退回；15 是有效数量，但库存不足；只有 5 通过两关，扣账后余 7 张。"></a><figcaption>图 8-1｜从同一笔 12 张的库存往下读。箭头上是申请值；两个拒绝分支都没有改账，但一个该改表单，另一个该找纸。本站按假设案例绘制，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch08-paper-issue.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>下面是完整的 Python 3 示例。<code>issue</code> 是柜台入口；<code>_deduct</code> 是只对已核准申请做减法的内部函数。以整数 12 起账，库存只取上次调用的返回值，不从表单提供。于是可以具体说明为什么信得过这个数，而不是凭一个下划线就把它叫作“安全数据”。</p>
+<pre><code class="language-python">import re
+
+
+def _deduct(stock, quantity):
+    assert 1 &lt;= quantity &lt;= stock
+    remaining = stock - quantity
+    assert remaining &gt;= 0 and remaining + quantity == stock
+    return remaining
+
+
+def issue(stock, raw):
+    if not isinstance(raw, str) or not re.fullmatch(r"[1-9][0-9]?", raw):
+        return stock, "数量无效"
+    quantity = int(raw)
+    if quantity &gt; stock:
+        return stock, "库存不足"
+    return _deduct(stock, quantity), "已登记"
+
+
+stock = 12
+for request in ("-3", "15", "5"):
+    stock, status = issue(stock, request)
+    print(f"{request}: {status}，余 {stock} 张")
+</code></pre>
+<p>保存为 <code>paper_issue.py</code>，用 <code>python3 paper_issue.py</code> 或 <code>python3 -O paper_issue.py</code> 运行（Python 3.6 及以上）。两种模式的预期输出都是：</p>
+<pre><code class="language-text">-3: 数量无效，余 12 张
+15: 库存不足，余 12 张
+5: 已登记，余 7 张
+</code></pre>
+<p>前两笔在扣账函数之前就返回，负数不会因为关闭断言而溜进去。如果另加批量导入，应从同一道入口办单，而不是直接调 <code>_deduct</code>。若扩展成多柜台共享库存，每台都先读到 12 再各发 10 张，单机内的比较全都通过，合起来却发了 20 张。此时要把核余量和扣账放进存储端同一次有条件的更新；本例的两条断言不是并发控制。</p>
+</section>
+<section id="debugging">
+<h2>调试辅助：让第一笔错账当场现形</h2>
+<p>§8.6 鼓励开发版为缩短定位时间花一些发布版不愿花的代价。假设联调中有人把减法改成加法：领 5 张后余 17，仍符合“非负”，但 <code>17 + 5 != 12</code>。示例的后置断言就在写错的这一步停下来，不必等到月底才盘点出问题。作者还提到自己的链表完整性检查和 Word 调试版空闲时检查文档对象；这些工具不负责修对象，只让第一次破坏与观察到破坏的时间更接近。</p>
+<p>如果实际台账保存了逐笔记录，开发版还可以在每笔后从期初数重算一次，与当前余量比对；早点加上，才可能抓住引入差异的第一笔。频繁全量核账可能很慢，且不应通过调试按钮让真实库存发生变化。作者所谓让错误“显眼”，是让开发者不能随手忽略分歧，不是要求用户承受一次有意制造的崩溃。用同一份源码的构建或运行配置切换诊断，不要每次发版手工删检查再粘回来。</p>
+</section>
+<section id="production">
+<h2>生产取舍：留下能保护用户的检查</h2>
+<p>§8.7 要求逐项问：留着它保护谁？去掉它以后谁会在什么状态下继续？领纸台的<strong>字段检查、扣前核余量、失败不改账和不给成功回执</strong>本来就是功能，不能随调试代码关闭。逐笔重算整本账是昂贵的诊断，可以转到受控的核账任务；若核账确已发现差异，仍应停止用这份余额签发新单。去掉一种昂贵的检查，和明知当前数据不可信还照常出库，是两件事。</p>
+<p>开发者需要“旧值 12、申请 5、计算结果 17”来定位，柜台人员需要“本笔未办理；保留单据并联系库管”。给支持人员保留有访问控制的诊断记录（例如操作标识、失败阶段），给用户可行动的提示；不要把含有领纸人资料的整张单据直接写入共享日志。作者主张去掉会让用户白白丢失工作的硬崩溃，但留下重要检测、现场线索和安全收尾。优雅失败可以是保留草稿、停用有问题的账，不必伪造一次成功。</p>
+</section>
+<section id="limits">
+<h2>防御的限度：检查本身也会写错</h2>
+<p>§8.8 提醒我们，防御代码本身也可能引入缺陷。回到领纸台：表单规定最多 99 张，若导入程序另抄一份 <code>quantity &lt; 99</code>，两扇门会对同一张 99 张领纸单给出相反答复。再往内部多加几遍限制只会产生更多版本。让各入口共用格式规则，扣账处守住余额约定；新开一扇门或把数据带过另一套存储接口时，再判断那里是否出现新的、此前没检查过的风险。防御代码也应接受与业务代码相同的审阅。</p>
+<p>读完可以用三张单据做评审：负数究竟在哪里被退还？超库存的申请究竟有没有改账？若改坏内部减法，谁会在何时发现？三个问题的答案不必都叫“抛异常”。能指出具体责任人、保留下来的状态和用户看到的结果，才把“防御”落实成了行为。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em lang="en">Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 8 章 <em lang="en">Defensive Programming</em>。下列数字均为指定 PDF 从 1 起算的页序，不是印刷页码。</p>
+<ul>
+<li>PDF 351–352 为章首；§8.1 <em lang="en">Protecting Your Program from Invalid Inputs</em>，353–354；§8.2 <em lang="en">Assertions</em>，355–361，含前后置条件、去掉断言后的副作用与例 8-6。</li>
+<li>§8.3 <em lang="en">Error-Handling Techniques</em>，362–367，正确性与健壮性对照在 366；§8.4 <em lang="en">Exceptions</em>，368–375，跨语言表在 368–369，异常的抽象层次与报告在 370–375。</li>
+<li>§8.5 <em lang="en">Barricade Your Program to Contain the Damage Caused by Errors</em>，376–378；§8.6 <em lang="en">Debugging Aids</em>，379–387；§8.7 <em lang="en">Determining How Much Defensive Programming to Leave in Production Code</em>，388–389。</li>
+<li>§8.8 <em lang="en">Being Defensive About Defensive Programming</em> 始于 390；同页至 391 为章末检查表，392–395 是延伸阅读（安全、断言、异常），396 为要点。</li>
+<li>领纸台、程序及图 8-1 是本站的假设与推演，不是原书案例；并发边界、Python 语义和表 8-1 的规范对读为补充。对照<a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社首印勘误</a>，未见针对本章的条目；例 8-6 和表 8-1 的问题不算出版社确认的改正。核对日期：2026-11-29。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch07.html" rel="prev"><span class="page-label">← 上一页 · 第 7 章</span><span class="page-title">高质量子程序</span></a>
+  <a class="page-link next" href="ch09.html" rel="next"><span class="page-label">下一页 · 第 9 章 →</span><span class="page-title">伪代码编程过程</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="368" viewBox="0 0 480 368" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">第 2 分钟没有记录</title><desc id="desc">第 2 分钟缺报。只按记录数，到第 3 分钟已数到三条；按相邻分钟数，第 3 分钟须从一重新数，第 5 分钟才满三次。</desc>
+<style>:root{--paper:#fcfbf7;--ink:#262923;--muted:#555c53;--line:#356968;--wash:#edf3ed;--hair:#a9b8ad;--note:#f4ebdc;--accent:#86523c}@media(prefers-color-scheme:dark){:root{--paper:#222623;--ink:#f1efe9;--muted:#c9cec5;--line:#9cd3c9;--wash:#2a3730;--hair:#718177;--note:#3b3229;--accent:#e4b999}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="480" height="368" fill="var(--paper)"/>
+<rect x="240" y="86" width="48" height="191" fill="var(--paper)" stroke="var(--hair)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="300" y="188" width="38" height="35" fill="var(--note)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="410" y="236" width="38" height="35" fill="var(--wash)" stroke="var(--line)" stroke-width="1.5"/>
+<path d="M18 179h443" fill="none" stroke="var(--hair)"/>
+<path d="M18 287h443" fill="none" stroke="var(--hair)"/>
+<text x="18" y="37" fill="var(--ink)" font-size="27" text-anchor="start">一次缺报，断开的是哪一段？</text>
+<text x="18" y="70" fill="var(--muted)" font-size="19" text-anchor="start">每列是一个分钟刻度，每格人数来自一次点数。</text>
+<text x="18" y="112" fill="var(--muted)" font-size="21" text-anchor="start">分钟号</text>
+<text x="154" y="114" fill="var(--ink)" font-size="23" text-anchor="middle">0</text>
+<text x="209" y="114" fill="var(--ink)" font-size="23" text-anchor="middle">1</text>
+<text x="264" y="114" fill="var(--ink)" font-size="23" text-anchor="middle">2</text>
+<text x="319" y="114" fill="var(--ink)" font-size="23" text-anchor="middle">3</text>
+<text x="374" y="114" fill="var(--ink)" font-size="23" text-anchor="middle">4</text>
+<text x="429" y="114" fill="var(--ink)" font-size="23" text-anchor="middle">5</text>
+<text x="18" y="154" fill="var(--muted)" font-size="21" text-anchor="start">人数</text>
+<text x="154" y="156" fill="var(--ink)" font-size="23" text-anchor="middle">8</text>
+<text x="209" y="156" fill="var(--ink)" font-size="23" text-anchor="middle">9</text>
+<text x="264" y="156" fill="var(--ink)" font-size="23" text-anchor="middle">—</text>
+<text x="319" y="156" fill="var(--ink)" font-size="23" text-anchor="middle">8</text>
+<text x="374" y="156" fill="var(--ink)" font-size="23" text-anchor="middle">8</text>
+<text x="429" y="156" fill="var(--ink)" font-size="23" text-anchor="middle">9</text>
+<text x="18" y="212" fill="var(--muted)" font-size="21" text-anchor="start">按记录计数</text>
+<text x="154" y="214" fill="var(--ink)" font-size="23" text-anchor="middle">1</text>
+<text x="209" y="214" fill="var(--ink)" font-size="23" text-anchor="middle">2</text>
+<text x="264" y="214" fill="var(--ink)" font-size="23" text-anchor="middle">—</text>
+<text x="319" y="214" fill="var(--accent)" font-size="23" text-anchor="middle">3</text>
+<text x="374" y="214" fill="var(--ink)" font-size="23" text-anchor="middle">·</text>
+<text x="429" y="214" fill="var(--ink)" font-size="23" text-anchor="middle">·</text>
+<text x="18" y="260" fill="var(--muted)" font-size="21" text-anchor="start">按分钟计数</text>
+<text x="154" y="262" fill="var(--ink)" font-size="23" text-anchor="middle">1</text>
+<text x="209" y="262" fill="var(--ink)" font-size="23" text-anchor="middle">2</text>
+<text x="264" y="262" fill="var(--ink)" font-size="23" text-anchor="middle">—</text>
+<text x="319" y="262" fill="var(--ink)" font-size="23" text-anchor="middle">1</text>
+<text x="374" y="262" fill="var(--ink)" font-size="23" text-anchor="middle">2</text>
+<text x="429" y="262" fill="var(--line)" font-size="23" text-anchor="middle">3</text>
+<text x="18" y="314" fill="var(--muted)" font-size="19" text-anchor="start">— 缺报，不是 0 人　　· 已经停算</text>
+<text x="18" y="351" fill="var(--ink)" font-size="21" text-anchor="start">按分钟计：第 5 分钟确认，登记第 3 分钟。</text>
+</svg>

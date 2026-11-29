@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="504" viewBox="0 0 490 504" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">哪一张领纸单能入账？</title>
+<desc id="desc">起始库存为 12 张。文本 -3 在格式检查处退回；15 是有效数量，但库存不足；只有 5 通过两关，扣账后余 7 张。</desc>
+<style>
+:root{color-scheme:light dark;--paper:#fcfbf7;--ink:#262923;--muted:#565e56;--rule:#748071;--soft:#f4f2eb;--accent:#265c59;--wash:#e7f1eb}
+@media(prefers-color-scheme:dark){:root{--paper:#222623;--ink:#f1efe9;--muted:#c9cec5;--rule:#a4b4a5;--soft:#30342f;--accent:#a5ddd1;--wash:#2c3c35}}
+text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.title{font-size:26px;font-weight:600}.label{font-size:21px}.edge{font-size:19px;fill:var(--muted)}.state{fill:var(--soft);stroke:var(--rule);stroke-width:1.7}.gate{fill:var(--wash);stroke:var(--accent);stroke-width:1.7}.wire{fill:none;stroke:var(--rule);stroke-width:2;marker-end:url(#tip)}
+</style>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8z" fill="var(--rule)"/></marker></defs>
+<rect width="490" height="504" rx="10" fill="var(--paper)"/>
+<text x="22" y="43" class="title">哪一张领纸单能入账？</text>
+<g text-anchor="middle">
+<rect x="152" y="66" width="186" height="46" rx="8" class="state"/><text x="245" y="96" class="label">账面有 12 张纸</text>
+<path d="M245 112v26" class="wire"/>
+<path d="M116 168 134 140h222l18 28-18 28H134z" class="gate"/><text x="245" y="175" class="label">是 1–99 的规范文本？</text>
+<path d="M174 196v17H91v41" class="wire"/><text x="56" y="240" class="edge">-3：否</text>
+<path d="M316 196v88" class="wire"/><text x="370" y="243" class="edge">15、5：是</text>
+<rect x="20" y="256" width="142" height="72" rx="8" class="state"/><text x="91" y="285" class="label">数量无效</text><text x="91" y="313" class="edge">仍余 12 张</text>
+<path d="m197 315 18-28h202l18 28-18 28H215z" class="gate"/><text x="316" y="322" class="label">不超过当前余量？</text>
+<path d="M277 343v25h-63v47" class="wire"/><text x="166" y="395" class="edge">15：否</text>
+<path d="M355 343v25h45v47" class="wire"/><text x="437" y="395" class="edge">5：是</text>
+<rect x="143" y="417" width="142" height="72" rx="8" class="state"/><text x="214" y="446" class="label">库存不足</text><text x="214" y="474" class="edge">仍余 12 张</text>
+<rect x="329" y="417" width="142" height="72" rx="8" class="gate"/><text x="400" y="446" class="label">已登记</text><text x="400" y="474" class="edge">余 7 张</text>
+</g>
+</svg>
