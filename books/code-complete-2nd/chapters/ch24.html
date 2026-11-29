@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 24 章中文导读：通过巡展仓库的退箱账，区分整理计费逻辑与改变收费约定，核对试算、收箱、副作用和拒绝路径，讨论小步重构与遗留系统的改造。">
+  <title>第 24 章｜重构 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 24 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#evolution">§24.1｜代码总要变，下一次改动会更容易吗？</a></li>
+<li><a href="#signals">§24.2｜从变更的足迹找异味，不给所有相似代码去重</a></li>
+<li><a href="#catalog">§24.3｜六个层次，选择解决眼前问题的动作</a></li>
+<li><a href="#contract">用同一组退箱单对旧版和重构版提问</a></li>
+<li><a href="#safe">§24.4｜每一步都留下能工作的柜台</a></li>
+<li><a href="#strategy">§24.5｜先改经常出问题、眼下又要碰的地方</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html" aria-current="page">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 24 章｜重构</h1><p class="article-deck"><span lang="en">Refactoring</span> · 整理退箱程序以后，六点整该退多少钱？</p></header>
+<p>巡展仓库有两个退箱入口。打来电话问“现在送回能退多少”，值班员点<strong>试算</strong>；箱子送到柜台，才点<strong>收箱</strong>，销掉待退记录，开一张押金收据。两个入口各抄了一遍扣费规则。仓库准备讨论“六点整也算迟到”，程序员想先把那两份算式合在一起。这是两件事：前者要改变收据上的金额，后者恰恰不能改变它。</p>
+<p><strong>本站案例约定：</strong>金额用整数分，押金非负；时间是同一营业日自午夜起的整分钟。18:00 是最后一个免费分钟，只有晚于它才从押金中扣 300 分，最低退 0 分。试算不销账、不出收据；收箱返回同样的金额，从待退箱中删掉该箱号，再把一条收据追加到已有记录末尾。不在册的箱号（包括已经收过的箱）在两个入口都报含该箱号的 <code>KeyError</code>，不改任何记录。这是一张单柜台内存账，不涉及支付、并发、设备故障或跨日计费。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#evolution">§24.1｜代码总要变，下一次改动会更容易吗？</a></li>
+<li><a href="#signals">§24.2｜从变更的足迹找异味，不给所有相似代码去重</a></li>
+<li><a href="#catalog">§24.3｜六个层次，选择解决眼前问题的动作</a></li>
+<li><a href="#contract">用同一组退箱单对旧版和重构版提问</a></li>
+<li><a href="#safe">§24.4｜每一步都留下能工作的柜台</a></li>
+<li><a href="#strategy">§24.5｜先改经常出问题、眼下又要碰的地方</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html" aria-current="page">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+</ul></nav></details>
+<section id="evolution">
+<h2>§24.1｜代码总要变，下一次改动会更容易吗？</h2>
+<p>麦康奈尔先区分两个不同的问题。<strong>在什么阶段改？</strong> 第一次交付以前，开发者也会在调试、补齐需求时回头改代码；那时往往还能问到原作者，中断工作的代价也可能较低。投入使用后，同一处改动还要顾及正在操作的人和已经写下的数据。<strong>往什么方向改？</strong> 无论处于哪个阶段，都可以再加一个特判应付这次，也可以用这次获得的知识改善内部设计。阶段不是质量好坏的判据。§24.1 的准则是：演化应使程序的内部质量变好，而不只是让今天的单子看起来正确。</p>
+<p>以仓库为例，若在收箱按钮里单改六点规则，电话仍报全退，到柜台却少退 300 分。漏改的不是一行碰巧长得像的代码，而是另一处表达<strong>同一项承诺</strong>的代码。把承诺留在一处，下次换规则，才只须解释和审查一个判断。这就是可检验的内部收益，不是“行数变少了所以设计变好”。</p>
+</section>
+<section id="signals">
+<h2>§24.2｜从变更的足迹找异味，不给所有相似代码去重</h2>
+<p>原书采用 Fowler 的定义：<strong>重构</strong>是调整内部结构，使代码更容易理解、修改成本更低，同时保持可观察行为。这里的“观察”站在调用者一边：电话报价、实际退额、箱子是否仍在册、收据的顺序、第二次来退会怎样，都可能被看见。即使两版都返回 2000 分，试算若顺手销了账，仍不是等价改写。<a href="ch23.html">第 23 章</a>修复漏标时，有一个原本错误的输出必须变；重构则要说明哪些输出和副作用不变。</p>
+<p>原书把值得调查的征兆称为<strong>代码异味</strong>（code smells）。异味不等于缺陷；要问它是否已使理解或变更变难：</p>
+<ul>
+<li><strong>总得成套改。</strong> 同一收费承诺出现在报价、收箱两处，就是平行修改。书中还提到每加一种输出就要照清单改约 15 个类的项目；反复一同修改的 <code>case</code> 分支、继承树也有同样的信号。反过来，两种互不相干的规章今天都恰好收 300 分，不应因此共用一个收费常量：明天只有一项涨价时，它们必须能分开改。</li>
+<li><strong>改动总落在互不相干的两半。</strong> 一个类既管收费又管打印机，修改费率时从不碰驱动，换打印机时也从不碰费率，说明类可能缺少内聚。另一个方向是操作总在读取别的类的内部字段：与其给自己加更多参数，不如问该操作是否本就属于数据的拥有者。长参数表、只为转交而层层传递的数据、公开可写的字段都是线索。</li>
+<li><strong>读者得在脑中代做太多事。</strong> 过长的子程序、深嵌套循环、靠注释翻译谜样条件、用同一种整数轮流表示钱和时间，会让局部推理失效。可以先改准名字、拆开变量的用途，再考虑提取子程序或类型。对象若只传话且没有隔离责任，也可能应当删掉一层，而非再加一层。</li>
+<li><strong>今天用不到，却已经要养。</strong> 为“以后或许每个展馆一套费率”先放一排空的策略类，猜错时要重写，没猜错也要解释、测试和维护。现在有证据的是两个入口必须同价，不是未来需要多少种收费方式。</li>
+</ul>
+</section>
+<section id="catalog">
+<h2>§24.3｜六个层次，选择解决眼前问题的动作</h2>
+<p>原书给的是一组可选动作，不是按顺序做完的工序。有些动作成对相反，因为它们修正的是不同的失衡：</p>
+<ul>
+<li><strong>数据（PDF 989–990）。</strong> 给 <code>300</code> 取名 <code>LATE_FEE_CENTS</code>，给截止分钟取一个说明端点的名字；两者都是整数，但单位不同。一个变量承担几种用途就拆开；一组总一起使用且有共同约束的数据才值得做成类型。给表达式命名能显示意图；一个中间量若只重复已有名称，内联反而清楚。内联前要留心是否会重复读取可变数据。</li>
+<li><strong>语句（991–992）。</strong> 给复合条件中的业务概念命名，或者把两条分支末尾真正公共的语句提到分支之后。提前返回能去掉只为传递答案而设的嵌套；若因此跳过开收据就错了。重复按类型分派时再考虑多态；为每一个简单判断造一个子类并不是本章的目的。</li>
+<li><strong>子程序（993–994）。</strong> 提取计算、内联没有说明力的转手函数、把只查询的操作与会修改状态的操作分开。仓库已有一个只读的试算入口，让收箱调用它即可，不用再发明一个“是否真的退箱”的开关。传整对象还是分列字段，也要看调用处原来持有什么、被调者真正需要知道什么。</li>
+<li><strong>类的实现（995）。</strong> 派生类只返回不同的常量时，一个共同实现加不同的初始化数据可能就够了；真的只在某一子类使用的行为则可以下移。值副本与共享引用之间也可调整，但把两份可单独修改的东西改成同一个可变对象，会让另一方看到本来不会看到的改动。</li>
+<li><strong>类的接口（996–997）。</strong> 把操作移到最了解它的类，拆开职责无关的类，或合并没有独立职责的小类。用委托隐藏柜台不应依赖的打印机细节是有价值的；一层若只是把同名调用原样透传、没有保护任何边界，则可以撤掉。判断标准是调用者应该知道什么，不是调用链总要更短。</li>
+<li><strong>系统（998）。</strong> 为多个界面选定唯一可信的数据来源，必要时调整关联方向、集中构造逻辑或统一内部的错误处理。把错误码换成异常若波及公开接口，就是调用者可见的变化；只有在边界处仍履行既有失败约定，才谈得上整个系统对外不变。</li>
+</ul>
+<p><strong>原书的小例子也能看出为什么没有唯一方向。</strong> 例 24-1 至 24-4（PDF 984–985）的调用者有时只为调用一次取款操作，临时拼一个交易对象，再把字段逐个拿回；若本来持有的是交易对象，另一种写法却要把它拆成一串参数。应当消除的是这类无意义的装拆，而不是规定所有接口一律接对象或一律接字段。</p>
+</section>
+<section id="contract">
+<h2>用同一组退箱单对旧版和重构版提问</h2>
+<p>以下是独立的 Python 3 程序。<code>old_quote</code>、<code>old_receive</code> 的前缀只为让两版能并排比较，柜台的两个入口及参数约定没有变。看 <code>receive</code> 时，先找哪里决定金额，再找哪里真的动了账：计算只剩一份，销账与追加收据仍只在收箱入口发生。</p>
+<pre><code class="language-python">def old_quote(pending, tag, minute):
+    cents = pending[tag]
+    if minute &gt; 18 * 60:
+        cents = max(0, cents - 300)
+    return cents
+
+
+def old_receive(pending, receipts, tag, minute):
+    cents = pending[tag]
+    if minute &gt; 18 * 60:
+        cents = max(0, cents - 300)
+    del pending[tag]
+    receipts.append((tag, cents))
+    return cents
+
+
+LAST_FREE_MINUTE = 18 * 60
+LATE_FEE_CENTS = 300
+
+
+def quote(pending, tag, minute):
+    cents = pending[tag]
+    if minute &gt; LAST_FREE_MINUTE:
+        cents = max(0, cents - LATE_FEE_CENTS)
+    return cents
+
+
+def receive(pending, receipts, tag, minute):
+    cents = quote(pending, tag, minute)
+    del pending[tag]
+    receipts.append((tag, cents))
+    return cents
+
+
+def exercise(estimate, check_in):
+    pending = {&quot;J1&quot;: 2000, &quot;J2&quot;: 2000, &quot;J3&quot;: 2000, &quot;H1&quot;: 100}
+    receipts = [(&quot;K0&quot;, 500)]  # 一张先前已经开出的收据
+    remaining = pending.copy()
+    expected_log = receipts.copy()
+    cases = ((&quot;J1&quot;, 1079, 2000), (&quot;J2&quot;, 1080, 2000),
+             (&quot;J3&quot;, 1081, 1700), (&quot;H1&quot;, 1081, 0))
+    for tag, minute, expected in cases:
+        quoted = estimate(pending, tag, minute)
+        assert quoted == expected
+        assert pending == remaining and receipts == expected_log
+
+        paid = check_in(pending, receipts, tag, minute)
+        del remaining[tag]
+        expected_log.append((tag, expected))
+        assert paid == expected
+        assert pending == remaining and receipts == expected_log
+
+        for again in (lambda: estimate(pending, tag, minute),
+                      lambda: check_in(pending, receipts, tag, minute)):
+            try:
+                again()
+            except KeyError as err:
+                assert err.args == (tag,)
+            else:
+                raise AssertionError(&quot;已收过的箱号仍被接受&quot;)
+            assert pending == remaining and receipts == expected_log
+    return &quot; &quot;.join(f&quot;{tag}:{cents}&quot; for tag, cents in receipts)
+
+
+print(&quot;旧版&quot;, exercise(old_quote, old_receive))
+print(&quot;重构版&quot;, exercise(quote, receive))
+</code></pre>
+<p>保存为 <code>return_boxes.py</code>，用 <code>python3 return_boxes.py</code> 运行。两行按开票顺序列出实际收据（单位：分）；两版各自对照事先写下的预期，而不只是彼此相比。预期输出：</p>
+<pre><code class="language-text">旧版 K0:500 J1:2000 J2:2000 J3:1700 H1:0
+重构版 K0:500 J1:2000 J2:2000 J3:1700 H1:0
+</code></pre>
+<p>17:59、18:00、18:01 三笔相同押金依次退 2000、2000、1700 分。低押金的 H1 晚还，既不倒收 200 分，也不因应退为零就跳过开票。两版为何应当相同？对任一约定内的在册箱，它们读的是同笔押金，比较的是同一个严格大于条件，扣费和下限也一样；收箱都是算完才销账、开票。对不在册箱，它们都在第一次查押金时失败，尚未改账。这比“四个例子都通过，所以永远等价”多给出了一层理由。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch24-return-contract.svg" target="_blank" rel="noopener" aria-label="放大查看：六点整退箱的契约对照（在新标签页打开）"><img src="../diagrams/exports/ch24-return-contract.svg" width="420" height="365" style="min-width:0" alt="同一笔 J2 在 18:00 退箱。旧版与仅合并计费规则的版本均报并记 2000 分；改为准点也扣费，则报价与收据均变为 1700 分。" loading="lazy"></a><figcaption>图 24-1｜用 J2 这一笔单区分两种改动。只测 17:59 和 18:01，三种实现的金额都会吻合；18:00 才能分辨是否偷换了规则。本站原创。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch24-return-contract.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+</section>
+<section id="safe">
+<h2>§24.4｜每一步都留下能工作的柜台</h2>
+<ol>
+<li><strong>先保存起点，列出步骤。</strong> 留下原版和上面的契约用例，确认起点满足现行约定。先只把两个入口里同义的字面量换成命名常量，检查端点；再把收箱里的重复计算换成试算调用，检查副作用与失败路径。每一小步能单独解释、复测和还原。中途发现收据排版也难读，先记到待办清单，不顺手一起动。</li>
+<li><strong>比较可观察的差别。</strong> 除了旧用例，还要补上原先没覆盖的准点归还、押金不足以扣费、同一箱号二次办理。对编译型项目打开严格的编译器警告，但编译器不知道六点该归在哪边。评审时让另一人指出“在哪一行之前仍可拒绝而不改账”；失败就回到最近通过的检查点，不沿着一串未验证改动继续猜。</li>
+<li><strong>按风险加严，不按改了几行放行。</strong> 改常量的名字影响通常有限，改布尔边界、公开接口或数据库结构的波及面大，宜逐项复测并做独立评审或结对。PDF 1003 转述 Freedman 与 Weinberg（1982）的一家机构：引入对单行改动的评审后，这类改动的出错率从 55% 降至 2%。这是特定组织的前后观察，不是任意团队的预测，更不是故意多改几行会更安全。</li>
+</ol>
+<p><strong>什么时候不叫重构？</strong> 若现行书面规定已经要求六点扣费，程序却全退，改准点那笔是修缺陷，应先像<a href="ch23.html#repair">调试章</a>那样留下失败用例。若仓库现在才决定从六点起收费，则是新需求：单独写下 J2 从 2000 变为 1700，获得确认后再改判定和相应预期。两者都不能靠偷偷改旧断言混在“收拢算式”的改动里。反复拨弄坏代码直到碰巧能跑，不是重构；若旧设计的关键假设已被推翻，也应单独评估重设计、重写和切换代价，而不是无限延长一次所谓的重构。</p>
+</section>
+<section id="strategy">
+<h2>§24.5｜先改经常出问题、眼下又要碰的地方</h2>
+<p>原书把优先级放在实际工作上：新增子程序或类时整理相邻责任；修完缺陷，趁还理解根因时查同类脆弱点；对反复出错、复杂度高、团队不敢动的模块有针对性地投入。维护时改善手上要碰的部分，远胜于给每个模块规定同样的“清理额度”。这里的 80/20 是边际收益递减的取舍提示，不是测得的工时比例。若一年没动的报表只嫌名字不好看，而下周就要讨论两个退箱入口的计费，先收拢后者。</p>
+<p><strong>怎样逐段改一套不能停的系统？</strong> 原书图 24-2、24-3 把混乱的旧世界、新整理的代码和两者的接口分开；以后每次碰旧代码，就把已经弄清的一段移过边界，不是等全系统改完才恢复运行。放到柜台上，可以把既有的“报金额／收箱并开票”当作边界，电话和柜台照旧调用，先在边界内统一计费。若将来接真实支付，扣款成功但收据未落盘就是新的失败情形，要另定事务和重试契约；这段内存示例没有替仓库解决它。</p>
+</section>
+<section id="errata">
+<h2>底本核读与首印勘误</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=6">出版社首印勘误</a>从第 5 页末的纸书 512（第 22 章）跳到第 6 页首的纸书 606（<a href="ch25.html">第 25 章</a>补充阅读中的拼写），没有第 24 章条目。第 24 章自己的补充阅读在指定 PDF 1008，不是纸书 606 所指之处。核对日期：2026-11-29。</p>
+<p><strong>本站核读，不是出版社更正：</strong>例 24-1（PDF 984）在取款后把余额等四项从对象读回；例 24-3 只展示一次传四个参数的调用，没有展示形参声明。单凭这个调用不能断言两版同效：若新函数只改按值传入的余额，调用者拿不到更新。应把例子读作“找与调用场景匹配的接口”，而不是“改成这四个实参自动保留回写行为”。这和退箱程序不能只验退款数、不验账册是同一道检查。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 24 章 <em>Refactoring</em>。以下是指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>975–976 为章首；§24.1 <em>Kinds of Software Evolution</em>，977–978：变更发生的阶段、内部质量变好或变坏及演化的准则。</li>
+<li>§24.2 <em>Introduction to Refactoring</em>，979–987：979 为定义，980–986 为异味、取款接口例与汇总，987 提醒不要把任意修改都叫重构。</li>
+<li>§24.3 <em>Specific Refactorings</em>，988–1000：六组动作从 989、991、993、995、996、998 开始；998–1000 汇总。本文按各层各选代表动作，并非逐条翻译目录。</li>
+<li>§24.4 <em>Refactoring Safely</em>，1001–1004：保存起点、小步检查、评审与风险，1004 说明不宜借重构之名摸索修补或回避重写。</li>
+<li>§24.5 <em>Refactoring Strategies</em>，1005–1007：选择时机和目标，逐步移动遗留边界；1007 另有检查表。1008 为补充阅读，1009 为本章要点。</li>
+<li>原书的取款接口、评审观察及遗留系统边界图按原书转述。退箱规章、Python 对照、图 24-1 和外部支付的边界说明为本站原创或补充，不是原书案例、历史数据复现或真实收款建议。补充对照：<a href="https://refactoring.com/">Martin Fowler 的重构定义与小步说明</a>（核对日期：2026-11-29）。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch23.html" rel="prev"><span class="page-label">← 上一页 · 第 23 章</span><span class="page-title">调试</span></a>
+  <a class="page-link next" href="ch25.html" rel="next"><span class="page-label">下一页 · 第 25 章 →</span><span class="page-title">代码调优策略</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

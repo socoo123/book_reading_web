@@ -1,0 +1,19 @@
+---
+title: 六点整退 J2，哪一种改动改了收据？
+---
+flowchart TD
+    input["J2 押金 2000 分<br/>18:00 到柜台退箱"]
+    before["旧版：两个入口各自计费<br/>试算 2000 分｜收箱记 2000 分"]
+    refactor["只合并计费规则<br/>试算 2000 分<br/>收箱记 2000 分<br/>同一契约 · 重构"]
+    policy["改为准点也扣费<br/>试算 1700 分<br/>收箱记 1700 分<br/>另一契约 · 需求变更"]
+    input --> before
+    before --> refactor
+    before -.-> policy
+    classDef start fill:#f3f0e7,color:#27362e,stroke:#697466
+    classDef base fill:#fcfbf7,color:#27362e,stroke:#697466
+    classDef same fill:#e3f0e9,color:#214633,stroke:#43775a
+    classDef changed fill:#f7e8d7,color:#623f21,stroke:#8c6642
+    class input start
+    class before base
+    class refactor same
+    class policy changed

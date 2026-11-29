@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 25 章中文导读：用六行拣货单区分性能需求、剖析、端到端收益与停止条件，核对原书测量及首印勘误。">
+  <title>第 25 章｜代码调优策略 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 25 章</li></ol></nav>
+    <div class="reading-layout">
+<aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#requirements">先问拣货员在等什么，再选改动层次</a></li>
+<li><a href="#profile">剖析找候选：忙得久，不一定让人等得久</a></li>
+<li><a href="#suspects">哪里值得先查？把怀疑改写成可观测的量</a></li>
+<li><a href="#budget">把热点折回整单：三倍不是整单三倍</a></li>
+<li><a href="#measurement">一次验输出，一次看计数，另开秒表量时间</a></li>
+<li><a href="#iteration">哪一版该留下？在哪一轮停手？</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html" aria-current="page">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+</ul>
+</nav></aside>
+      <article class="article">
+<header class="article-header"><h1>第 25 章｜代码调优策略</h1><p class="article-deck"><span lang="en">Code-Tuning Strategies</span> · 少查四次架位，拣货单能早到多久？</p></header>
+<p>库房收到一张六行拣货单，零件号依次是 A、B、A、A、B、A。旧程序逐行查架位；同事提议：“这张单只有两种零件，只查两次，整张单就能快三倍。”前半句能用查询记录检验。后半句还缺一个数字：拣货员等整张单显示的时间里，有多少花在查询上？</p>
+<p>这是<strong>本站假设</strong>的库房，不是原书项目。约定一次出单期间架位不变，必须按输入顺序显示六个架位，不能因为零件重复就少给一行。目标也先写清楚：在约定的班次负载下，至少 95% 的六行单要在确认后 75 毫秒内完整显示。这个门槛是案例设定，不是一般系统的响应时间标准。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#requirements">先问拣货员在等什么，再选改动层次</a></li>
+<li><a href="#profile">剖析找候选：忙得久，不一定让人等得久</a></li>
+<li><a href="#suspects">哪里值得先查？把怀疑改写成可观测的量</a></li>
+<li><a href="#budget">把热点折回整单：三倍不是整单三倍</a></li>
+<li><a href="#measurement">一次验输出，一次看计数，另开秒表量时间</a></li>
+<li><a href="#iteration">哪一版该留下？在哪一轮停手？</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html" aria-current="page">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+</ul>
+</nav></details>
+<section id="requirements">
+<h2>先问拣货员在等什么，再选改动层次</h2>
+<p>§25.1 里，麦康奈尔用相机软件一次挑一张照片，得在狭小窗口里反复翻找；换读卡器后可以一次全选并复制。即使每个文件的传输速度不变，整理一批照片所需的人手操作也少了。<strong>单次延迟</strong>是等一次结果要多久，<strong>吞吐量</strong>是单位时间完成多少工作；人要反复点击而机器闲着时，调快复制循环可能两个问题都没解决。先看用户要完成的任务，再决定测什么。</p>
+<p>作者转述 Boehm（2000）的 TRW 项目：最初按不到一秒响应来设计，估价一亿美元；再问使用者，90% 的请求能在四秒内响应就可以，变更要求后整套系统的成本约少七千万美元。这里比较的是不同要求对应的系统代价，不是一次把程序调快的测量。反过来，若延迟就是安全或设备的硬约束，就得在设计期分配预算、验证高风险路径，不能等上线再谈，更不能擅自放宽要求。</p>
+<p><strong>代码调优（code tuning）</strong>在本章特指局部修改本来就正确的代码，使它更快或更省空间。<a href="ch24.html">上章</a>的重构以改善内部结构为目的；本章即使也只改几行，保留改动的理由却应是量到的收益。原书要求先比较几种代价不同的选择：</p>
+<ul>
+<li><strong>需求与整体设计。</strong> 确认是否必须逐项显示、是否允许批量取得架位；若多台终端都得经同一台服务器串行查询，就先算这条共享路径的容量。书中采集设备以硬件和多段低阶多项式替代难以在预算内逐次求值的高阶多项式，改变的是设计前提，而不是循环体写法。</li>
+<li><strong>类、子程序、算法与数据结构。</strong> 若每次找架位都要扫完整份目录，先问索引是否合适；若单次查找已经足够便宜，就看是否发出了本不必发的查询。两种诊断对应不同改法。</li>
+<li><strong>系统边界、编译与硬件。</strong> 一次库调用背后可能有 I/O、分配或系统调用；先弄清该边界的成本。用发布构建和优化选项量自己的负载，不要替编译器手算指令。自用的少数机器可能直接升级最划算；给大量客户统一换机器则未必可行。比较过这些选择，才轮到手调热点。</li>
+</ul>
+</section>
+<section id="profile">
+<h2>剖析找候选：忙得久，不一定让人等得久</h2>
+<p>§25.2 用时间集中的历史观察说明为什么不宜平均用力。书中转述 Knuth（1971）对 Fortran 程序的研究：通常不到 4% 的程序占了一半以上的运行时间。这不是规定每个系统都该揪出 4% 的代码。“热点”指在指定负载下消耗较多目标资源的位置；<strong>执行剖析</strong>是用采样或记录把成本归到具体例程、调用路径或等待阶段。仅凭出现次数，分不清一次昂贵的读盘和一万次便宜的判断；只看函数累计耗时，又可能把同一段子调用重复算给父子两层。</p>
+<p>书中转述 Bentley 的反例：有人把占了操作系统约半数时间的一个循环加速十倍，系统表现却没改善——改的是空闲循环。它在等工作，不在替用户完成工作。库房也一样：后台刷新屏幕的次数可能最多，却不在确认到出单的等待路径上。先按一次真实出单把读单、查架位、排版、显示串起来，量哪些阶段在耽误交付，再钻进其中一个函数看原因。</p>
+<p><strong>先做对，再决定哪里值得快。</strong> 少写几行不保证少执行指令；旧编译器上赚到的改写，换构建选项可能被编译器自动完成，甚至妨碍优化。§25.2 的插入排序试验只改编译器优化开关，同一套试验中，有的 C++ 编译器让计时从 2.21 秒降到 1.05 秒，有的其他工具组合几乎不变。这是第二版记载的片段反复运行时间；不能拿两列给今天的语言排名。早定性能目标与逐行抢先“优化”，是两回事。</p>
+</section>
+<section id="suspects">
+<h2>哪里值得先查？把怀疑改写成可观测的量</h2>
+<p>§25.3 的 <em>fat</em> 是占用过多空间，<em>molasses</em> 是运行慢。它列的是调查入口，不是见到就改的禁用清单。同一张拣货单，把每种零件的架位留在内存中可以省查询，却会占用空间；若每个零件都只出现一次，保存结果就没有复用收益。</p>
+<ul>
+<li><strong>外部 I/O 与工作集。</strong> 看发了几次读写、传了多少数据、是否反复取刚读过的内容。访问分散时，应查缺页和内存压力，而不是一看到换行访问就声称读了磁盘。例 25-1、25-2 把访问次序换成先处理完一行；作者在内存紧张的机器上见到巨大差距，内存充足时要非常大的表才明显。效果取决于数据布局、大小与可用内存。</li>
+<li><strong>隐藏的系统调用与实现成本。</strong> 原书某个时间类在构造时取系统时刻，应用大量构造对象却根本不用这个值。应查调用链，确认能省掉工作且仍满足对象契约，不是把所有取时调用都改为零。表 25-1 是作者当时特定解释器、编译器及片段的相对耗时；表 25-2 分别以本语言的整数赋值为 1，不是跨语言的统一秒表，更不是今天每条运算的固定价目表。</li>
+<li><strong>错误伪装成“天生就慢”。</strong> 查发布时是否还开着逐项跟踪、是否在等不存在的设备超时、常用表是否漏建索引。作者的一个应用在补上索引后，部分操作快到原来的 30 倍。那是该应用的历史结果；没有索引的全表扫描和有索引却多查四次，并不是同一个病因。</li>
+</ul>
+</section>
+<section id="budget">
+<h2>把热点折回整单：三倍不是整单三倍</h2>
+<p><strong>本站算例，不是测量报告。</strong> 假设各阶段串行，一次查架位恰好 12 毫秒；读单、排版和显示等其余工作合计 48 毫秒。假设复用不增加其他成本，也不改变每次剩余查询的成本。旧单要 48 + 6 × 12 = 120 毫秒；只查 A、B 各一次后，要 48 + 2 × 12 = 72 毫秒。查询阶段从 72 变 24，耗时降为三分之一；整单只省 48/120 = 40%，加速比为 120/72 ≈ 1.67，而不是 3。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch25-slip-budget.svg" target="_blank" rel="noopener" aria-label="放大查看：拣货单的串行时间预算（在新标签页打开）"><img src="../diagrams/exports/ch25-slip-budget.svg" width="400" height="352" style="min-width:0" alt="串行估算：逐行查时其他工作 48 毫秒、查询 72 毫秒，共 120；批内复用后其他工作仍为 48、查询 24，共 72。整单约快到原来的 1.67 倍，仍须实测 75 毫秒目标。" loading="lazy"></a><figcaption>图 25-1｜两条横条用同一把毫秒尺；缩短的是查询这一段，左侧 48 毫秒并未消失。模型可以说明值得试，不能签收 75 毫秒的验收指标。本站原创。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch25-slip-budget.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>一般地，若旧耗时中比例 <code>p</code> 的部分提速为原来的 <code>s</code> 倍，其余不变，新旧总耗时之比是 <code>(1 − p) + p/s</code>，整单加速比是它的倒数。本例 <code>p = 0.6</code>、<code>s = 3</code>。即使查询完全免费，48 毫秒仍在；若要求收紧到 45 毫秒，就不必再试第十种查表写法。这个拆账只适用于同一份工作、互不重叠的时间段；并发等待有重叠，不能这样相加，各阶段的第 95 百分位也不能相加当整单的第 95 百分位。</p>
+</section>
+<section id="measurement">
+<h2>一次验输出，一次看计数，另开秒表量时间</h2>
+<p>§25.4 的矩阵求和很能说明差别。作者以为 100 × 100 个元素各要做一次昂贵的下标乘法，改成指针递增应当省一万次乘法。实测却没有变快；检查编译器生成的代码，才发现原来的循环已经做了这类变换。<strong>源码看起来要做多少事、运行时确实做了多少事、用户少等了多久，是三种证据。</strong></p>
+<p>下面的独立 Python 3 程序把前两步分开：先规定必须交付的六个架位，再用 SQLite 的执行跟踪计数实际执行的 <code>SELECT</code>。用进程内的内存数据库是为了离线复现查询次数，没有模拟远程仓库，也没有让程序休眠 12 毫秒来制造预期结果。</p>
+<pre><code class="language-python">import sqlite3
+
+ORDER = (&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;)
+
+
+def cabinet():
+    db = sqlite3.connect(&quot;:memory:&quot;)
+    db.execute(&quot;CREATE TABLE bin (part TEXT PRIMARY KEY, shelf TEXT NOT NULL)&quot;)
+    db.executemany(&quot;INSERT INTO bin VALUES (?, ?)&quot;, [(&quot;A&quot;, &quot;北2&quot;), (&quot;B&quot;, &quot;西7&quot;)])
+    return db
+
+
+def slip(db, order, reuse):
+    seen = {} if reuse else None
+    shelves = []
+    for part in order:
+        if seen is not None and part in seen:
+            shelf = seen[part]
+        else:
+            row = db.execute(&quot;SELECT shelf FROM bin WHERE part = ?&quot;, (part,)).fetchone()
+            if row is None:
+                raise KeyError(part)
+            shelf = row[0]
+            if seen is not None:
+                seen[part] = shelf
+        shelves.append(shelf)
+    return shelves
+
+
+def observe(db, order, reuse):
+    statements = []
+    db.set_trace_callback(statements.append)
+    try:
+        shelves = slip(db, order, reuse)
+    finally:
+        db.set_trace_callback(None)
+    return shelves, sum(s.startswith(&quot;SELECT &quot;) for s in statements)
+
+
+if __name__ == &quot;__main__&quot;:
+    db = cabinet()
+    old, n = observe(db, ORDER, False)
+    new, m = observe(db, ORDER, True)
+    assert old == new == [&quot;北2&quot;, &quot;西7&quot;, &quot;北2&quot;, &quot;北2&quot;, &quot;西7&quot;, &quot;北2&quot;]
+    assert (n, m) == (6, 2)
+    assert observe(db, (), True) == ([], 0)
+    assert observe(db, (&quot;A&quot;, &quot;B&quot;), True) == ([&quot;北2&quot;, &quot;西7&quot;], 2)
+    db.execute(&quot;UPDATE bin SET shelf = '南4' WHERE part = 'A'&quot;)
+    assert slip(db, (&quot;A&quot;,), True) == [&quot;南4&quot;]
+    db.close()
+    print(&quot; &quot;.join(new))
+    print(f&quot;SELECT 次数：{n} → {m}&quot;)
+    print(f&quot;串行模型（毫秒）：{48 + 12*n} → {48 + 12*m}&quot;)
+</code></pre>
+<p>保存为 <code>bin_slip.py</code>，运行 <code>python3 bin_slip.py</code>。预期输出如下。第二行数的是 SQL 语句，不是磁盘读次数或网络往返次数；第三行才代入假设的成本，不是秒表读数。</p>
+<pre><code class="language-text">北2 西7 北2 北2 西7 北2
+SELECT 次数：6 → 2
+串行模型（毫秒）：120 → 72
+</code></pre>
+<p>这个改动的有效期是一张单：空单不查询，两项互不相同仍要查两次，下张单在 A 移到南 4 架后必须看见新架位。如果业务要求同一张单的后半段也能看到刚刚发生的移架，那么复用第一次读到的值就改变了契约；即便更快，也不是可接受的调优。</p>
+<p><strong>本站补充：怎样得到一个真正的局部计时。</strong> 在脚本所在目录运行下列命令，然后只把最后的 <code>False</code> 换成 <code>True</code> 再运行；两版都不装跟踪回调。每轮 1000 张相同的单，重复五轮，在相同解释器、数据库状态和机器负载下比较。建库在准备阶段，不计时。这里打印的是本机内存库生成一张架位表的耗时，不是班次负载下的屏幕响应；<a href="https://docs.python.org/3/library/timeit.html#command-line-interface">Python 的 timeit 说明</a>中，<code>best of 5</code> 是最快那轮的每次平均时间，不是 95% 的单都能达到的时间。</p>
+<pre><code class="language-sh">python3 -m timeit -n 1000 -r 5 -s 'from bin_slip import cabinet, slip, ORDER; db = cabinet()' 'slip(db, ORDER, False)'
+</code></pre>
+<p>原书 PDF 1043 建议隔离计时开销、关注本进程所得的 CPU 时间，这适于问“计算用了多少处理器”。若要验收“人等了多久”，就不能把数据库排队或屏幕显示的等待减掉。按 <a href="https://docs.python.org/3/library/time.html#time.perf_counter">Python 时钟文档</a>，<code>perf_counter</code> 包含等待期间流逝的时间，<code>process_time</code> 只计本进程的用户态和系统态 CPU 时间。实际验收要用代表性的零件重复率和并发负载，从确认到完整显示逐单测经过时间，分别记录冷、热状态并按约定分布汇总；不要用这段微基准的最好值代签验收单。</p>
+</section>
+<section id="iteration">
+<h2>哪一版该留下？在哪一轮停手？</h2>
+<p>§25.5 讲的是作者在初代 IBM PC 上处理一份 18K 文件的 DES 实现，目标 37 秒。清楚的第一版耗时 21 分 40 秒（1300 秒），若干轮成功改动后是 45 秒，最后改汇编到 22 秒。表末的 98% 是相对第一版的总耗时降幅（1 − 22/1300），各行的百分比则相对前一版，不能相加。作者还交代至少三分之二的尝试没奏效，并不在那条一路下降的记录里；留下的五百行汇编也很难维护。这是作者回顾的特定硬件与任务，不是库房实验，更不是建议今天照抄汇编。</p>
+<p>§25.6 给出可回退的迭代顺序。把它用在库房，停止条件也就具体了：</p>
+<ol>
+<li><strong>留一个已知正确的基线。</strong> 锁定输入、顺序和读到的架位，保存版本、构建及同口径的原始计时。目标若已经满足，就不要为了让局部榜单更好看而动代码。</li>
+<li><strong>一次只改变一个原因。</strong> 确认需求确实未达标，用剖析证据选一条影响出单的路径。结构不对就改结构；若真是同单重复读，才试短期复用。把新旧输出对拍，另看查询次数，最后在同一负载上重新测整单。</li>
+<li><strong>按结果决定保留、撤回或换方向。</strong> 架位过期就撤回；若节省小到与测量波动分不清，不能把它记作收益。整单确实改善、但还未达标，就以有效版本作新基线，重做剖析；查询占比已变，不能沿用旧的热点排名。</li>
+<li><strong>达标就停，碰到上限就回到上层。</strong> 当代表性负载下至少 95% 的六行单在 75 毫秒内完整显示，且正确性、空间等约束仍满足，就停止这一轮。若一项局部改动理论上也不可能填平差距，或成本已高过可接受收益，回到整体设计或同使用者商议目标；不要把“停止尝试”写成“已经达标”。</li>
+</ol>
+</section>
+<section id="errata">
+<h2>底本核读与首印勘误</h2>
+<p><strong>出版社更正，底本未改。</strong> <a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=6">第二版首印勘误第 6 页</a>列纸书 606 页 <em>Additional Resources</em>：<code>releated to performance</code> 应为 <code>related to performance</code>，更正日期为 2014-12-12。对照指定 PDF 1047 同段首句，仍为 <code>releated</code>。这是延伸阅读引言的拼写，不是对 §25.6 调优步骤的修改。核对日期：2026-11-29。</p>
+<p><strong>本站核读，不是出版社勘误。</strong> PDF 1042 的例 25-4 把 <code>matrix[rowCount - 1][columnCount - 1] + 1</code> 赋给尾指针；按常见的内置整型二维数组 <code>int matrix[R][C]</code> 理解，这个表达式是末元素的<strong>值加一</strong>，不是尾后地址。开头的 <code>matrix</code> 转成的也是指向首行的指针，而非指向首个整数的指针。仅给末元素补取址也不够：不能让指向第一行元素的指针跨出该行，去解引用下一行。参见 C++ 工作草案的<a href="https://eel.is/c++draft/conv.array">数组到指针转换</a>和<a href="https://eel.is/c++draft/expr.add#4">指针加法边界</a>。保留逐行遍历，或先明确采用一维存储再遍历其合法区间；不要把未声明完整类型的片段当成可移植替换代码。这不改变作者要求测量的结论。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 25 章 <em>Code-Tuning Strategies</em>。下列页序从指定 PDF 封面起算，不是纸书页码。</p>
+<ul>
+<li>1010–1011 是章首。§25.1 <em>Performance Overview</em>，1012–1019：用户看到的性能、需求与设计层次、操作系统、编译、硬件和局部调优。</li>
+<li>§25.2 <em>Introduction to Code Tuning</em>，1020–1030：热点与空闲循环（1021）、常见误解（1023–1027）、何时调优（1028）、编译器试验（1029–1030）。</li>
+<li>§25.3 <em>Kinds of Fat and Molasses</em>，1031–1040：I/O、分页、系统调用、运行时和错误；表 25-1 在 1035，表 25-2 在 1037–1039。</li>
+<li>§25.4 <em>Measurement</em>，1041–1043：矩阵求和和计时边界。§25.5 <em>Iteration</em>，1044–1045：DES 的逐次计时和未入表的失败尝试。</li>
+<li>§25.6 <em>Summary of the Approach to Code Tuning</em>，1046：已知正确的版本、定位、单项试验、回退并重测。1047–1049 为延伸阅读；1049–1050 为章末清单，1051 为要点，不另算一节。</li>
+<li>相机、TRW、空闲循环、缺索引、编译器及 DES 数字均按原书转述；未复做历史测量。拣货单、图 25-1、串行预算和 SQLite 实验为本站原创。Python 计时与 C++ 类型说明为本站补充，相关外部文档核对日期：2026-11-29。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch24.html" rel="prev"><span class="page-label">← 上一页 · 第 24 章</span><span class="page-title">重构</span></a>
+  <a class="page-link next" href="ch26.html" rel="next"><span class="page-label">下一页 · 第 26 章 →</span><span class="page-title">代码调优技术</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

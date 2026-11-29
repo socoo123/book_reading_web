@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="420" height="386" viewBox="0 0 420 386" role="img" aria-labelledby="title desc">
+  <title id="title">停在末项，还是停在哨兵？</title>
+  <desc id="desc">真实校样占下标 0 到 3，下标 4 为备用槽，原值 99。查 9 先停在真实末项 3，返回 3；查 8 只在临时填成 8 的备用槽 4 停住，返回 -1。两条路径都恢复备用槽。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#26372d;--muted:#485b4d;--line:#687c6d;--normal:#e3eee6;--spare:#f5ead6;--box:#f5f5ef;--accent:#325c43}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#eef3eb;--muted:#c7d3c7;--line:#b2c2b3;--normal:#2b4334;--spare:#463d31;--box:#2b342d;--accent:#bce1c8}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink);text-anchor:middle}
+    .title{font-size:23px;font-weight:700}.head{font-size:19px;font-weight:650}.sub{font-size:16px;fill:var(--muted)}.num{font-size:23px;font-weight:700}.answer{font-size:20px;font-weight:700;fill:var(--accent)}
+    .outline{stroke:var(--line);stroke-width:1.5}.join{fill:none;stroke:var(--line);stroke-width:1.8;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="420" height="386" rx="12" fill="var(--paper)"/>
+  <text x="210" y="34" class="title">停在末项，还是停在哨兵？</text>
+  <text x="158" y="68" class="head">有效区间：四张真校样</text><text x="364" y="68" class="head">备用槽</text>
+  <g fill="var(--normal)" class="outline"><rect x="20" y="83" width="61" height="65" rx="6"/><rect x="91" y="83" width="61" height="65" rx="6"/><rect x="162" y="83" width="61" height="65" rx="6"/><rect x="233" y="83" width="61" height="65" rx="6"/></g>
+  <rect x="329" y="83" width="70" height="65" rx="6" fill="var(--spare)" class="outline"/><path d="M312 80v70" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <g class="num"><text x="50" y="111">7</text><text x="121" y="111">4</text><text x="192" y="111">7</text><text x="263" y="111">9</text><text x="364" y="111">99</text></g>
+  <g class="sub"><text x="50" y="136">下标 0</text><text x="121" y="136">下标 1</text><text x="192" y="136">下标 2</text><text x="263" y="136">下标 3</text><text x="364" y="136">下标 4</text></g>
+  <path class="join" d="M210 150v14H108v14"/><path class="join" d="M210 164h102v14"/>
+  <g fill="var(--box)" class="outline"><rect x="16" y="182" width="184" height="123" rx="8"/><rect x="220" y="182" width="184" height="123" rx="8"/></g>
+  <g class="head"><text x="108" y="207">查 9</text><text x="312" y="207">查 8</text></g>
+  <g class="sub"><text x="108" y="232">备用槽 99 → 9</text><text x="312" y="232">备用槽 99 → 8</text><text x="108" y="258">真末项 3 先相等</text><text x="312" y="258">只在槽 4 相等</text></g>
+  <g class="answer"><text x="108" y="287">返回 3</text><text x="312" y="287">返回 −1</text></g>
+  <path d="M108 305v13h204v-13" fill="none" stroke="var(--line)" stroke-width="1.8"/><path class="join" d="M210 318v12"/>
+  <rect x="36" y="334" width="348" height="38" rx="7" fill="var(--normal)" class="outline"/><text x="210" y="359" class="head">两条路径都把备用槽恢复为 99</text>
+</svg>

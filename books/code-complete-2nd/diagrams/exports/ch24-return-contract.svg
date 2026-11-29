@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="365" viewBox="0 0 420 365" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">六点整退 J2，哪一种改动改了收据？</title>
+  <desc id="desc">J2 押金 2000 分，18:00 归还。旧版两个入口各自计费，试算 2000 分，收箱记 2000 分。只合并计费规则仍然试算并记 2000 分；改为准点也扣费，则试算并记 1700 分。后一项是需求变更。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#27362e;--line:#697466;--input:#f3f0e7;--same:#e3f0e9;--change:#f7e8d7;--green:#326047;--amber:#69431f}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--line:#adbaad;--input:#303830;--same:#2c4235;--change:#493a2b;--green:#c0e1cc;--amber:#efd4ba}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle}.title{font-size:21px;font-weight:700}.head{font-size:18px;font-weight:650}.row{font-size:17px}.same{font-size:16px;fill:var(--green);font-weight:700}.change{font-size:16px;fill:var(--amber);font-weight:700}.box{stroke:var(--line);stroke-width:1.5}.edge{fill:none;stroke:var(--line);stroke-width:1.8;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="420" height="365" rx="12" fill="var(--paper)"/>
+  <text x="210" y="32" class="title">六点整退 J2，哪一种改动改了收据？</text>
+  <rect x="60" y="47" width="300" height="61" rx="8" class="box" fill="var(--input)"/>
+  <text x="210" y="72" class="head">J2 押金 2000 分</text><text x="210" y="96" class="row">18:00 到柜台退箱</text>
+  <path class="edge" d="M210 108v20"/>
+  <rect x="39" y="132" width="342" height="64" rx="8" class="box" fill="var(--paper)"/>
+  <text x="210" y="158" class="head">旧版：两个入口各自计费</text><text x="210" y="183" class="row">试算 2000 分｜收箱记 2000 分</text>
+  <path class="edge" d="M210 196v12H108v16"/><path class="edge" stroke-dasharray="5 4" d="M210 196v12h102v16"/>
+  <rect x="10" y="228" width="196" height="125" rx="8" class="box" fill="var(--same)"/>
+  <rect x="214" y="228" width="196" height="125" rx="8" class="box" fill="var(--change)"/>
+  <text x="108" y="255" class="head">只合并计费规则</text><text x="312" y="255" class="head">改为准点也扣费</text>
+  <text x="108" y="282" class="row">试算 2000 分</text><text x="312" y="282" class="row">试算 1700 分</text>
+  <text x="108" y="306" class="row">收箱记 2000 分</text><text x="312" y="306" class="row">收箱记 1700 分</text>
+  <text x="108" y="337" class="same">同一契约 · 重构</text><text x="312" y="337" class="change">另一契约 · 需求变更</text>
+</svg>

@@ -1,0 +1,13 @@
+---
+title: 少查四次，整张拣货单省多少时间？
+---
+flowchart TB
+    baseline["逐行查：共 120 毫秒<br/>其他 48 毫秒 + 查询 72 毫秒（6 次）"]
+    reuse["批内复用：共 72 毫秒<br/>其他 48 毫秒 + 查询 24 毫秒（2 次）"]
+    result["查询阶段加速 3 倍；整单约 1.67 倍<br/>整单少用 40% 的时间<br/>75 毫秒是验收门槛，须在真实负载上测"]
+    baseline -->|"少查 4 次，每次假设 12 毫秒"| reuse
+    reuse --> result
+    classDef stage fill:#f4f0e7,stroke:#637466,color:#27362e
+    classDef summary fill:#e3f0e9,stroke:#43775a,color:#214633
+    class baseline,reuse stage
+    class result summary

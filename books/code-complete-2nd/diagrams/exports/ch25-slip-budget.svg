@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="352" viewBox="0 0 400 352" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">少查四次，整张拣货单省多少时间？</title>
+  <desc id="desc">串行估算，单位为毫秒。逐行查：其他工作 48，加 6 次查询共 72，整单为 120。批内复用：其他工作仍为 48，加 2 次查询共 24，整单为 72。查询阶段快到原来的 3 倍，整单加速比约 1.67，省时 40%。75 毫秒目标仍须实测。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#25352d;--muted:#485c50;--stroke:#67796b;--fixed:#eeeadd;--lookup:#c5e1d1;--accent:#29513c;--panel:#edf3ec}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--muted:#c2d1c5;--stroke:#a9baad;--fixed:#373b31;--lookup:#335840;--accent:#c1e4cc;--panel:#2a372e}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.title{font-size:21px;font-weight:700}.lead{font-size:17px;fill:var(--muted)}.stage{font-size:19px;font-weight:650}.total{font-size:19px;fill:var(--accent);font-weight:700;text-anchor:end}.seg{font-size:17px;font-weight:650;text-anchor:middle}.bar{stroke:var(--stroke);stroke-width:1.4}.end{font-size:18px;font-weight:700;text-anchor:middle}
+  </style>
+  <rect width="400" height="352" rx="12" fill="var(--paper)"/>
+  <text x="20" y="33" class="title">少查四次，整张拣货单省多少时间？</text>
+  <text x="20" y="61" class="lead">串行估算 · 假设每次查询 12 毫秒</text>
+  <text x="20" y="101" class="stage">逐行查 · 6 次查询</text>
+  <text x="380" y="101" class="total">共 120 毫秒</text>
+  <rect x="20" y="113" width="144" height="38" fill="var(--fixed)" class="bar"/>
+  <rect x="164" y="113" width="216" height="38" fill="var(--lookup)" class="bar"/>
+  <text x="92" y="138" class="seg">其他 48</text><text x="272" y="138" class="seg">查询 72</text>
+  <text x="20" y="192" class="stage">批内复用 · 2 次查询</text>
+  <text x="380" y="192" class="total">共 72 毫秒</text>
+  <rect x="20" y="204" width="144" height="38" fill="var(--fixed)" class="bar"/>
+  <rect x="164" y="204" width="72" height="38" fill="var(--lookup)" class="bar"/>
+  <text x="92" y="229" class="seg">其他 48</text><text x="200" y="229" class="seg">查询 24</text>
+  <rect x="16" y="260" width="368" height="79" rx="8" fill="var(--panel)" stroke="var(--stroke)"/>
+  <text x="200" y="286" class="end">查询阶段加速 3 倍，整单约 1.67 倍</text>
+  <text x="200" y="309" text-anchor="middle" class="lead">整单少用 40% 的时间</text>
+  <text x="200" y="331" text-anchor="middle" class="lead">75 毫秒是验收门槛，须在真实负载上测</text>
+</svg>
