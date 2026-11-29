@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>书籍概览 · 代码大全（第 2 版） · 架构提升读书笔记</title>
-  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：前言与第 1–13 章，涵盖软件构建、设计与第三篇的变量、命名和数据类型。">
+  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：前言与第 1–16 章，从构建、设计与变量讲到语句间的依赖、条件优先级与循环端点。">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/styles.css">
@@ -27,7 +27,7 @@
 <p class="book-description">两段结算代码都通过了测试。一个月后门槛变更，网页报价更新了，账单却仍按老规则计算。当初少测了一个数，还是没有弄清两处究竟应不应该共用一条规则？《代码大全》把这种写程序时绕不开的判断称为软件构建的一部分。结算是本站的假设案例，在<a href="preface.html#practice">前言导读</a>中展开。</p>
 <p class="book-description">Steve McConnell 关注的是从问题和设计走到可工作的代码，中间那些不会由语法替你作出的决定。全书从准备工作讲到类、变量与控制流，再讲怎样一起发现缺陷、改善代码，以及项目规模和个人习惯如何改变实践。适合已经会编程、想改善日常写法的读者，也适合用具体代码带新人的技术负责人。</p>
 <p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览七篇目录</a></p>
-<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–13 章 · 13 / 35 章</dd></dl>
+<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–16 章 · 16 / 35 章</dd></dl>
 <p class="source-note">原书封面与前言确认版次；<a href="https://www.microsoftpressstore.com/store/code-complete-9780735619678">出版社书目</a>列英文第二版出版日期为 2004-06-09。指定电子底本题名页（PDF 23）另标 © 2009，不把它当作第二版首发年份。本站按英文原文章节整理，不依赖中译本；文中的 PDF 页序从 1 起算，不是纸书页码。</p></section>
 <section id="chapters" class="book-directory" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>七篇 · 三十五章</span></div>
 <p class="directory-note">初读可从<a href="preface.html">前言</a>顺读，也可直接从第二篇的<a href="chapters/ch05.html">构建中的设计</a>开始。未完成章只列章名。</p>
@@ -48,8 +48,12 @@
 <a class="chapter-entry" href="chapters/ch11.html"><span class="entry-number">11</span><span><strong>变量名的力量</strong><small lang="en">The Power of Variable Names</small><small>从下标 2 起取 3 帧底片，只得到 C 而不是 CDE：第二个数究竟是张数还是停点？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch12.html"><span class="entry-number">12</span><span><strong>基本数据类型</strong><small lang="en">Fundamental Data Types</small><small>整单取消，应退一万元，为什么 Java 只算出 −727 分？先看乘法用的类型。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch13.html"><span class="entry-number">13</span><span><strong>不常用的数据类型</strong><small lang="en">Unusual Data Types</small><small>借出一台设备，只读屏该少一台，交班单却不该变。哪一份要复制，哪一份要借用？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
-<h3>第四篇 · 语句 <small lang="en">/ Statements</small></h3><details><summary>第 14–19 章 · 待整理</summary>
-<ol start="14"><li>组织顺序执行的代码</li><li>使用条件语句</li><li>控制循环</li><li>不常用的控制结构</li><li>表驱动方法</li><li>一般控制问题</li></ol></details>
+<h3 id="statements">第四篇 · 语句 <small lang="en">/ Statements</small></h3>
+<a class="chapter-entry" href="chapters/ch14.html"><span class="entry-number">14</span><span><strong>组织顺序执行的代码</strong><small lang="en">Organizing Straight-Line Code</small><small>营销、销售、差旅可以分别计算。把同类语句排在一起时，能不能连报表的打印顺序也改了？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch15.html"><span class="entry-number">15</span><span><strong>使用条件语句</strong><small lang="en">Using Conditionals</small><small>两条规则可能同时命中时，先检查最常见的那条，还是先检查有优先权的那条？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch16.html"><span class="entry-number">16</span><span><strong>控制循环</strong><small lang="en">Controlling Loops</small><small>退出前读到的最后一项究竟要不要处理？顺着第一次、最后一次和空输入各走一遍。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<details><summary>第 17–19 章 · 待整理</summary>
+<ol start="17"><li>不常用的控制结构</li><li>表驱动方法</li><li>一般控制问题</li></ol></details>
 <h3>第五篇 · 改善代码 <small lang="en">/ Code Improvements</small></h3><details><summary>第 20–26 章 · 待整理</summary>
 <ol start="20"><li>软件质量全景</li><li>协同构建</li><li>开发者测试</li><li>调试</li><li>重构</li><li>代码调优策略</li><li>代码调优技术</li></ol></details>
 <h3>第六篇 · 系统层面 <small lang="en">/ System Considerations</small></h3><details><summary>第 27–30 章 · 待整理</summary>

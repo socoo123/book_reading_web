@@ -1,0 +1,14 @@
+gantt
+    title 两栏工作的跨度（刻度为行号，不是耗时）
+    dateFormat YYYY-MM-DD
+    axisFormat %d
+    tickInterval 1day
+    %% 每个日期占一个行号位置，条带一直覆盖到最后一行的末端。
+    %% 交错：1 站码，2 毛重，3 箱号，4 皮重，5 净重。
+    section 交错
+    箱号栏（第 1–3 行） :beforeBox, 2000-01-01, 3d
+    净重栏（第 2–5 行） :beforeWeight, 2000-01-02, 4d
+    %% 同组：1 站码，2 箱号，3 毛重，4 皮重，5 净重。
+    section 同组
+    箱号栏（第 1–2 行） :afterBox, 2000-01-01, 2d
+    净重栏（第 3–5 行） :afterWeight, 2000-01-03, 3d

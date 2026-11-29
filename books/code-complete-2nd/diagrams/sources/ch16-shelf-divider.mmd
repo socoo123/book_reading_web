@@ -1,0 +1,11 @@
+---
+title: 第一层：空格要走过，隔板才停
+---
+flowchart TD
+    first["格 0 · 取 3 册 · 小计 0 → 3"] --> empty["格 1 · 取 0 册 · 小计 3 → 3"]
+    empty --> third["格 2 · 取 2 册 · 小计 3 → 5"]
+    third --> divider["格 3 · 遇隔板 · 交接 5 册<br/>格 4 的 9 册不读取"]
+    classDef counted fill:#e5f1ec,color:#203c31,stroke:#427362
+    classDef stop fill:#f4f1e8,color:#2d332e,stroke:#737767
+    class first,empty,third counted
+    class divider stop

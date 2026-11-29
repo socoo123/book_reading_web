@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="334" viewBox="0 0 432 334" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">第一层：空格要走过，隔板才停</title>
+  <desc id="desc">格 0 取 3 册，格 1 取 0 册，格 2 取 2 册，小计依次为 3、3、5。格 3 是隔板，交接数为 5 册，格 4 的 9 册不读取。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#252c28;--line:#627569;--soft:#f4f1e8;--edge:#737767;--wash:#e5f1ec;--accent:#427362}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#eef2e9;--line:#bbc9bb;--soft:#30362f;--edge:#a1b09c;--wash:#293e34;--accent:#93c9ae}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:23px;font-weight:650}.row{font-size:20px;font-weight:550}.note{font-size:17px;fill:var(--line)}.count{fill:var(--wash);stroke:var(--accent)}.stop{fill:var(--soft);stroke:var(--edge)}.count,.stop{stroke-width:1.7}.arrow{fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4.5 0 9z" fill="var(--line)"/></marker></defs>
+  <rect width="432" height="334" rx="11" fill="var(--paper)"/>
+  <text x="20" y="33" class="title">第一层：空格要走过，隔板才停</text>
+  <g text-anchor="middle">
+    <rect x="27" y="49" width="378" height="43" rx="7" class="count"/><text x="216" y="77" class="row">格 0 · 取 3 册 · 小计 0 → 3</text>
+    <path d="M216 94v17" class="arrow"/>
+    <rect x="27" y="114" width="378" height="43" rx="7" class="count"/><text x="216" y="142" class="row">格 1 · 取 0 册 · 小计 3 → 3</text>
+    <path d="M216 159v17" class="arrow"/>
+    <rect x="27" y="179" width="378" height="43" rx="7" class="count"/><text x="216" y="207" class="row">格 2 · 取 2 册 · 小计 3 → 5</text>
+    <path d="M216 224v17" class="arrow"/>
+    <rect x="27" y="244" width="378" height="73" rx="7" class="stop"/><text x="216" y="274" class="row">格 3 · 遇隔板 · 交接 5 册</text><text x="216" y="301" class="note">格 4 的 9 册不读取</text>
+  </g>
+</svg>

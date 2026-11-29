@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 14 章中文导读：从巡展交接单的两条秤记录区分必须遵守的读写次序与可以调换的准备工作，用画框法整理直线代码。">
+  <title>第 14 章｜组织顺序执行的代码 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 14 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#order">相邻不等于相依：交换以后，谁会察觉？</a></li>
+<li><a href="#expense-data">费用报表：一个参数能透露多少先后？</a></li>
+<li><a href="#boxes">怎样画框，看出读者得来回找哪几行？</a></li>
+<li><a href="#weigh-slip">做一张交接单，试着只换两行</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html" aria-current="page">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 14 章｜组织顺序执行的代码</h1><p class="article-deck"><span lang="en">Organizing Straight-Line Code</span> · 箱号和净重都算对了，交接单就一定能用吗？</p></header>
+<p>巡展组交箱时，电子秤留两条读数：整箱 7400 克，取出展品后空箱 1800 克。交接单第一行写箱号，第二行写净重。制单员可以先算净重，也可以先拼箱号；但把两次取数的语句对调，净重就从 5600 克变成了 −5600 克。哪一种“先做”只是习惯，哪一种是这张单子成立的条件？</p>
+<p>这是<strong>本站案例</strong>。每次只做一张单，秤记录按毛重、皮重的次序给出两个有效整数；接收方按行识别字段，不接受净重在前。麦康奈尔在这一章把目光从变量移到语句：先找出不能移动的边界，再决定剩下的语句放在哪里最容易读。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#order">相邻不等于相依：交换以后，谁会察觉？</a></li>
+<li><a href="#expense-data">费用报表：一个参数能透露多少先后？</a></li>
+<li><a href="#boxes">怎样画框，看出读者得来回找哪几行？</a></li>
+<li><a href="#weigh-slip">做一张交接单，试着只换两行</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html" aria-current="page">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+</ul></nav></details>
+<section id="order">
+<h2>相邻不等于相依：交换以后，谁会察觉？</h2>
+<p>原书例 14-1 的三步是读入数据、据此计算结果、打印该结果。连线的理由不是读、算、印三个动词看起来顺口，而是<strong>上一步交出的值正是下一步要用的值</strong>。例 14-2 却只剩对同一个收入对象的三个调用：本例用月收入算季收入，再用季收入算年收入。颠倒后，方法名仍然像正常会计术语，方法读到的成员却可能还是旧值。季收入本来也可以从原始流水独立计算，所以不能光凭日历顺序认定代码有这条依赖。</p>
+<p>换回交接单，先问三个具体问题：</p>
+<ul>
+<li><strong>后一句要用哪个结果？</strong> 没有毛重和皮重两个值，还不能求差。这是值的生产与使用。</li>
+<li><strong>两句碰到的是不是同一份会变化的状态？</strong> 两次 <code>next(readings)</code> 表面相同，第一次却推进了读头，改变第二次能取到的值。把皮重的赋值移到前面，两个变量仍都有数，角色却反了。</li>
+<li><strong>外面已经看见什么？</strong> 即使两个字段都准备好了，向同一输出流先写净重、后写箱号，接收方看见的是另一张单。算好一栏不等于现在就能把它印出去。</li>
+</ul>
+<p>这些是必须守住的先后；整理站码和求净重则不同：前者不读秤，后者不看站码，两者都不负责打印。在本例给定的输入范围里，它们谁先完成不改变交付物。写代码时只需选一种排法，不必把这个选择变成调用者的义务。</p>
+</section>
+<section id="expense-data">
+<h2>费用报表：一个参数能透露多少先后？</h2>
+<p>例 14-3 把营销、销售、差旅和人事费用分别交给名字相仿的过程，再显示汇总。作者设了一个陷阱：营销过程顺手初始化了大家都要写的成员。如果销售先算，营销再来初始化，先前的数就可能丢失。不是营销在业务上优先，而是一个本该单独完成的动作藏错了地方。拆出 <code>InitializeExpenseData</code>，比在调用点写“请勿移动营销费用”更能说明问题。</p>
+<ul>
+<li><strong>例 14-4：把共同数据写进参数。</strong> 各过程都接收 <code>expenseData</code>，提醒读者它们可能碰同一份资料，但只看参数还不知道读什么、写什么，更不能断言四种费用彼此都要排队。</li>
+<li><strong>例 14-5：把更新写成返回值。</strong> 每一步接过上一版费用资料，交回这一版。调用点明示下一步取哪个结果；这条写法显出了传递关系，不证明业务上只有这一种累加顺序。</li>
+<li><strong>例 14-6：分开各自的输入和结果。</strong> 四个过程各做一项，最后一次汇总同时需要四份资料。在没有其他共享状态或副作用的前提下，必须在后的是汇总，不是某一个费用过程。</li>
+</ul>
+<p>先去掉偶然造成的依赖，再用职责准确的名字、参数和返回值露出剩下的依赖。代码确实不能改时，才按例 14-7 那样用注释说明谁依赖谁以及原因。若错序后果严重而接口又挡不住，作者允许在对象中记录“是否已初始化”等状态，在使用前断言或报错。不过多维护一面旗标，就多了一次忘记重置它的机会；不要为了四个本可独立的操作造一串阶段号。对要在正常运行中拒绝的外部错误，也不要只靠调试断言，例如 <a href="https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement">Python 的 <code>assert</code> 在优化模式下可被省略</a>。</p>
+</section>
+<section id="boxes">
+<h2>怎样画框，看出读者得来回找哪几行？</h2>
+<p>§14.2 的“就近原则”不是把相同动词排在一起。例 14-8 先处理几种资料的季度值，再处理年值，最后各自打印。机器一直向下执行；想核实营销资料的人，却得从末尾回头找它的声明、季度计算和年度计算。例 14-9 让同一份资料的这些动作挨在一起，读完一组就可以暂时忘掉它。这里缩短的是理解一份资料时必须照看的代码范围，不是说程序少执行了几行。</p>
+<p><strong>本站对读：</strong> 例 14-8 的打印次序是销售、差旅、营销；例 14-9 变成营销、销售、差旅。如果三个 <code>Print()</code> 写入同一份有顺序约定的报表，两段代码的可观察行为不同。可以按资料归拢<strong>计算</strong>，留下三个成品，最后仍按约定次序<strong>打印</strong>。就近原则只能用来选择那些本来就合法的排法。</p>
+<p>原书图 14-1、14-2 的办法只需一份带行号的代码：为一个有名字的任务，从它的第一句到最后一句画一个框；换一项任务，再画一个。<strong>并排是清楚的，完整嵌套也可以</strong>（例如“制整张单”包含“制箱号栏”）；若两个框一头在内、一头在外，说明两件事穿插了。先查有没有必须这样穿插的依赖，再动手挪。</p>
+<p>试给本站的五个动作编号：①整理站码，②读毛重，③拼箱号，④读皮重，⑤生成净重栏。箱号框跨 1–3，重量框跨 2–5，谁也不包含谁。把③移到②前面，两框变为 1–2 和 3–5，两次取数的先后未动。现在每框都能用一件业务工作命名，才值得各自提取成函数；最后的组单语句属于整张单，不必硬塞进其中一栏。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch14-slip-boxes.svg" target="_blank" rel="noopener" aria-label="放大查看：交接单的两种画框结果（在新标签页打开）"><img src="../diagrams/exports/ch14-slip-boxes.svg" width="430" height="363" style="min-width:0" alt="交错排法中，箱号栏跨第 1–3 行，净重栏跨第 2–5 行；只把拼箱号提前，两栏的范围变为第 1–2 行和第 3–5 行。" loading="lazy"></a><figcaption>图 14-1｜横向是五条语句的位置，条带标出每项工作从首次到末次出现的范围。本站按交接单案例绘制，非原书插图。</figcaption></figure>
+</section>
+<section id="weigh-slip">
+<h2>做一张交接单，试着只换两行</h2>
+<p>以下程序可在 Python 3.6 及以上版本运行，不依赖第三方库。<code>box_line</code> 从站码和序号拿到箱号栏，<code>weight_line</code> 从同一个迭代器顺次取两个数；这不是两次独立查询，见 <a href="https://docs.python.org/3/library/stdtypes.html#iterator-types">Python 的迭代器协议</a>。两个函数都返回字符串，只有最外层的 <code>print</code> 写出交接单。</p>
+<pre><code class="language-python">def box_line(station, number):
+    code = station.strip().upper()
+    return f"箱号 {code}-{number:03d}"
+
+
+def weight_line(readings):
+    # 秤按称量先后留数：先整箱，取出展品后再称空箱。
+    gross_g = next(readings)
+    tare_g = next(readings)
+    return f"净重 {gross_g - tare_g} g"
+
+
+def make_slip(station, number, readings):
+    box = box_line(station, number)
+    weight = weight_line(readings)
+    return f"{box}\n{weight}"
+
+
+print(make_slip(" nw ", 7, iter((7400, 1800))))
+</code></pre>
+<p>保存为 <code>slip.py</code>，运行 <code>python3 slip.py</code>，预期依次输出：</p>
+<pre><code class="language-text">箱号 NW-007
+净重 5600 g
+</code></pre>
+<ol>
+<li><strong>交换两栏的制备。</strong> 在 <code>make_slip</code> 中，把 <code>weight = …</code> 移到 <code>box = …</code> 之前。站码仍整理为 <code>NW</code>，两个数仍按 7400、1800 取出，返回的两行文本逐字不变。</li>
+<li><strong>交换重量栏的两句赋值。</strong> 另从原版开始，把 <code>tare_g = next(readings)</code> 移到 <code>gross_g = next(readings)</code> 之前。皮重取走 7400，毛重只剩 1800，第二行变成 <code>净重 -5600 g</code>。取绝对值会掩盖错误，不能修复被读反的字段。</li>
+<li><strong>只交换交付顺序。</strong> 同样从原版开始，把组单表达式改成 <code>f"{weight}\n{box}"</code>。两个值一个没错，接收方却在箱号的位置读到 <code>净重 5600 g</code>。只检查输出有没有包含这两个字段，会漏掉这个错误。</li>
+</ol>
+<p>回看代码时，可以把理由写在连线上：毛重、皮重都连到减法；箱号栏、净重栏都连到组单；两栏的制备之间没有连线。别为了让图更整齐，给相互独立的两栏加一项“上一步必须已经做完”的检查。也别把同一迭代器交给两次试算：要比较两个排法，每次都从新的两条记录开始。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 14 章 <em>Organizing Straight-Line Code</em>。下列是指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>PDF 616 为章首；§14.1 <em>Statements That Must Be in a Specific Order</em>，617–621。读数、收入与误藏的初始化从 617 起；费用资料的参数和返回值见 619–620，注释与状态检查见 620–621。</li>
+<li>§14.2 <em>Statements Whose Order Doesn’t Matter</em>，622–626。就近原则见 622；例 14-8、14-9 见 623–624；画框及提取子程序见 625–626。检查表在 626，章末要点在 627。</li>
+<li><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社第二版首印勘误</a>第 4 页末项是第 13 章（纸书 333），第 5 页首项已是第 17 章（纸书 402–405），未列第 14 章条目。上面对打印顺序的比较是本站对读，不是出版社勘误。</li>
+<li>巡展箱交接单、图 14-1、Python 程序和三项换序实验均为本站原创。案例不涉及秤的通信协议或多张单据并发处理。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch13.html" rel="prev"><span class="page-label">← 上一页 · 第 13 章</span><span class="page-title">不常用的数据类型</span></a>
+  <a class="page-link next" href="ch15.html" rel="next"><span class="page-label">下一页 · 第 15 章 →</span><span class="page-title">使用条件语句</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

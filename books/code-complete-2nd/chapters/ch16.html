@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 16 章中文导读：用一车书的分层交接比较前测与中途退出，推导半开区间、控制变量和数组对应，并用八个端点案例复查。">
+  <title>第 16 章｜控制循环 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 16 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#choice">先问第一次能不能不做</a></li>
+<li><a href="#inside-out">先写一格，再把它推广到整车</a></li>
+<li><a href="#bounds">在读下一格之前，怎样知道一定读得到？</a></li>
+<li><a href="#endpoints">用八张交接单查端点</a></li>
+<li><a href="#dimensions">哪些下标是问题本身需要的？</a></li>
+<li><a href="#errata">语言版本与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html" aria-current="page">第 16 章｜控制循环</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 16 章｜控制循环</h1><p class="article-deck"><span lang="en">Controlling Loops</span> · 空格要走过，隔板才停：一车书该交接几册？</p></header>
+<p>交接时，第一层书车从左到右是 3 册、0 册、2 册、一块隔板、9 册。第二层是空层，第三层有 4 册。甲报第一层 3 册，乙报 14 册：两人都能把加法做对，为什么交接数都不对？</p>
+<p><strong>本站假设：</strong>每层只交接第一块隔板之前的书；没有隔板就数到层尾。空格的册数是 <code>0</code>，隔板记作 <code>None</code>，两者不是一回事。一层出一个数，空层也要登记。本例只处理有限的列表，册数是非负整数，盘点中不挪书。<a href="ch15.html">上一章</a>问的是一个判断选中哪条路；这里还要问，判断之前已经读了什么，退出之后还该数哪一层。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#choice">先问第一次能不能不做</a></li>
+<li><a href="#inside-out">先写一格，再把它推广到整车</a></li>
+<li><a href="#bounds">在读下一格之前，怎样知道一定读得到？</a></li>
+<li><a href="#endpoints">用八张交接单查端点</a></li>
+<li><a href="#dimensions">哪些下标是问题本身需要的？</a></li>
+<li><a href="#errata">语言版本与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html" aria-current="page">第 16 章｜控制循环</a></li>
+</ul></nav></details>
+<section id="choice">
+<h2>先问第一次能不能不做</h2>
+<p>麦康奈尔在 §16.1 把两个问题分开：<strong>要走多少次，由谁决定？第一次判断在什么时候？</strong> 印固定数量的标签，计数循环把初值、上界和步长放在一起；给每一层写一项交接数，按元素遍历即可，不需要层号。在流里找隔板则事先不知道要读几格，结束取决于刚读到的东西。真正长期等待事件的循环，可以明写 <code>while (true)</code>，别拿一个很大的上界假装“永远”；若协议规定收到关闭事件就退出，也应能指出那条出口。</p>
+<ul>
+<li><strong>先测再做：</strong>空层不应读第 0 格。用前测 <code>while</code>，若第一次判断就不成立，循环体一次也不执行。条件不是后台监视器；循环体走到一半，即使某个值变了，也不会自动跳出。</li>
+<li><strong>先做再测：</strong>终端要先显示一次交接提示，再问是否重试。在 C#、C++ 或 Java 中可以用 <code>do … while</code>；这保证先显示一次，却不适合拿来无条件读取空层。</li>
+<li><strong>读后再决定做不做：</strong>从输入流取一条标记，读到隔板就停，否则登记册数。取标记必须在判断之前，登记必须在判断之后。原书例 16-2、16-3 也有这个次序：先读并累加评级增量，检查目标分数和该增量，再决定要不要读分数增量。把前半段收进一个循环，免得在循环前和循环末尾各抄一份；代价是只看循环头找不到这个出口。</li>
+</ul>
+<p>作者偏好把简单计数留给 <code>for</code>，复杂退出留给 <code>while</code>，不是说所有语言的 <code>for</code> 都是计数器。Python 的 <code>for copies in shelf</code> 是向迭代器要下一格。它既能让空层自然结束，也能在读到隔板后 <code>break</code>。选哪种写法，下面用同一张交接单对照。</p>
+</section>
+<section id="inside-out">
+<h2>先写一格，再把它推广到整车</h2>
+<p>§16.3 的团体寿险例（16-28 至 16-33）从一个人的保费写起：按这个人的年龄和性别取出一个费率，加入合计。套上“逐人”的循环以后还没完：如果查表仍用同一份人口资料，循环只会把同一人算许多次。要把资料也改成当前那个人的，再在循环前把总额清零。费率表有两个下标，不等于还要另写两重循环枚举所有年龄和性别。</p>
+<ol>
+<li><strong>算一格。</strong> 手里已经拿到第一格的 3 册，写下 <code>subtotal += 3</code>。把 <code>3</code> 换成这一次读到的 <code>copies</code>，做的还是“只加当前这一格”。</li>
+<li><strong>算一层。</strong> 给加法套上“从这层依次取格”的循环。先拦住 <code>None</code>，不把隔板当作数字；<code>0</code> 则照常相加、照常前进。把 <code>subtotal = 0</code> 放在每次开始数一层的地方。</li>
+<li><strong>算整车。</strong> 给每个 <code>shelf</code> 调用一次单层计数，把返回值按顺序放进交接单。不要在第一层看见隔板时就交回整车结果。空层也要调用，得到 <code>0</code>；空车没有层，得到的是 <code>[]</code>。</li>
+</ol>
+<p>这就是由内而外：每加一层循环，只推广那些真的随这一层而变的量。如果把小计的初始化提到整车入口，第一层是 5，第二层空着却还会报 5。一次这样的手算就能指出初始化该搬回哪里。</p>
+</section>
+<section id="bounds">
+<h2>在读下一格之前，怎样知道一定读得到？</h2>
+<p>先用下标来核查 §16.2 所说的入口与出口。设 <code>slot</code> 是<strong>下一格</strong>的下标，不是最后一个已处理的下标。唯一的入口从 <code>slot = 0</code>、<code>subtotal = 0</code> 开始。每次判断前，半开区间 <code>[0, slot)</code> 中都没有隔板，且那里所有册数的和正好等于小计；第 <code>slot</code> 格还没计入。空区间的和为零，所以第一次就满足这条约定。</p>
+<p>继续条件写成 <code>slot &lt; len(shelf) and shelf[slot] is not None</code>。按 <a href="https://docs.python.org/3.11/reference/expressions.html#boolean-operations">Python 3.11 的短路求值规则</a>，先查格号是否存在，再查格内是什么。两项颠倒会让空层立刻越界。两项都真才加册数、让 <code>slot</code> 加一；还可前进的格数 <code>len(shelf) - slot</code> 每次严格少一，不可能在有限的层里一直走。即使没有隔板，也会在 <code>slot == len(shelf)</code> 时停下，不读取那个下标。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch16-shelf-divider.svg" target="_blank" rel="noopener" aria-label="放大查看：空格与隔板（在新标签页打开）"><img src="../diagrams/exports/ch16-shelf-divider.svg" width="432" height="334" style="min-width:0" alt="第一层逐格手算：格 0 加 3 册，格 1 加 0 册，格 2 加 2 册，累计 5 册。格 3 是隔板，停在这里；格 4 的 9 册未读。" loading="lazy"></a><figcaption>图 16-1｜每计完一个数字，下一格的下标就加一；读到隔板不再前进。0 没有增加册数，却确实消耗了一个格位。本站按假设案例绘制，非原书插图。</figcaption></figure>
+<p>反过来考虑中途退出。把单层写成“逐格取值，若是隔板就 <code>break</code>”，不再需要自己维护 <code>slot</code>；<code>break</code> 退出的是这一层的循环，不是外层的整车遍历。不能换成 <code>continue</code>：那会接着数隔板后面的 9 册。如果在手写下标的 <code>while</code> 中为了略过空格而提前 <code>continue</code>，又绕过了末尾的 <code>slot += 1</code>，就会反复读同一格。此处加零即可，根本不需要一次跳转。</p>
+<p>原书例 16-18、16-19 在走链时另设计数器，检测异常长的遍历。这种保护需要有依据的上限和明定的失败处理；只记录一次超限而继续走，不能保证终止。盘点的层长本来就是上界。把正常前进的理由说清楚，比再加一个猜出来的“最多 9999 格”可靠。</p>
+</section>
+<section id="endpoints">
+<h2>用八张交接单查端点</h2>
+<p>下面是完整的 Python 3.11 程序，无第三方依赖。<code>count_by_index</code> 留作前测对照；实际交接用 <code>count_shelf</code>，少管理一个下标。两版都只返回小计，不让调用者猜“退出后的下标是最后一册、隔板，还是层尾之后”。先按上面的规则手算每张交接单，再看两种写法是否都符合预期。</p>
+<pre><code class="language-python">def count_by_index(shelf):
+    subtotal = 0
+    slot = 0
+    while slot &lt; len(shelf) and shelf[slot] is not None:
+        subtotal += shelf[slot]
+        slot += 1
+    return subtotal
+
+
+def count_shelf(shelf):
+    subtotal = 0
+    for copies in shelf:
+        if copies is None:
+            break
+        subtotal += copies
+    return subtotal
+
+
+def count_cart(cart):
+    return [count_shelf(shelf) for shelf in cart]
+
+
+cases = [
+    (&quot;empty-cart&quot;, [], []),
+    (&quot;empty-shelf&quot;, [[]], [0]),
+    (&quot;one&quot;, [[4]], [4]),
+    (&quot;first&quot;, [[None, 9]], [0]),
+    (&quot;middle&quot;, [[2, None, 9]], [2]),
+    (&quot;last&quot;, [[2, 3, None]], [5]),
+    (&quot;no-divider&quot;, [[2, 0, 3]], [5]),
+    (&quot;handover&quot;, [[3, 0, 2, None, 9], [], [4]], [5, 0, 4]),
+]
+for label, cart, expected in cases:
+    actual = count_cart(cart)
+    assert actual == expected, (label, actual, expected)
+    indexed = [count_by_index(shelf) for shelf in cart]
+    assert indexed == expected, (label, indexed, expected)
+    print(label, actual)
+</code></pre>
+<p>保存为 <code>shelf_counts.py</code>，运行 <code>python3.11 shelf_counts.py</code>，预期正常退出并输出：</p>
+<pre><code class="language-text">empty-cart []
+empty-shelf [0]
+one [4]
+first [0]
+middle [2]
+last [5]
+no-divider [5]
+handover [5, 0, 4]
+</code></pre>
+<p><code>first</code> 检查是否先加再判；<code>middle</code> 检查是否越过隔板；<code>last</code> 配合 <code>no-divider</code> 区分“在最后一格发现隔板”和“最后一格是书，必须计入”。如果把 <code>&lt;</code> 改成 <code>&lt;=</code>，空层就会尝试读取格 0；若把 <code>copies is None</code> 改成 <code>not copies</code>，交接示例的第一层会报 3 而不是 5。最后一张单还检查：停在第一层的隔板后，有没有漏掉空层和末层？输出能揭露错加 9，不能单独证明没有偷读下一格；不再读取是由短路或 <code>break</code> 的控制路径保证的。</p>
+</section>
+<section id="dimensions">
+<h2>哪些下标是问题本身需要的？</h2>
+<p>例 16-23、16-24 的交易数据按“月份、工资类别、部门”取值，外层循环却可以先枚举工资类别。把 <code>i</code>、<code>j</code>、<code>k</code> 换成月份等有意义的名字，读者才看得出下标顺序有没有写反。例 16-25 的错误更严重：内层又使用外层的同一个 <code>i</code>，改部门下标时也改了工资类别下标。用整数或枚举作离散位置，别指望浮点加法总能推进一个格号。一个变量只负责一个维度，循环短到能一眼看清；作者把三层嵌套当作提醒你拆分的界线，不是语言限制。</p>
+<p>书车外层只关心每个 <code>shelf</code>，不需要层号；内层只关心这层隔板前的格子，不该拿第一层的长度作全车统一的列数。把内层移进 <code>count_shelf</code>，<code>copies</code> 的用途就不会和整车的控制混在一起。按 <a href="https://docs.python.org/3.11/reference/compound_stmts.html#the-for-statement">Python 3.11 的 <code>for</code> 语义</a>，普通 <code>for</code> 不会在结束时删除它绑定的名字，空输入还可能没有绑定过；别把循环变量离开函数前可能还在，误认成它就适合用作搜索结果。</p>
+<p>§16.4 的例 16-34（Java）和例 16-35（APL）做的是<strong>对应位置逐元素相乘</strong>，不是矩阵乘法。拿第一行 <code>[1, 2]</code> 与另一数组第一行 <code>[5, 6]</code> 对齐，该行结果就是 <code>[5, 12]</code>，不把两个乘积相加。Java 示例用行、列两个下标；APL 用数组运算表达同一件事，语义没有要求程序员一定要亲手写两层循环。书车却是“每层取一个前缀，再把它归约成一个数”：输出的项数等于层数，不等于格子数。先说明输入与输出怎样对应，再决定保留哪几个下标。</p>
+</section>
+<section id="errata">
+<h2>语言版本与首印勘误</h2>
+<p>表 16-1（PDF 649）在 C 系语言分组的 <code>foreach</code> 脚注中说 Java 还在计划支持；这是写作时点，不是今天的语法规则。<a href="https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html">Oracle 的 Java 语言变更记录</a>把增强 <code>for</code> 列在 Java SE 5.0，语法形如 <code>for (int copies : shelf)</code>，能遍历整数数组，不是新增一个名叫 <code>foreach</code> 的 Java 关键字。</p>
+<p>例 16-7（PDF 656）的 C# 代码意在逐项数斐波那契序列的奇偶数，但指定底本在取余后过早关闭了 <code>if</code> 条件的括号。按 <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/statements#1382-the-if-statement">C# 的 <code>if</code> 规则</a>，完整判断应是 <code>if (fibonacciNumber % 2 == 0)</code>。按书里那十项手算，奇数 6 项、偶数 4 项，其中 0 是偶数。这是本站对样例的核读，不是声称原样可以编译。</p>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社第二版首印勘误</a>按纸书页码列项。第 4 页止于第 13 章（纸书 333），第 5 页接第 17 章（纸书 402–405），没有第 16 章条目。上面的版本说明与括号修正不是出版社勘误；核对日期：2026-11-29。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 16 章 <em>Controlling Loops</em>。以下是指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>PDF 647 为章首，章目录实列四节。§16.1 <em>Selecting the Kind of Loop</em>，648–656：类别、测试位置、中途出口及逐项遍历。</li>
+<li>§16.2 <em>Controlling the Loop</em>，657–674：入口和初始化（658–660）、循环体（661–662）、退出与提前退出（663–668）、端点（669）、控制变量（670–673）、长度与嵌套（674）。</li>
+<li>§16.3 <em>Creating Loops Easily—From the Inside Out</em>，675–677：由一个人的保费推广到全组。§16.4 <em>Correspondence Between Loops and Arrays</em>，678：Java 与 APL 逐元素相乘。章末循环检查表在 678–679，要点在 680；两者不是 §16.5。</li>
+<li>书车隔板、图 16-1、Python 程序及八张交接单为本站原创，非原书图例、代码翻译或馆务操作规范。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch15.html" rel="prev"><span class="page-label">← 上一页 · 第 15 章</span><span class="page-title">使用条件语句</span></a>
+  <a class="page-link next" href="../index.html#chapters"><span class="page-label">返回目录 →</span><span class="page-title">本书章节目录</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

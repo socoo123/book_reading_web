@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="285" viewBox="0 0 452 285" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同一张地图，两种判断顺序</title>
+  <desc id="desc">900 毫米同时满足两个门槛。先测满 600 毫米，结果真，误派大幅台，不再测 900；先测满 900 毫米，结果真，正确派给人工台，不再测 600。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#252c28;--line:#586b60;--soft:#f4f1e8;--edge:#737767;--wash:#e5f1ec;--accent:#427362}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#eef2e9;--line:#bbc9bb;--soft:#30362f;--edge:#a1b09c;--wash:#293e34;--accent:#93c9ae}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:23px;font-weight:650}.label{font-size:21px;font-weight:550}.hint{font-size:17px;fill:var(--line)}.node{fill:var(--soft);stroke:var(--edge)}.correct{fill:var(--wash);stroke:var(--accent)}.node,.correct{stroke-width:1.6}.arrow{fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4.5 0 9z" fill="var(--line)"/></marker></defs>
+  <rect width="452" height="285" rx="11" fill="var(--paper)"/>
+  <text class="title" x="20" y="32">同一张地图，两种判断顺序</text>
+  <g text-anchor="middle">
+    <rect class="node" x="140" y="47" width="172" height="41" rx="7"/><text class="label" x="226" y="75">长边 900 毫米</text>
+    <path class="arrow" d="M194 89v15h-81v20"/><path class="arrow" d="M258 89v15h81v20"/>
+    <rect class="node" x="14" y="127" width="198" height="44" rx="7"/><text class="label" x="113" y="156">先测 ≥ 600：真</text>
+    <rect class="node" x="240" y="127" width="198" height="44" rx="7"/><text class="label" x="339" y="156">先测 ≥ 900：真</text>
+    <path class="arrow" d="M113 172v29"/><path class="arrow" d="M339 172v29"/>
+    <rect class="node" x="14" y="204" width="198" height="65" rx="7"/><text class="label" x="113" y="232">大幅台 · 误派</text><text class="hint" x="113" y="255">不再测 ≥ 900</text>
+    <rect class="correct" x="240" y="204" width="198" height="65" rx="7"/><text class="label" x="339" y="232">人工台 · 正确</text><text class="hint" x="339" y="255">不再测 ≥ 600</text>
+  </g>
+</svg>

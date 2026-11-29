@@ -1,0 +1,5 @@
+flowchart TB
+    input["长边 900 毫米"] --> broad["先测 ≥ 600：真"]
+    input --> narrow["先测 ≥ 900：真"]
+    broad --> wrong["大幅台 · 误派（不再测 ≥ 900）"]
+    narrow --> right["人工台 · 正确（不再测 ≥ 600）"]

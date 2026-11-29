@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="363" viewBox="0 0 430 363" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">两栏工作的跨度</title>
+  <desc id="desc">横轴是语句的行号。交错时，箱号栏第 1 至 3 行、净重栏第 2 至 5 行，框相交。将拼箱号提前后，箱号栏第 1 至 2 行、净重栏第 3 至 5 行，框分开。两次读秤总是毛重在先。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#252c28;--line:#626e64;--grid:#cdd2c9;--wash:#e5f1ec;--green:#427362;--soft:#f4f1e8;--edge:#737767}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#eef2e9;--line:#bbc9bb;--grid:#56675b;--wash:#293e34;--green:#93c9ae;--soft:#30362f;--edge:#a1b09c}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:24px;font-weight:650}.panel{font-size:19px;font-weight:600}.step{font-size:15px;fill:var(--line)}.bar{font-size:17px;font-weight:550}.box{fill:var(--wash);stroke:var(--green)}.weight{fill:var(--soft);stroke:var(--edge)}.box,.weight{stroke-width:1.5}.grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:3 4}
+  </style>
+  <rect width="430" height="363" rx="11" fill="var(--paper)"/>
+  <text x="20" y="34" class="title">两栏工作的跨度</text>
+  <text x="20" y="67" class="panel">交错：两段工作都被打断</text>
+  <g text-anchor="middle" class="step"><text x="59" y="94">1 站码</text><text x="137" y="94">2 毛重</text><text x="215" y="94">3 箱号</text><text x="293" y="94">4 皮重</text><text x="371" y="94">5 净重</text></g>
+  <path class="grid" d="M20 102v76m78-76v76m78-76v76m78-76v76m78-76v76m78-76v76"/>
+  <rect class="box" x="21" y="106" width="232" height="29" rx="6"/>
+  <rect class="weight" x="99" y="144" width="310" height="29" rx="6"/>
+  <g text-anchor="middle" class="bar"><text x="137" y="126">箱号栏 · 1–3</text><text x="254" y="164">净重栏 · 2–5</text></g>
+  <path stroke="var(--grid)" d="M20 195H410"/>
+  <text x="20" y="225" class="panel">同组：先做完一栏，再做另一栏</text>
+  <g text-anchor="middle" class="step"><text x="59" y="253">1 站码</text><text x="137" y="253">2 箱号</text><text x="215" y="253">3 毛重</text><text x="293" y="253">4 皮重</text><text x="371" y="253">5 净重</text></g>
+  <path class="grid" d="M20 261v76m78-76v76m78-76v76m78-76v76m78-76v76m78-76v76"/>
+  <rect class="box" x="21" y="265" width="154" height="29" rx="6"/>
+  <rect class="weight" x="177" y="303" width="232" height="29" rx="6"/>
+  <g text-anchor="middle" class="bar"><text x="98" y="285">箱号栏 · 1–2</text><text x="293" y="323">净重栏 · 3–5</text></g>
+</svg>
