@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 22 章｜要改一个庞大的方法，却写不出测试 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="条件和动作一起提走，还是把分支留在原处？先看这次修改需要看清什么。">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 22 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">先认出两种难处：数据跨段，还是路径太深？（Varieties of Monsters，pp. 290–294）</a></li><li><a href="#section-2">有可靠的自动提取：让工具开出测试入口（Tackling Monsters with Automated Refactoring Support，pp. 294–297）</a></li><li><a href="#section-3">只能手工时：缩小第一步，但不要把风险说没了（The Manual Refactoring Challenge，pp. 297–304）</a></li><li><a href="#section-4">有了立足点，怎样把大方法整理成可读的形状？（Strategy，pp. 304–307）</a></li><li><a href="#section-5">本站练习：把条件提成一个方法，为什么会多取一张纸？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li aria-current="page">要改一个庞大的方法，却写不出测试</li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / I NEED TO CHANGE A MONSTER METHOD AND I CAN’T WRITE TESTS FOR IT</p><h1>第 22 章｜要改一个庞大的方法，却写不出测试</h1><p class="article-deck">条件和动作一起提走，还是把分支留在原处？先看这次修改需要看清什么。</p></header>
+<p>想改商品筛选规则，打开的却是面板的 <code>update()</code>：先判断要不要刷新，再清列表框、遍历商品、挑出合格的逐项显示。盯着最后的屏幕，也许能猜出哪些商品入选，却很难单独检验筛选规则。本章要找的不是“怎样一口气测完一个大方法”，而是<strong>在尚不能放心改它时，第一刀切在哪里，切完怎样尽早得到测试反馈</strong>。如果只是增加独立行为，p. 289 提醒可以用<a href="ch06.html">萌芽方法或萌芽类</a>，让新代码在别处接受测试；但绕过一次，并没有降低下次读懂旧方法的成本。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">先认出两种难处：数据跨段，还是路径太深？（Varieties of Monsters，pp. 290–294）</a></li><li><a href="#section-2">有可靠的自动提取：让工具开出测试入口（Tackling Monsters with Automated Refactoring Support，pp. 294–297）</a></li><li><a href="#section-3">只能手工时：缩小第一步，但不要把风险说没了（The Manual Refactoring Challenge，pp. 297–304）</a></li><li><a href="#section-4">有了立足点，怎样把大方法整理成可读的形状？（Strategy，pp. 304–307）</a></li><li><a href="#section-5">本站练习：把条件提成一个方法，为什么会多取一张纸？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li aria-current="page">要改一个庞大的方法，却写不出测试</li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>先认出两种难处：数据跨段，还是路径太深？（Varieties of Monsters，pp. 290–294）</h2>
+<ul>
+<li><strong>清单式（Bulleted Methods，pp. 290–291，图 22.1）。</strong> <code>Reservation::extend</code> 像一串项目：查可用性、按状态尝试预订、判断是否排候补、读顾客资料、决定怎样延期。空行看似已经替人分好了方法，实际却有一根线穿过段落：<code>identCookie</code> 在 <code>switch</code> 前初始化，在部分分支里赋值，下一段的候补判断还要读它。只搬走 <code>switch</code> 却不把结果带回来，程序可能照样能跑，只是后面的条件一直读到初值。选边界时，问的不仅是“这一块叫什么”，还有“下一块拿走了它的什么”。</li>
+<li><strong>纠结式（Snarled Methods，pp. 292–293，图 22.2–22.3）。</strong> 一个大 <code>if</code> 包住大半个构造器，还不算最难；要到达图 22.3 内层的一次操作，执行得先进入等待循环，选中相应预订分支，再满足若干顾客、地点、状态条件。<strong>能读懂内层三行，不等于能从入口造出走到那三行的输入。</strong> 两类不是互斥分类：一串本来可以命名的步骤，可能整个埋在深层分支里。</li>
+</ul>
+<p>所以，行数没有给出风险界线。“庞大”在这里指长且复杂到不敢动。先看哪部分数据必须带进带出、哪个条件最难抵达，再看手边有没有能检查这次提取的工具。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>有可靠的自动提取：让工具开出测试入口（Tackling Monsters with Automated Refactoring Support，pp. 294–297）</h2>
+<p><strong>没有测试时，把这一轮限定为工具能分析并安全完成的操作。</strong> 能对当前语言、当前选区执行 Extract Method 的语义重构工具，会分析变量与控制流；不能安全提取时，它应该拒绝。复制粘贴、文本替换做不到这一点。工具能提取一段连续代码，不等于它替你证明了“把后面两行挪上来再提”也安全。原书特别提醒别顺手调换语句、拆表达式；连改名，也只在有相应工具操作时做。这是按<strong>本次操作的能力</strong>划线，不是断言今天所有 IDE 都只能做书中列的几件事。</p>
+<p>回到 <code>CommoditySelectionPanel</code>（pp. 295–296，图 22.4），第一轮提取有两个具体目标：</p>
+<ol>
+<li><strong>把规则和控件操作分开看。</strong> <code>commoditiesAreReadyForUpdate()</code> 判断商品集非空且来源是 <code>local</code>；只有满足它，才清列表并逐项筛选。<code>singleBrokerCommodity(...)</code> 判断的是另一件事：当前商品的 <code>isTwilight()</code> 为真，而且它不匹配当前经纪人。能说清这两层判断之后，就不必通过列表框的最终状态来猜是哪一层挡住了某件商品。</li>
+<li><strong>给测试一个能截获效果的位置。</strong> 保留原来的次序，在清列表、显示一项的原位置分别调用 <code>clearDisplay()</code>、<code>displayCommodity(view)</code>。有了可覆写的显示入口，测试子类就能记录先清空、后依次显示了哪些项，不必读取真实控件。本站建议用“集合未准备好”和“已准备好、同时含入选与落选项”区分不刷新、清空、选择性显示三种效果。这里还不必决定最终的类名。</li>
+</ol>
+<p>原书图 22.4 的进一步分工是让面板<strong>保留显示</strong>，而把更新流程和挑选逻辑移给 <code>CommodityFilter</code>。不要把图当成无测试时一次性完成的工单：第一轮只开入口，一旦能记录原有行为，就先写<a href="ch13.html">刻画测试</a>，再借这些测试搬职责。清单也不是可直接运行的 Java：pp. 295–296 的迭代变量 <code>current</code> 与后面使用的 <code>commodity</code> 不一致；p. 296 列出的 <code>clearDisplay</code>、<code>displayCommodity</code> 都是 <code>private</code>，图 22.4 中这两个操作才用 <code>+</code> 标为 <code>public</code>。Java 子类不能覆写父类的私有方法。要用书中所说的子类记录调用，必须确实有可覆写的方法（例如 <code>protected</code> 的非 <code>final</code> 实例方法）；仅提了两个私有方法，还没有得到那个测试入口。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>只能手工时：缩小第一步，但不要把风险说没了（The Manual Refactoring Challenge，pp. 297–304）</h2>
+<p>若能在测试中构造这个类并直接验证将要修改的行为，就先那样做。若还不行，p. 297 列的三类事故值得逐一问：<strong>漏传了哪个局部量？</strong> 同名字段可能让它编译通过，在新方法里另造一个局部量也未必是原来的值。<strong>新名字是否意外隐藏或覆写了基类方法？</strong> 以前的调用可能从此走到另一段实现。<strong>过边界的值对吗？</strong> 参数可能颠倒，返回了错误的量、赋给错误的目标，或参数、返回类型发生了悄悄的转换。以下四种做法分别针对不同的困难。</p>
+<h3>让不可见的一步留下证据（Introduce Sensing Variable，pp. 298–301）</h3>
+<p><code>DOMBuilder.processNode</code> 会把某些子节点加入局部 <code>paraList</code>。给它传进一个根节点，不等于从根节点上就能读到这次加入。作者临时加一个初值为假的实例字段 <code>nodeAdded</code>，只在真正执行加入语句后置真。两个测试各用新的 builder 和单个节点：<code>TF_G</code> 应置真，<code>TF_A</code> 应保持假。这样先确认输入确实能使这段代码走、或不走，再把<strong>整段判定</strong>提为 <code>isBasicChild(node)</code>，检查同一对观察仍成立。</p>
+<p>这个布尔量只回答“至少加过一次”，不回答加的是谁、加了几次，更没测遍 <code>TF_H</code> 或 <code>TF_GLOT</code> 与 <code>isChild()</code> 的组合。复用已经置真的 builder，还会让第二次观察失真。若此次要改的是那些组合本身，就应直接为它们补例，而不能拿这两个测试当完整规格。拆深层分支时可以在一轮提取中保留探针，便于撤销重切；能直接测新提的方法或稳定结果后，把依赖临时字段的测试改写或删除，再删字段，不要把它变成生产接口。</p>
+<h3>只提取确有把握的小块（Extract What You Know，pp. 301–302）</h3>
+<p>作者说的“小”是通常两三行、至多约五行，而且当场能起出名字。再算一次 <strong>coupling count</strong>：有几个值通过新方法接口进来或出去？原书将两数取大的片段变为 <code>maximum = max(a, b)</code>，是两入一出，共 3；与之同在外层签名、但没被这段用到的 <code>c</code> 不算。回到各变量声明处核对类型，不凭名字猜。先找不带参数也不返回值的命令，计数为 0，能少出几种接线错误。原类实例字段没穿过新接口，所以不计数；这<strong>不表示没有副作用</strong>，方法照样可能改字段乃至全局状态。</p>
+<p>空行隔开的一整段若要带进带出很多临时量，宁可在段内或跨空行找更小的连续片段，不要硬按版面切。非零计数时值得考虑先加观察点；提出来就给这一小块写测试。这里允许的无测试手工动作是打出第一个立足点，不是从此凭目测剪完余下几百行。</p>
+<h3>先钉住更不能坏的行为，再剥离旁支（Gleaning Dependencies，p. 303）</h3>
+<p><code>addEntry</code> 把“哪些条目要加入 <code>entries</code>”和 <code>view.show</code>、<code>view.showUpdate</code> 混在一起。显示错了可能很快有人看到；悄悄多收或漏收一种条目，却可能很久才被发现。作者选择先从<strong>原入口</strong>测条目在相应分类下加或不加，确认关键规则已有保护，再提取尚未被这些断言覆盖的显示操作。这样即使移动显示代码时误删了加入语句，原有测试也会报警。</p>
+<p>要说准确：绿的是<strong>加入规则的用例</strong>，不是“显示的内容和次序肯定没变”。前面的 <code>view != null</code> 也只保护那一处 <code>show</code>，不能据此假定传空对象就能走完后面带 <code>showUpdate</code> 的加入路径。若显示本身就是重要交付结果，或错误不易被发现，便不能按这个例子把它当低风险旁支；应当先记录并断言显示调用。</p>
+<h3>局部量多到没法切：把一次执行变成方法对象（Break Out a Method Object，p. 304）</h3>
+<p>有时最想观察的正是方法里的临时量。全升成原类字段，虽能看见，却把“这一次调用走到这里的状态”混进了长期存在的业务对象；单独调用一个新提的方法时，那些字段应有什么值也不清楚。方法对象专管<strong>一次调用</strong>：把原方法参数交给新对象的构造器，让原入口委托它的 <code>run</code> 或 <code>execute</code> 执行原来的工作，再把需要共享或观察的临时量变为这个新对象的字段。状态的归属和生存期就说得通了，也有机会围绕真正参与运算的状态保留测试，而非永久保留一个纯测试探针。这是比临时标记更大的改动，不必为了观察一个条件就整段搬家；原书在 p. 330 起另给详细做法。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>有了立足点，怎样把大方法整理成可读的形状？（Strategy，pp. 304–307）</h2>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>原书策略</th>
+<th>什么时候用；为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>留下骨架（Skeletonize Methods，pp. 304–305）</strong></td>
+<td>订单例子先判费率与限额，再按当日费率调整、重算。把条件提成 <code>orderNeedsRecalculation(order)</code>，把语句体另提成 <code>recalculateOrder(...)</code>，外层留下 <code>if</code>。若下一步要理清层层嵌套，读者现在看得到“什么时候才做”。取当日费率仍在条件成立之后。</td>
+</tr>
+<tr>
+<td><strong>找出步骤序列（Find Sequences，pp. 305–306）</strong></td>
+<td>对同一小段，也可把条件连同语句体封进一个调用。外层读成“处理这一步，再处理下一步”；方法内部仍是有条件地重算，不是把重算变成必做。若要辨认顺序而非重组条件，这个切法更合适。清单式常偏向它，纠结式常偏向骨架，不是硬规则。</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="concept-figure"><a href="../diagrams/exports/ch22-condition-boundary.svg" title="打开原尺寸图示"><img alt="同一条重算规则的两种切口：条件在调用者，或随操作移进新方法" src="../diagrams/exports/ch22-condition-boundary.svg" width="392" height="326" style="min-width:0;max-width:392px;margin-inline:auto"></a><figcaption>本站图 22-1｜虚线框表示新方法的边界。先看条件在哪一侧，就能判断调用者读到的是分支还是步骤。</figcaption></figure>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>确定这一刀的位置之后</th>
+<th>下一次提取怎样保持小而可逆</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>先提到当前类（Extract to the Current Class First，p. 306）</strong></td>
+<td><code>recalculateOrder</code> 的名字暗示行为可能属于 <code>Order</code>，但那里已经有一个 <code>recalculate</code>。先允许这个略显别扭的名字，用最少改动试边界；若证实该搬，再在测试下决定两种重算的区别、名字和归属。别把提取、跨类搬迁和重新命名押在同一步。</td>
+</tr>
+<tr>
+<td><strong>每次只拿小块（Extract Small Pieces，pp. 306–307）</strong></td>
+<td>几个可信的小名字并排出现，原来不显眼的先后关系才看得见。从几百行上来就圈三个大段，很容易漏掉一处值传递或有条件的副作用。</td>
+</tr>
+<tr>
+<td><strong>准备撤销重切（Be Prepared to Redo Extractions，p. 307）</strong></td>
+<td>若后面的需求表明应当露出条件而不是藏进步骤，撤销一两次提取再切，并不等于先前白做：现在知道真正要组织的是判断还是顺序。已有的行为测试仍是判断新切法的依据。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>本站练习：把条件提成一个方法，为什么会多取一张纸？</h2>
+<p>假设打印队列依次处理作业。没准备好的作业不打印，<strong>也不尝试取纸</strong>；准备好的作业取到一张才打印。现在只想给这个判断起名。下面是完整的 Python 3 程序；<code>take</code> 是一次会消耗库存的操作，不是读取一个固定布尔值。</p>
+<pre><code class="language-python">def before(ready, take):
+    return ready and take()
+
+
+def can_print(ready, take):
+    return ready and take()
+
+
+def after(ready, take):
+    return can_print(ready, take)
+
+
+def both(ready, got_sheet):
+    return ready and got_sheet
+
+
+def wrong(ready, take):
+    return both(ready, take())
+
+
+def run(decide, jobs):
+    sheets = iter([True])  # 每次试验只有一张纸
+    attempts = 0
+
+    def take():
+        nonlocal attempts
+        attempts += 1
+        return next(sheets, False)
+
+    printed = [decide(ready, take) for ready in jobs]
+    return printed, attempts
+
+
+assert run(before, [True]) == run(wrong, [True]) == ([True], 1)
+for decide in (before, after):
+    assert run(decide, [False]) == ([False], 0)
+    assert run(decide, [False, True]) == ([False, True], 1)
+assert run(wrong, [False]) == ([False], 1)
+assert run(wrong, [False, True]) == ([False, False], 2)
+</code></pre>
+<p>用 <code>python3</code> 运行，预期所有断言通过，无输出。第一条是最容易让人放心的假象：只试一份已就绪的作业，连取纸次数都一样。只试未就绪作业而只看返回值，两版也都说没打印。真正不同的是<strong>求值时机</strong>：<code>after</code> 把取纸操作本身传进去，仍由 <code>and</code> 决定要不要调用；<code>wrong</code> 在进入 <code>both</code> 之前就必须算出实参 <code>take()</code>。第一份作业没有打印却耗掉了唯一的一张纸，第二份作业才暴露出用户看得到的故障。验收时试把 <code>after</code> 的函数体换成 <code>return both(ready, take())</code>：针对 <code>after</code> 的未就绪断言应当失败。给原表达式命名与把一部分计算提前，并不是同一个重构动作。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 22 章 <em>I Need to Change a Monster Method and I Can’t Write Tests for It</em>，印刷 pp. 289–307；p. 308 有意留白。两种预订方法外形（图 22.1–22.3）、商品面板及其分工（图 22.4）、DOM 节点、<code>max</code>、<code>addEntry</code>、方法对象和订单重算的两种切法均来自原章。原书清单是节选：例如 p. 300 的 <code>isBasicChild</code> 表达式末尾多了一个右括号；应对照 pp. 298–299 理解为 <code>TF_G</code>、<code>TF_H</code> 或“<code>TF_GLOT</code> 且是子节点”，不要把排印错误当规则。面板的测试输入、对观察能力的反例和可运行的打印队列是本站推演，不是原书程序或原书测试结果。</p>
+<p>语言语义核对（2026-11-29）：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.1">《Java 语言规范》§8.4.8.1：实例方法的覆写</a>。子类声明了同名的方法，不代表父类内部原本对私有方法的调用会转到那里。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch21.html"><span class="page-label">← 上一页</span><span class="page-title">到处都在做相同的修改</span></a><a class="page-link next" rel="next" href="ch23.html"><span class="page-label">下一章 →</span><span class="page-title">怎样知道没有改坏别处？</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

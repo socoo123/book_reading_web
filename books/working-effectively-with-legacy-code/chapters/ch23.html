@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 23 章｜怎样知道没有改坏别处？ · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="删掉一个方法，所有调用仍能编译：是没人用它，还是悄悄换了实现？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 23 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">留意每一步是否改变行为（Hyperaware Editing，p. 310）</a></li><li><a href="#section-2">一次只追一个目标（Single-Goal Editing，pp. 311–312）</a></li><li><a href="#section-3">先保留签名，别顺手设计新接口（Preserve Signatures，pp. 312–314）</a></li><li><a href="#section-4">故意让编译器指出受影响处（Lean on the Compiler，pp. 315–316）</a></li><li><a href="#section-5">让搭档盯住没有反馈的那一刀（Pair Programming，pp. 316–317）</a></li><li><a href="#section-6">本站练习：同一份派送时间，三种反馈</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li aria-current="page">怎样知道没有改坏别处？</li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / HOW DO I KNOW THAT I’M NOT BREAKING ANYTHING?</p><h1>第 23 章｜怎样知道没有改坏别处？</h1><p class="article-deck">删掉一个方法，所有调用仍能编译：是没人用它，还是悄悄换了实现？</p></header>
+<p>把 Java 子类的 <code>getX()</code> 注释掉，整个项目仍然能编译。是因为没人用这个方法，还是原来的调用现在走了父类的实现？两种情况给出的编译结果一样，程序的行为却可能不同。Feathers 在本章问的是一个很实际的问题：为了给遗留代码装上第一批测试，有时不得不先动几行还没有测试保护的代码。这时该怎样编辑，才能少引入错误，又不把“暂时没看见错”当作“肯定没改坏”？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">留意每一步是否改变行为（Hyperaware Editing，p. 310）</a></li><li><a href="#section-2">一次只追一个目标（Single-Goal Editing，pp. 311–312）</a></li><li><a href="#section-3">先保留签名，别顺手设计新接口（Preserve Signatures，pp. 312–314）</a></li><li><a href="#section-4">故意让编译器指出受影响处（Lean on the Compiler，pp. 315–316）</a></li><li><a href="#section-5">让搭档盯住没有反馈的那一刀（Pair Programming，pp. 316–317）</a></li><li><a href="#section-6">本站练习：同一份派送时间，三种反馈</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li aria-current="page">怎样知道没有改坏别处？</li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>留意每一步是否改变行为（Hyperaware Editing，p. 310）</h2>
+<p>同样是改几个字符，改注释和改运算里用到的常量，应该有不同的预期。书里用字符串字面量再追问一步：如果所在的方法从未被调用，此刻改字符串并没有改变运行结果；随后把这条路径接进一个实际的调用，影响才显现出来。要留意的不是敲了多少键，而是<strong>这一步本应保持什么不变，又会让谁看到不同的结果</strong>。</p>
+<p>专注不等于凭脑力记住所有调用关系。已有测试环境时，不到一秒就能跑完的针对性测试，让人可以在一次小改动后立刻对照预期，不必到下班前再回忆上午改过什么。p. 310 甚至设想由编辑器在每次按键时触发选定的测试；这是对短反馈间隔的说明，不是要求每敲一个字符都跑整套测试。反过来，测试再快，如果没有走到那个方法，或者走到了却没检查那个字符串，绿灯都不能回答“这段输出是否保持不变”。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>一次只追一个目标（Single-Goal Editing，pp. 311–312）</h2>
+<p>原书写了两种结对场景。第一对要改功能，转去清理一段代码，又发现某个被调方法得改，搭档在旁边鼓励继续；等到出错，他们得把几件做了一半的事一起理清。第二对也发现了方法 X，但搭档先问“现在在做什么？”，把 X 的名字记在纸上。两人回去完成手头那次编辑，跑过测试，再回来判断 X 确实需要改，为它另写测试。</p>
+<p>区别不在于能不能跳到 X <strong>读</strong>代码，而在于要不要顺手在 X <strong>写</strong>下另一项改动。比如这一步的回答是“把方法体搬走，原调用结果不变”，就先别改计算公式；后者应该有自己预期会变的结果。一次只做一件事不等于一次只改一行。它让一次失败与一个意图对应起来，缩小排查范围；它本身并不检查公式或搬移是否正确。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>先保留签名，别顺手设计新接口（Preserve Signatures，pp. 312–314）</h2>
+<p>原书要从 <code>process</code> 提出整个方法体，交给静态的 <code>processOrders</code>。原来的四个参数依次是订单列表、每日目标、利率、补偿百分比。作者起初还试图同时引入 <code>OrderBatch</code> 和 <code>CompensationTarget</code> 两个对象，并在构造后者时传入 <code>interestRate * 100</code>。这样一来，哪怕外面的调用没变，里面已不只是搬代码：还得判断字段是否对应、数值的单位是否一致。书中说这类错误常常很晚才被发现，并没有断言这个乘法本身一定错。</p>
+<p>保守做法是留下原来的 <code>process</code> 作转发：把原参数声明列表复制到新方法，再把<strong>同一份列表</strong>粘到转发调用的括号里，只删掉类型，留下顺序不动的实参名。于是新方法虽然改了名字，接到的仍是 <code>orders, dailyTarget, interestRate, compensationPercent</code>，旧方法体也不需要学习一套新名字。“保留签名”在此不是永远不得改接口，而是不在拆依赖的这一步再引入一次参数翻译。<code>dailyTarget</code> 和 <code>compensationPercent</code> 都是 <code>int</code>，即使把二者传反，类型检查也不一定会报错；照原序复制比指望编译器识别“目标”和“百分比”可靠。省下的注意力可以用来检查另一件复制解决不了的事：类层次中是否已有同名同参数的方法。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>故意让编译器指出受影响处（Lean on the Compiler，pp. 315–316）</h2>
+<p>原书的 C++ 例子中，同一文件的多个方法直接读 <code>domestic_exchange_rate</code> 和 <code>foreign_exchange_rate</code> 两个全局变量。为了以后在测试里控制汇率，先把原声明移入 <code>Exchange</code> 类，声明一个 <code>Exchange exchange</code>。<strong>先动声明，再编译</strong>：原来直接使用旧名字的地方找不到变量，诊断就成了一份待处理清单。例如，原来用国内汇率乘份额，现在应改为从 <code>exchange.domestic_exchange_rate</code> 取值。若误选 <code>exchange.foreign_exchange_rate</code>，乘法一样合法：编译器能指出“这个名字找不到”，不能指出“这次该用哪国汇率”。类似地，把变量的声明类型从具体类改为接口，可以借报错发现调用方尝试使用哪些接口尚未提供的方法；要不要把它们都放进接口，仍是设计决定。</p>
+<p>还有一种更隐蔽的漏报：<strong>旧名字仍然找得到。</strong> p. 316 的 Java 例中，删掉子类的 <code>getX()</code>，若父类有可继承的具体实现，调用仍合法，运行时却可能返回父类算出的值。不能据此推断该方法无人使用；应检查继承关系，并用能区分两个实现的输入观察结果。这个办法依靠的是静态检查，不是对所有行为的普查。作者也指出，若一次构建要等很久，先搜索引用反而可能更实用；但找到名字仍不等于核对了行为。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>让搭档盯住没有反馈的那一刀（Pair Programming，pp. 316–317）</h2>
+<p>Feathers 特别主张在<strong>为测试拆依赖</strong>时结对：正要建立的那层保护，在第一步里还不存在。搭档不只是多看一遍字母拼没拼错。回到前面的例子，一人复制参数时，另一人能问“为什么要在这一步把利率乘一百？”；一人看到编译通过，另一人能问“父类是不是也有这个方法？”这既能让隐含的假设被说出来，也能让第二个人学到这条调用路径。两个人当然也会共享同一个错误假设。能搭起测试以后，就把刚才口头核对的可观察结果写成<a href="ch13.html">刻画测试</a>，别让正确性只靠这两个人记住。</p>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>本站练习：同一份派送时间，三种反馈</h2>
+<p>假设普通件的预计时间是备货分钟数加路程分钟数；加急件只把<strong>路程</strong>折半，遇到半分钟向上取整。以下只用小的非负整数。例子已把加急公式提到辅助方法，同时留下原入口。把整段存为 <code>DispatchCheck.java</code>，使用 JDK 运行 <code>javac DispatchCheck.java &amp;&amp; java DispatchCheck</code>。原样应成功退出且无输出；这里用显式异常，不依赖 Java 的 <code>-ea</code> 开关。</p>
+<pre><code class="language-java">public class DispatchCheck {
+    static class Standard {
+        int minutes(int prep, int travel) { return prep + travel; }
+    }
+
+    static class Express extends Standard {
+        @Override int minutes(int prep, int travel) {
+            return expressMinutes(prep, travel);
+        }
+
+        private static int expressMinutes(int prep, int travel) {
+            return prep + (travel + 1) / 2;
+        }
+    }
+
+    static void check(String name, int expected, int actual) {
+        if (actual != expected) {
+            throw new AssertionError(name + &quot;: expected &quot; + expected + &quot;, got &quot; + actual);
+        }
+    }
+
+    public static void main(String[] args) {
+        Standard ordinary = new Standard();
+        Standard rush = new Express();
+        check(&quot;ordinary&quot;, 12, ordinary.minutes(4, 8));
+        check(&quot;equal&quot;, 9, rush.minutes(6, 6));
+        check(&quot;distinct&quot;, 9, rush.minutes(4, 9));
+    }
+}
+</code></pre>
+<p>下面三次改动<strong>都从原样开始</strong>；每次只做表中的一处改动，重跑同一条命令。<code>&amp;&amp;</code> 保证编译失败时不会误跑上一次编译出的类。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>只做这一处改动</th>
+<th>预期看到什么</th>
+<th>哪种反馈起作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只把辅助方法<strong>声明</strong>中的 <code>expressMinutes</code> 改名为 <code>rushMinutes</code>，不改调用。</td>
+<td><strong>故意编译失败</strong>：<code>javac</code> 在转发处报找不到 <code>expressMinutes</code>，程序不运行。</td>
+<td>旧名字无处可解析，诊断精确指出一个还未迁移的调用。</td>
+</tr>
+<tr>
+<td>删除 <code>Express</code> 的整个 <code>minutes</code> 方法，连同 <code>@Override</code> 一起删，保留辅助方法。</td>
+<td>编译成功，<code>ordinary</code> 通过，<code>equal</code> 报 <code>expected 9, got 12</code>。</td>
+<td><code>rush</code> 仍是加急对象，但执行的是继承来的普通公式；声明合法，行为检查才看得出区别。</td>
+</tr>
+<tr>
+<td>只把转发语句改为 <code>return expressMinutes(travel, prep);</code>。</td>
+<td>编译成功，<code>ordinary</code> 和 <code>equal</code> 都通过，<code>distinct</code> 报 <code>expected 9, got 11</code>。</td>
+<td>两个参数都是 <code>int</code>，且在 <code>6, 6</code> 时交换也看不出来。<code>4, 9</code> 才能区分“备货 4 加半程 5”和“路程 9 加半程 2”。</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果手头只有前两条检查，第三种错误就会得到一次货真价实的绿灯。与其再跑十遍，不如换一对能让两种解释产生不同结果的输入。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 23 章 <em>How Do I Know That I’m Not Breaking Anything?</em>，印刷 pp. 309–317；p. 318 有意留白。方法 X、<code>process</code> 的两种提取、C++ 汇率全局量、Java <code>getX()</code> 的继承反例与结对建议均来自原章。汇率选反和同类型参数传反是据原例说明的盲点，不是书中报告过的事故；派送规则、Java 程序与三种改动均为本站练习。</p>
+<p>首印清单有两处措辞值得留意：p. 313 的目标声明是 <code>private static void processOrders(...)</code>，p. 314 分步粘贴参数时省去了 <code>static</code>。后者演示的是怎样复制参数列表，若目标仍是静态提取，就不能把它当成最终声明。p. 316 称 <code>getX()</code> 为 <em>class method</em>，但展示的声明没有 <code>static</code>，按 Java 术语是实例方法；本章反例靠的是继承到父类的具体实现，不是静态方法的隐藏。参见<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.3.2">《Java 语言规范》§8.4.3.2、§8.4.8</a>（2026-11-29 核对）。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch22.html"><span class="page-label">← 上一页</span><span class="page-title">要改一个庞大的方法，却写不出测试</span></a><a class="page-link next" rel="next" href="ch24.html"><span class="page-label">下一章 →</span><span class="page-title">面对旧系统，团队觉得无从下手</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

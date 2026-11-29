@@ -16,6 +16,8 @@
 
 第 06 批沿四种维护阻力展开：[测试代码碍事了](books/working-effectively-with-legacy-code/chapters/ch18.html)分开考虑源码位置、包和交付物；[非面向对象的项目怎样安全修改？](books/working-effectively-with-legacy-code/chapters/ch19.html)比较链接时与调用时选择替身；[这个类太大了，不能让它继续长大](books/working-effectively-with-legacy-code/chapters/ch20.html)从预订的基础费和附加费划出边界；[到处都在做相同的修改](books/working-effectively-with-legacy-code/chapters/ch21.html)沿两条命令的字节输出找出共用的协议规则。
 
+第 07 批收束第二部：[拆开巨型方法](books/working-effectively-with-legacy-code/chapters/ch22.html)比较把条件留在调用者与随动作提走的两种切法；[怎样知道没有改坏别处？](books/working-effectively-with-legacy-code/chapters/ch23.html)用继承反例区分编译反馈与行为证据；[面对旧系统，团队觉得无从下手](books/working-effectively-with-legacy-code/chapters/ch24.html)解释为什么新系统会追着旧系统的需求跑，以及维护团队能怎样为下一次修改留下可重复的反馈。
+
 **第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言、全部 22 章及书末两份索引。
 
 - 用一次预约规则变更诊断复杂性：[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。

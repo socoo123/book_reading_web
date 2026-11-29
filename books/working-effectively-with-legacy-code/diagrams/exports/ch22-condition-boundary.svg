@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="326" viewBox="0 0 392 326" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同一条重算规则，调用者看见什么？</title>
+  <desc id="desc">上半图：调用者询问需不需要重算，只在答案为是时调用执行方法。下半图：调用者每次都调用一个步骤，由该步骤在内部判断，只有条件成立才执行。虚线圈起新提取的方法。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --rule:#647d6d; --box:#e2ede4; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --rule:#a5b9aa; --box:#2b4436; } }
+    text { fill:var(--ink); font:15px system-ui,"PingFang SC",sans-serif; } .label { font-weight:650; } .key { font-size:13px; }
+    .method { fill:var(--box); stroke:var(--rule); stroke-width:1.5; stroke-dasharray:5 3; } .flow { fill:none; stroke:var(--rule); stroke-width:1.6; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="392" height="326" fill="var(--paper)"/>
+  <text class="label" x="17" y="26">切法一　调用者保留 if</text>
+  <rect class="method" x="19" y="46" width="153" height="45" rx="6"/><text x="34" y="74">询问：需要重算？</text>
+  <path class="flow" d="M97 92v30h78"/><text class="key" x="107" y="113">是才调用</text>
+  <rect class="method" x="181" y="99" width="190" height="46" rx="6"/><text x="195" y="128">按当日费率调整并重算</text>
+  <path d="M16 162h360" fill="none" stroke="var(--rule)"/>
+  <text class="label" x="17" y="189">切法二　调用者只列步骤</text>
+  <text x="21" y="224">处理订单</text><path class="flow" d="M89 219h78"/><text class="key" x="94" y="242">每次调用</text>
+  <rect class="method" x="174" y="201" width="197" height="107" rx="6"/>
+  <text x="189" y="226">按需重算</text><text x="189" y="257">若满足重算条件：</text><text x="203" y="284">按当日费率调整并重算</text>
+</svg>
