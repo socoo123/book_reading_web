@@ -40,6 +40,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / CONTROL PLANE</p><h1>第 10 章｜控制平面</h1><p class="article-deck">配置中心已经显示「提交成功」，为什么顾客看到的还是旧报价？</p></header>
 <p><a href="../chapters/ch09.html">第 9 章</a>追的是请求怎样找到下一站。本章换一个问题：谁决定下一站有哪些实例，它们该用哪套规则？按作者在印刷页 193 的区分，处理用户数据是业务软件的工作，管理这些软件是控制平面的工作。以报价为例，计算眼前这笔价格的是报价服务，指定哪一批实例应改用新规则的是控制平面。两者的成功回执，回答的不是同一个问题。</p>
@@ -74,6 +78,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="right-size"><h2><span class="section-number">01</span>要不要装这项能力（How Much Is Right for You?，印刷页 193–194）</h2>
 <p>原书以地址管理为例：少数物理机连在固定网络上，人工分配地址可能更便宜；若每次部署都要在多个虚拟网段分配、回收地址，同一种手工办法就容易把别人的地址再分一次。两边真正要比较的是<strong>在自己的变更频率下，维持正确结果要花多少代价</strong>，而不是产品功能的多少。</p>

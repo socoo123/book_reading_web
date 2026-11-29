@@ -37,6 +37,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / INTERCONNECT</p><h1>第 9 章｜系统互连</h1><p class="article-deck">同一个运费报价地址一直能解析，为什么刚才那笔请求还是断了？</p></header>
 <p>结账服务要显示运费，发出一笔只读报价请求 Q17，愿意等 300 毫秒。它认得的是报价服务的名字，不认得处理报价的进程，更不知道费率数据库的主机刚刚换过。<a href="../chapters/ch08.html">第 8 章</a>教我们辨认一个进程是否就绪；本章沿着 Q17 往返一次，问每一层能提供什么证据。Q17、实例代号和时间均为本站自拟，原书从印刷页 171 开始讨论这些机制。</p>
@@ -68,6 +72,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="scale"><h2><span class="section-number">01</span>按变化速度选方案（Solutions at Different Scales，印刷页 172–173）</h2>
 <p>如果报价服务一年只换两次入口，一处稳定的逻辑名、一位能更新记录的负责人，就可能够用。若几十个团队一天替换多批实例，要求每个调用方及时改地址，就等于要求每个人都知道别人的每次发布。作者给了三个比团队人数更有用的问题：<strong>地址和成员变得多快，谁养得起管理工具，正确运行要求多少人掌握全局信息？</strong></p>

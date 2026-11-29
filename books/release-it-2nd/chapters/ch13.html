@@ -39,6 +39,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li aria-current="page">第 13 章 · 面向部署设计</li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DESIGN FOR DEPLOYMENT</p><h1>第 13 章｜面向部署设计</h1><p class="article-deck">接单实例全换成了新版，但夜间补单任务还没跑过。现在可以删掉电话号码的旧列吗？</p></header>
 <p><a href="../chapters/ch12.html">上一章的发布之夜</a>里，业务一直在等。本章换个问法：能不能让一位客服在发布开始前打开客户资料，发布途中修改电话，发布结束后由另一位同事查到新号码？这是本站用来读本章的例子。它比「发布前后各登录一次」多问了一件事：交接的那段时间，谁读谁刚写下的数据？</p>
@@ -72,6 +76,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li aria-current="page">第 13 章 · 面向部署设计</li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="planned-downtime"><h2><span class="section-number">01</span>计划停机，对谁有计划（So Many Machines，印刷页 241；The Fallacy of Planned Downtime，印刷页 242）</h2>
 <p>书中的 machine 是能单独配置或替换的运行单元，可以是物理主机、虚机或容器；service 是别的程序可以调用的接口，本章按背后有多个副本来讨论。用户要找的是服务，不是某台机器。我们因此能停一台而不停止接单，但前提是其他副本接得住，而且不同副本读写的是彼此能理解的状态。</p>

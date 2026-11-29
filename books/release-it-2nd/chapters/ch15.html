@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章｜案例：被自己的顾客挤垮 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="压测花了三个月，为什么开站半小时，连去看一眼旧商品的顾客也能把会话数推高？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 15 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#launch">切换现场 · 数到的是人吗</a></li>
+<li><a href="#qa">质量保证 · 两套环境的距离</a></li>
+<li><a href="#load-testing">压测结果 · 三种计数</a></li>
+<li><a href="#traffic">真实入口 · 404 也占内存</a></li>
+<li><a href="#testing-gap">测试缺口 · 工作量与恢复力</a></li>
+<li><a href="#aftermath">事后处置 · 谁付了代价</a></li>
+<li><a href="#field-exercise">值班题 · 两份结算表</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li aria-current="page">第 15 章 · 案例：被自己的顾客挤垮</li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">全书症状与证据速查</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / TRAMPLED BY YOUR OWN CUSTOMERS</p><h1>第 15 章｜案例：被自己的顾客挤垮</h1><p class="article-deck">压测花了三个月，为什么开站半小时，连去看一眼旧商品的顾客也能把会话数推高？</p></header>
+<p>在这个零售网站，点开商品、查看下一页、去结账，可能只占一份服务端会话。可有的访客连商品都没看见，就留下一份要在内存里待上好一阵的会话。第四部从这次上线讲起：如果测试只数能跑完多少条购物流程，就会漏算那些没能开始购物的人。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#launch">切换现场 · 数到的是人吗</a></li>
+<li><a href="#qa">质量保证 · 两套环境的距离</a></li>
+<li><a href="#load-testing">压测结果 · 三种计数</a></li>
+<li><a href="#traffic">真实入口 · 404 也占内存</a></li>
+<li><a href="#testing-gap">测试缺口 · 工作量与恢复力</a></li>
+<li><a href="#aftermath">事后处置 · 谁付了代价</a></li>
+<li><a href="#field-exercise">值班题 · 两份结算表</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li aria-current="page">第 15 章 · 案例：被自己的顾客挤垮</li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">全书症状与证据速查</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="launch"><h2><span class="section-number">01</span>九点的两种上线（Countdown and Launch，印刷页 277–278）</h2>
+<p>会议室里的浏览器绕过内容分发网络（CDN），直接从源站取页。按下红按钮，大屏幕就亮出了新店。把顾客引向新店的，却是 CDN 定在美国中部时间 9:00 生效的配置更新，预计传遍各地约需八分钟。大屏证明源站能展示首页，不能证明各地访客都已切过来，更不能证明他们到得了结账页。</p>
+<p>应用端很快有了另一组读数：9:05 已有 1 万个活跃会话，9:10 超过 5 万个，9:30 到 25 万个，随后网站崩溃。「活跃」在这里指服务器还保留着会话，并不是有人正对着屏幕点击。顾客事先甚至不知道具体上线日期；把这条曲线解释成 25 万人赶来逛新店，既没有人数依据，也解释不了为什么旧链接会出现在故障里。</p>
+</section>
+<section id="qa"><h2><span class="section-number">02</span>集成环境的一个 host，到了生产指谁（Aiming for Quality Assurance，印刷页 278–281）</h2>
+<p>这不是给旧店换一张首页。网店、内容管理、客服和订单处理一起重做，15 个应用之间及其周围有 500 多个集成点。测试时一台主机上能住好几个应用；配置表里一个叫 host 的值，到底是自己的地址、准许来访的一端，还是要去调用的那一端？在测试机上填同一个名字都可能跑通。到了多实例、另有防火墙的生产环境，这三个意思不能互换。页 279 的康威定律旁栏提醒读者：把接口说清靠的是两端的人能沟通，不是组织图上画了线。</p>
+<p>作者逐项找开发者问清用途，把随环境改变的值集中到独立于程序发布物的覆盖配置；否则每上线一版，就可能把手工改过的生产值盖回去。这解决的是「新版本能否用对地址和配置」，不是「外部世界会怎样用新地址」。测试与生产确有差异，却不能凭这点就把首日故障归咎于防火墙。</p>
+</section>
+<section id="load-testing"><h2><span class="section-number">03</span>一万二千个会话是怎样测出来的（Load Testing，印刷页 281–284）</h2>
+<p>市场部门最初提的是 2.5 万名并发用户。系统真正看见的只是一次次请求：访客看完商品后再没点过，和还在犹豫要不要买，在服务器上暂时没有区别。会话是应用把一串请求认作同一次访问所保留的状态，最后一次响应之后还有一段等待过期的时间。故而要分开三种计数：脚本在模拟多少人、此刻有多少请求正在处理、服务器还留着多少份会话。即使时间相同，三者也不是一个数。</p>
+<p>团队并非只测首页。超过九成的脚本看首页和一张商品详情页，另安排 4% 的虚拟用户走完整个结账。一次结账可能走十二页，还要核对地址、支付和库存。在这个维度上，多安排一些买家确实增加了压力。但这些脚本都沿新站给出的链接前进，能把下一页接到原来的会话上。增加结账脚本测重了每笔购买，并没有增加每次到访要留下的会话份数。</p>
+<p>第一次测试加到约 1,200 个模拟并发用户，站点就卡死，所有应用服务器都得重启。之后三个月、六十多个新构建，团队把受测负载提高到 1.2 万个活跃会话，按当时模型估作约 1 万名顾客；再加压力，虽有异常，也不再像第一次那样崩溃。这个进步是真的。市场部门接受了淡季以 1.2 万个会话上线的目标，却不能把测试结果读作「在任意流量组成下都能服务 1.2 万名顾客」。</p>
+</section>
+<section id="traffic"><h2><span class="section-number">04</span>没买东西的人，怎样留下了会话（Murder by the Masses，印刷页 284–285）</h2>
+<p>以往约四成到访来自搜索引擎。换站那天，搜索结果仍指向旧地址；站点又为了做会话统计，把对 HTML 页面的请求送给应用处理。于是顾客按旧链接到来，即便应用只能答「未找到」（404），也已经给他建了会话。搜索引擎发现站点变化，又来重取原先收录的页面，旧入口不仅影响顺着搜索结果进店的人。这里的「约四成」是访问来源的占比，不是 404 占比，更不是事故负荷中四成的归因。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/launch-workload.svg" title="打开原尺寸的上线会话负担示意图"><img src="../diagrams/exports/launch-workload.svg" width="560" height="310" style="min-width: 0; max-width: 35rem; margin-inline: auto;" loading="lazy" alt="正常浏览的后续请求能沿用已有会话；旧商品链接则被送到应用，为返回 404 也创建会话。两条路径中，响应结束都不代表会话立即释放。"></a><figcaption>图 15-1｜本站据印刷页 281–285 绘制。正常浏览可以沿用一份已有会话；旧链接即使只得到一张错误页，也可能给应用留下一份新会话。图中没有指定会话标识的传递方式。点击可查看原图。</figcaption></figure>
+<p>还有来抓取新页面的索引程序、商业比价服务，以及一次正常浏览结束后又重复出现的请求。作者报告过其中一个搜索引擎每秒最多新建十个会话；对那组重复请求，则明确说不知道原因。不能把自动访问全算成恶意流量，也不能把这些例子相加，当作 25 万份会话的逐项清单。当时启用了会话复制：主实例要留内存，每次页面请求后还要序列化会话并传给备份服务器。一份没有带来订单的会话，一样占用资源。</p>
+<p><strong>底本在会话标识上有矛盾。</strong> 页 285 将一类新会话的增长归因于安全团队要求不用会话 cookie，只用 URL 查询参数传会话标识；页 286 却说该零售网站只靠 cookie，不用 URL 重写。页 284、286 对压测脚本使用 cookie 的描述是一致的，那是脚本的行为，不足以裁定实际部署。两处叙述都不影响本案的关键区别：后续请求有的能接上旧会话，有的会留下新会话。不猜是哪套配置，也不用事后 CDN 的规则反推上线当天的设置。</p>
+</section>
+<section id="testing-gap"><h2><span class="section-number">05</span>漏掉了两道问题（The Testing Gap，印刷页 285–286）</h2>
+<p>第一道是「谁会从哪里来」。测试里的下一步，总是上一步页面里一条有效链接；真实访问的起点却可能是昨天收藏的旧页，也可能是无人值守的索引任务。把同一套脚本再多跑几遍，仍测不到前者到来后被送去哪个组件、新建了多少状态。错误页并不天生昂贵：如果已证实某类 404 直接由边缘节点返回，没到应用，它就不能解释应用堆里的会话。这是同一个状态码下的反例，不是本案旧地址的处理方式。</p>
+<p>第二道是「来不及处理时还能不能收住」。团队第一天就见过请求线程卡住，后来到的线程还在往里挤，当时却把它当作测试方法的问题。即使能预知流量配比，只要遇上慢路径就继续接进工作，短暂过载也可能演变成无法自行恢复。回看<a href="../chapters/ch05.html">第 5 章</a>：在昂贵工作之前限制接纳，回答的是还能保护哪些已有工作；预测峰值回答不了这个问题。</p>
+</section>
+<section id="aftermath"><h2><span class="section-number">06</span>先保住正在结账的人（Aftermath，印刷页 286–288）</h2>
+<p>CDN 团队用一天加了网关页：把不能正常处理 cookie 的来访引向说明页，按比例接纳新会话，并能隔离已识别的问题来源。书中的 25% 是旋钮示例：若设为这个比例，访问网关页的请求只有约四分之一会得到真正首页，并不是让每位顾客的四个页面里有三个失败。全站一旦压垮，要近一小时才能重新送出页面；为防止走到这一步，三周里一直有人盯着会话数，到第三周才做到能整天全量放行。被客气劝回的顾客，依然可能去别家下单。</p>
+<p>团队又把无法识别顾客身份时的首页换成静态副本。原先每天约五百万次首页展示，内容其实相同，每次动态生成却要建立一千多个数据库事务；即便数据已在内存，平台也会创建事务，这个数字不等于一千多次物理读盘。经应用动态返回首页还会留下可占内存三十分钟的会话。静态副本同时省下生成页面和新建会话的成本，代价是今后若要按人展示不同内容，不能直接沿用这条路径。</p>
+<p>复制的也不是想象中几个轻便的标识。有的会话装着整个购物车，连上次检索最多五百条结果也放了进去。关闭会话故障转移能少做复制，却让原实例失效时的结账者可能被送回购物车，不少人就此放弃。滚动重启这种「临时」办法延续了十年。两年后，在型号相同、数量更少的服务器上，改好的系统能承担上线时四倍以上的负荷。这说明实现方式会改变容量；它没有给出静态首页、关复制或任何单项措施各自贡献的倍数。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">07</span>本站值班题：两班返回了同样多的页面</h2>
+<p>下面是假设的两份五分钟汇总记录，不是原站数据。只看完成响应的数量，两班一样忙。哪一班结束时留下的会话更多？能否据此认定是旧链接造成的？假设期初、期末按同一口径数主会话，期间没有迁移或重复计数。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">记录</th><th scope="col">甲班</th><th scope="col">乙班</th></tr></thead><tbody>
+<tr><th scope="row">期初仍保留的会话</th><td>60</td><td>60</td></tr>
+<tr><th scope="row">完成的响应数（其中 404）</th><td>120（2）</td><td>120（32）</td></tr>
+<tr><th scope="row">新建会话数</th><td>12</td><td>45</td></tr>
+<tr><th scope="row">过期或主动结束的会话数</th><td>8</td><td>5</td></tr>
+</tbody></table></div>
+<p><strong>先结算存量。</strong> 甲班期末是 60 + 12 − 8 = 64 份，乙班是 60 + 45 − 5 = 100 份。120 次响应没有一项可以直接从会话数里扣掉。多出的会话说明下一班要接手更多状态，但若不知道每份会话的大小，不能说多用了多少内存。</p>
+<p><strong>再核对归因。</strong> 乙班的 404 与新建会话同时增多，只够提出怀疑。应按旧地址和当前地址分别核对：错误页在哪一层返回，对应的应用处理记录里是否出现新建会话；再看其保留时间，以及同时段顾客能否完成结账。如果 404 都止于边缘，就要另找创建者；如果旧地址确实在应用建了会话，也不能把其余内存增长一并算给它。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 15 章 <em>Case Study: Trampled by Your Own Customers</em>，印刷页 277–288，对应所给 PDF 物理页 281–292。</li>
+<li>时间、会话计数、负载测试结果及处置后的代价出自作者案例；其中一万名顾客是估计。原书未给按来源拆分的完整会话统计。关于线上会话标识保留页 285、286 两种相反表述，不据此填写生产配置。</li>
+<li>图 15-1 是对请求与会话寿命的本站示意，不是流量实测图；边缘直接返回 404 的反例和两班结算题也是本站补充。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch14.html"><span class="page-label">← 上一章</span><span class="page-title">处理版本</span></a><a class="page-link next" rel="next" href="ch16.html"><span class="page-label">下一章 →</span><span class="page-title">适应变化</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

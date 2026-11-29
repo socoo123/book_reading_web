@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 16 章｜适应变化 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="书店想换一种荐书方法。怎样才能让它输得起，也能在它确实有效时留下它？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+</head><body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 16 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#convex-returns">凸性收益 · 试错的前提</a></li>
+<li><a href="#organization">组织与流程 · 谁能决定与叫停</a></li>
+<li><a href="#system-architecture">系统架构 · 哪些部件可独立改</a></li>
+<li><a href="#information-architecture">信息架构 · 谁来定义和解释数据</a></li>
+<li><a href="#field-exercise">跨层练习 · 荐书栏该不该扩大</a></li>
+<li><a href="#wrapping-up">章末 · 发布才是开始</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li aria-current="page">第 16 章 · 适应变化</li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">全书症状与证据速查</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / ADAPTATION</p><h1>第 16 章｜适应变化</h1><p class="article-deck">书店想换一种荐书方法。怎样才能让它输得起，也能在它确实有效时留下它？</p></header>
+<p><a href="../chapters/ch15.html#traffic">第 15 章</a>里，团队测过完整的结账流程，却没测到一张旧链接的错误页也会留下会话。本章接着问：当我们发现原来的假设不对，要经过多少人、多少服务、多少套数据，才能试一种新做法并看见结果？作者分别从决策、软件边界和数据含义入手。最后的书店练习把三者放回同一次发布里。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#convex-returns">凸性收益 · 试错的前提</a></li>
+<li><a href="#organization">组织与流程 · 谁能决定与叫停</a></li>
+<li><a href="#system-architecture">系统架构 · 哪些部件可独立改</a></li>
+<li><a href="#information-architecture">信息架构 · 谁来定义和解释数据</a></li>
+<li><a href="#field-exercise">跨层练习 · 荐书栏该不该扩大</a></li>
+<li><a href="#wrapping-up">章末 · 发布才是开始</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li aria-current="page">第 16 章 · 适应变化</li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">全书症状与证据速查</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="convex-returns"><h2><span class="section-number">01</span>凸性收益：这笔试错值得买吗？（Convex Returns，印刷页 289–290）</h2>
+<p>作者说的是投入与回报的<strong>关系</strong>，不是失败的好处。在回报曲线向上弯的区间，同样一份额外投入在较高投入处能带来较大的边际回报。找到合适产品后可以把它提供给许多顾客，所以一个竞争性市场可能值得反复寻找机会；这个判断不适用于所有软件。作者举航电与植入式医疗设备为反例：发版有漫长、昂贵的认证成本。火星车能在着陆后换软件，也没法顺便加内存。可改程序和可承受一次实地试错是两件事。</p>
+<p><strong>本站补充：把回报曲线和试验账本分开。</strong> 凸性不表示回报为正，更不表示每次下注都赢。试一种荐书算法，失败可以只损失有限的开发和展示成本，成功则可选择扩大；前提是能限制影响人数和时长、及时看到业务结果、停止亏损的方案，而且扩大后仍有收益。如果它会拖垮共用的下单服务，或要等一季才知道是否退货，试一小时就全量并没有锁住损失。还要算上发布、维护、观察与善后的成本。失败只有在反馈改变下一次决定时才可能有学习价值，不能拿这个价值替顾客承担损害。</p>
+<p>举个本站算例：假定一次试验一定花 1 万元，失败时新增毛利为零，成功时新增毛利为 10 万元，除此以外没有收支。即使损失封顶、赢面可观，成功概率也得高于一成，期望净收益才大于零。这个账本说明为什么要估成本与机会，不是从二者反推出市场的回报曲线。</p>
+</section>
+<section id="organization"><h2><span class="section-number">02</span>组织与流程：把时钟拨回第一次观察（Process and Organization，印刷页 290–301）</h2>
+<p>PDCA（计划、执行、检查、改进）与 OODA（观察、判断形势、决策、行动）在书中是同一个问题的两种视角：由谁发现顾客的需要，谁有权决定，谁让改变上线，谁能看到结果并采取下一步行动？自需求进入待办列表才开始计时，会漏掉提议在各部门之间无人决策的几周。缩短部署时间也不能消除等证据的时间。页 292 的旁栏用操纵飞机比喻这种危险：上一回拉杆的效果还没显现，又猛拉一次，见到抬头已过度，再猛推回去。团队同样会忙于换方向却没有学到东西；这时更值得投资的是观察与决策，不是把发布再提速。</p>
+<h3>平台提供机制，不代应用作决定（Platform Team，页 292–294）</h3>
+<p>平台组把算力、流量、消息、日志、指标与访问控制等做成应用组可自行配置的服务。例如，平台组让别人能通过接口安装告警规则，不是替每个应用决定何时该叫醒谁。前者对告警等平台能力的可用性负责，后者对应用是否能办成业务负责。即便平台是买来的，也要有人把它经营成开发者愿意用的服务。作者反对的是在开发与运维之间又加一个名叫 DevOps 的交接窗口；做工具、建平台或帮助别组学会新的工作方式，各有明确的目标，并非不能组队。</p>
+<h3>把发布做成寻常事（Painless Releases，页 295–296）</h3>
+<p><a href="../chapters/ch12.html">第 12 章</a>那种靠多人一夜协作的发布越少，越难练熟，每次又越像特例。书中的解法是标准化、自动化、小批量：金丝雀先观察一个实例；蓝绿先在未接客的另一池验证，再切流；承载不了全量时分波推进。三者都在限制错误能以多快的速度碰到多少人。<strong>本站补充：</strong> 只更新一个进程不等于只影响它的顾客。若它写了所有旧进程都要读的共享数据，应先走<a href="../chapters/ch13.html">第 13 章</a>的兼容迁移，不能拿切回旧池当作数据回退。</p>
+<h3>允许服务退场（Service Extinction，页 296–298）</h3>
+<p>书中的促注册活动有两种：按来访者选择优惠，或按页面展示优惠。合进一个大服务，需共同维护优先级、路由和数据；分开则可以单独改变、停用其中一种。但复杂性没有消失：谁选服务，同时拿到两个结果用哪个，一个都没返回怎么办？先说清「胜出」指注册转化还是获客成本与长期利润，再看数据。落后的做法可以改投不同人群，也可以退役，释放维护者、预算与依赖，而不是从成功者那里挪钱永远养着它。<strong>能小块淘汰，才谈得上选择；不是把出故障的服务叫作进化。</strong></p>
+<h3>小团队的尺度是独立交付（Team-Scale Autonomy，页 298–299）</h3>
+<p>「两个披萨」说的不是人数达标。即便只有几人，改一列还要排外部 DBA 的队，发一版还要等所有调用方同晚配合，决策回路依然很长。自足的小组需要交叉技能，也需要平台提供不会改坏邻居的配置接口。调用方必须与提供方同步发布，就是检查边界的信号；提供方可先保留旧协议，等旧调用真正迁走再拆，见<a href="../chapters/ch14.html">第 14 章</a>。</p>
+<h3>效率要从工作经过的地方看（Beware Efficiency，页 300–301；Summary，页 301）</h3>
+<p>作者区分两种代价。第一，把每位专家都排满，临时工作只能等；人员利用率上升不等于工作从发现到完成更快。第二，即使一件工作真的更快了，流程也可能过于适合今天的产品：车身专用工装让装配更快，却使换车型更昂贵。紧贴一家云和一套发布工具的流水线也在做类似交易。不是拒绝自动化，而是同时问：它省下哪段等待，将来换哪件东西时要还债？</p>
+</section>
+<section id="system-architecture"><h2><span class="section-number">03</span>系统架构：哪种变化可以只动一处？（System Architecture，印刷页 301–313）</h2>
+<h3>按变化方向划边界（Evolutionary Architecture，页 302–304）</h3>
+<p>页 301 用器物改良引入架构：下一版的形状常由上一版做得不好的事决定，不是最初蓝图里什么都有。演进式架构支持在多个关心的维度上做有方向的小改动。若加一个业务概念就要从界面、领域一路钻到存储，每层又复制出同名类，技术分层没有隔离这种变化。另一种切法让一个业务组件从数据管到 API 或界面，通过窄接口同别的组件合作；同进程也可以这样划分，不必先建网络服务。</p>
+<p>书中比较的是收益方向：微服务可让不同团队各自伸缩与交付，却更需要监控、追踪和部署平台，缩编后尤其容易无人维护；微内核允许逐个换插件，却让插件依赖内核的语言和运行时；事件式系统不要求收发双方同时在线，增加订阅者也不必改发布者，却要把消息多年前的含义维持下去。先挑真正要独立变化的东西，而不是把服务数量当成绩。</p>
+<h3>依赖服务，不钉住机器（Loose Clustering，页 305）</h3>
+<p>调用方知道的是服务名或虚拟地址，不是「我的二号实例要找你的二号实例」。成员无需固定启动次序；唯一的领导角色如果必要，也应能重新选出，而不是把某台机器当作永远在线。成员为选主而动态发现彼此，不等于要在配置中写死成员名单；要去掉的是静态点名，而非运行时协作。两端才能独立扩缩、故障和替换。</p>
+<h3>把原本靠猜的上下文带过边界（Explicit Context，页 306–307）</h3>
+<p>收到商品编号，一方可能只需原样保存并转交，这时转成整数连前导零都保不住；另一方要据此查货，那就必须知道向谁查。只传一个号码，接收方往往把「本公司的商品库」写进全局配置，接入第二家时才看出依赖。传一个来自受信来源、能定位商品表示的 URL，这两种用法都保留。进程里的默认数据库连接也是同样的问题：默认值省掉了传参，却把「这次究竟用哪个库」藏了起来。</p>
+<h3>边界给未来留下六种动作（Create Options，页 307–313；Summary，页 313）</h3>
+<p>作者借 Baldwin 与 Clark 的六种模块操作，问今天划的线明天到底能用来做什么。留下可加门的墙，不等于今天就得把六扇门全装上。</p>
+<ul>
+<li><strong>拆分（Splitting，页 308–310）。</strong> 外部仍调用同一个运送接口，内部可以沿拆包、算价、估到期日串起来；若每步必需，一步坏就全停。按承运商拆则可并行求报价，在有时限并且允许用部分结果时，一家不答不妨碍另一家。这是两种不同的故障边界，并非拆得越碎越安全。</li>
+<li><strong>替换（Substituting，页 310）。</strong> 可换成承运商提供的计算器。无需模拟旧模块所有能力，但父模块实际用到的调用及其含义不能改变；同签名不是同结果的证据。</li>
+<li><strong>增添、排除（Augmenting and Excluding，页 310–311）。</strong> 这是两个操作。按技术层切，通常不能把存储层整个拿掉还继续营业；相关商品推荐若自带数据和接口，页面就可在无推荐时照常卖书。添加和移除才真是选项。</li>
+<li><strong>上提共性（Inversion，页 311–312）。</strong> 不要让每个服务各自实现 A/B 分组，把分组提到统一的实验机制，服务只读本次请求属于哪组。新算法和分组规则从此可以分开改；这不是颠倒调用次序。</li>
+<li><strong>移用（Porting，页 312–313）。</strong> 把别的系统的能力用到这里，可以调用其服务，也可以部署一份单独实例。复用节省开发，却引入对外部路线或自维实例的依赖。该验证的是新消费者将通过真实接口做的事，不是重跑原模块自己的全部单测。</li>
+</ul>
+</section>
+<section id="information-architecture"><h2><span class="section-number">04</span>信息架构：共同交换什么，各自解释什么？（Information Architecture，印刷页 313–323）</h2>
+<p>只存当前售价，容易回答「此刻多少钱」，不容易回答「昨天下单时为什么是这个价」。保存变更历史则把问题反了过来。作者并非断言某种数据库绝不可能存历史，而是在提醒：模型只保留选定的事实、主张或变化。共享一个概念使沟通容易，也会让所有消费者跟着模型一起改。</p>
+<h3>消息里是通知、数据，还是指令？（Messages, Events, and Commands，页 314–316）</h3>
+<p>「价格已调整」是已发生的事实；发布通知不等别人答复。若只带商品号，读者想知道新价格可能还得回查；若带上所需的新价格，接收方可维护本地副本，不必每次询价。这叫<strong>事件携带状态</strong>，不能因此断言发价系统以事件为账本。「把价格调到 89 分」则是命令，发送方在要求执行，可能被拒绝；发出命令不等于价格已经改变。这里的措辞是本站例子，分类见书中所引 <a href="https://martinfowler.com/articles/201701-event-driven.html">Martin Fowler 原文</a>。</p>
+<p><strong>事件溯源</strong>中，权威记录是导致状态变化的事件序列；价格表等读视图只是从记录投影出来的答案。不同视图可以回答不同问题，快照要对应已处理到的日志位置。<strong>CQRS</strong> 是读写使用不同模型，不要求事件溯源，甚至不要求用事件。作者以 Kafka 说明持久日志的用处，不是说接上队列就得到完整历史。要真能重建，所需历史须可读，旧消息的格式与单位也须能解释；换成 JSON 不会自动保存凭记忆理解的语义。这里还多了一维兼容：今天的读取器面前，可能是几年以前的「调用者」。</p>
+<h3>目录给自己发号，不借顾客的身份作主键（Services Control Their Identifiers，页 316–318）</h3>
+<p>书中的商品目录若用拥有者 ID 定位，就绑定了某一套身份机构，还把「一个账号只有一个目录」写进了协议。改成创建目录后由目录服务返回自己的 ID 或 URL，调用方就能将同一账号映到常设目录和促销目录，不必为第二本目录注册假账号。所有权与权限仍然存在；作者画了一个策略代理，由它判断哪位调用者能访问哪本目录。<strong>发号解决指代，授权解决能否访问；持有目录号本身不作授权证明。</strong></p>
+<h3>URL 既可当名字，也可拿来取内容（URL Dualism，页 318–321）</h3>
+<p>并购新品牌时，前端若靠编号前缀选新库或旧库，第三家品牌又得改代码。若前端只在需要展示时解析商品 URL，认得约定的商品表示即可；内容可来自静态文件、旧库前的代理或合作方网关，缓存可减少重复远程访问。另一些服务只把 URL 当不透明标识，不必解析。这样消除的是前端对「共有哪几套库」的了解，不是对表示格式、访问策略和远端可用性的依赖。</p>
+<p><strong>页 321 的安全边界（本站补充）。</strong> 作者明确反对服务器任意抓取用户交回的 URL，并建议加密发出的地址。保密与防伪不是一回事，普通加密不能推出「一定是我签发且未被改过」；需要可验证的引用，并在解析时限制目的地、检查当前访问权限。即使引用真实，也可能是给另一位读者的。参看 <a href="https://www.rfc-editor.org/rfc/rfc5116.html#section-1.1">RFC 5116 §1.1–1.2</a> 对机密性、消息认证及访问控制边界的区分。</p>
+<h3>同一个名词，不一定是同一份权威记录（Embrace Plurality，页 321–322）</h3>
+<p>销售把潜在线索叫「客户」，支持关心谁有报障权，财务关心与谁结算；三者的创建时机、生命周期和必填信息都不同。让一张企业客户表裁决一切，放不下的信息可能跑到无人知道的私表里。作者主张划出各自负责的范围，通过共同约定的表示交换所需部分。这不是让三套系统都随意改同一笔欠款，而是先说清<strong>哪件事由谁说了算</strong>，不强求一个「天然正确」的大模型。</p>
+<h3>不让内部概念跟着数据出口（Avoid Concept Leakage，页 322–323；Summary，页 323）</h3>
+<p>音乐零售商想给成批曲目改价。定价人员维护一个价位档，改一次金额即可作用于整组曲目；展示、收银和记账却只需知道某曲目要多少钱。若只发布档号，下游就都得引入档表、处理更新顺序，还会被下一轮定价模型改动牵连。作者的建议是发布时把金额展开到每支曲目，不必让全公司学会定价部门的工具。<strong>本站补充：</strong> 这节没说批量展开没有成本；若要求多处在同一时刻采用新价格，仍要另约生效时间与核对办法，不能从「已发出价格」推断「每个收银端都已生效」。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">05</span>跨层练习：荐书栏该不该扩大？</h2>
+<p><strong>本站自拟，以下均为题设。</strong> 书店打算在书目页试一个同主题荐书栏。把合格读者随机分到 A（原页面）和 B（加荐书栏），每位读者固定在一组，每组最多 1,000 人。目标是提高入组后七天内每位读者的购书贡献毛利；点击只作早期观察。约定 B 组书目页的第 95 百分位耗时连续两个五分钟窗口超过 250 毫秒就停止展示，不等七天。下面三件事要由谁保证？</p>
+<ol>
+<li><strong>组织层：谁能不等开会就叫停？</strong> 平台组提供分组、限额、观测和关停能力；书目团队事先约定毛利口径与停止线，对书目页负责，当班人能关闭 B。能够一键发布却要等别组明天审批才可停，不符合试验前提。结束招募与停止展示也不能混为一谈：触线时已入 B 组的人也要回到原页面。</li>
+<li><strong>系统层：关掉的究竟是哪部分？</strong> 推荐是可排除的模块。限时取不到结果就不显示，不阻断书目或结账；给它单独的调用与资源额度，不能让一次推荐扫描占满订单库。发布前在受控范围切断该模块，看原页面与下单路径是否仍能完成。一次成功为这条退路作证，不等于高峰时的共享资源一定够用。</li>
+<li><strong>信息层：七天后还算得出来吗？</strong> 记录读者的受控实验标识、分组与入组时间，另记推荐栏是否真正展示；由订单侧提供约定口径的成交结果。推荐侧只返回能展示的书目引用，不把内部主题树变成订单系统的必填字段。按最初入组者计算，不能只挑点击过推荐栏的人；能关联事件不代表应该把读者的全部资料复制给推荐服务。</li>
+</ol>
+<p><strong>现在做决定。</strong> 两组已各入组 1,000 人。首日 B 组有 120 位读者点击了推荐书目，七天毛利尚未到观察期；B 组页面耗时的第 95 百分位在相邻两个窗口分别为 270、280 毫秒。该关停，不该扩大：触线的是顾客实际打开页面的耗时，停止不必先证明一定是推荐服务变慢。这 120 位读者的点击只说明有人使用，不是新增购买，更不是利润。停止展示后核对 B 组确已回到原页面、积压是否消退，保留原分组和实际暴露时段。之后的七天结果反映的是<strong>中途停止的策略</strong>，不能解释成连续展示七天的收益。若要再试，先查清耗时来自哪里；若这项能力不再值得维护，就连同调用和资源一并撤掉。</p>
+</section>
+<section id="wrapping-up"><h2><span class="section-number">06</span>发布才是适应的开始（Wrapping Up，印刷页 324）</h2>
+<p>程序写成可替换的模块，还不等于组织有能力改变生产。有人能作决定，变更可以小步投放，出了界可以撤，而结果能被正确读懂，才有下一轮选择。<a href="../chapters/ch17.html">第 17 章</a>把问题转向另一个对象：怎样用有边界的实验检验我们对运行中系统的判断。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 16 章 <em>Adaptation</em>，印刷页 289–324，对应所给 PDF 物理页 293–328。</li>
+<li>认证与火星车、促注册的两个服务、汽车工装、承运商拆分、商品目录与数字音乐价位档均源于原书。凸性一节未给回报数据或试验成功率；试验成本算例、荐书方案、停止线、读数和据此作出的决策均为本站练习，不是作者的生产记录。</li>
+<li>事件分类回到原书所引 Fowler 文章核对；页 321 对加密与认证的区分参照 RFC 5116。二者链接见正文。平台分工及六种模块操作是设计取舍，并非所有公司都应照搬的组织图。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch15.html"><span class="page-label">← 上一章</span><span class="page-title">案例：被自己的顾客挤垮</span></a><a class="page-link next" rel="next" href="ch17.html"><span class="page-label">下一章 →</span><span class="page-title">混沌工程</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

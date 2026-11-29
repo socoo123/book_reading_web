@@ -36,6 +36,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / PROCESSES ON MACHINES</p><h1>第 8 章｜机器上的进程</h1><p class="article-deck">三份相同的程序已经部署，为什么只有两个实例在接单？</p></header>
 <p><a href="../chapters/ch07.html">第 7 章</a>讲程序可以落在哪种机器与网络上。本章沿着一份制品继续往前走：谁造出了它，启动时读到哪份配置，此刻由谁接收请求？作者在章首说实例工作需要代码、配置和连接；本章写完代码和配置，第三部分讲的却是<strong>透明性</strong>：即使三台主机都在线，值班员怎样知道连接已建好、请求确实有人处理？</p>
@@ -66,6 +70,10 @@
 <li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="../field-guide.html">书末 · 全书症状与证据速查</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="instances"><h2><span class="section-number">01</span>先说清是哪一个「服务器」（印刷页 155–157）</h2>
 <p>原书用贷款申请服务区分两幅图。<strong>部署图</strong>里移动的是文件：构建产生可执行制品（解释型语言也可能包含源码），流水线给通过检查的同一份制品放行；部署是把它连同配置、目录和所需资源放到目标机器上，结果是一份安装。文件到齐时还没有任何证据表明有人能申请贷款。</p>

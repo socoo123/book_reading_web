@@ -27,6 +27,10 @@
 <li><a href="chapters/ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="chapters/ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="chapters/ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="chapters/ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="chapters/ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="chapters/ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="field-guide.html">书末 · 全书症状与证据速查</a></li>
 <li><a href="index.html#chapters">查看全书目录</a></li></ul></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / PREFACE</p><h1>前言｜监控绿灯是谁的绿灯？</h1><p class="article-deck">主机能回答探测请求、柜门真的打开、包裹已经取走，是三件不同的事。你说系统可用，指的是哪一件？</p></header>
 <p>Nygard 在前言里把目标读者说得很具体：如果一套系统停摆，会有人损失收入，或者员工不得不放下工作回家，那么设计它的人就得关心它在生产中怎样活下去。面向公众的交易网站符合，只有几十位同事使用的内部作业系统也可能符合。判断门槛不是机器有多少台，而是别人靠它完成什么工作。</p>
@@ -40,6 +44,10 @@
 <li><a href="chapters/ch12.html">第 12 章 · 案例：等待戈多</a></li>
 <li><a href="chapters/ch13.html">第 13 章 · 面向部署设计</a></li>
 <li><a href="chapters/ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="chapters/ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="chapters/ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="chapters/ch17.html">第 17 章 · 混沌工程</a></li>
+<li><a href="field-guide.html">书末 · 全书症状与证据速查</a></li>
 <li><a href="index.html#chapters">查看全书目录</a></li></ul></nav></details>
 <section id="work"><h2><span class="section-number">01</span>先问谁的工作会停下来</h2>
 <p>假设你负责一排自提柜，这是本站自拟的例子。柜机每分钟向后台报一次心跳，值班屏上一片绿色。一位取件人扫了码，屏幕却一直显示“正在开门”。心跳没说谎：它证明柜机还能往后台发消息；取件人也没弄错：她要的不是后台有响应，而是面前那扇门打开。用前一种成功替后一种作保证，中间少了一截证据。</p>

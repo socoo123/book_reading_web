@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 17 章｜混沌工程 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="新来的预约单都按时出了回执，刚才没收到回执的四位读者怎么办？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 17 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#whole-system">整体行为 · 两段等待共用一个期限</a></li>
+<li><a href="#antecedents">起源 · 为什么平稳并不等于可靠</a></li>
+<li><a href="#simian-army">Simian Army · 默认参加的前提</a></li>
+<li><a href="#prerequisites">前提 · 知道何时不能做</a></li>
+<li><a href="#hypothesis">稳态假设 · 什么观察能推翻它</a></li>
+<li><a href="#observations">观测 · 内部异常与外部失败</a></li>
+<li><a href="#repeat">重复学习 · 修一处之后</a></li>
+<li><a href="#field-exercise">纸面回放 · 停止不等于恢复</a></li>
+<li><a href="#disaster-simulations">组织演练 · 如果唯一知情人不在</a></li>
+<li><a href="#wrapping-up">章末 · 信心的适用范围</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li aria-current="page">第 17 章 · 混沌工程</li>
+<li><a href="../field-guide.html">全书症状与证据速查</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / CHAOS ENGINEERING</p><h1>第 17 章｜混沌工程</h1><p class="article-deck">新来的预约单都按时出了回执，刚才没收到回执的四位读者怎么办？</p></header>
+<p>把「服务应该能扛住」改成一个会被事实推翻的判断，是本章的起点。作者问的是分布式系统在变化中还能为使用者做什么，而不是找一台机器证明它不会坏。下面先读作者的例子，再用两本虚构的预约账练习：什么时候有理由停止，什么时候才算恢复。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#whole-system">整体行为 · 两段等待共用一个期限</a></li>
+<li><a href="#antecedents">起源 · 为什么平稳并不等于可靠</a></li>
+<li><a href="#simian-army">Simian Army · 默认参加的前提</a></li>
+<li><a href="#prerequisites">前提 · 知道何时不能做</a></li>
+<li><a href="#hypothesis">稳态假设 · 什么观察能推翻它</a></li>
+<li><a href="#observations">观测 · 内部异常与外部失败</a></li>
+<li><a href="#repeat">重复学习 · 修一处之后</a></li>
+<li><a href="#field-exercise">纸面回放 · 停止不等于恢复</a></li>
+<li><a href="#disaster-simulations">组织演练 · 如果唯一知情人不在</a></li>
+<li><a href="#wrapping-up">章末 · 信心的适用范围</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="ch16.html">第 16 章 · 适应变化</a></li>
+<li aria-current="page">第 17 章 · 混沌工程</li>
+<li><a href="../field-guide.html">全书症状与证据速查</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="whole-system"><h2><span class="section-number">01</span>两次各自很快的调用，合起来未必够快（Breaking Things to Make Them Better，印刷页 325–326）</h2>
+<p>原书页 326 的客户端有 50 毫秒预算，两项服务各自平均耗时 20 毫秒，观测到的第 99.9 百分位都是 30 毫秒。若要串行拿齐两份答复，两段平均用时相加是 40 毫秒。假设同一笔请求的两段各用 28 毫秒：每段都低于图中的 30 毫秒，合起来却要 56 毫秒，已经超时。这是本站举的反例。不能把两个百分位相加就当作总耗时的百分位，也不能从图中算出会有多大比例超时：还不知道同一请求的两段等待怎样配对。要回答这个问题，得看客户端从发起到拿齐结果的用时。</p>
+<p>这也是作者为什么关心整体。小环境里同样能发现程序错误，却未必有生产规模下相同的服务数量比例、请求组合和资源争用。两个组件分别通过测试，是关于两个组件的证据；顾客能不能按时办完事，是另一个问题。混沌工程借观察来增加对后一个判断的信心，不是以有限的成功记录证明它永远成立。</p>
+</section>
+<section id="antecedents"><h2><span class="section-number">02</span>为什么越少出事，越难知道保护还在不在（Antecedents of Chaos Engineering，印刷页 326–328）</h2>
+<p>作者把这门实践放在控制论、复杂适应系统和高可靠组织研究的脉络中。其中，韧性工程提供了一个有用的解释。作者借来 Sidney Dekker 的「漂移」：这里的系统包括人、技术和规程。提高产出有回报，而留出多一班人、一点容量的好处平时不容易看到。每次少留一点似乎都合理，累积起来，团队可能已紧贴安全边界。今天仍能维持昨天的吞吐量，测不出离边界还剩多远。</p>
+<p>Gerald Weinberg 的调节器悖论从另一面说同一难题：保护做得越好，结果的波动越小，我们反而越难仅凭结果判断它起了多少作用。常修的小毛病有人会修，几年不见的大毛病可能连处置人都换了。作者又借 Nassim Taleb 的「反脆弱」提醒读者：软件不会因为经历过一次事故就自行变强。要留下对保护如何生效的证据，修正设计或交接办法，再看同类情境下结果有没有改变。</p>
+</section>
+<section id="simian-army"><h2><span class="section-number">03</span>把一项架构承诺交给业务结果检验（The Simian Army，印刷页 328–329；Opt In or Opt Out?，页 329）</h2>
+<p>Netflix 迁移到 AWS 和微服务架构时，不能要求每个实例永远都在。Chaos Monkey 问的是：少了一个集群成员，服务还会不会照常办完用户的事？让单个实例更稳和让服务不依赖某个实例，是两项不同的工作。<a href="../chapters/ch05.html">第 5 章的稳定性模式</a>有助于前者，却不是后者的证明。原书把后续相关实践合称 Simian Army；它记录的是那时 Netflix 的经验，并非各家系统的可用性保证。</p>
+<p>书中 Netflix 让服务默认参加，豁免须签准、登记，管理者定期复看；作者对刚起步的组织反而建议先从自愿参加做起。页 332 的旁栏是 Nora Jones 自述的反例：她在一家电商公司通知同事，不愿参加 QA 演练的可以退出，没得到明确答复就当作同意，结果 QA 停摆一周。这不是 Netflix 的生产事故。没有人回邮件，既不是授权，也不能证明没人依赖那个环境。</p>
+</section>
+<section id="prerequisites"><h2><span class="section-number">04</span>先确认谁会受影响、能不能看见并收场（Adopting Your Own Monkey，印刷页 329 起；Prerequisites，页 330）</h2>
+<p>有些已运行多年的服务，成员名册里还留着早已离开的地址。平时查到一份名册，不等于名册指向的仍是原来的服务。作者用这类意外说明，接下来首先要准备的是观测和恢复，而不是工具。影响范围要同时问两件事：涉及多少人，每个人可能失去什么？一笔不能补办的业务，不能因为只涉及一人就视作可接受。</p>
+<p>要知道整笔请求的最终结果，也要能沿途认出是同一笔，才好分辨备用路径是否真正接手。全站平均值可能掩盖局部变化；页 330 的例子问的是能否看出欧洲用户失败率从 0.01% 到 0.02%，而南美没有同样变化，不是作者报告了这样一次事故。若监测与业务一同失去可见性，「没收到告警」就不能作证。不能识别影响、不能限定范围、或没有负责人能确认恢复，就不应让真实用户承担这项学习成本。</p>
+</section>
+<section id="hypothesis"><h2><span class="section-number">05</span>从用户结果写出可反驳的假设（Designing the Experiment，印刷页 331）</h2>
+<p>稳态不等于每台主机的每个数都不变。对用户来说，它可以是「等候一定时间后，有多少笔业务得到正确结果」。先问平时是否真的量得到它，再约定分母、观察窗口、对照组，以及多大的变化算越界。否则只要做完后重选指标，总能挑出一条平稳的曲线。</p>
+<p>原书提醒，移动用户自己断开连接也会产生失败。看见一次失败，既不必立即归因于本次变化，也不能因为平常有噪声就忽略它。对照组该有相近的工作量、请求类型与观察时段；同时变差时，要把共同的外部变化和计量问题保留为解释。为了保护用户而停止所需的证据，可以少于断言「找到了原因」所需的证据。</p>
+</section>
+<section id="observations"><h2><span class="section-number">06</span>追到业务结局，再解释中间的异常（Injecting Chaos，印刷页 331–332；Targeting Chaos，印刷页 333–334）</h2>
+<p>这两节分开了两个问题：局部条件有了变化，用户承诺是否也随之落空？若回执仍正确，不要扔掉这条记录；它可能显示另一路径接手，也可能说明那项依赖本来就不是必需的。只有能把同一请求的中间记录和最后结果对上，才有理由区分这些解释。书中这里的 FIT 是 Netflix 当时的可靠性实验术语，不是<a href="../chapters/ch14.html">第 14 章</a>用于协作验收的同名框架。</p>
+<p>页 333 的例子尤其容易漏看：周二合作方资料导入时留下的数据问题，到后来有人读取那条资料才显现。多看几条此刻正常的请求，不等于覆盖了那次导入的状态。页 334 旁栏介绍 Peter Alvaro 从成功请求的踪迹推断依赖关系的研究；观察到两步常一起发生，是提出依赖假设的理由，不是其中一步必不可少的证明。</p>
+</section>
+<section id="repeat"><h2><span class="section-number">07</span>修掉这一个例子，还要问同类问题（Automate and Repeat，印刷页 334–335）</h2>
+<p>找到薄弱处之后，作者要求做两件事：修正这一处；再找谁也依赖了同一个不成立的假设。把已知情境和判读标准保留下来，下次版本变更才有可比的记录。书中以当时 Netflix 的 ChAP 说明协调的重要性：要知道哪些实验正在进行、哪些对象不能参加，并让观测记录带上实验时间。两件事若同时落在同一批用户身上，不但影响可能叠加，也更难判断结果属于哪一件。这里借鉴的是记录与约束，不是推荐今天部署那套工具。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">08</span>纸面回放：谁的预约还没办完？（本站练习）</h2>
+<p>以下均为合成数据，不接触真实系统。图书馆规定，每笔预约应在提交后 60 秒内收到一份可查验的回执。准备两份同样的虚构提交清单，一份作对照，一份配上情境回执卡；每个五分钟窗口开始时各有 100 笔新预约，号段为该窗口字母加 01 至 100。B 窗情境组的纸卡注明「改由备用渠道出回执」，其他卡仍注明「常用渠道」。用窗口和编号配对比较，跨窗补到的回执仍归原预约，不计入新预约分母。</p>
+<p><strong>翻卡前写下判据。</strong> 假设是两组每窗按时且唯一的回执率都不低于 98%。每张卡另给出窗末仍无回执的编号；这本欠账不能在下一窗清零。若任一组低于门槛，或提交清单、回执记录有缺页，立即停止发新的情境卡，只打开预先封好的恢复记录。缺页记「未知」，不按成功或失败填数。恢复须同时满足：新预约重新达标，且把所有旧预约逐笔核到一份有效回执，没有重号。</p>
+<div class="table-scroll" role="region" aria-label="纸面回放：两组回执及窗末待办" tabindex="0"><table><thead><tr><th scope="col">五分钟窗口</th><th scope="col">对照：按时／新单</th><th scope="col">情境：按时／新单</th><th scope="col">情境账本在窗末还欠谁</th></tr></thead><tbody>
+<tr><th scope="row">A · 基线</th><td>100/100</td><td>100/100</td><td>无。</td></tr>
+<tr><th scope="row">B · 观察</th><td>100/100</td><td>96/100</td><td>B97、B98、B99、B100 均无回执。</td></tr>
+<tr><th scope="row">C · 恢复记录一</th><td>100/100</td><td>100/100</td><td>B97、B98 已补到；B99、B100 仍无回执。</td></tr>
+<tr><th scope="row">D · 恢复记录二</th><td>100/100</td><td>100/100</td><td>B99、B100 也已补到；逐笔核账无遗漏、无重号。</td></tr>
+</tbody></table></div>
+<p><strong>B 要停，C 不能结案，D 才能结这本账。</strong> B 窗两组相差 4 个百分点，情境组的 96% 已推翻题设的逐窗判断。C 窗新单全按时，也只消去了两笔旧欠账；到 D 窗虽已补齐四份回执，B 窗当时的按时率仍是 96%，不能重写为 100%。遮住表格后两行，让接班人只凭前两行决定是否停止，再逐行翻开；如果他在 C 就宣布恢复，交接里遗漏的是旧单，而不是新单指标。</p>
+<p>四份迟到回执是题设，不是从某个线上依赖测出来的数据。这一回放能检验团队会不会按既定门槛停下、会不会把迟到者跟到底；它没测图书馆软件，也不能估计真实延误概率或定位某个内部组件。再回放同一副卡能比较两版交接办法，不能充当第二份独立样本。</p>
+</section>
+<section id="disaster-simulations"><h2><span class="section-number">09</span>把「谁能接手」也当成待验证的假设（Disaster Simulations，印刷页 335–336）</h2>
+<p>员工也可能是单点：文档写着怎样恢复，不表示有人知道它在哪儿，有资格作决定，或能核实客户确已得到结果。作者所谓「僵尸」演练，是用假定部分同事不能应答来检查业务连续性；他还要求能明确宣布「这不是演练」，让所有人立刻回到真实事件的指挥下。演练不是评比某个同事够不够英勇，暴露的一人独占权限或知识才是要修的问题。</p>
+<p><strong>本站桌面推演。</strong> 给接班人一张卡：「原经办人此刻不能回答；B99 的读者来问回执。」不改变任何真实排班、权限或记录。请他在纸上指出谁可查账、谁有权批准补办、怎样避免给已收到回执的人再办一次；观察员记下找不到的交接页和无法区分的职责。若真实值守需要参与者，主持人宣布「演练结束，转真实值守」并停止计时。复盘把缺口分给具体负责人；改完交接页后换一位同事重做。能在纸上找对责任人，不代表实际权限已经可用。</p>
+</section>
+<section id="wrapping-up"><h2><span class="section-number">10</span>把「没出事」改写成有范围的结论（Wrapping Up，印刷页 336）</h2>
+<p>长期平稳可能来自有效的保护，也可能只因尚未遇到某种组合。一次值得保存的结论应说明：哪个版本、哪类业务、什么条件下观察到了什么；哪个结果仍未知；谁负责把证据补齐。读完全书，可按<a href="../field-guide.html">全书症状与证据速查</a>回找：此刻眼前的记录，究竟说明组件还活着、请求办完了，还是受影响的人都已得到补偿？</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 17 章 <em>Chaos Engineering</em>，印刷页 325–336，对应所给 PDF 物理页 329–340。<em>Adopting Your Own Monkey</em> 始于页 329，延续至页 335；从前提、假设到重复实验是这节的内部结构。</li>
+<li>历史叙事与数值按原书：页 326 的两服务图，页 328–329 的 Netflix 案例，页 332 的 Nora Jones 署名旁栏，以及页 334 的研究旁栏。书中工具名用于定位这段历史，不据此判断其现状或适用性。</li>
+<li><a href="https://principlesofchaos.org/">Principles of Chaos Engineering</a> 是原书页 325 脚注所指原则网站；现页标注的更新时间是 2019 年 3 月，晚于本版。它可对读稳态、对照及限制影响范围的原则，不是 2018 年原文的逐字记录。</li>
+<li>28 + 28 毫秒、预约回执、98% 门槛、四窗数据及接班人桌面推演均为本站自拟。练习只检查读数与决策，不是生产实验或线上操作指南。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch16.html"><span class="page-label">← 上一章</span><span class="page-title">适应变化</span></a><a class="page-link next" rel="next" href="../field-guide.html"><span class="page-label">书末速查 →</span><span class="page-title">全书症状与证据速查</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

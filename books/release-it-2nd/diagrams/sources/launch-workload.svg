@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 560 310" role="img" aria-labelledby="title desc">
+  <title id="title">请求已经结束，会话还占不占内存？</title>
+  <desc id="desc">同一段观察时间，脚本的三次页面请求可以共用会话甲。两次彼此独立的旧链接访问各自经过应用返回 404，也各留下一个会话，直到过期。横条表示服务端保存状态，不表示访问者一直在线。时长不按比例。</desc>
+  <style>
+    :root{color-scheme:light dark;--ink:#292824;--line:#93877b;--accent:#88452f;--bar:#f1e5d8}
+    @media(prefers-color-scheme:dark){:root{--ink:#e6e3dc;--line:#a89d91;--accent:#e4a78a;--bar:#453930}}
+    text{fill:var(--ink);font:18px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}.head{font-size:21px;font-weight:650}.note{font-size:16px}.bar{fill:var(--bar);stroke:var(--line)}.axis{stroke:var(--line);fill:none;stroke-width:1.6}.hit{fill:var(--accent)}
+  </style>
+  <text class="head" x="16" y="29">脚本：三次请求，沿用一个会话</text>
+  <text x="16" y="91">会话甲</text>
+  <rect class="bar" x="122" y="71" width="400" height="27" rx="4"/>
+  <g class="hit"><circle cx="124" cy="84" r="5"/><circle cx="208" cy="84" r="5"/><circle cx="292" cy="84" r="5"/></g>
+  <text x="110" y="61">首页</text><text x="190" y="61">商品</text><text x="271" y="61">结账</text><text class="note" x="350" y="91">最后一次请求之后</text>
+  <text class="head" x="16" y="143">线上：两次独立的旧链接访问</text>
+  <text x="16" y="190">会话乙</text><rect class="bar" x="122" y="167" width="290" height="28" rx="4"/><circle class="hit" cx="124" cy="181" r="5"/><text class="note" x="140" y="188">返回 404，状态仍然保留</text>
+  <text x="16" y="232">会话丙</text><rect class="bar" x="208" y="209" width="290" height="28" rx="4"/><circle class="hit" cx="210" cy="223" r="5"/><text class="note" x="227" y="230">返回 404，另一个会话</text>
+  <path class="axis" d="M119 257H532m-8-5 8 5-8 5"/><text class="note" x="16" y="263">时间</text>
+  <text class="note" x="16" y="295">圆点：页面请求　 横条：服务端会话存续时间（非等比例）</text>
+</svg>

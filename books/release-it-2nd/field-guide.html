@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全书症状与证据速查 · Release It!（第 2 版） · 架构提升读书笔记</title>
+  <meta name="description" content="状态页是绿的，订单却停了。下一步该找哪份记录，而不是再看一块绿屏？">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../assets/theme.js"></script>
+  <script defer src="../../assets/reader.js"></script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="index.html">Release It!（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">书架</a></li><li><a href="index.html">书籍概览</a></li><li aria-current="page">书末速查</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#work">顾客的工作停在哪里？</a></li>
+<li><a href="#capacity">是资源不够，还是工作在等？</a></li>
+<li><a href="#path">请求实际到了哪里、用了什么？</a></li>
+<li><a href="#release">发布结束了，还有什么不能退？</a></li>
+<li><a href="#learning">变化更快了，证据也跟上了吗？</a></li>
+<li><a href="#handover">把结论写成下一班能接手的三句话</a></li>
+</ul><h2>本书目录</h2><ul>
+<li><a href="preface.html">导读 · 前言</a></li>
+<li><a href="chapters/ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="chapters/ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="chapters/ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="chapters/ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="chapters/ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="chapters/ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="chapters/ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="chapters/ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="chapters/ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="chapters/ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="chapters/ch11.html">第 11 章 · 安全</a></li>
+<li><a href="chapters/ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="chapters/ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="chapters/ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="chapters/ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="chapters/ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="chapters/ch17.html">第 17 章 · 混沌工程</a></li>
+<li aria-current="page">书末 · 全书症状与证据速查</li>
+</ul><p class="toc-note"><a href="index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">FIELD GUIDE / SYMPTOMS AND EVIDENCE</p><h1>全书症状与证据速查</h1><p class="article-deck">状态页是绿的，订单却停了。下一步该找哪份记录，而不是再看一块绿屏？</p></header>
+<p>先选最像现场的一条，再找能区分两种解释的证据。每条都给出一条不能据此下的结论。这里是本站按症状重排的书末索引，不是原书第 18 章，也不是要求每次事故都做完的检查单。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#work">顾客的工作停在哪里？</a></li>
+<li><a href="#capacity">是资源不够，还是工作在等？</a></li>
+<li><a href="#path">请求实际到了哪里、用了什么？</a></li>
+<li><a href="#release">发布结束了，还有什么不能退？</a></li>
+<li><a href="#learning">变化更快了，证据也跟上了吗？</a></li>
+<li><a href="#handover">把结论写成下一班能接手的三句话</a></li>
+</ul><h2>本书目录</h2><ul>
+<li><a href="preface.html">导读 · 前言</a></li>
+<li><a href="chapters/ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="chapters/ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="chapters/ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="chapters/ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="chapters/ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="chapters/ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="chapters/ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="chapters/ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="chapters/ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="chapters/ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="chapters/ch11.html">第 11 章 · 安全</a></li>
+<li><a href="chapters/ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="chapters/ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="chapters/ch14.html">第 14 章 · 处理版本</a></li>
+<li><a href="chapters/ch15.html">第 15 章 · 案例：被自己的顾客挤垮</a></li>
+<li><a href="chapters/ch16.html">第 16 章 · 适应变化</a></li>
+<li><a href="chapters/ch17.html">第 17 章 · 混沌工程</a></li>
+<li aria-current="page">书末 · 全书症状与证据速查</li>
+</ul><p class="toc-note"><a href="index.html#chapters">全书目录</a></p></nav></details>
+<section id="work"><h2><span class="section-number">01</span>顾客的工作停在哪里？</h2>
+<h3>两条渠道同时报错，状态页却正常</h3>
+<p><strong>先取证。</strong> 拿一笔未完成的业务，标出两个渠道首次经过的共同服务，再对齐同一时段的线程快照与连接池借还记录。若探测不借那组连接，探测成功和渠道停摆完全可以同时成立。</p>
+<p><strong>判断边界。</strong> 绿灯只为探测所走的路径作证；重启能恢复交易，也不能单独定位起因。<a href="chapters/ch02.html#evidence">航司的线程证据</a> · <a href="chapters/ch03.html#section-1">先定义用户的工作单元</a></p>
+<h3>新请求能办了，客服为什么还在接投诉？</h3>
+<p><strong>先取证。</strong> 分开记三个时刻：首次受影响、开始受理新工作、旧积压消化。按业务单号核对在途、已完成和仍需人工处理的单，不把重试日志的行数当作受影响人数。</p>
+<p><strong>判断边界。</strong> 服务恢复时间不是顾客恢复时间。要评估损失，还要知道当时来量以及有多少工作延迟或流失。<a href="chapters/ch02.html#impact">旅客还在排队</a> · <a href="chapters/ch01.html#cost">停机代价的假设</a></p>
+</section>
+<section id="capacity"><h2><span class="section-number">02</span>是资源不够，还是工作在等？</h2>
+<h3>订单变慢，前端 CPU 和平均响应时间都不高</h3>
+<p><strong>先取证。</strong> 在同一时间窗里并排看已完成量、未完成量、最老等待时间和线程栈。若少数线程已借到连接、卡在远端调用，多数线程还在等池，先看这条依赖的承载能力，而非给前端加核。</p>
+<p><strong>判断边界。</strong> 完成样本的均值看不见还挂着的请求；线程数也不是正在调用下游的并发数。<a href="chapters/ch06.html#waiting">配送排期事故</a> · <a href="chapters/ch04.html#blocked-threads">线程阻塞</a> · <a href="chapters/ch05.html#bulkheads">按业务隔离资源</a></p>
+<h3>一台出问题后，一排实例陆续告警</h3>
+<p><strong>先取证。</strong> 把实例退出时间、各副本接到的流量和调用方资源占用画在同一条时间线上。若负载先转给剩余副本，并逐台过载，查同层连锁；若下游迟迟不回，先耗尽上游的工作线程，查跨层级联。两者可以相接。</p>
+<p><strong>判断边界。</strong> 告警相邻不等于传播方向；也可能是多个副本同时受一个共享依赖影响。<a href="chapters/ch04.html#chain-reactions">同层改派</a> · <a href="chapters/ch04.html#cascading-failures">跨层级联</a> · <a href="chapters/ch05.html#circuit-breaker">何时停止再试</a></p>
+<h3>上线后会话暴涨，订单没有同步增加</h3>
+<p><strong>先取证。</strong> 按入口拆分旧链接、正常浏览和结账，看每组的新建会话、复用会话与业务完成量。不能把 404 先丢出分析：若应用为它建了会话，响应虽短，资源仍会留到过期。</p>
+<p><strong>判断边界。</strong> 会话总数既不是同时在线的人数，也不是每秒订单数。压测要对齐工作组合和状态存续时间，再比较同一口径的容量。<a href="chapters/ch15.html#traffic">脚本与真实流量</a> · <a href="chapters/ch08.html#health-checks">探测和历史指标</a></p>
+</section>
+<section id="path"><h2><span class="section-number">03</span>请求实际到了哪里、用了什么？</h2>
+<h3>管理网能连，新地址也查到了，顾客仍读到旧结果</h3>
+<p><strong>先取证。</strong> 用同一笔请求串起入口网络、所用连接、路由命中的实例和实际响应版本，区分新解析和复用的旧连接。查拓扑时也问两个“独立”的副本是否共用宿主。</p>
+<p><strong>判断边界。</strong> 域名查到了谁，不等于请求由谁处理；管理端口连通也不替顾客入口作证。<a href="chapters/ch07.html#network-path">监听地址与来路</a> · <a href="chapters/ch09.html#dns">DNS 的证据边界</a></p>
+<h3>配置已发布，两个顾客却拿到不同报价</h3>
+<p><strong>先取证。</strong> 要三份能串起来的记录：配置服务接受的版本、各实例已应用的版本、同一请求条件下的业务结果。按实例和批次拆开比，不要拿发布者的一条成功日志代替接收方。</p>
+<p><strong>判断边界。</strong> 发布成功并不表示所有进程都读了它；不同地区或不同时间的两笔报价也不一定应相同。<a href="chapters/ch08.html#configuration">进程何时读配置</a> · <a href="chapters/ch10.html#configuration-services">配置服务</a></p>
+<h3>网关认出了调用者，这次读取却不应放行</h3>
+<p><strong>先取证。</strong> 检查服务端在处理这一笔业务时用的主体、目标记录、允许的操作及授权决定。用有权和无权的两条合成记录分开验收，并关联同一笔测试请求在两层的记录。</p>
+<p><strong>判断边界。</strong> 登录成功不能证明对任意对象有权，更不能因服务处于内网而略过授权。<a href="chapters/ch11.html#service-boundaries">服务边界</a> · <a href="chapters/ch11.html#least-privilege">最小权限</a></p>
+</section>
+<section id="release"><h2><span class="section-number">04</span>发布结束了，还有什么不能退？</h2>
+<h3>所有机器装好了新版本，业务验收却没过</h3>
+<p><strong>先取证。</strong> 核对值守手册的实际步骤、接流实例的运行制品、业务测试用的输入和输出。先把原来就有的问题和候选版本引入的差异分开，再决定停止扩大范围还是回退。</p>
+<p><strong>判断边界。</strong> 复制制品、启动进程和办完业务是三件事。一通电话不是失败记录，“安装完成”也不是通过验收。<a href="chapters/ch12.html#uat-evidence">通宵值守的两类报告</a> · <a href="chapters/ch13.html#rollout">按版本观察首批</a></p>
+<h3>两套接口单测全绿，切回旧版却读不出新记录</h3>
+<p><strong>先取证。</strong> 选同一条合成业务记录，让新版写、旧版读，再反向验证。分别核对状态能否表达、字段缺省的含义以及是否多了一次业务副作用；别只比 HTTP 状态码。</p>
+<p><strong>判断边界。</strong> 旧二进制仍在，不等于旧数据语义仍在。上一格通过，不授权删除兼容列或撤掉旧读法。<a href="chapters/ch13.html#relational-schemata">扩张与收缩</a> · <a href="chapters/ch14.html#directions">方向与版本组合</a></p>
+</section>
+<section id="learning"><h2><span class="section-number">05</span>变化更快了，证据也跟上了吗？</h2>
+<h3>上线更勤，团队反而总在改方向</h3>
+<p><strong>先取证。</strong> 记下观察需求、作出决定、发布、收齐业务反馈四个时刻。若第二个方案上线时第一个方案的结果还没回来，先缩短观察等待或隔开样本，而不是继续催发布。</p>
+<p><strong>判断边界。</strong> 动作次数不是完成的学习轮数；效果尚未返回和效果不存在是两回事。<a href="chapters/ch16.html#organization">从第一次观察开始计时</a> · <a href="chapters/ch13.html#continuous-deployment">连续部署</a></p>
+<h3>演练结束，机器数恢复了，就能签“系统有韧性”吗？</h3>
+<p><strong>先取证。</strong> 回到事先写下的外部承诺：哪一组用户、哪项工作、在哪个窗口算成功。核对对照组和受测组的请求分母、异常期间的结果、停止后的积压和重复工作。若没观测到关键路径，保留“未测到”。</p>
+<p><strong>判断边界。</strong> 一次未发现反例，只支持这次范围和条件；演练中能联系到负责人，也不证明替补能独立处置。<a href="chapters/ch17.html#field-exercise">预约回执演练</a> · <a href="chapters/ch05.html#test-harnesses">测试台能证明什么</a></p>
+</section>
+<section id="handover"><h2><span class="section-number">06</span>把结论写成下一班能接手的三句话</h2>
+<p><strong>看见了什么。</strong> 本站假设场景：10:00–10:05，发往取件服务的 40 笔不同单号中，只有 32 笔在约定时间内收到开柜回执。40 笔的接入日志都成功；这只能证明入口收下了请求。</p>
+<p><strong>还缺哪份证据。</strong> 余下 8 笔是柜门没开，还是门开了、回执迟到？先按单号对柜机事件和后台回执，不盲目重发开门，也不把 8 笔都记作已丢。</p>
+<p><strong>何时可以结束。</strong> 新单恢复按时回执，只能结束“新单仍在受阻”的判断。交班单仍需列出 8 笔的逐单去向或人工接手人；决定能否扩大变更范围，则另看未受测柜型是否也走这条路径。</p>
+<p class="source-note">定位以 Michael T. Nygard《Release It!》英文第二版 P1.0 为准。上面的症状归类、取证顺序和交班记录是本站整理；作者报告的案例、原书小节、印刷页及已知疑点，见各条所链章节。</p></section>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="chapters/ch17.html"><span class="page-label">← 上一章</span><span class="page-title">混沌工程</span></a><a class="page-link next" href="index.html#chapters"><span class="page-label">全书读毕 →</span><span class="page-title">返回全书目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
