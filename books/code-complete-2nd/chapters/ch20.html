@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 20 章中文导读：以六项退票缺陷区分内外部质量，按编号合并检查与演练的发现，比较早修和晚修的人时，辨析历史检出率及工期结论。">
+  <title>第 20 章｜软件质量全景 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 20 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#attributes">先问谁能看见这个问题</a></li>
+<li><a href="#plan">把质量目标写成下一步能用的约定</a></li>
+<li><a href="#overlap">把两张缺陷单按编号对齐</a></li>
+<li><a href="#cost">读码多花两人时，账要算到哪里？</a></li>
+<li><a href="#timing">在下一份工作依赖它之前纠正它</a></li>
+<li><a href="#schedule">“提高质量反而更快”是哪一种比较？</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html" aria-current="page">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 20 章｜软件质量全景</h1><p class="article-deck"><span lang="en">The Software-Quality Landscape</span> · 读代码和演练各查出三处错，合起来是几处？</p></header>
+<p>小剧场的退票员接到两份报告：读代码的人指出三处错误，拿票演练的人也报了三处。经理说：“六处都修完就可以上线。”退票员先把两张单子摆在一起：有一张票，两组都发现它退不了；也有一种故障，两组都没有试到。</p>
+<p><strong>本站案例约定：</strong>散客距开场至少 24 小时可退，恰好 24 小时也算；团体票转人工办理。退款以分记账，同一张票最多入账一次，观众应能查到最终结果。以下用六个已知缺陷推演，不接真实售票或支付系统。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#attributes">先问谁能看见这个问题</a></li>
+<li><a href="#plan">把质量目标写成下一步能用的约定</a></li>
+<li><a href="#overlap">把两张缺陷单按编号对齐</a></li>
+<li><a href="#cost">读码多花两人时，账要算到哪里？</a></li>
+<li><a href="#timing">在下一份工作依赖它之前纠正它</a></li>
+<li><a href="#schedule">“提高质量反而更快”是哪一种比较？</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html" aria-current="page">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+</ul></nav></details>
+<section id="attributes">
+<h2>先问谁能看见这个问题</h2>
+<p>§20.1 把质量分成两个观察面。观众拿票就能验证的是<strong>外部质量</strong>：到点能退是正确性；账上金额与应退金额相差几分，是定量结果的准确度；在约定条件下，柜台每天都能办成，是可靠性；断了网能否恢复、而不多记一笔，是健壮性。是否容易学用、耗时多少、能否阻止不当访问、换个环境能否不改程序继续用，也都是从使用一侧提出的问题。</p>
+<p>维护者要打开程序才好判断的是<strong>内部质量</strong>。能读懂那行比较式，是可读性；知道规则、账本、回执怎样配合，是可理解性；能把时钟固定在开场前整 24 小时来验边界，是可测试性。把期限从 24 小时改为 48 小时要动几处，则是可维护性。一项内部改进能帮助另一侧：把时间判断集中在一处，改规则时就不易让网页和柜台给出两种答复。但代码好读不是金额已退对的证据。</p>
+<p>图 20-1（原书）列的是质量目标之间常见的影响，不是非此即彼的定律。例如，超时后立即报告“失败”，界面响应很快，却可能把已经入账的票引向再次退款。若把“结果待确认，稍后可查”也写进约定，按规格办事与容忍断网就可以相互促进。先说清哪种后果不能接受，再谈怎样权衡。</p>
+</section>
+<section id="plan">
+<h2>把质量目标写成下一步能用的约定</h2>
+<p>§20.2 里，质量保证不只是在发布前挑错。一开始就要告诉做事的人哪些目标优先、谁来检查、凭什么判定达标。表 20-1 引述 Weinberg 与 Schulman（1974）：五组人做同一题，各自重点优化一项，有四组在自己那项排第一，一组排第二。这是按各项目标的<strong>名次</strong>，不是质量提高了多少个百分点，也不是五项目标能同时最优。</p>
+<p>对退票程序，“尽快响应”不能凌驾于“同一张票最多记一次”之上。拿不准界面能否让人理解待确认状态，先做一个能让售票员试用的原型；拿不准截止时刻是否包含端点，先请业务方在例票上签出结论。原书说的质量关口，是确认眼下的依据足够支撑下一步，不是冻结所有需求。</p>
+<p>约定之后还要有人把它守住：实现前定测试策略，编码时按约定读码，必要时安排正式检查或请外部人员审计。若票规有变，记录改了哪条、影响哪些入口和用例，不能把旧版通过的检查算给新版。每期把重复报告合并、把上线后才暴露的错单列，才看得出检查方式该不该换；仅奖励“最快交代码”会让这些工作没人做。</p>
+</section>
+<section id="overlap">
+<h2>把两张缺陷单按编号对齐</h2>
+<p>§20.3 的表 20-2 综合 Jones（1986、1996）和 Shull 等（2002）的资料。表中比较的是某个环节能找到当时已有缺陷的多大一部分，分最低、众数、最高三栏。例如正式代码检查的众数为 60%，单元测试的众数为 30%。这不是两组人检查同一批缺陷的逐项记录，更不是上线后成功交易的比例。读代码能直接比较接口承诺与实现，运行程序能让跨界面、跨时序的故障显形；方法有分工，却没有谁独占某一类错误。</p>
+<p>给两个小组同一未修版本，各自记录能确认的缺陷，互不看报告。以下是<strong>本站设定的答案册</strong>，不是生产抽样。两张报告若来自同一个根因，就沿用同一编号：</p>
+<ul>
+<li><strong>A（两组）</strong>：恰好提前 24 小时的散客被拒。一组读出了严格大于，另一组拿边界票试出了拒退。</li>
+<li><strong>B、C（仅读码）</strong>：B 是团体票绕过人工；C 是账本接口要求分，调用者却传了按元表示的数。演练用散客票，且没有核对入账单位。</li>
+<li><strong>D、E（仅演练）</strong>：D 是双击后同一票入账两次；E 是正常退款后刷新，页面又显示“未退”。读码组没有把两次请求和刷新后的读取串起来。</li>
+<li><strong>F（都没发现）</strong>：款已入账，但回执途中断网，重连后再也查不到。正常刷新与丢失回执是两种情形；这一轮没有模拟后者。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch20-refund-findings.svg" target="_blank" rel="noopener" aria-label="放大查看：按缺陷编号合并报告（在新标签页打开）"><img src="../diagrams/exports/ch20-refund-findings.svg" width="352" height="300" style="min-width:0" alt="读码查出 A、B、C，演练查出 A、D、E。两份报告合并后 A 只计一次，共五个不同缺陷；六个已知缺陷中，F 未检出。" loading="lazy"></a><figcaption>图 20-1｜按缺陷编号合并报告，而不是按报告条数报成绩。F 之所以可见，是因为演练事先有答案册。本站原创，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch20-refund-findings.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>每组单算都是 3/6，合起来却是 <strong>(3 + 3 − 1)/6 = 5/6</strong>。若先计读码，演练新增的是 D、E，占读码漏下三项中的 2/3；不是再加一个 3/6。两份报告出自互不通气的小组，不等于两种方法在统计上独立。下一轮值得专门模拟“入账成功，回执丢失”；让两组再用原来的票重复一遍，并没有给 F 新的暴露机会。</p>
+<p>要自己对账，可将下面的 Python 3 代码保存为 <code>findings.py</code>，运行 <code>python3 findings.py</code>。每个字母是缺陷编号，不是一次失败交易：</p>
+<pre><code class="language-python">known = set("ABCDEF")
+review = set("ABC")
+trial = set("ADE")
+found = review | trial
+
+assert found &lt;= known
+print("shared:", "".join(sorted(review &amp; trial)))
+print("trial adds:", "".join(sorted(trial - review)))
+print("found:", len(found), "/", len(known))
+print("missed:", "".join(sorted(known - found)))</code></pre>
+<p>预期输出：</p>
+<pre><code class="language-text">shared: A
+trial adds: DE
+found: 5 / 6
+missed: F</code></pre>
+<p>真实发布通常没有答案册，不能拿已知的五项当分母，宣布检出率 100%。还要看漏掉什么会伤到用户：与其再数十个错别字，不如专门测一次断线重试，看看会不会重复退款。代码行覆盖率、通过的用例比例和已清除的缺陷比例，回答的也是不同问题。</p>
+</section>
+<section id="cost">
+<h2>读码多花两人时，账要算到哪里？</h2>
+<p>§20.3 分开算<strong>找出缺陷</strong>和<strong>改好缺陷</strong>。原书转述 Kaplan（1995）的 IBM 案例，检查代码每发现一项需 3.5 人时，测试为 15–25 人时；另引 Moore（1992）的微软应用部门案例，检查约 3 小时、测试约 12 小时，后者比较的是每项从找到到修好的用时。前一组不能当作修复成本，后一组不能当作纯检测速度，更不能拿两个组织的数字替本组报价。运行失败常只给出症状；一旦读出传错单位的那一行，诊断起点就不一样。</p>
+<p>沿用六项退票演练做一笔<strong>假设的增量账</strong>：原方案只做演练，B、C 要等交付后才发现。备选方案仍做同一演练，另加 2 人时读码。假定 B、C 晚发现时各需 4 人时诊断、修复、复核，早发现时各需 1 人时；其余工作量不变。为修掉相同的两项，原方案花 2 × 4 = 8 人时，备选花 2 + 2 × 1 = 4 人时，净省 4 人时。A 本来就会在演练中发现，不能再给它记一份节省。</p>
+<p>若两项早修合计省下的工夫不足 2 人时，这次读码就不省人时；若必须避免错误退款，即使不省也可能值得。这个账没算声誉或赔付，也没有说明日历上能提前四小时交付：省的是工作量，是否缩短工期，还看所省工作是否挡在交付前面。</p>
+</section>
+<section id="timing">
+<h2>在下一份工作依赖它之前纠正它</h2>
+<p>§20.4 解释了为什么要早，也解释了为什么不能只在早期做一次。如果没人问清“恰好 24 小时”，错误的答案会被写进规则、网页文案乃至测试的期望值。到那时，测试全绿只表示代码与错误答案一致；修一行比较式还不够。反过来，签署了“同一张票最多入账一次”的需求，还不能证明实现做到了：让双击产生的两个请求实际通过账本，核对入账笔数，才检验了这条运行路线。</p>
+<p>所以要对准缺陷取证：先用例票核对规则，接口成形时核对金额单位，实现后演练双击、刷新与断网重连，发版前再看未解决的问题是否违反放行条件。早发现通常少改几份相互依赖的东西，并不是凡迟一天成本就会乘上某个固定倍数。</p>
+</section>
+<section id="schedule">
+<h2>“提高质量反而更快”是哪一种比较？</h2>
+<p>§20.5 比较的是两种花时间的方式：先匆匆写完、再反复找错返工，或将其中一部分工夫提前用来防错。作者引 Card（1987）对 NASA 软件工程实验室 50 个项目的回顾，合计超过 400 人年：较多的质量保证与较低的出错率相伴，整体开发成本没有增加。这并不是把某一组的检查预算翻倍，就能保证项目工期按比例减少的实验。</p>
+<p>图 20-2 的材料来自 DeMarco 与 Lister（1985）：166 名专业程序员按同一规格写小程序，平均约 220 行，用时平均不到 5 小时。缺陷最多的不是最慢组，而是用时居中的人。这样的分组说明“做得快一定粗糙”说不通，却推不出“催同一个人做得更快能减少错误”。对于生命支持等需要额外可靠性证据的系统，证明足够安全本身就有成本；本章的原则不能用来取消验证或许诺每一档质量都能免费取得。</p>
+</section>
+<section id="errata">
+<h2>底本核读与首印勘误</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=5">出版社首印勘误</a>第 5 页从纸书 423 跳到纸书 512 的 Case 8，未列第 20 章。下面是本站对表 20-3 统计口径的核读，不是出版社更正（核对日期：2026-11-29）。</p>
+<p>表 20-3 列出极限编程六种实践，众数栏末行给出累计约 90% 的<strong>估计</strong>。怎样才能得到这个数？假设没有新缺陷，每一轮的比率都适用于上一轮剩下的缺陷，则未清除的份额为 0.65 × 0.75 × 0.60 × 0.70 × 0.65 × 0.75，约 10%，其余约 90%。这是按余量连乘重建表值，不是该表展示了某个团队实际清除了九成缺陷。若手中只有不同项目里各方法的典型比率，没有剩余缺陷上的条件检出率或同一批编号的交集，就既不能直接相加，也不能把这个乘积当成本项目的实测结果。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 20 章 <em>The Software-Quality Landscape</em>。以下是从 1 起算的指定 PDF 页序，不是纸书页码。</p>
+<ul>
+<li>791 为第五篇扉页，792 为章首。§20.1 <em>Characteristics of Software Quality</em>，793–796；原书图 20-1 在 795，解读延至 796。</li>
+<li>§20.2 <em>Techniques for Improving Software Quality</em>，797–803；表 20-1 与解释在 802–803。</li>
+<li>§20.3 <em>Relative Effectiveness of Quality Techniques</em>，804–811；表 20-2 在 805–806，表 20-3 在 808，发现与修复成本在 809–811。</li>
+<li>§20.4 <em>When to Do Quality Assurance</em>，812。§20.5 <em>The General Principle of Software Quality</em>，813–816；图 20-2 在 815，检查清单在 816。817–818 为延伸阅读与标准，819 为全章要点；820 起为第 21 章。</li>
+<li>两组退票报告、六项缺陷、图 20-1（本站）、程序及人时演算均为本站构造。书中历史研究按作者转述，未独立复做；表 20-3 的乘法是本站对其数值的解释。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch19.html" rel="prev"><span class="page-label">← 上一页 · 第 19 章</span><span class="page-title">一般控制问题</span></a>
+  <a class="page-link next" href="ch21.html" rel="next"><span class="page-label">下一页 · 第 21 章 →</span><span class="page-title">协同构建</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

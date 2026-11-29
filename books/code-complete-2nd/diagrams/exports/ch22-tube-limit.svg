@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="286" viewBox="0 0 400 286" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">哪张单能认出严格小于的错版？</title>
+  <desc id="desc">普通筒最多 4 张：3 张时规定和错版都装筒，5 张时都要求拆单，只有恰好 4 张时规定装筒而错版拆单。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#26382e;--line:#64796b;--rule:#e6ede7;--same:#f6f4ee;--mark:#f6e9cf;--accent:#936b30;--mark-ink:#4d3918}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--line:#b3c5b9;--rule:#2c4034;--same:#303831;--mark:#4a3c28;--accent:#dfbf82;--mark-ink:#ffebc7}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.title{font-size:21px;font-weight:650}.main{font-size:20px;font-weight:600}.detail{font-size:17px}.rule,.same,.mark{stroke-width:1.5}.rule{fill:var(--rule);stroke:var(--line)}.same{fill:var(--same);stroke:var(--line)}.mark{fill:var(--mark);stroke:var(--accent);stroke-width:2.5}.markText{fill:var(--mark-ink)}.wire{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round}.arrow{marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9z" fill="var(--line)"/></marker></defs>
+  <rect width="400" height="286" rx="12" fill="var(--paper)"/>
+  <text x="15" y="33" class="title">哪张单能认出严格小于的错版？</text>
+  <g class="wire"><path d="M113 159h20m0-79v158"/><path d="M133 80h17m-17 79h17m-17 79h17"/><path d="M144 80h8" class="arrow"/><path d="M144 159h8" class="arrow"/><path d="M144 238h8" class="arrow"/></g>
+  <rect x="14" y="123" width="99" height="72" rx="8" class="rule"/>
+  <g text-anchor="middle"><text x="63.5" y="151" class="main">普通筒</text><text x="63.5" y="178" class="detail">最多 4 张</text></g>
+  <rect x="156" y="49" width="230" height="62" rx="7" class="same"/>
+  <text x="170" y="74" class="main">3 张 · 差一张</text><text x="170" y="99" class="detail">规定：装筒｜错版：装筒</text>
+  <rect x="156" y="128" width="230" height="62" rx="7" class="mark"/>
+  <text x="170" y="153" class="main markText">4 张 · 正好满</text><text x="170" y="178" class="detail markText">规定：装筒｜错版：拆单</text>
+  <rect x="156" y="207" width="230" height="62" rx="7" class="same"/>
+  <text x="170" y="232" class="main">5 张 · 多一张</text><text x="170" y="257" class="detail">规定：拆单｜错版：拆单</text>
+</svg>

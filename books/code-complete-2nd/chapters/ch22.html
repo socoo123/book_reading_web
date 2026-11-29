@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 22 章中文导读：用海报装筒单区分分支覆盖、数据流与边界用例，核读纸书 512 页 Case 8，说明测试工具、回归与缺陷记录。">
+  <title>第 22 章｜开发者测试 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 22 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#role">谁发现不符，谁解释原因？</a></li>
+<li><a href="#plan">先写预期，再决定运行哪几张单</a></li>
+<li><a href="#coverage">覆盖到哪一层？</a></li>
+<li><a href="#design-cases">按故障选输入，不按数量凑输入</a></li>
+<li><a href="#errata">纸书 512 页：Case 8 的零究竟来自哪一行？</a></li>
+<li><a href="#exercise">可运行案例：三张起步单为什么同时放过错版？</a></li>
+<li><a href="#patterns">典型错误也会出在测试里</a></li>
+<li><a href="#support">测试支持：把调用、观测和判定分开</a></li>
+<li><a href="#records">回归是一套可重复的动作，记录是下一轮的依据</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html" aria-current="page">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 22 章｜开发者测试</h1><p class="article-deck"><span lang="en">Developer Testing</span> · 每个分支都走过，为什么还会拒收正好装满的一筒海报？</p></header>
+<p>寄送海报的柜台做了三次试办：空单退回，加衬筒装进 1 张，普通筒收到 5 张就请顾客拆单。三次都符合预期，程序里每个判断的两条出路也都走到了。第二天，普通筒来了 4 张，系统却说要拆单。柜员指着装筒单上的“最多 4 张”：既然写的是“最多”，第 4 张为什么不能装？</p>
+<p><strong>本站假设：</strong>普通筒最多 4 张，加衬筒最多 2 张；达到上限仍可装一筒，多一张才请顾客拆单。张数是整数，零或负数一律退回。系统只开处理单，不实际装筒，也不自动分成多筒。这张规定就是判定结果的依据，不是从程序的输出倒推出来的。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#role">谁发现不符，谁解释原因？</a></li>
+<li><a href="#plan">先写预期，再决定运行哪几张单</a></li>
+<li><a href="#coverage">覆盖到哪一层？</a></li>
+<li><a href="#design-cases">按故障选输入，不按数量凑输入</a></li>
+<li><a href="#errata">纸书 512 页：Case 8 的零究竟来自哪一行？</a></li>
+<li><a href="#exercise">可运行案例：三张起步单为什么同时放过错版？</a></li>
+<li><a href="#patterns">典型错误也会出在测试里</a></li>
+<li><a href="#support">测试支持：把调用、观测和判定分开</a></li>
+<li><a href="#records">回归是一套可重复的动作，记录是下一轮的依据</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html" aria-current="page">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+</ul></nav></details>
+<section id="role">
+<h2>谁发现不符，谁解释原因？</h2>
+<p>§22.1 把两件事分开：测试给出“4 张应装筒，实际却要求拆单”的证据；<a href="ch23.html">调试</a>要查明哪一步造成差异、改哪里。多跑一遍只会再得到一次差异，不会把错误修掉。反过来，三张单全过，只能说在这些输入和判据下没观察到差异，不能证明所有海报都能按规定入筒。</p>
+<p>先单测开单函数，再与读单、打印等组件联测，出错时少猜一些环节。书中把单元、组件的隔离测试，与多个部分一起运行的集成测试分开；最终配置连同设备的行为则要到系统层面检验。回归测试问的是“改动后，原来通过的行为还在吗”，不是另一个组件层级。白盒视角能看见程序里哪条路还没走，按外部规定选例则能问出程序里根本没写的要求；同一作者容易把同一个误会既写进程序又写进测试，所以仍需<a href="ch21.html">同伴审查</a>和独立测试。</p>
+<p>书中转述 Myers（1978）的实验：有经验的程序员测试一个含 15 个已知缺陷的程序，人均发现 5 个，最多 9 个；有些错误输出已出现，却没被认出来。这里数的是这个实验中<strong>发现的已知缺陷个数</strong>，不是开发者测试固定能找到三分之一，也不是自动比对后就能找到其余所有缺陷。</p>
+</section>
+<section id="plan">
+<h2>先写预期，再决定运行哪几张单</h2>
+<p>§22.2 建议按四种线索选例：从需求写出应有的结果，从设计挑出容易失约的接口，再看代码补执行路线与数据流，最后翻过去的缺陷记录。试着在写代码前给“正好装满”开一张单：若柜台与开发者对结果有分歧，此时缺的是规则，不是一条更精巧的断言。先写的用例也要留下，改动后照样能再跑。</p>
+<p>别只做“顾客按正常流程就能寄出”的测试。拒收空单、要求超量者拆单，也是接口承诺的行为。也别让作者照着自己的条件式再写一个条件式算预期：两边若都把“最多”误作“不满”，测试会绿得很整齐。用独立的装筒单手填答案，让另一人对照原规则复核，才有机会揭穿这种一致的错误。</p>
+</section>
+<section id="coverage">
+<h2>覆盖到哪一层？</h2>
+<p>§22.3 的结构化基本路径测试从直行路线起算，遇到分叉再找能走不同路线的输入。书中工资例 22-2 按一个起点、一个循环、三个 <code>if</code> 和一个 <code>&amp;&amp;</code> 数出 6，再对照代码挑用例。这个数提示要检查哪些选择；像<a href="ch19.html#complexity">第 19 章的复杂度计数</a>一样，它不是所有可行路径的数目，也不是验证工资正确只需六张单的承诺。循环次数变化本身就可能产生更多路线。</p>
+<ul>
+<li><strong>语句覆盖</strong>问哪条可执行语句被运行过。只有 <code>if</code> 没有 <code>else</code> 时，让条件为真可能已经跑过全部语句，却从未试过条件为假。</li>
+<li><strong>分支覆盖</strong>问每个判断的各个出口是否走过。书中 PDF 867 还要求子条件分别取真、取假，应与整个判断的出口分开看：对短路的 <code>A and B</code>，用 <code>(真, 真)</code>、<code>(假, 真)</code> 已使整个判断一真一假，但第二组根本不求 B；若要实际观察 B 为假，还须有 <code>(真, 假)</code>。</li>
+<li><strong>数据流覆盖</strong>问某次赋的值有没有在未被重写之前到达指定的使用处。例 22-3 有两个独立的是非判断，第一个给 <code>x</code> 两种来源，第二个有两处读取。只测“真真、假假”能走过所有语句和各判断的两侧，却没测“真假、假真”的两种来源与读点配对。PDF 877 那句把两例说成覆盖每条路径，不能照字面读：在两条件可独立取值时共有四种组合。这是本站对读，不是出版社勘误。</li>
+</ul>
+<p>覆盖率没有问还有没有<strong>漏写</strong>的规则，也没有问被执行的语句算得对不对。例如，把允许装筒的条件从“不多于”写成“少于”，两边仍然可达；若没有恰好达到上限的张数，或只检查结果非空，出错的出口不会被认出来。</p>
+</section>
+<section id="design-cases">
+<h2>按故障选输入，不按数量凑输入</h2>
+<p>把正整数按装筒规定分成“装得下”和“须拆单”，就是从规格划等价类。它是“预计同类错误会被同一代表发现”的假设，不是说同类内永远不用再测。对整数上限，拿上限减一、上限、上限加一：普通筒取 3、4、5，加衬筒取 1、2、3。两种筒都试 3 张也有价值：输入张数没变，筒型一变，判定就该反过来。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch22-tube-limit.svg" target="_blank" rel="noopener" aria-label="放大查看：普通筒的三张装筒单（在新标签页打开）"><img src="../diagrams/exports/ch22-tube-limit.svg" width="400" height="286" style="min-width:0" alt="普通筒最多 4 张：3 张时规定和错版都装筒，5 张时都要求拆单，只有恰好 4 张时规定装筒而错版拆单。" loading="lazy"></a><figcaption>图 22-1｜普通筒的三张装筒单。右侧每格先读装筒规定，再读把“最多”误作“不满”的错版。本站绘制，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch22-tube-limit.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>原书还用工资例区分几条容易漏掉的线索：每人的数合法，大批高薪者的合计仍可能越界，这是<strong>复合边界</strong>。少量／无数据、过量、类型或尺寸不对，要和正常配置的最小值、最大值分开选；支持读旧格式时，还要保留已核准的旧数据。根据曾经漏掉的循环初始化等错误猜一张单，不是漫无目的地试数。在同一等价类里先选能手算的数，但若要查舍入，恰有小数尾数的输入反而不可替换。</p>
+</section>
+<section id="errata">
+<h2>纸书 512 页：Case 8 的零究竟来自哪一行？</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=5">出版社首印勘误，第 5 页</a>列的是纸书 512 页表中 Case 8：<code>line 15</code> → <code>line 12</code>（2010-11-19）。在指定 PDF 中，表位于 <strong>§22.3 的 Data-Flow Testing，页序 878</strong>；行号指的是 <strong>PDF 872–873 的工资例 22-2</strong>，不是该页排版行号，也不是紧邻的例 22-3。底本 Case 8 的第一句仍说在第 15 行定义 <code>companyRetirement</code>，首次在第 31 行使用；第二句说前面的测试并不保证走到这组定义与使用。</p>
+<p>逐行看：第 12 行先给 <code>companyRetirement</code> 赋默认值 0。第 15–16 行只判断雇员是否愿意且有资格参加公司退休计划；若判断为真，第 17 行会覆盖这个零。要测 Case 8，让这一判断为假，再让第 24 行的个人退休计划资格判断为假，以跳过第 25–26 行的调用。这样第 12 行的零才<strong>首次在第 31 行计算净工资时读到</strong>。第 38 行汇总时还会再读它，但不是首次。修的是表里的赋值来源，不是要把条件移行，也不是要把首次读取从第 31 行改掉。</p>
+<p>对照同一张表就能检验解释：Case 7 要默认零先被第 26 行用作实参；Case 9 要第 17 行新算的值先被第 31 行使用。只说“12 和 31 都执行过”，不能排除中间值被重写或先被别处读取；这正是 Case 8 要补的证据。本批的首印勘误只此一项，下一条为纸书 606 页，不在本批。</p>
+</section>
+<section id="exercise">
+<h2>可运行案例：三张起步单为什么同时放过错版？</h2>
+<p>下列 Python 3 程序把比较符作为参数，只为了在同一驱动中把正确的 <code>&lt;=</code> 与错误的 <code>&lt;</code> 各跑一遍。每行用例的最后一列由开头的装筒规定手填，不调用比较器生成。只数 <code>issue</code> 的三个 <code>if</code>：空单、加衬 1 张、普通 5 张已经走过每个判断的两侧和所有可执行语句；但其中没有一张正好装满。</p>
+<pre><code class="language-python">from operator import le, lt
+
+
+def issue(lined, sheets, fits):
+    if sheets &lt; 1:
+        return &quot;退回&quot;
+    if lined:
+        limit = 2
+    else:
+        limit = 4
+    if fits(sheets, limit):
+        return &quot;装筒&quot;
+    return &quot;拆单&quot;
+
+
+starter = [
+    (&quot;空单&quot;, False, 0, &quot;退回&quot;),
+    (&quot;加衬1张&quot;, True, 1, &quot;装筒&quot;),
+    (&quot;普通5张&quot;, False, 5, &quot;拆单&quot;),
+]
+extra = [
+    (&quot;负数&quot;, False, -1, &quot;退回&quot;),
+    (&quot;加衬2张&quot;, True, 2, &quot;装筒&quot;),
+    (&quot;加衬3张&quot;, True, 3, &quot;拆单&quot;),
+    (&quot;普通3张&quot;, False, 3, &quot;装筒&quot;),
+    (&quot;普通4张&quot;, False, 4, &quot;装筒&quot;),
+]
+
+
+def mismatches(cases, fits):
+    return [name for name, lined, sheets, expected in cases
+            if issue(lined, sheets, fits) != expected]
+
+
+for label, fits, expected_misses in [
+    (&quot;含上限&quot;, le, []),
+    (&quot;错用严格小于&quot;, lt, [&quot;加衬2张&quot;, &quot;普通4张&quot;]),
+]:
+    first = mismatches(starter, fits)
+    added = mismatches(extra, fits)
+    assert first == [] and added == expected_misses
+    print(f&quot;{label}：起步 {&#x27;、&#x27;.join(first) or &#x27;无差异&#x27;}；补测 {&#x27;、&#x27;.join(added) or &#x27;无差异&#x27;}&quot;)
+</code></pre>
+<p>保存为 <code>tube_tests.py</code>，运行 <code>python3 tube_tests.py</code>。按规定逐张核对，预期输出：</p>
+<pre><code class="language-text">含上限：起步 无差异；补测 无差异
+错用严格小于：起步 无差异；补测 加衬2张、普通4张
+</code></pre>
+<p>两条差异是错版把本来能装筒的单判成了拆单，并不是程序要自动拆两筒。加衬与普通的上限若有一项被抄错，只测另一项的满筒单仍可能放行。本例未测试表单如何把文字解析成整数，也不能说明柜台设备、打印顺序或并发开单正确。</p>
+</section>
+<section id="patterns">
+<h2>典型错误也会出在测试里</h2>
+<p>§22.4 建议从记录找易错的类，而非把测试时间均分给每一行。书中据 Jones（2000）转述 IBM 的 IMS：425 个类中识别出 31 个易错类，修理或重做后，不到一年，客户报告的缺陷降至此前约十分之一。这里的计数对象是那个系统的类和客户报告；不能据此宣布任意项目都有固定比例的坏类。需求冲突、设计误解、笔误、传错值也不能只凭报错地点分类。要是一个分单函数频频出错，先看看两处维护的装筒表是否互相矛盾，不必只给它添第十个相同用例。</p>
+<p>测试数据、驱动和判据也是人写的。若普通 4 张的预期被录成拆单，错版会过，正确实现反而会报差异。遇到红灯先让另一人拿原装筒单核对输入和预期，再决定修代码还是修测试；两种修正原因要分开记。静默地把预期改成眼前的实际值，会把回归测试变成给缺陷盖章。</p>
+</section>
+<section id="support">
+<h2>测试支持：把调用、观测和判定分开</h2>
+<ul>
+<li><strong>够得着。</strong> 驱动从外部喂输入，桩在内部依赖的位置提供受控回答。这里 <code>mismatches</code> 就是驱动；若开单还要调用打印机，可以先让记录调用的替身保留打印内容，而不是每次都真出纸。小而已知内容的样本文件适合查读入，但替身测不出实际打印设备是否掉字。</li>
+<li><strong>看得见。</strong> 差异工具比较预期与实得，覆盖监视器告诉你哪些语句或分支没走；它们都不签发正确答案。日志保留失败前的状态与输入，符号调试器能单步看 <code>limit</code> 取值。扰动工具则主动造成分配失败等少见条件，或检查越界访问；要测哪种失败，应由实际依赖决定。</li>
+<li><strong>留得住。</strong> 数据生成器可探索人工没想到的组合；失败时留存具体输入，若用随机数还可记种子及生成器版本。书中的文件例用“还原后的字节等于原文件”作判据：它能查往返是否保真，不能仅凭往返证明其他性质。把失败样本与版本放进缺陷库，下一次无需等同一偶然组合再出现。</li>
+</ul>
+</section>
+<section id="records">
+<h2>回归是一套可重复的动作，记录是下一轮的依据</h2>
+<p>§22.6 要求把测试排进计划，保留旧用例，在每次改动后重跑并自动比对，对新缺陷再补用例。修好普通 4 张之后，不只重跑 4 张：继续跑 5 张，才能发现修复是否把应拆单也改成装筒。若柜台正式把上限改了，应同时标明是<strong>规定变更</strong>并重审预期，而非把旧输出当永远正确的标准。</p>
+<p>§22.7 关心记录如何被重用。给这个示范差异记一条：错版 <code>lt</code>；普通筒、4 张；规定装筒、实际拆单；用同样输入可重现；同时影响加衬 2 张；分类为边界比较错。真实项目再填报告与修复日期、版本、严重度、定位与修复分别花的时间、改动的例程和对应回归用例。<strong>发现位置不等于引入阶段</strong>，没查清的来源别先填成“编码”。</p>
+<p>按严重度看未结问题、按例程及其大小看重复缺陷、把寻找与修复的工时分开，才能决定下次是加边界用例还是改设计。个人也可留一份常犯错误与编写、测试、修正耗时的记录。新增两条失败用例在本例只揭露同一个错比较符；用例失败次数、独立缺陷数和受影响顾客数是三种账，不能用其中一项代替另一项。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 22 章 <em>Developer Testing</em>。下列为指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>858–860 为章首和测试类型。§22.1 <em>Role of Developer Testing in Software Quality</em>，861–864；§22.2 <em>Recommended Approach to Developer Testing</em>，865–867。</li>
+<li>§22.3 <em>Bag of Testing Tricks</em>，868–887：结构化基本路径 870–874，数据流 875–879，等价类、猜错、边界、正常与异常数据及手算 880–887。Case 8 的表在 878，配套行号在 872–873。</li>
+<li>§22.4 <em>Typical Errors</em>，888–899；§22.5 <em>Test-Support Tools</em>，900–911；§22.6 <em>Improving Your Testing</em>，912–916；§22.7 <em>Keeping Test Records</em>，917–918。919–924 为延伸阅读、标准与用例清单，925 为章末要点，926 起是第 23 章。</li>
+<li>工资例、Myers 与 IMS 数字均为麦康奈尔转述或原书示例，未重做相关研究；装筒规则、图 22-1、程序及记录样例均为本站原创。出版社勘误核对日期：2026-11-29。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch21.html" rel="prev"><span class="page-label">← 上一页 · 第 21 章</span><span class="page-title">协同构建</span></a>
+  <a class="page-link next" href="ch23.html" rel="next"><span class="page-label">下一页 · 第 23 章 →</span><span class="page-title">调试</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

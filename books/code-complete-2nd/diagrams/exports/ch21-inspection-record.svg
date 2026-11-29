@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="444" viewBox="0 0 400 444" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">发现单 I-1：哪一版能关闭？</title>
+  <desc id="desc">同批依次收到 W7、E7、W7、W2。仅按编号去重漏掉 E7；按整对去重再排序让 E7 越到最前；按整对去重并按首次到达追加才得到 W7、E7、W2。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#27362e;--muted:#455649;--open:#faf0e3;--open-line:#8a6449;--closed:#e3f0e9;--closed-line:#43775a;--rule:#617568}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--muted:#cedace;--open:#3e332a;--open-line:#c8a17a;--closed:#2c4235;--closed-line:#99c7a8;--rule:#b6c8ba}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.heading{font-size:23px;font-weight:700}.lead,.label{font-size:18px}.label{font-weight:650}.out{font-size:22px;font-weight:650;font-family:ui-monospace,Menlo,monospace}.note{font-size:17px;fill:var(--muted)}.open{fill:var(--open);stroke:var(--open-line);stroke-width:1.6}.closed{fill:var(--closed);stroke:var(--closed-line);stroke-width:1.8}.arrow{fill:none;stroke:var(--rule);stroke-width:2;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9z" fill="var(--rule)"/></marker></defs>
+  <rect width="400" height="444" rx="11" fill="var(--paper)"/>
+  <text x="20" y="34" class="heading">发现单 I-1：哪一版能关闭？</text>
+  <text x="20" y="66" class="lead">到件次序：W7 → E7 → W7 → W2</text>
+  <path d="M200 74v13" class="arrow"/>
+  <rect x="18" y="91" width="364" height="95" rx="8" class="open"/>
+  <text x="33" y="116" class="label">会前稿 · 只认编号</text>
+  <text x="33" y="146" class="out">W7 · W2</text>
+  <text x="33" y="171" class="note">东台的 E7 漏记</text>
+  <path d="M200 187v22" class="arrow"/>
+  <rect x="18" y="213" width="364" height="95" rx="8" class="open"/>
+  <text x="33" y="238" class="label">返工一 · 按整对去重后排序</text>
+  <text x="33" y="268" class="out">E7 · W2 · W7</text>
+  <text x="33" y="293" class="note">张数对了，顺序变了</text>
+  <path d="M200 309v22" class="arrow"/>
+  <rect x="18" y="335" width="364" height="95" rx="8" class="closed"/>
+  <text x="33" y="360" class="label">返工二 · 按整对判重，首次追加</text>
+  <text x="33" y="390" class="out">W7 · E7 · W2</text>
+  <text x="33" y="415" class="note">身份、顺序均符合；关闭 I-1</text>
+</svg>

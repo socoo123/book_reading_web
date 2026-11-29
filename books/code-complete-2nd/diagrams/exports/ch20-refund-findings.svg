@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="300" viewBox="0 0 352 300" role="img" aria-labelledby="title desc">
+  <title id="title">两份退票报告怎样合并？</title>
+  <desc id="desc">读码报告有 A、B、C，演练报告有 A、D、E。相同编号只计一次，合起来是 A、B、C、D、E。对照六项答案册已查出五项，漏掉 F。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#faf9f4;--ink:#2c3a30;--line:#526456;--report:#f6f2e8;--report-line:#71684f;--merged:#e4f1e8;--merged-line:#45644e;--result:#fff}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--line:#b6c8ba;--report:#3e392e;--report-line:#c8b692;--merged:#2c4235;--merged-line:#99c7a8;--result:#29342e}}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7Z" fill="var(--line)"/></marker>
+  </defs>
+  <rect width="352" height="300" rx="12" fill="var(--paper)"/>
+  <g font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle" fill="var(--ink)">
+    <text x="176" y="28" font-size="18" font-weight="700">两份退票报告怎样合并？</text>
+    <g stroke="var(--report-line)" fill="var(--report)">
+      <rect x="12" y="42" width="151" height="62" rx="7"/><rect x="189" y="42" width="151" height="62" rx="7"/>
+    </g>
+    <g font-size="16" font-weight="600"><text x="87.5" y="67">读码报告</text><text x="264.5" y="67">演练报告</text></g>
+    <g font-size="17"><text x="87.5" y="91">A、B、C</text><text x="264.5" y="91">A、D、E</text></g>
+    <g fill="none" stroke="var(--line)" stroke-width="1.8" marker-end="url(#arrow)">
+      <path d="M87.5 105v13h48v13"/><path d="M264.5 105v13h-48v13"/><path d="M176 198v20"/>
+    </g>
+    <rect x="39" y="133" width="274" height="64" rx="7" fill="var(--merged)" stroke="var(--merged-line)"/>
+    <text x="176" y="158" font-size="16" font-weight="600">相同编号只计一次</text>
+    <text x="176" y="183" font-size="18">A、B、C、D、E</text>
+    <rect x="39" y="220" width="274" height="65" rx="7" fill="var(--result)" stroke="var(--line)"/>
+    <text x="176" y="246" font-size="16">对照六项答案册</text>
+    <text x="176" y="271" font-size="18" font-weight="700">已查出 5 / 6；漏掉 F</text>
+  </g>
+</svg>

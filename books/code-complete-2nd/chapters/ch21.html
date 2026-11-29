@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 21 章中文导读：一张漏记收件的交接单，辨析结对、正式审查与其他评审，沿着发现单 I-1 对照三次输出，判断何时可以关闭缺陷。">
+  <title>第 21 章｜协同构建 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 21 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#blind-spots">再请一双眼睛，要看什么？</a></li>
+<li><a href="#pair">结对：在决定写下去之前纠偏</a></li>
+<li><a href="#inspection">正式审查：先独立找，再共同记</a></li>
+<li><a href="#record">发现单 I-1：什么才算修好了？</a></li>
+<li><a href="#other-reviews">走查、独立阅读、客户演示各能带走什么？</a></li>
+<li><a href="#errata">表 21-1 的数字怎样读？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html" aria-current="page">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+</ul></nav></aside>
+      <article class="article">
+<header class="article-header"><h1>第 21 章｜协同构建</h1><p class="article-deck"><span lang="en">Collaborative Construction</span> · 两个人都看过的交接单，为什么还漏了一笔？</p></header>
+<p>巡展收件分东、西两台。西台先传来 7 号，东台随后也传来 7 号。屏幕上只留了一行。开发者说：“重传不会多记，我们俩一起试过了。”收件员说：“可是东台那张不是重传。”两人说的都能用样票演示，检验的却不是同一条约定。</p>
+<p><strong>本站案例约定：</strong>交接单按首次到达的次序列出本批收件。台内编号唯一，两台可以同号；同一张单可以隔几笔再传，后来收到的编号也可能较小。用 W 表示西台、E 表示东台，W7 和 E7 是两张不同的单。这里只处理一批已经排好到达次序的记录，不讨论跨批重启、并发写入或票面真伪。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#blind-spots">再请一双眼睛，要看什么？</a></li>
+<li><a href="#pair">结对：在决定写下去之前纠偏</a></li>
+<li><a href="#inspection">正式审查：先独立找，再共同记</a></li>
+<li><a href="#record">发现单 I-1：什么才算修好了？</a></li>
+<li><a href="#other-reviews">走查、独立阅读、客户演示各能带走什么？</a></li>
+<li><a href="#errata">表 21-1 的数字怎样读？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html" aria-current="page">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+</ul></nav></details>
+<section id="blind-spots">
+<h2>再请一双眼睛，要看什么？</h2>
+<p>§21.1 把结对、审查和独立阅读放在一起，不是因为“多一个同意的人”就更可靠。作者常会按自己设想的前提去读代码；换一位用过柜台的人，才可能问“编号由谁分配”。只演示西台的重传，程序确实少打印一行，运行结果却回答不了两台能否同号。反过来，审查者从规则看出两者应区分，也不能据此断言部署后的打印机确实打出两行。评审给出理由和反例，测试观察选定输入的实际行为；两种证据不能互相代签。</p>
+<p>共同负责代码还有另一层好处：轮换结对伙伴、审查者和修复任务，下一位接手的人就知道为什么不能只用编号去重。它也有代价：大家都能改交接单，不等于可以各按各的版本改。一起指明这次看的规则和稿本，约定谁处理发现、谁核对处置结果，比把问题简单地发给“全组”更有效。规则、设计、测试用例也可以先这样读，不必等到有了程序才找人。</p>
+</section>
+<section id="pair">
+<h2>结对：在决定写下去之前纠偏</h2>
+<p>§21.2 的两份工作并不对称。握键盘的人把当前规则变成代码；另一人同时考虑下一步的设计、反例和怎么试，而不是等对方打错字才提醒。假设两人起先只比较“这张与上一张是否相同”。伙伴把西台的三张样票排成 W7、W8、W7，第三张便戳破了“重传总是相邻”的假设。于是两人改为记住本批所有已见编号，第三张不再入单。这是一次有效的即时反馈；但三张都来自西台，还没有检验编号的作用范围。</p>
+<p>交替拿键盘的价值，是让两个人都能提出和推翻假设。速度要让另一位跟得上；格式先用团队约定处理，不把时间用在争论缩进。可以轮换伙伴和任务，不必让两人守着每项机械修改。遇到陌生的业务约束，结对适合尽早商量；两人若听过同一份有遗漏的需求说明，再默契也不能算一次独立审查。完工用的日历时间和两人的合计工时，也不是同一笔账。</p>
+</section>
+<section id="inspection">
+<h2>正式审查：先独立找，再共同记</h2>
+<p>§21.3 说的正式审查（inspection）有特定含义，源自 <a href="https://doi.org/10.1147/sj.153.0182">Fagan 1976 年关于设计与代码审查的论文</a>。它把发现缺陷与商量修法分开。用在交接单上，参加者各有一件别人代替不了的事：</p>
+<ul>
+<li><strong>主持人</strong>不是作者，受过主持训练。把同一版实现、柜台约定和一张短检查单发给大家，要求先独立准备。问题可以具体到“哪几个字段一起标识一张单？”没有准备就不急着开会。</li>
+<li><strong>审查者</strong>带着位置和例子来。可请熟悉柜台的人从编号来源读，请维护者从输入顺序读。会上由作者以外的人复述每条分支在做什么。<strong>作者</strong>补充必要背景、澄清误读，不替含糊的代码作一场完美解说。</li>
+<li><strong>记录员</strong>写下稿本、位置、问题类型、严重性及处理人，不由作者或主持人兼任。发现“另一台的合法单被吞掉”就记下，先去看下一处；感兴趣的人会后再谈用集合还是别的结构。一般管理者可看结果报告，不在场给个人打分；否则最值得报告的错误反而没人愿意提。</li>
+</ul>
+<p>会后，作者按报告返工，主持人按风险决定核对改动、重新审查整件工件，还是对很小的修正不另开复审。记录某次“已修改”与确认“该缺陷已消除”不是同一件事。长期留下缺陷类型、准备与审查所花的时间，把反复出现的类型变成下次准备时的一道问题，把已不再有用的问题移出清单。这里有两种反馈：一条让这一版交接单变对；另一条让下一个作者更早问出“号在哪个范围内唯一”。</p>
+</section>
+<section id="record">
+<h2>发现单 I-1：什么才算修好了？</h2>
+<p><strong>提交审查的 v1：</strong>单据只要编号已见就跳过。审查者不用运行程序：把 W7 和 E7 先后交给去重分支，第二张的编号仍是 7，必然被跳过。这是一处可定位的规则冲突，不是“我喜欢用另一种容器”。以下是本站构造的发现单与处置记录，不是原书案例。</p>
+<ul>
+<li><strong>发现 I-1，待返工。</strong> 位置：v1 的已见编号判断；类型：身份键少了来源；影响：交接单漏记实收件，本例据此阻止交付。依据：柜台约定允许跨台同号。作者负责改，主持人保留发现单。</li>
+<li><strong>第一次返工，不关闭。</strong> 将整对“台、号”放进集合，再排序输出。这样 E7 回来了，但它跑到了先到的 W7 前面。只看结果有三张会误关问题；交接单要求的是有序的三张。</li>
+<li><strong>第二次返工，可以关闭 I-1。</strong> 用整对辨认是否重传，只有首次见到才把原单追加到输出。按到达次序逐张读，所以判重依据与出单次序不再互相干扰。复核要同时看到跨台同号都保留、隔笔重传只留首次、保留项不换序。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch21-inspection-record.svg" target="_blank" rel="noopener" aria-label="放大查看：发现单 I-1 的三次输出（在新标签页打开）"><img src="../diagrams/exports/ch21-inspection-record.svg" width="400" height="444" style="min-width:0" alt="同批依次收到 W7、E7、W7、W2。仅按编号去重漏掉 E7；按整对去重再排序让 E7 越到最前；按整对去重并按首次到达追加才得到 W7、E7、W2。" loading="lazy"></a><figcaption>图 21-1｜沿着发现单看三版输出。第二版的张数已经对了，仍不能关闭 I-1。本站原创，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch21-inspection-record.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>下面是发现单的可执行附件。第一行结果对应会前稿，第二行是应退回的修法，第三行才满足本例约定。保存为 <code>inspect_slips.py</code>，用 <code>python3 inspect_slips.py</code> 运行：</p>
+<pre><code class="language-python">def draft(slips):
+    seen_numbers = set()
+    lines = []
+    for desk, number in slips:
+        if number not in seen_numbers:
+            seen_numbers.add(number)
+            lines.append((desk, number))
+    return lines
+
+
+def revised(slips):
+    seen = set()
+    lines = []
+    for slip in slips:
+        if slip not in seen:
+            seen.add(slip)
+            lines.append(slip)
+    return lines
+
+
+w7, e7, w2 = ("W", 7), ("E", 7), ("W", 2)
+arrivals = [w7, e7, w7, w2]
+for label, lines, expected in (
+    ("v1", draft(arrivals), [w7, w2]),
+    ("sorted", sorted(set(arrivals)), [e7, w2, w7]),
+    ("v2", revised(arrivals), [w7, e7, w2]),
+):
+    assert lines == expected, label
+    print(label, *(f"{desk}{number}" for desk, number in lines))</code></pre>
+<p>预期输出：</p>
+<pre><code class="language-text">v1 W7 W2
+sorted E7 W2 W7
+v2 W7 E7 W2</code></pre>
+<p>前两条断言故意复现已知错误，不是发布条件。最后一条比较的是整张有序清单，不是集合相等。它为这组到件提供回归样例；若有柜台换班后重用编号的新规则，原来的识别键就要重新确认，不能拿这条断言替新需求背书。</p>
+</section>
+<section id="other-reviews">
+<h2>走查、独立阅读、客户演示各能带走什么？</h2>
+<ul>
+<li><strong>走查（walk-through）：</strong>通常由作者带领，参加者预读后一起顺着一笔收件走。外台同事即使没受过正式审查训练，也能当面指出“我们也会发 7 号”。收获是业务分歧或问题位置；没人记录处置，就不能说它已修。走查有弹性，不等于毫无准备。作者也提醒，若只是交换几条注释，不一定值得大家同时开会。</li>
+<li><strong>代码阅读（code reading）：</strong>两位读者各自拿同一版代码，一人列出会被跳过的输入，一人抄出输出次序；把发现附上位置交给作者。需要讨论时只讨论分歧，不再逐行念一遍。这适合不同时间工作的同事。原书转述对 AT&amp;T 的 13 次评审的研究：所发现的缺陷约九成在会前准备时已找到（PDF 850，引 Votta 1991、Glass 1999）。分母是那些评审找到的缺陷，不是产品的全部缺陷；也不能从中断言所有会议都可取消。</li>
+<li><strong>客户演示：</strong>收件员能确认“我需要按到件顺序交接”，也能看出屏幕上的清单是否好用。原书这里指向客户展示项目进展的管理性评审；展示一次顺畅的流程，不等于审查过判重分支、重传或修复。若要作验收，还得事先约定输入与判据，而不是把掌声当测试结果。</li>
+</ul>
+<p><strong>本站应用：</strong>线上合并请求里的一次“同意”，本身说不出是哪一种活动。若只有作者带大家看演示，证据就止于演示；若两位读者各自留下带位置的反例，即使异步完成，也已经有了供作者处理的阅读结果。像 I-1 这样有漏单风险的改动，还要有人对照修完的工件决定能否关闭。</p>
+</section>
+<section id="errata">
+<h2>表 21-1 的数字怎样读？</h2>
+<p>表 21-1 把结对、正式审查、非正式走查的典型缺陷检出比例分别列为 40%–60%、45%–70%、20%–40%。这是 2004 年版对当时研究和经验的汇总，不是三组人在同一套收件代码上的对照试验，也不是“结对以后再审一次，就可把两个比例相加”。两组人可能都只注意到了同一个重传问题。挑技术时，先问这次缺的是写的时候就能得到的反馈，还是独立读者对一版工件的复核。</p>
+<p><strong>本站对读：</strong>PDF 846–847 说走查可能取得与审查相似的结果，随即给出 20%–40%；表 21-1 却把这一区间列给走查，把 45%–70% 列给正式审查。两者都能发现缺陷，不等于两者典型检出率相同。本章开头还把读者指到“章末”的表 21-1：指定 PDF 实际把表排在 821，852 是回指这张表的比较段。两点都是底本内部的对读，不是出版社勘误。</p>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=5">出版社首印勘误</a>第 5 页从纸书 423 跳到 512 的 Case 8，后者是<a href="ch22.html">第 22 章</a>的测试案例；下一项纸书 606 在本批之外。未列第 21 章条目，不代表所有表述都无须核读。核对日期：2026-11-29。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 21 章 <em>Collaborative Construction</em>。以下均为指定 PDF 从 1 起算的页序，不是印刷页码。</p>
+<ul>
+<li>820–821 为章首与表 21-1。§21.1 <em>Overview of Collaborative Development Practices</em>，822–828：与测试互补、传授判断依据、集体所有权、用于代码以外的工件。</li>
+<li>§21.2 <em>Pair Programming</em>，829–832：双方各做什么、合适的任务与伙伴、收益与检查单。</li>
+<li>§21.3 <em>Formal Inspections</em>，833–844：角色在 835–836，准备、会议、报告、返工和跟踪在 837–839；其后讨论如何改进清单、如何批评作品而非作者，并用本书修订作例。</li>
+<li>§21.4 <em>Other Kinds of Collaborative Development Practices</em>，845–851：走查 846–848，代码阅读 849–850，客户演示 851。852 是未编号的技术比较，回指章首的表 21-1。延伸阅读与标准 853–856；要点 857。</li>
+<li>巡展收件、发现单 I-1、图 21-1 及 Python 附件均为本站原创。预期输出只针对文中这一批；没有重做原书引述的缺陷检出率研究。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch20.html" rel="prev"><span class="page-label">← 上一页 · 第 20 章</span><span class="page-title">软件质量全景</span></a>
+  <a class="page-link next" href="ch22.html" rel="next"><span class="page-label">下一页 · 第 22 章 →</span><span class="page-title">开发者测试</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

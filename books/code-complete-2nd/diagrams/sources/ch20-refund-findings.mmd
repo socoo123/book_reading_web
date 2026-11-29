@@ -1,0 +1,13 @@
+---
+title: 两份退票报告怎样合并？
+---
+flowchart TD
+    readCode["读码报告<br/>A、B、C"] --> combined["相同编号只计一次<br/>A、B、C、D、E"]
+    trial["演练报告<br/>A、D、E"] --> combined
+    combined --> answer["对照六项答案册<br/>已查出 5 / 6；漏掉 F"]
+    classDef report fill:#f6f2e8,stroke:#71684f,color:#322f29
+    classDef total fill:#e4f1e8,stroke:#45644e,color:#213c2c
+    classDef remaining fill:#ffffff,stroke:#56685c,color:#283c30
+    class readCode,trial report
+    class combined total
+    class answer remaining

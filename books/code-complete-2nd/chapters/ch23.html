@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 23 章中文导读：用一张漏标片尾静音的清单，从两种解释设计对照实验，定位交接错误，修复后检查相邻情况，并核读调试中的心理定势与工具。">
+  <title>第 23 章｜调试 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 23 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#evidence">测试给出一张错单，调试要解释它</a></li>
+<li><a href="#stabilize">固定失败，不只固定一份文件</a></li>
+<li><a href="#experiment">哪个实验能让两种解释给出不同答案？</a></li>
+<li><a href="#repair">在文件结束处结清，而不是给一秒段打补丁</a></li>
+<li><a href="#psychology">读到的是代码，还是自己以为写过的代码？</a></li>
+<li><a href="#tools">给工具一个可以回答的问题</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html" aria-current="page">第 23 章｜调试</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 23 章｜调试</h1><p class="article-deck"><span lang="en">Debugging</span> · 为什么片尾的一秒静音没有上清单？</p></header>
+<p>录音师要在剪辑前找出排练录音里的静音段。六秒钟的小样是“响静静响响静”，清单只标了第 1 秒到第 3 秒之间的静音，漏掉了片尾。是因为最后一段太短，还是因为它后面再也没有声音？两种解释都说得通；把同一份文件再放十遍，也不能从中选出一个。</p>
+<p><strong>本站假设：</strong>输入是离线文件，每个字都是已判定的整整一秒，“响”和“静”是仅有的两种值。清单要列出每段连续静音，哪怕只有一秒；用从 0 起算的半开区间表示，<code>(1, 3)</code> 包含第 1、2 秒，不包含第 3 秒。这里不处理声音识别或真实音频格式。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#evidence">测试给出一张错单，调试要解释它</a></li>
+<li><a href="#stabilize">固定失败，不只固定一份文件</a></li>
+<li><a href="#experiment">哪个实验能让两种解释给出不同答案？</a></li>
+<li><a href="#repair">在文件结束处结清，而不是给一秒段打补丁</a></li>
+<li><a href="#psychology">读到的是代码，还是自己以为写过的代码？</a></li>
+<li><a href="#tools">给工具一个可以回答的问题</a></li>
+<li><a href="#errata">底本核读与首印勘误</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html" aria-current="page">第 23 章｜调试</a></li>
+</ul></nav></details>
+<section id="evidence">
+<h2>测试给出一张错单，调试要解释它</h2>
+<p><a href="ch22.html">上一章</a>问的是“程序的行为与预期一致吗”；本章要回答“哪一处错误使预期落空，怎样改才不带来下一张错单”。错单是<strong>现象</strong>，不是根因。这份输入的正确清单是 <code>[(1, 3), (5, 6)]</code>，旧版只交出 <code>[(1, 3)]</code>。两者的差别说清后，录音师和程序员可以核对同一件事，不必争论“短暂停顿听起来算不算静音”。</p>
+<p>§23.1 把调试看作最后一道补救：修好这次漏标，不能替代事先约定什么叫一段静音。一次错单却能反过来提醒我们：规则只写了“遇到响声便结束一段”，有没有写“文件结束也算”？把这条规则带回规格、评审和测试，比只改一行交差多解决一个问题。</p>
+<p>书里有两种容易混读的数字。PDF 930 转述 Gould（1975）：在涉及 12 个缺陷的调试任务里，书表取最快和最慢的各三位有经验的程序员，所列平均调试时间分别是 5.0 和 14.1 分钟，修正时平均又引入 3.0 和 7.7 个缺陷。PDF 931 的“约 13 倍”不是又一项实测，而是麦康奈尔假设各组每轮保持相同的查出率和误修率，推算到平均剩余缺陷少于半个。不能拿这倍数给今天的团队定工时。</p>
+</section>
+<section id="stabilize">
+<h2>固定失败，不只固定一份文件</h2>
+<p>把六个字、预期区间、旧版和它的实际清单一起留下。每次从空清单开始，让旧版读到同一个<strong>文件末尾</strong>；不要一边换录音、一边调静音阈值。然后删去中间那段已经正确登记的静音及多余的响声，只留“响静”。预期 <code>[(1, 2)]</code>，旧版仍给 <code>[]</code>。保留前面的“响”是有意的：先让起点固定在 1，不把“起点是 0”混进下一轮实验。片尾单独一个“静”留作回归。</p>
+<p>§23.2 的原例是员工名单第一次打印乱序，第二次却正常。又试一个单独录入的普通姓名，它没有乱序，足以否掉“单独录入就会出错”。连字符姓名以及初印、保存后再印的差别，才把调查引向两种排序：录入时只粗排，保存时才完整排序，第一张名单却在完整排序前就印了。反例不是坏数据；它告诉你别再围绕错误的条件修补。</p>
+</section>
+<section id="experiment">
+<h2>哪个实验能让两种解释给出不同答案？</h2>
+<p>先在纸上写出两种预测。<strong>假设甲：只漏一秒段</strong>，更长的静音一律能登记。<strong>假设乙：只漏片尾段</strong>，后面有“响”的静音一律能登记，与长短无关。对“响静”，两者都预测空清单。即便结果果然为空，也没有让甲比乙更可信。</p>
+<ul>
+<li><strong>把末尾再延长一秒，输入“响静静”。</strong> 甲预测出现 <code>(1, 3)</code>；乙预测仍为空。旧版给 <code>[]</code>。这次只改静音长度，没有改“它在文件末尾”这个条件。</li>
+<li><strong>回到“响静”，在后面添一秒响声，输入“响静响”。</strong> 甲预测一秒段仍被漏掉；乙预测出现 <code>(1, 2)</code>。旧版给 <code>[(1, 2)]</code>。这次没拉长静音，只让它在文件结束前就收尾了。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch23-silence-probes.svg" target="_blank" rel="noopener" aria-label="放大查看：片尾静音的两个实验（在新标签页打开）"><img src="../diagrams/exports/ch23-silence-probes.svg" width="400" height="394" style="min-width:0" alt="“响静”漏标时，两种假设预测相同。追加静得到“响静静”，旧版仍漏标；改为追加响得到“响静响”，旧版可以登记。两次结果都符合只漏片尾的预测。" loading="lazy"></a><figcaption>图 23-1｜从同一个失败各改一个条件。两次结果都符合“片尾未登记”，接下来要找的是片尾本应在哪里登记，不是继续收集更多空清单。本站原创。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch23-silence-probes.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p><strong>定位还差一步。</strong> 黑盒实验能排除上面的甲，却不能排除“扫描器列对了，是导出时扔掉了最后一段”等其他解释。在扫描器返回处看一次：“响静”的已登记区间为空，待登记起点却是 1；“响静响”的区间已有 <code>(1, 2)</code>，待登记起点为空。再看旧调用者，它只拿走已登记区间，把待登记起点丢了。于是有了能解释两次实验的具体代码位置，也知道不该去改识别“静”的条件。</p>
+</section>
+<section id="repair">
+<h2>在文件结束处结清，而不是给一秒段打补丁</h2>
+<p>扫描器可以正确地返回一个尚未结束的静音段；只有读完整个文件的调用者才知道此时一定要结算。保留旧版，修正版只改这个交接点。若待登记起点是 <code>None</code>，就没有尾段；若是整数，终点就是文件长度，不是最后一个字的下标。起点 0 也是有效值，不能用 <code>if start:</code> 跳过它。下面是一份独立的 Python 3 程序。</p>
+<pre><code class="language-python">def scan(frames):
+    spans = []
+    start = None
+    for t, frame in enumerate(frames):
+        if frame == &quot;静&quot;:
+            if start is None:
+                start = t
+        elif start is not None:
+            spans.append((start, t))
+            start = None
+    return spans, start
+
+
+def old_marks(frames):
+    spans, _ = scan(frames)
+    return spans
+
+
+def marks(frames):
+    spans, start = scan(frames)
+    if start is not None:
+        spans.append((start, len(frames)))
+    return spans
+
+
+assert old_marks(&quot;响静静响响静&quot;) == [(1, 3)]
+assert scan(&quot;响静&quot;) == ([], 1)
+assert scan(&quot;响静响&quot;) == ([(1, 2)], None)
+for frames, before in ((&quot;响静&quot;, []), (&quot;响静静&quot;, []), (&quot;响静响&quot;, [(1, 2)])):
+    assert old_marks(frames) == before
+    print(frames, before, &quot;-&gt;&quot;, marks(frames))
+
+cases = (
+    (&quot;&quot;, []),
+    (&quot;响响&quot;, []),
+    (&quot;静&quot;, [(0, 1)]),
+    (&quot;静响&quot;, [(0, 1)]),
+    (&quot;响静&quot;, [(1, 2)]),
+    (&quot;响静静&quot;, [(1, 3)]),
+    (&quot;响静响&quot;, [(1, 2)]),
+    (&quot;静静响静&quot;, [(0, 2), (3, 4)]),
+    (&quot;响静静响响静&quot;, [(1, 3), (5, 6)]),
+)
+for frames, expected in cases:
+    assert marks(frames) == expected, frames
+print(&quot;regressions:&quot;, len(cases))
+</code></pre>
+<p>保存为 <code>silence_marks.py</code>，运行 <code>python3 silence_marks.py</code>。前三行依次是原故障、只加长静音、只加上响声；最后一行要等所有回归断言通过才会打印。预期输出：</p>
+<pre><code class="language-text">响静 [] -&gt; [(1, 2)]
+响静静 [] -&gt; [(1, 3)]
+响静响 [(1, 2)] -&gt; [(1, 2)]
+regressions: 9
+</code></pre>
+<p>原来的六秒文件现在应有两段；“响静响”原本就对，修后仍应只有一段。空文件和全响文件不能凭空长出一段，全静的一秒专查起点 0，两段静音专查先前已登记的段有没有丢失或重复。§23.3 还要求找同类错误：若另有按连续响声分段的导出器，就去查它怎样交接未完段，而不是搜索所有出现“一秒”的代码。<strong>边界：</strong>若按块读取同一文件，块末不是文件末；不能给每一块都套用这条收尾规则，否则跨块的一段会被切成两段。</p>
+</section>
+<section id="psychology">
+<h2>读到的是代码，还是自己以为写过的代码？</h2>
+<p>§23.4 的“心理定势”有两个作用。一是把熟悉的形状看成预期的行为：在 C 一类用大括号定块的语言里，排得整齐的三行不一定都受上面的 <code>if</code> 控制。二是过早圈定嫌疑范围：录音师说“短暂停顿没标”，程序员就只看段长，没去看文件结束时的交接。先把甲乙的预测分别记下，特意找一个能让自己猜错的输入。若一时找不到，向同事从头讲一遍哪一步知道什么；把注意力从熟悉的局部移开，比再盯五分钟有用。</p>
+<p>作者说的“心理距离”不是人与同事之间的距离，而是两种写法有多容易分辨。表 23-1 的 <code>claims1</code> 与 <code>claims2</code> 只差一位；相反，表示积和表示和的词很难错认。在本例，<code>spans</code> 是已经登记的区间，<code>start</code> 是仍待登记的起点。把它们叫作 <code>part1</code>、<code>part2</code>，哪怕两项都原样返回，调用者也更容易以为第二项无关紧要。清楚的名字有助于发现错用，但不能代替交接处的检查。</p>
+</section>
+<section id="tools">
+<h2>给工具一个可以回答的问题</h2>
+<ul>
+<li><strong>实际执行到哪里？</strong> §23.5 的交互调试器能在指定位置暂停、查看变量和调用栈。这里在 <code>scan</code> 返回处观察区间和待登记起点即可，无须逐帧跟完一整场排练。换成记录这两个值的日志也行；若在调试器里手动把区间补上，只能说明这个状态能救回输出，不能说明正式程序已经修好。</li>
+<li><strong>哪个版本开始不同？</strong> 留下旧版和同一份输入，比较旧、新代码或输出。差异工具能找出改动处，不能仅凭“刚改过这里”断定它有错。编译器的高警告级别、统一的构建设置和额外的静态检查能早些暴露可疑代码；语法报错时先查最早的可靠诊断及前后文，后面的几条可能都是连锁反应。无告警并不表示片尾处理正确。</li>
+<li><strong>能否把问题单独问一次？</strong> 测试脚手架可绕开播放器，直接给扫描器三种短输入。若症状是耗时异常，执行剖析器能指出时间花在哪里；原书 PDF 967 的作者本以为搜索慢，换了数据结构却不见加速，接着才查到分配算法中的错误。耗时分布是线索，不是正确性证明。在给快猜预留的时间里若一直得不到新证据，就退回隔离测试、记录状态或请人走查，而不是继续碰运气。</li>
+</ul>
+</section>
+<section id="errata">
+<h2>底本核读与首印勘误</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=5">出版社首印勘误</a>第 5 页末条是纸书 512 的 Case 8，属<a href="ch22.html">第 22 章</a>；下一条在纸书 606，不在本批，没有列给第 23 章的更正。下面是<strong>本站核读</strong>（2026-11-29），不是出版社勘误。</p>
+<ul>
+<li><strong>飞蛾是哪一台机器里的？</strong> PDF 927 把故事系于 Mark I。<a href="https://www.computerhistory.org/tdih/september/9/">计算机历史博物馆的日志照片及说明</a>记载，1947 年 9 月 9 日，团队在哈佛 <strong>Mark II</strong> 的继电器触点间发现飞蛾，并将它贴入工作日志。书中也提到工程界在此前已用 <em>bug</em> 指故障；这只实物飞蛾不是这个词的发明证据。</li>
+<li><strong>初始化错误必定忽好忽坏吗？</strong> PDF 955 在批评给特定客户硬补金额时，称初始化缺陷按定义不可预测；但若错误是把每个客户的小计固定从 3 而非 0 起算，空账单每次都将得到 3。初始化的值错了，也可以稳定地错。例 23-1 至 23-3 足以说明“不要拿客户号补账”，不能仅凭一次差额断定是何种初始化问题，更不能据此预测下次一定会变。</li>
+</ul>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 23 章 <em>Debugging</em>。以下均为指定 PDF 从 1 起算的页序，不是印刷页码。</p>
+<ul>
+<li>926 是章首。§23.1 <em>Overview of Debugging Issues</em>，927–935：调试在质量工作中的位置、Gould 研究与作者的外推、从错误中学习及无效的修法。</li>
+<li>§23.2 <em>Finding a Defect</em>，936–951：937–941 为可重复实验和名单排序例，942–949 为缩小或扩大范围、限时尝试与系统排查，950–951 为语法错误。</li>
+<li>§23.3 <em>Fixing a Defect</em>，952–957：确认诊断、理解上下文、保留原版、只为有依据的原因改动、重测和查找同类错误。§23.4 <em>Psychological Considerations in Debugging</em>，958–961：定势与心理距离。</li>
+<li>§23.5 <em>Debugging Tools—Obvious and Not-So-Obvious</em> 从 962 起；963–970 为比较工具、编译警告、扩展检查、执行剖析、测试脚手架和调试器。调试检查表在 970–971，补充阅读在 973，974 为本章要点。</li>
+<li>原书的员工排序、客户补账、剖析案例与历史测量均以原书转述为限；静音清单、两种假设、图 23-1 和 Python 实验为本站原创。例子不读取音频设备，也没有复做历史调试研究。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch22.html" rel="prev"><span class="page-label">← 上一页 · 第 22 章</span><span class="page-title">开发者测试</span></a>
+  <a class="page-link next" href="../index.html#chapters"><span class="page-label">返回目录 →</span><span class="page-title">本书章节目录</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

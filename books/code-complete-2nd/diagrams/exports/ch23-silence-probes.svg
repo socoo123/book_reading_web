@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="394" viewBox="0 0 400 394" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">长度还是片尾？先写两种预测</title>
+  <desc id="desc">“响静”漏标时，两种假设预测相同。追加静得到“响静静”，旧版仍漏标；改为追加响得到“响静响”，旧版可以登记。两次结果都符合只漏片尾的预测。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#27362e;--muted:#475a4c;--line:#657566;--soft:#f3f0e7;--result:#e3f0e9;--green:#326047}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#edf2ea;--muted:#c2d1c5;--line:#a6b7a6;--soft:#303830;--result:#2c4235;--green:#b9ddc6}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle}
+    .title{font-size:22px;font-weight:700}.label{font-size:20px;font-weight:650}.row{font-size:18px}.small{font-size:17px;fill:var(--muted)}.actual{font-size:19px;fill:var(--green);font-weight:700}
+    .box{stroke:var(--line);stroke-width:1.6}.edge{fill:none;stroke:var(--line);stroke-width:1.8;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="400" height="394" rx="12" fill="var(--paper)"/>
+  <text x="200" y="33" class="title">长度还是片尾？先写两种预测</text>
+  <rect x="22" y="50" width="356" height="65" rx="8" class="box" fill="var(--soft)"/>
+  <text x="200" y="77" class="label">原样：响静 → 漏标</text>
+  <text x="200" y="101" class="small">只漏一秒、只漏片尾都说得通</text>
+  <path class="edge" d="M200 115v13H102v18"/>
+  <path class="edge" d="M200 115v13h98v18"/>
+  <g fill="var(--paper)">
+    <rect x="10" y="149" width="184" height="150" rx="8" class="box"/>
+    <rect x="206" y="149" width="184" height="150" rx="8" class="box"/>
+  </g>
+  <text x="102" y="174" class="small">只延长静音</text><text x="298" y="174" class="small">只追加响声</text>
+  <text x="102" y="201" class="label">响静静</text><text x="298" y="201" class="label">响静响</text>
+  <text x="102" y="232" class="row">只漏一秒：应标</text><text x="298" y="232" class="row">只漏一秒：漏标</text>
+  <text x="102" y="256" class="row">只漏片尾：漏标</text><text x="298" y="256" class="row">只漏片尾：应标</text>
+  <text x="102" y="285" class="actual">旧版结果：漏标</text><text x="298" y="285" class="actual">旧版结果：已标</text>
+  <path class="edge" d="M102 299v22"/><path class="edge" d="M298 299v22"/>
+  <rect x="12" y="325" width="376" height="58" rx="8" class="box" fill="var(--result)"/>
+  <text x="200" y="349" class="actual">两组结果都符合「只漏片尾」</text>
+  <text x="200" y="373" class="small">下一步：查看文件结束时的待登记起点</text>
+</svg>

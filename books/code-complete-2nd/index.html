@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>书籍概览 · 代码大全（第 2 版） · 架构提升读书笔记</title>
-  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：前言与第 1–19 章，从构建、设计与变量讲到退出与资源清理、表驱动方法，以及怎样读懂复杂的控制流。">
+  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：前言与第 1–23 章，从构建、设计、变量和语句，读到质量取舍、协同构建、开发者测试与调试。">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/styles.css">
@@ -27,7 +27,7 @@
 <p class="book-description">两段结算代码都通过了测试。一个月后门槛变更，网页报价更新了，账单却仍按老规则计算。当初少测了一个数，还是没有弄清两处究竟应不应该共用一条规则？《代码大全》把这种写程序时绕不开的判断称为软件构建的一部分。结算是本站的假设案例，在<a href="preface.html#practice">前言导读</a>中展开。</p>
 <p class="book-description">Steve McConnell 关注的是从问题和设计走到可工作的代码，中间那些不会由语法替你作出的决定。全书从准备工作讲到类、变量与控制流，再讲怎样一起发现缺陷、改善代码，以及项目规模和个人习惯如何改变实践。适合已经会编程、想改善日常写法的读者，也适合用具体代码带新人的技术负责人。</p>
 <p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览七篇目录</a></p>
-<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–19 章 · 19 / 35 章</dd></dl>
+<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–23 章 · 23 / 35 章</dd></dl>
 <p class="source-note">原书封面与前言确认版次；<a href="https://www.microsoftpressstore.com/store/code-complete-9780735619678">出版社书目</a>列英文第二版出版日期为 2004-06-09。指定电子底本题名页（PDF 23）另标 © 2009，不把它当作第二版首发年份。本站按英文原文章节整理，不依赖中译本；文中的 PDF 页序从 1 起算，不是纸书页码。</p></section>
 <section id="chapters" class="book-directory" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>七篇 · 三十五章</span></div>
 <p class="directory-note">初读可从<a href="preface.html">前言</a>顺读，也可直接从第二篇的<a href="chapters/ch05.html">构建中的设计</a>开始。未完成章只列章名。</p>
@@ -55,8 +55,12 @@
 <a class="chapter-entry" href="chapters/ch17.html"><span class="entry-number">17</span><span><strong>不常用的控制结构</strong><small lang="en">Unusual Control Structures</small><small>遇错就返回，什么时候能少读一层条件，什么时候却会漏掉清理？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch18.html"><span class="entry-number">18</span><span><strong>表驱动方法</strong><small lang="en">Table-Driven Methods</small><small>增加一种消息格式，能不能只加一行数据？先看新增的是字段组合，还是字段类型。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch19.html"><span class="entry-number">19</span><span><strong>一般控制问题</strong><small lang="en">General Control Issues</small><small>两个条件同时成立才放行。交换它们的位置，为什么可能连真假结果都拿不到？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
-<h3>第五篇 · 改善代码 <small lang="en">/ Code Improvements</small></h3><details><summary>第 20–26 章 · 待整理</summary>
-<ol start="20"><li>软件质量全景</li><li>协同构建</li><li>开发者测试</li><li>调试</li><li>重构</li><li>代码调优策略</li><li>代码调优技术</li></ol></details>
+<h3 id="improvements">第五篇 · 改善代码 <small lang="en">/ Code Improvements</small></h3>
+<a class="chapter-entry" href="chapters/ch20.html"><span class="entry-number">20</span><span><strong>软件质量全景</strong><small lang="en">The Software-Quality Landscape</small><small>读代码和拿票演练各查出三项退款缺陷。对照两张报告，为什么合计只有五项？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch21.html"><span class="entry-number">21</span><span><strong>协同构建</strong><small lang="en">Collaborative Construction</small><small>东台和西台都发了 7 号单。修完后张数对了，审查者为什么还不肯关闭漏单问题？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch22.html"><span class="entry-number">22</span><span><strong>开发者测试</strong><small lang="en">Developer Testing</small><small>三张装筒单走遍了每个分支，却没发现柜台拒收恰好装满的一筒。缺的是哪张单？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch23.html"><span class="entry-number">23</span><span><strong>调试</strong><small lang="en">Debugging</small><small>录音清单漏了一秒静音。是因为它太短，还是因为它在片尾？先做一个能区分两者的实验。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<details><summary>第 24–26 章 · 待整理</summary><ol start="24"><li>重构</li><li>代码调优策略</li><li>代码调优技术</li></ol></details>
 <h3>第六篇 · 系统层面 <small lang="en">/ System Considerations</small></h3><details><summary>第 27–30 章 · 待整理</summary>
 <ol start="27"><li>程序规模如何影响构建</li><li>管理构建</li><li>集成</li><li>编程工具</li></ol></details>
 <h3>第七篇 · 软件工艺 <small lang="en">/ Software Craftsmanship</small></h3><details><summary>第 31–35 章 · 待整理</summary>

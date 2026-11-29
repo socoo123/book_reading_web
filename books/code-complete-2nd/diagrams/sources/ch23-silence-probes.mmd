@@ -1,0 +1,15 @@
+---
+title: 长度还是片尾？先写两种预测
+---
+flowchart TD
+    baseline["原样：响静 → 漏标<br/>只漏一秒、只漏片尾都说得通"]
+    baseline --> longer["只延长静音：响静静<br/>只漏一秒：应标<br/>只漏片尾：漏标<br/>旧版结果：漏标"]
+    baseline --> closed["只追加响声：响静响<br/>只漏一秒：漏标<br/>只漏片尾：应标<br/>旧版结果：已标"]
+    longer --> conclusion["两组结果都符合「只漏片尾」<br/>下一步：查看文件结束时的待登记起点"]
+    closed --> conclusion
+    classDef base fill:#f3f0e7,color:#27362e,stroke:#697466
+    classDef probe fill:#fcfbf7,color:#27362e,stroke:#697466
+    classDef result fill:#e3f0e9,color:#214633,stroke:#43775a
+    class baseline base
+    class longer,closed probe
+    class conclusion result

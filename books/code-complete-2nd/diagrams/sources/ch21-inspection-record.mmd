@@ -1,0 +1,13 @@
+---
+title: 发现单 I-1：哪一版能关闭？
+---
+flowchart TD
+    arrivals["到件次序：W7 → E7 → W7 → W2"] --> draft["会前稿 · 只认编号<br/>W7 · W2<br/>东台的 E7 漏记"]
+    draft --> sorted["返工一 · 按整对去重后排序<br/>E7 · W2 · W7<br/>张数对了，顺序变了"]
+    sorted --> revised["返工二 · 按整对判重，首次追加<br/>W7 · E7 · W2<br/>身份、顺序均符合；关闭 I-1"]
+    classDef paper fill:#f3f0e7,color:#27362e,stroke:#697466
+    classDef open fill:#faf0e3,color:#493626,stroke:#8a6449
+    classDef closed fill:#e3f0e9,color:#214633,stroke:#43775a
+    class arrivals paper
+    class draft,sorted open
+    class revised closed

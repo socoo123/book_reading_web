@@ -1,0 +1,13 @@
+---
+title: 哪张单能认出严格小于的错版？
+---
+flowchart LR
+    normal["普通筒<br/>最多 4 张"] --> low["3 张 · 差一张<br/>规定：装筒｜错版：装筒"]
+    normal --> exact["4 张 · 正好满<br/>规定：装筒｜错版：拆单"]
+    normal --> high["5 张 · 多一张<br/>规定：拆单｜错版：拆单"]
+    classDef rule fill:#e6ede7,color:#253b30,stroke:#64796b
+    classDef same fill:#f6f4ee,color:#26382e,stroke:#768078
+    classDef different fill:#f6e9cf,color:#4d3918,stroke:#936b30,stroke-width:2px
+    class normal rule
+    class low,high same
+    class exact different
