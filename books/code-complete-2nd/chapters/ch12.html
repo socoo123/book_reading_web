@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 12 章中文导读：从一张标签退款单检查整数中间乘积、浮点误差、字符编码、布尔与枚举、数组及类型别名，并按原句复核首印勘误。">
+  <title>第 12 章｜基本数据类型 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M18.8 12H21M3 12h2.2M12 18.8V21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 12 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#numbers">先算要退几分，再算需要多少位</a></li>
+<li><a href="#refund">用一张满额订单和一张零枚订单验算</a></li>
+<li><a href="#floating">什么时候可以说“两笔数差不多”？</a></li>
+<li><a href="#strings">批号与标签文字，分别数的是什么？</a></li>
+<li><a href="#states">布尔值该回答哪一个问题，哪种状态需要枚举？</a></li>
+<li><a href="#arrays">改了接单上限，要不要改遍历边界？</a></li>
+<li><a href="#types">给“分”另起一个名字，能阻止把“枚”传进去吗？</a></li>
+<li><a href="#errata">首印勘误：该改的是哪一个十万？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html" aria-current="page">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 12 章｜基本数据类型</h1><p class="article-deck"><span lang="en">Fundamental Data Types</span> · 整单取消，为什么应退一万元，系统却算出负七元二角七分？</p></header>
+<p>一家印刷厂接了 1,000,000 枚标签，预收 1,000,000 分。开印前客户换了版，旧单全部取消。财务按“预付款 × 未印枚数 ÷ 订购枚数”退款。纸笔算得一万元，程序却算得 −727 分。三个输入都不大，答案也不大；哪一步放不下？</p>
+<p>这是<strong>本站假设</strong>。合同只用人民币分：每单预付款为 0 到 1,000,000 分，订购量为 1 到 1,000,000 枚，未印量为 0 到订购量；清点完毕，只结算一次，不足一分向下取整。麦康奈尔在 §12.2 展示了一个同样量级的 Java 乘除式；退款规则、数据和以下程序不是原书实例。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#numbers">先算要退几分，再算需要多少位</a></li>
+<li><a href="#refund">用一张满额订单和一张零枚订单验算</a></li>
+<li><a href="#floating">什么时候可以说“两笔数差不多”？</a></li>
+<li><a href="#strings">批号与标签文字，分别数的是什么？</a></li>
+<li><a href="#states">布尔值该回答哪一个问题，哪种状态需要枚举？</a></li>
+<li><a href="#arrays">改了接单上限，要不要改遍历边界？</a></li>
+<li><a href="#types">给“分”另起一个名字，能阻止把“枚”传进去吗？</a></li>
+<li><a href="#errata">首印勘误：该改的是哪一个十万？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html" aria-current="page">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+</ul></nav></details>
+<section id="numbers">
+<h2>先算要退几分，再算需要多少位</h2>
+<p>§12.1–12.2 要读者在每个运算符处停一下。先看单位：乘积的单位是“分·枚”，除以总枚数才回到“分”。再看取整：10 分预付款、共 3 枚、未印 2 枚，应退 6 分。若先用 Java 整数算 <code>2 / 3</code> 再乘 10，只能退 0 分。把除法移到最后保住了余数的贡献，却把数值范围的压力移到了乘法。</p>
+<p>本单最大的乘积是 1,000,000,000,000，超过 32 位有符号整数的上界 2,147,483,647。Java 的 <code>int * int</code> 仍做 32 位运算，保留低 32 位。这个乘积除以 2 的 32 次方所得余数是 3,567,587,328；同一位型按有符号数解释，要减去 4,294,967,296，得到 <strong>−727,379,968</strong>。再除以 1,000,000，按 Java 整数除法向零截断，才得到 <strong>−727</strong>。错误不是最后少保留了两位小数。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch12-intermediate-product.svg" target="_blank" rel="noopener" aria-label="放大查看：同一笔退款的两种乘法（在新标签页打开）"><img src="../diagrams/exports/ch12-intermediate-product.svg" width="456" height="321" style="min-width:0" loading="lazy" alt="同一笔满额订单：Java 先按 int 相乘，积为负 727,379,968，退款负 727 分；乘前转为 long，积为一万亿，退款一百万分。"></a><figcaption>图 12-1｜两列的输入和除数完全相同。沿左列检查，第一次偏离纸笔结果的是中间乘积，不是除法或显示格式。本站按假设订单绘制。</figcaption></figure>
+<p><strong>该在哪里加宽？</strong> Java 中 <code>long p = a * b</code>、<code>(long)(a * b)</code> 都太晚：若两因子是 <code>int</code>，旧结果先产生。<code>(long)a * b</code> 才让乘法本身使用 64 位。本合同的最大乘积能放进 <code>long</code>；不能把它推广成“任何两个长整数相乘都安全”。见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2">Java 语言规范 §4.2.2（含相同数量级的乘法）</a>与<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2">整数除法 §15.17.2</a>。</p>
+<p><strong>别从 Java 猜 C++。</strong> C++ 的 <code>int</code> 不保证正好 32 位，<code>long</code> 也不保证 64 位。若实际求值类型是有符号 32 位，乘积越界是<strong>未定义行为</strong>，没有一个可以依赖的负数输出，本章不执行这种 C++ 表达式。无符号运算按其求值类型的位宽取模，也不会替你算对退款。对这里给定的非负上界，可在乘法前用 <code>long long</code>（至少 64 位）的操作数。区别在于语言、操作数和运算规则，不在电脑是否号称“64 位”。见 <a href="https://eel.is/c++draft/basic.fundamental#2">C++ 工作草案：整数位宽、无符号算术与有符号溢出</a>。</p>
+<p>反过来审一次：分母为零时是坏订单，不是“应退零分”；未印数为零且订购数有效，才有合法零退款。看见混合类型的比较或转换警告，要问较窄一侧在哪里丢掉范围或精度，不要只加个强制转换让警告消失。可读的 <code>0</code> 用来表示无未印标签没有问题；值得命名的是上限背后的规则，而不是每一个数码。</p>
+</section>
+<section id="refund">
+<h2>用一张满额订单和一张零枚订单验算</h2>
+<p>下面的 Java 程序只计算应退金额，不更新余额或触发支付。先把两个业务上限写成不同的常量，再检查输入；返回类型虽是 <code>long</code>，真正救下乘积的是 <code>return</code> 表达式左端的转换。<code>main</code> 中第一行输出刻意保留 Java 定义明确的窄乘法，作为对照。</p>
+<pre><code class="language-java">class LabelRefund {
+    static final int MAX_PREPAID_CENTS = 1_000_000;
+    static final int MAX_LABELS_PER_ORDER = 1_000_000;
+
+    static long refundCents(int prepaidCents, int ordered, int unprinted) {
+        boolean validPayment = 0 &lt;= prepaidCents &amp;&amp; prepaidCents &lt;= MAX_PREPAID_CENTS;
+        boolean validCounts = 0 &lt; ordered &amp;&amp; ordered &lt;= MAX_LABELS_PER_ORDER
+                &amp;&amp; 0 &lt;= unprinted &amp;&amp; unprinted &lt;= ordered;
+        if (!validPayment || !validCounts) {
+            throw new IllegalArgumentException(&quot;invalid order&quot;);
+        }
+        return (long) prepaidCents * unprinted / ordered;
+    }
+
+    public static void main(String[] args) {
+        int paid = MAX_PREPAID_CENTS;
+        int count = MAX_LABELS_PER_ORDER;
+        System.out.println(paid * count / count);
+        System.out.println(refundCents(paid, count, count));
+        System.out.println(refundCents(10, 3, 2));
+        System.out.println(refundCents(10, 3, 0));
+        try {
+            refundCents(10, 0, 0);
+            throw new AssertionError(&quot;accepted an empty order&quot;);
+        } catch (IllegalArgumentException expected) {
+            System.out.println(expected.getMessage());
+        }
+    }
+}
+</code></pre>
+<p>保存为 <code>LabelRefund.java</code>，用 JDK 17 或 21 运行 <code>java LabelRefund.java</code>。预期五行依次是 <code>-727</code>、<code>1000000</code>、<code>6</code>、<code>0</code>、<code>invalid order</code>。合法输入上有两个比单个用例更强的检查：未印量不大于订购量，故结果不超预付款；整单未印时必退全款。若允许多次部分退款，逐次向下取整可能使退款总和少一分或更多；那要重新约定尾差归谁，不是再把整数加宽。</p>
+</section>
+<section id="floating">
+<h2>什么时候可以说“两笔数差不多”？</h2>
+<p>§12.3 的例 12-2 把 Java <code>double</code> 的 0.1 连加十次，最后是 0.9999999999999999，不等于 1.0。十分之一的最简分母含因子 5，不能写成有限的二进制小数；每次相加还可能再舍入。换用更多位只能把误差推迟。在数量级相差很大的数之间，小增量可能被舍掉；两个很接近的近似数相减，残差里可能只剩很少的有效位。对一批同号小计，先加小项能缓解前一种损失，却不能使每一项变成精确值。</p>
+<p><strong>本站核读：</strong> PDF 536 说 32 位浮点的“一百万加零点一”可能仍是一百万。这个现象有，但这个具体数字不适用于 Java 的 IEEE 754 <code>float</code>：一百万位于 2 的 19 次方与 20 次方之间，24 位有效精度在这一带给出的间距是 2 的 −4 次方，即 0.0625。<code>1_000_000f + 0.1f</code> 舍入到的可表示值是 <strong>1,000,000.125</strong>；换成 <code>0.01f</code> 才会舍回原值。见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.3">Java 语言规范 §4.2.3 的精度表</a>和<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.4">§4.2.4 的舍入规则</a>。</p>
+<p>退货单上的两笔钱要精确到分，不能用“差一点也算相等”放平账差。反之，若比较机器两次读得的纸宽，应先从量具和工艺定出可接受的毫米误差，再作近似比较；跨很大量程时才考虑随尺度变化的相对容差，接近零仍需绝对尺度。原书例 12-3 的固定容差不是通用常数。十进制数可精确表示有限位小数，整数分更适合这里的固定单位；两者都不能替合同回答三分之一分如何处理。</p>
+</section>
+<section id="strings">
+<h2>批号与标签文字，分别数的是什么？</h2>
+<p>§12.4 不只问字符串有多长，还问它是给谁读的。工厂批号 <code>007</code> 是标识，不是能拿来减一的数；转成 7 再输出，就回不去原批号。机器报文的状态码属于协议，而发票抬头和“退款”按钮属于界面：前者在输入边界统一解析，后者放进可翻译的资源，不要翻译协议码。书中把 <code>0x1B</code> 命名为 <code>ESCAPE</code>，同样是在记录字符的用途。原书为单一字母语言讨论 ISO 8859，那是部署选择，不是应据此猜测今天一份文件的编码。</p>
+<p>再看客户名中的 <code>e</code> 加组合重音 U+0301：用 UTF-8 编码占 3 字节，有 2 个 Unicode 码点，按默认分段是 1 个扩展字素簇，通常看作一个字。Java 的 <code>String.length()</code> 数的是 UTF-16 码元，不是字节数或字素簇数；用它给 UTF-8 报文分配容量，或任意切片显示姓名，都可能选错边界。约定报文按字节限长、界面如何截字，在读写处做编码转换。见 <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html">Java String API</a> 和 <a href="https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries">Unicode UAX #29 §3</a>。</p>
+<p>若老打印接口收 C 字符串，要装 N 个有效字节，数组至少要留 N+1 个位置，其中一个给 <code>\0</code>；有效内容不能含内嵌零字节。指针赋值不会复制字符，比较两个指针也不是比较批号文本。<strong>本站核读：</strong> PDF 545 建议改用 <code>strncpy</code> 避免无终止字符串。例 12-5 之所以有终止符，是因为整个数组先初始化为零，随后的复制最多写前 N 字节，末格的零得以保留。<code>strncpy</code> 自身不保证终止：若源的前 N 字节没有零，它不会补终止符。批号不能截短时，应检查输入字节数、超长即拒绝，而不是只换一个带 <code>n</code> 的函数。见 <a href="https://www.sigbus.info/n1570#7.24.2.4">C11 委员会草案 §7.24.2.4，注 308</a>。</p>
+</section>
+<section id="states">
+<h2>布尔值该回答哪一个问题，哪种状态需要枚举？</h2>
+<p>§12.5 的例 12-7、12-8 把一个复合条件拆成“已结束”和“遇到重复项”，使人知道两种情况为什么都要停。退款代码里的 <code>validPayment</code>、<code>validCounts</code> 也各自给出一个可检查的判断，不是把难懂的式子移到一个叫 <code>flag</code> 的变量里。判断只读当前参数；若将它们缓存到订单并允许修改枚数，就得维护另一个容易过期的事实。把有副作用的调用从短路条件中提前算出，还可能改变程序行为。</p>
+<p><strong>本站核读：</strong> PDF 548、565 把 C 当作没有布尔类型的例子，并以 <code>typedef int BOOLEAN</code> 模拟。别名只能表达意图，并不把数值限制为真或假。这个前提仅适用于较早的 C，例如 C90；C99 已有 <code>_Bool</code>，其 <code>&lt;stdbool.h&gt;</code> 定义了 <code>bool</code>、<code>true</code>、<code>false</code> 宏。可对读 <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf">WG14 的 C99 汇总草案 N1256，§6.2.5、§6.3.1.2、§7.16</a>。</p>
+<p>§12.6 换了个问题：原书的工资查询连传四个真假参数，调用处看不出哪一位指定薪酬类别、哪一位关乎家属保险；各参数换成各自的枚举，才读得出选择。工厂也不能用一个 <code>refunded</code> 表示“待清点、可结算、已结算”：值为假时，财务不知道能否开始结算。用一个状态枚举区分这三个互斥阶段；只问能否结算时，再由阶段算出布尔值。收到不认识的外部状态码，留待核对，不能当作第一个有效状态。</p>
+<p>原书以 0 留作无效值、用首尾成员遍历，是有条件的技巧，不是枚举一定连续，更不能让读取未初始化对象变得合法。例 12-20 用 1、2、4、8 编码颜色；按整数从首到尾走，会经过不存在的 3、5、6、7。能遍历成员就直接遍历；与旧机器交换的码由单独映射保持稳定，别把声明顺序写回报文。PDF 554 用类模拟 Java 枚举说的是写作当时，<a href="https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html">Oracle 的语言版本记录</a>已将枚举列入 J2SE 5.0。</p>
+</section>
+<section id="arrays">
+<h2>改了接单上限，要不要改遍历边界？</h2>
+<p>§12.7 用电话号码的位数同时约束存储和逐位检查；月度利润循环的 <code>12</code> 即使不变，用“月份”也比一串数字好读。要集中的是<strong>同一个决定</strong>：预付上限和生产上限今天都是一百万，一个由财务定，一个由机台定，所以代码故意用了两个名字。明天工厂接两百万枚的单，财务未必肯收两万元。相反，若同一个枚数上限既约束录单又约束校验，就不该一处用常量、一处留下字面量。随订单变化的订购数更不能写成常量。</p>
+<p>§12.8 的数组有另一种边界：上限是一百万枚，不等于今天有一百万条订单。只汇总已录入的退款时，按实际记录顺序遍历即可；按位置查询时才需要下标。若用零基数组按机台和班次记数，约定 <code>counts[press][shift]</code>：2 台机器、3 个班次，最后一格是 <code>[1][2]</code> 而非 <code>[2][1]</code>。走查空表、第一格、最后一格及恰好越界的一格；用非方阵才容易发现两维写反。嵌套循环还要看内层是否不慎又用了机台下标。</p>
+<p>原书 C 例 12-27 用 <code>sizeof(x) / sizeof(x[0])</code> 随数组声明求元素数。前提是 <code>x</code> 在这里确实是完整数组；若函数形参写成 <code>int x[]</code>，它会调整为指针，分子量到的是指针大小。应把实际元素数一同传入，不要对指针套同一个宏。见 <a href="https://www.sigbus.info/n1570#6.7.6.3p7">C11 草案 §6.7.6.3 第 7 段</a>。反过来，按订单号直接查记录时，索引或映射可能正合适，不必把“优先顺序遍历”当成对随机访问的禁令。</p>
+</section>
+<section id="types">
+<h2>给“分”另起一个名字，能阻止把“枚”传进去吗？</h2>
+<p>§12.9 的坐标变换先用 <code>typedef float Coordinate</code>，精度不足时只改定义，让坐标改用 <code>double</code>。它集中了表示选择，却不能阻止把一个以米计的量传给以度计的参数。书里的 Ada 私有类型可把表示藏在包内，范围类型还能表达取值约束；这与给底层数值类型换个拼法不是一回事。C++ 里的 <code>typedef</code> 或 <code>using</code> <strong>不引入不同的类型</strong>，见 <a href="https://eel.is/c++draft/dcl.typedef#1">C++ 工作草案：类型别名</a>。</p>
+<p>回到财务单。预付 100 分、已订 10 枚、未印 5 枚，应退 50 分。若把“预付”和“已订”两个整数对调，数值仍能通过各自的范围检查，却会变成 10 分、100 枚、未印 5 枚，向下取整后退 0 分。若只是想统一存储宽度，领域别名 <code>Cents</code>、<code>LabelCount</code> 已能帮助阅读；若要让这种调用不能通过类型检查，就应使用两个不同的包装类型，构造时检查本类型的约束，在结算时再检查“未印不大于订购”这种跨值关系。只在一次本地计算里用到的下标，不必也造一个类。类型该封住的，是读者会合理地弄混、且弄错有代价的东西。</p>
+</section>
+<section id="errata">
+<h2>首印勘误：该改的是哪一个十万？</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社第二版首印勘误</a>列的是纸书页码。按指定 PDF 的小节、代码和句子对读如下，不能把勘误表的栏目名当成实际章节。核对日期：2026-11-29。</p>
+<ul>
+<li><strong>纸书 294–295 → PDF 534–535，§12.2 Integers，例 12-1。</strong> 勘误把所属小节列成“10.4 Scope”，要求 <code>100,000</code> 改为 <code>1,000,000</code>。本 PDF 的两个 <code>int</code> 初值、除数和输出行都已经是百万；围绕例 12-1 的解释仍反复写成十万，故本段<strong>部分符合更正</strong>。不要全文替换：PDF 534 前一段单独估算 <code>200,000 × 100,000 = 20,000,000,000</code> 是另一个正确例子。</li>
+<li><strong>纸书 295 首段 → PDF 535。</strong> 同一例的中间乘积仍写作正的 <code>727,379,968</code>，是<strong>未改</strong>的旧表述；出版社要求补上负号。连同上一项修完才相符：数学上 <code>1,000,000 × 1,000,000 ÷ 1,000,000 = 1,000,000</code>，而按 Java <code>int</code> 算，应读作 <code>−727,379,968 ÷ 1,000,000</code>，向零截断得 <code>−727</code>。这两条数值勘误都标 2010-11-19 更正。</li>
+<li><strong>纸书 311 → PDF 561，§12.8 Arrays，例 12-28 后。</strong> 勘误表列作“12.8 Scope”；实际是数组小节末段，介绍同一求长度办法也适用于显式给出维度的数组。PDF 仍写 <code>Or course</code>，应为 <code>Of course</code>（2014-12-12），是<strong>未改</strong>的笔误，不是算法变化。</li>
+</ul>
+<p>上面的浮点算例、C 字符串终止条件和 C 布尔类型说明是本站按语言规范所作的核读，不是出版社这三条勘误的内容。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em lang="en">Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 12 章 <em lang="en">Fundamental Data Types</em>。本章 PDF 528–571；下列为从 1 起算的 PDF 页序，不是纸书页码。</p>
+<ul>
+<li>§12.1 <em lang="en">Numbers in General</em>，530–532；§12.2 <em lang="en">Integers</em>，533–535。章首与内容提要在 528–529。</li>
+<li>§12.3 <em lang="en">Floating-Point Numbers</em>，536–539；§12.4 <em lang="en">Characters and Strings</em>，540–545，其中 C 字符串从 543 起。</li>
+<li>§12.5 <em lang="en">Boolean Variables</em>，546–548；§12.6 <em lang="en">Enumerated Types</em>，549–554；§12.7 <em lang="en">Named Constants</em>，555–558。</li>
+<li>§12.8 <em lang="en">Arrays</em>，559–561；§12.9 <em lang="en">Creating Your Own Types (Type Aliasing)</em>，562–568。检查表在 568–570，章末要点在 571。标签订单、图 12-1 和退款程序为本站原创。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch11.html" rel="prev"><span class="page-label">← 上一页 · 第 11 章</span><span class="page-title">变量名的力量</span></a>
+  <a class="page-link next" href="ch13.html" rel="next"><span class="page-label">下一页 · 第 13 章 →</span><span class="page-title">不常用的数据类型</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

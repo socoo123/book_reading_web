@@ -1,0 +1,12 @@
+---
+title: 一次借出，两种读数
+---
+flowchart TD
+    start["东柜 · 2 / 0"] -->|抄录| slip["交班单 · 2 / 0"]
+    start -->|借出一台| changed["东柜 · 1 / 1"]
+    slip -->|闭柜后| kept["旧单 · 2 / 0"]
+    changed -.->|读取现况| screen["只读屏 · 1 / 1"]
+    classDef desk fill:#e5f1ec,color:#203c31,stroke:#427362
+    classDef copy fill:#f4f1e8,color:#2d332e,stroke:#737767
+    class start,changed desk
+    class slip,kept,screen copy

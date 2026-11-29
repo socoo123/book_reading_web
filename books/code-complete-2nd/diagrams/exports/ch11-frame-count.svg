@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="296" viewBox="0 0 452 296" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">张数与停点</title><desc id="desc">底片 A 到 F 的下标是 0 到 5。从 2 开始，若 3 是不含的停点，只取 C；若 3 是张数，则取 C、D、E，停在 5 前。</desc>
+<style>:root{--paper:#fcfbf7;--ink:#242924;--muted:#515c57;--hair:#a9b8ae;--track:#edf2ec;--oldwash:#f4e8d8;--oldink:#7e4d2c;--newwash:#dceee5;--newink:#255e4c;}@media(prefers-color-scheme:dark){:root{--paper:#232723;--ink:#f3f1e9;--muted:#c6cec5;--hair:#768579;--track:#2c352e;--oldwash:#3b3025;--oldink:#f0c196;--newwash:#273e33;--newink:#a5d9be;}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="452" height="296" fill="var(--paper)"/>
+<text x="18" y="39" font-size="26" fill="var(--ink)" text-anchor="start">从下标 2 起，取哪几帧？</text>
+<text x="18" y="69" font-size="19" fill="var(--muted)" text-anchor="start">工单：起点是 2，第二个数是 3。</text>
+<text x="17" y="108" font-size="19" fill="var(--muted)" text-anchor="start">下标</text>
+<text x="17" y="143" font-size="20" fill="var(--ink)" text-anchor="start">底片</text>
+<text x="17" y="195" font-size="20" fill="var(--oldink)" text-anchor="start">3 是停点</text>
+<text x="17" y="240" font-size="20" fill="var(--newink)" text-anchor="start">3 是张数</text>
+<text x="130" y="107" font-size="20" fill="var(--muted)" text-anchor="middle">0</text>
+<rect x="107" y="119" width="46" height="38" stroke="var(--hair)" fill="var(--track)" stroke-width="1.6"/>
+<text x="130" y="147" font-size="24" fill="var(--ink)" text-anchor="middle">A</text>
+<text x="186" y="107" font-size="20" fill="var(--muted)" text-anchor="middle">1</text>
+<rect x="163" y="119" width="46" height="38" stroke="var(--hair)" fill="var(--track)" stroke-width="1.6"/>
+<text x="186" y="147" font-size="24" fill="var(--ink)" text-anchor="middle">B</text>
+<text x="242" y="107" font-size="20" fill="var(--muted)" text-anchor="middle">2</text>
+<rect x="219" y="119" width="46" height="38" stroke="var(--hair)" fill="var(--track)" stroke-width="1.6"/>
+<text x="242" y="147" font-size="24" fill="var(--ink)" text-anchor="middle">C</text>
+<text x="298" y="107" font-size="20" fill="var(--muted)" text-anchor="middle">3</text>
+<rect x="275" y="119" width="46" height="38" stroke="var(--hair)" fill="var(--track)" stroke-width="1.6"/>
+<text x="298" y="147" font-size="24" fill="var(--ink)" text-anchor="middle">D</text>
+<text x="354" y="107" font-size="20" fill="var(--muted)" text-anchor="middle">4</text>
+<rect x="331" y="119" width="46" height="38" stroke="var(--hair)" fill="var(--track)" stroke-width="1.6"/>
+<text x="354" y="147" font-size="24" fill="var(--ink)" text-anchor="middle">E</text>
+<text x="410" y="107" font-size="20" fill="var(--muted)" text-anchor="middle">5</text>
+<rect x="387" y="119" width="46" height="38" stroke="var(--hair)" fill="var(--track)" stroke-width="1.6"/>
+<text x="410" y="147" font-size="24" fill="var(--ink)" text-anchor="middle">F</text>
+<rect x="219" y="171" width="46" height="36" stroke="var(--oldink)" fill="var(--oldwash)" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="219" y="216" width="158" height="36" stroke="var(--newink)" fill="var(--newwash)" stroke-width="1.6"/>
+<text x="130" y="198" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="130" y="243" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="186" y="198" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="186" y="243" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="242" y="198" font-size="24" fill="var(--oldink)" text-anchor="middle">C</text>
+<text x="242" y="243" font-size="24" fill="var(--newink)" text-anchor="middle">C</text>
+<text x="298" y="198" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="298" y="243" font-size="24" fill="var(--newink)" text-anchor="middle">D</text>
+<text x="354" y="198" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="354" y="243" font-size="24" fill="var(--newink)" text-anchor="middle">E</text>
+<text x="410" y="198" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="410" y="243" font-size="24" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="18" y="282" font-size="18" fill="var(--muted)" text-anchor="start">按张数取时，停在 F 前，不取 F。</text>
+</svg>

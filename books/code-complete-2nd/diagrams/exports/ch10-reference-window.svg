@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="310" viewBox="0 0 456 310" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">同一卷面数，四次引用</title><desc id="desc">八条语句中，卷面数在第 2、4、5、7 条被引用，三段分别隔 1、0、1 条；首次至末次含 6 条，函数局部名覆盖整段。</desc>
+<style>:root{--ink:#262923;--muted:#555c53;--line:#356968;--wash:#edf3ed;--hair:#a9b8ad;--note:#f4ebdc;--accent:#86523c;--paper:#fcfbf7;}@media(prefers-color-scheme:dark){:root{--ink:#f1efe9;--muted:#c9cec5;--line:#9cd3c9;--wash:#2a3730;--hair:#718177;--note:#3b3229;--accent:#e4b999;--paper:#222623;}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="456" height="310" fill="var(--paper)"/>
+<text x="18" y="35" font-size="25" fill="var(--ink)" text-anchor="start">同一卷面数，四次引用</text>
+<text x="18" y="65" font-size="18" fill="var(--muted)" text-anchor="start">每列一条语句；列号不是面数。</text>
+<text x="18" y="104" font-size="20" fill="var(--ink)" text-anchor="start">位置</text>
+<text x="116" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">1</text>
+<text x="160" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">2</text>
+<text x="204" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">3</text>
+<text x="248" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">4</text>
+<text x="292" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">5</text>
+<text x="336" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">6</text>
+<text x="380" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">7</text>
+<text x="424" y="104" font-size="21" fill="var(--ink)" text-anchor="middle">8</text>
+<text x="18" y="149" font-size="20" fill="var(--ink)" text-anchor="start">可见性</text>
+<rect x="97" y="124" width="346" height="36" fill="var(--wash)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="270" y="149" font-size="19" fill="var(--line)" text-anchor="middle">整个函数内是局部名</text>
+<text x="18" y="198" font-size="20" fill="var(--ink)" text-anchor="start">读写</text>
+<text x="116" y="198" font-size="22" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="204" y="198" font-size="22" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="336" y="198" font-size="22" fill="var(--muted)" text-anchor="middle">·</text>
+<text x="424" y="198" font-size="22" fill="var(--muted)" text-anchor="middle">·</text>
+<rect x="140" y="173" width="40" height="34" fill="var(--note)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="160" y="196" font-size="17" fill="var(--accent)" text-anchor="middle">置零</text>
+<rect x="228" y="173" width="40" height="34" fill="var(--note)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="248" y="196" font-size="17" fill="var(--accent)" text-anchor="middle">加二</text>
+<rect x="272" y="173" width="40" height="34" fill="var(--note)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="292" y="196" font-size="17" fill="var(--accent)" text-anchor="middle">加一</text>
+<rect x="360" y="173" width="40" height="34" fill="var(--note)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="380" y="196" font-size="17" fill="var(--accent)" text-anchor="middle">写出</text>
+<text x="18" y="245" font-size="20" fill="var(--ink)" text-anchor="start">存活期</text>
+<rect x="141" y="220" width="258" height="36" fill="var(--wash)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="270" y="245" font-size="19" fill="var(--line)" text-anchor="middle">第 2 至 7 条，共 6 条</text>
+<text x="18" y="292" font-size="19" fill="var(--ink)" text-anchor="start">相邻引用之间，分别隔了 1、0、1 条。</text>
+</svg>

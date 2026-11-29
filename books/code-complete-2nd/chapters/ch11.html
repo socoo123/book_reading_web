@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 11 章中文导读：用一张底片扫描工单区分下标、张数和不含端点的界限，讨论命名约定、前缀与缩写，并核对条件极性和二次方程判别式。">
+  <title>第 11 章｜变量名的力量 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M18.8 12H21M3 12h2.2M12 18.8V21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 11 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#meaning">为什么从零开始试不出错？</a></li>
+<li><a href="#specific">同是变量，各自要说明什么？</a></li>
+<li><a href="#conventions">给交接双方留一条共同约定</a></li>
+<li><a href="#informal">哪些区别交给语言，哪些留给名字？</a></li>
+<li><a href="#prefixes">first、last、lim：前缀多说了哪件事？</a></li>
+<li><a href="#abbreviations">缩短前，先把工单念给接班人</a></li>
+<li><a href="#avoid">两个名字能换着读，还是只差一笔？</a></li>
+<li><a href="#errata">首印勘误：真假条件与二次方程</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html" aria-current="page">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+</ul></nav></aside>
+      <article class="article">
+<header class="article-header"><h1>第 11 章｜变量名的力量</h1><p class="article-deck"><span lang="en">The Power of Variable Names</span> · 从下标 2 起，工单上的 3 是一处停点，还是三帧底片？</p></header>
+<p>照片档案室收到一张补扫工单：「从下标 2 起，取 3 帧。」整条底片依次是 A、B、C、D、E、F，下标从 0 起。登记员把两个数交给扫描脚本，脚本只交出 C。前一天从下标 0 起取 3 帧，交出的 ABC 明明是对的。为什么今天既没越界、也没报错，却少了两帧？</p>
+<p><a href="ch10.html">上一章</a>关心变量在什么时候有值、能在哪里使用。本章再问一句：一个值传到下一个人手里，他从名字能读出它是什么吗？档案室、工单、图和两段可运行程序都是<strong>本站示例</strong>。麦康奈尔自己的开场是一张客户账单，不是一卷底片。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#meaning">为什么从零开始试不出错？</a></li>
+<li><a href="#specific">同是变量，各自要说明什么？</a></li>
+<li><a href="#conventions">给交接双方留一条共同约定</a></li>
+<li><a href="#informal">哪些区别交给语言，哪些留给名字？</a></li>
+<li><a href="#prefixes">first、last、lim：前缀多说了哪件事？</a></li>
+<li><a href="#abbreviations">缩短前，先把工单念给接班人</a></li>
+<li><a href="#avoid">两个名字能换着读，还是只差一笔？</a></li>
+<li><a href="#errata">首印勘误：真假条件与二次方程</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html" aria-current="page">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+</ul></nav></details>
+<section id="meaning">
+<h2>为什么从零开始试不出错？</h2>
+<p>原书 §11.1 的例 11-1、11-2 做了同一套计算。要单独打印本期新增采购的含税额，应该取哪一项？在第一版得追踪 <code>xxx</code> 最初由什么相加；第二版的 <code>monthlyTotal</code> 与扣过上次付款、又计入费用和利息的 <code>balance</code> 分开了。好名字不是替每行配解说，而是让读者能直接指出<strong>要的是哪一个量，而不是它的邻居</strong>。</p>
+<p>轮到档案室，先不用程序术语回答：「2 是本卷第一帧要扫的位置；3 是这张工单要扫的张数。」两者都是整数，却不能互换。<code>first_index</code> 与 <code>frame_count</code> 保留了这一区别；<code>start</code> 与 <code>n</code> 只交代了前一半。按 <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python 的序列切片定义</a>，在这里 <code>frames[i:j]</code> 取满足 <code>i &lt;= k &lt; j</code> 的下标 <code>k</code>。右边需要的是<strong>不包含在内的停点</strong>，不是张数，也不是最后一帧的下标。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch11-frame-count.svg" target="_blank" rel="noopener" aria-label="放大查看：张数与停点（在新标签页打开）"><img src="../diagrams/exports/ch11-frame-count.svg" width="452" height="296" style="min-width:0" loading="lazy" alt="底片 A 到 F 的下标是 0 到 5。从 2 开始，若 3 是不含的停点，只取 C；若 3 是张数，则取 C、D、E，停在 5 前。"></a><figcaption>图 11-1｜方框内是实际交给扫描员的底片。只改变对第二个数的解释，交付便从一帧变成三帧。本站按假设案例绘制，非原书插图。</figcaption></figure>
+<p>下面只处理已核准的工单：起点和张数都是非负整数，起点至多等于卷长，张数不超过该处剩余帧数。用一个字符代表一帧，收下哪些字符，就表示取了哪些底片。</p>
+<pre><code class="language-python">def legacy_pick(frames, start, n):
+    return frames[start:n]
+
+
+def pick_frames(frames, *, first_index, frame_count):
+    stop_exclusive = first_index + frame_count
+    return frames[first_index:stop_exclusive]
+
+
+roll = &quot;ABCDEF&quot;
+assert legacy_pick(roll, 0, 3) == &quot;ABC&quot;
+assert pick_frames(roll, first_index=0, frame_count=3) == &quot;ABC&quot;
+before = legacy_pick(roll, 2, 3)
+after = pick_frames(roll, first_index=2, frame_count=3)
+assert (before, after) == (&quot;C&quot;, &quot;CDE&quot;)
+assert pick_frames(roll, first_index=5, frame_count=1) == &quot;F&quot;
+assert pick_frames(roll, first_index=6, frame_count=0) == &quot;&quot;
+print(before, after, sep=&quot; → &quot;)
+</code></pre>
+<p>保存为 <code>frames.py</code>，运行 <code>python3 frames.py</code>（不加 <code>-O</code>），预期打印 <code>C → CDE</code>。从 0 开始时，张数与停点的数值恰好相同；从 2 开始，旧版到 3 之前就停，新版数满三帧才在 5 之前停。<strong>只把 <code>n</code> 改名为 <code>frame_count</code>，结果仍然是 C。</strong> 名字暴露了「把张数直接当下标」的矛盾；确认工单含义后补上的加法才修复行为。若接口原本就收停点，应该改的是调用者的换算，不是再给切片加一次起点。</p>
+<p>名字的长度也由读者站在哪里决定。在 <code>pick_frames</code> 里不用把「本档案室本卷」也拼进去；可在全局到处引用的 <code>count</code> 却缺上下文。原书用命名空间分开两个子系统的 <code>Employee</code>，用 <code>customerCount</code>、<code>customerIndex</code> 避免只凭 <code>Num</code> 放在前后猜数量或下标。总计、平均、最大值可统一把限定词放在同一位置；成对方向也要成对，例如 <code>previous</code> / <code>next</code>。作者转述 Gorla 等人 1990 年的调试研究：所考察程序的变量名<strong>平均</strong>为 10–16 个字符时，调试所需工作最少；平均在 8–20 之间也相近。这不是每个标识符的长度配额，本站未复做该研究。</p>
+</section>
+<section id="specific">
+<h2>同是变量，各自要说明什么？</h2>
+<p>§11.2 分开讨论六类容易被糊弄过去的名字。检验它们，不是问「有没有加前缀」，而是看读者能否在使用处答出下面的问题。</p>
+<ul>
+<li><strong>循环下标：指向哪一维？</strong> 短循环中只做计数的 <code>i</code> 可以够用。原书把嵌套的队伍、比赛项目分别叫 <code>teamIndex</code>、<code>eventIndex</code>；交换它们会换掉取分数的对象。批量扫多卷底片时同理，<code>roll_index</code> 和 <code>frame_index</code> 不是两个任意的计数器。离开循环还要交班的「已扫张数」更不该叫 <code>i</code>。</li>
+<li><strong>状态：哪一种状态，哪个值代表什么？</strong> 原书把 <code>printFlag == 16</code> 改写为报告类型与「年度」的比较。不先约定 <code>16</code> 的含义，变量改成 <code>reportFlag</code> 也帮不了读者。工单若有待扫、扫描中、已交付三态，用 <code>scan_state</code> 配一组有名状态，而不是让同事猜一个 <code>flag</code> 的三个取值。</li>
+<li><strong>临时量：暂存的是哪一个中间结果？</strong> 上例的 <code>stop_exclusive</code> 只活一行，却说清切片为何能用它。<code>temp</code> 说的是寿命，不是数值。若写成 <code>last_index</code>，同事很可能把 5 处的 F 也扫进去。原书自己的二次方程例子也要过这一关，见<a href="#errata">本章勘误</a>。</li>
+<li><strong>布尔量：为真时，哪句话成立？</strong> <code>scan_complete</code> 比 <code>status</code> 可回答，<code>not scan_complete</code> 比否定一个 <code>not_complete</code> 好读。优先说实际判据：若 <code>True</code> 只指扫描结束，还不能命名为 <code>delivery_complete</code>。名字积极明确，不代表每个 <code>if</code> 都必须测试真值而不能取反。</li>
+<li><strong>枚举：这个成员属于哪个集合？</strong> 原书用 <code>Color_Red</code> 防止裸露的 <code>Red</code> 失去类别。如果访问时已经写成 <code>Color.Red</code>，不必再写 <code>Color.Color_Red</code>。同理，工单上的 <code>ScanState.READY</code> 比脱离上下文的 <code>READY</code> 更容易与设备就绪区别。</li>
+<li><strong>具名常量：明天改值，今天的名字还对吗？</strong> 作者对比 <code>FIVE</code> 与 <code>CYCLES_NEEDED</code>。如果扫描器的单批上限为 24，<code>MAX_FRAMES_PER_BATCH</code> 说的是限制；换成 36 不必给常量改名。工单的张数是每单输入，不能因为这一次恰好等于上限就借用这个常量。</li>
+</ul>
+</section>
+<section id="conventions">
+<h2>给交接双方留一条共同约定</h2>
+<p>§11.3 的理由很实际：如果每个作者都独立决定 <code>totalPoints</code> 与 <code>pointTotal</code> 哪个更顺口，下一位读者就得查两次，才能知道是不是两个概念。一条全队同意的规则替代许多局部猜测。它还可以把裸露的姓名、地址、电话标成同一员工的资料；语言已有对象或模块时，直接把资料放在一起往往更清楚。</p>
+<p>给扫描业务留三条就很有用：<code>count</code> 总是张数，<code>index</code> 总是从零起的位置，<code>stop_exclusive</code> 从不指本单最后一帧。接工单的人用张数，写切片的人用停点，在两个接口交接处换算一次。于是评审时读到 <code>frames[first_index:frame_count]</code>，不用猜字母 <code>n</code> 从哪儿来就能提出问题。约定指出可疑处，不能证明传进来的值真的遵守约定。</p>
+<p>作者主张按人数、程序大小和预期寿命选择正式程度。自己午后用完就丢的一段脚本，没必要先开会定五十个前缀；一张会经多人交班、隔几个月还要补扫的单子，即使脚本很短，也值得把这三条写在接口旁。收益在下一班能否独立读懂，不在规约有几页。</p>
+</section>
+<section id="informal">
+<h2>哪些区别交给语言，哪些留给名字？</h2>
+<p>§11.4 区分了内容、种类和作用域。内容是「本单要扫几帧」；种类是变量、类型、函数还是常量；作用域是局部、成员还是全局。写成 <code>ScanOrder</code> 和 <code>pending_order</code>，先说明一个是类型、一个是待处理的具体订单。只靠 <code>Widget</code> / <code>widget</code> 的大小写也能区分某些语言中的两个拼法，却不告诉人这个实例扮演什么角色。<code>g_</code> 和 <code>m_</code> 是作者列举的全局量、成员量提示，不是给本来不必全局的状态找理由。</p>
+<p>原书比较 C、C++、Java、Visual Basic，并给表 11-3 至 11-5 作为可选方案；全大写、词首大写、下划线不是一套跨语言语法。本站 Python 例子沿用 <a href="https://peps.python.org/pep-0008/#prescriptive-naming-conventions">PEP 8 的命名约定</a>：变量和函数用小写加下划线，类名通常用词首大写，模块常量通常全大写。两个系统交换工单时可以共享「张数」的定义，却不必让两端源码的大小写看起来一样。</p>
+<p>作者还建议：语言不能表达「只读输入」时，可给形参加约定标记；那是警示牌，不是锁。比如 Java 的 <code>final</code> 引用不能在赋值后再指向别的对象，但所指对象仍可能改变，见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.12.4">Java 语言规范 §4.12.4</a>。连关键字都有这个边界，只给工单起名 <code>readonlyOrder</code> 更不能保证它不被修改。</p>
+</section>
+<section id="prefixes">
+<h2>first、last、lim：前缀多说了哪件事？</h2>
+<p>§11.5 以文字处理器讲标准前缀。<code>pa</code> 是项目给「段落」这种自定义类型取的缩写，不是给 <code>int</code> 换个拼法；<code>iPa</code> 与 <code>cPa</code> 再区分「段落下标」和「段落数」。两者即使都由整数表示，角色也不同。熟悉这套词汇的团队一眼就能发现把段落与文档混用的赋值；陌生读者却得先学词表。作者也提醒，光有前缀还不够：哪个文档的段落？必要时仍要说出来。</p>
+<p>表 11-7 将集合自身的 <code>min</code> / <code>max</code> 与本次操作的 <code>first</code> / <code>last</code> 分开，还给出 <code>lim</code> 表示不含的上界。把图 11-1 平放在桌上：整卷下标从 0 到 5；本次首帧是 2，末帧是 4，停点却是 5。<strong>5 不能作为本次要扫的帧来取，不等于 5 不是整卷的合法下标</strong>：那里还有 F。本单非空时，停点比末帧多一；若在卷尾取零帧，起点和停点同为 6，本单根本没有末帧。</p>
+<p>扫描员不需要学会整套匈牙利命名法才能得到这份精确性。写出 <code>frame_count</code> 和 <code>stop_exclusive</code>，或在领域类型和接口中区分二者，都比给两个整数一律加 <code>i</code> 更能防止接错。是否值得压缩成短前缀，取决于它表达的是反复出现的业务区别，还是读者本来就能看见的存储类型。</p>
+</section>
+<section id="abbreviations">
+<h2>缩短前，先把工单念给接班人</h2>
+<p>§11.6 讨论的是<strong>不得不短时怎么办</strong>，不是怎样把普通源码挤进八个字符。先删掉上下文已有的词，再试常见短词；仍受限时才考虑词首、截断或去元音，并统一做法。作者用旧 Fortran 的名字对照表说明怎么把全称、单位和状态值补回来，还记述 2003 年遇过限六字符的 RPG 代码。那是特定环境，不是今天给内部变量设六字符上限的理由。</p>
+<p>假设档案室还要接一台六字符字段的旧设备。与其在系统里散用 <code>fcnt</code>、<code>frmct</code>、<code>nfrm</code>，不如在设备边界只认 <code>FRMCNT</code>，释义写成「本单要求的底片张数，不是整卷张数」，进入程序即还原 <code>frame_count</code>。项目缩写表按全称检索并随代码保存，让下一个写入者先查旧词；若两种业务词缩成同一串，应换一个明确的同义词，不能赌读者会按上下文猜中。</p>
+<p>作者建议做电话测试：看不见屏幕的人能从口述把名字写回去吗？省一个字母、靠谐音或故意错拼，很可能只是把写一次的成本转嫁给以后每次查找的人。在能写全称的脚本里保留 <code>frame_count</code>；六字符是设备的限制，不是扫描业务的属性。</p>
+</section>
+<section id="avoid">
+<h2>两个名字能换着读，还是只差一笔？</h2>
+<p>§11.7 指出两种不同的失败。<code>input</code> 和 <code>inputValue</code> 都说「输入」，即使拼写不同，互换后也不显荒谬。先查它们分别代表什么；如果其实只有一个概念，就不该制造两个名字。反过来，原书的 <code>clientRecs</code> 与 <code>clientReps</code> 明明是记录与报告，眼睛却只见一个字母的差异，应展开为可辨的词。工单上的 <code>frame_no</code> 若既有人读作编号又有人读作数量，正属于前一种；不是换个好看的字体就能救。</p>
+<p>还要留意读音和字形：同音的 <code>wrap</code> / <code>rap</code> 交班时说不清，<code>O</code> / <code>0</code>、<code>l</code> / <code>1</code> 打印时看不清。不要让大小写独自承载两种无关含义，也别拿人名、玩笑、错拼或数字尾巴替代角色。<code>roll1</code> / <code>roll2</code> 若指源卷、目标卷，就直说源与目标；若本来就是一列卷，则应有一个集合。名称自带的真实编号不必抹掉。</p>
+<p>最后顺着一次查找来验收：同一业务词是不是有不同语言或地区拼法？有没有名字和标准库操作撞在一起？同事听到「从 2 起取三帧」，应当能找到 <code>frame_count</code> 的定义、指出 5 是停点、并给出能区分两种解释的输入。做得到，比满足一条字符数规定更能说明这些名字有用。</p>
+</section>
+<section id="errata">
+<h2>首印勘误：真假条件与二次方程</h2>
+<p><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社第二版首印勘误</a>把两项都列为 2010-11-19 更正，表更新于 2015-06-19。以下按原句匹配指定底本，先写纸书页码，再写从 1 起的 PDF 页序。核对日期：2026-11-29。</p>
+<p><strong>纸书 266 → PDF 484–485，例 11-7、11-8：条件极性仍是旧版。</strong> 前例是 <code>if (computeFlag == 0)</code>；后例对应行在 PDF 484 上仍是 <code>if (recalcNeeded == True)</code>，下一页赋值却是 <code>recalcNeeded = false</code>，对应前例的 <code>computeFlag = 0</code>。取这组值，旧条件 <code>0 == 0</code> 成立，改名后的「需要重算为真」不成立；两个例子没有保持分支行为。出版社改为 <code>if (recalcNeeded == false)</code>；若它确实是布尔量，也可写 <code>if (!recalcNeeded)</code>。这不只是把大写换成小写；<a href="https://eel.is/c++draft/lex.bool">C++ 的布尔字面量</a>本来就只有 <code>true</code>、<code>false</code>，分支还要选对一边。</p>
+<p><strong>纸书 267 → PDF 486，例 11-10、11-11：用词仍是旧版。</strong> 勘误将两例注释的 <code>roots</code> 改为 <code>solutions</code>，结果数组从 <code>root</code> 改名为 <code>solution</code>。指定 PDF 两例仍写「Compute roots」和 <code>root[0]</code>、<code>root[1]</code>。在这个方程里根就是解；改用「解」便于区别<strong>方程的解</strong>与<strong>求平方根的操作</strong>。但出版社的改文仍把开方后的量称为 <code>discriminant</code>，也仍在 C++ 示例中写 <code>b^2</code>。不能把这两个问题说成已由勘误修好。</p>
+<p><strong>本站另核：名词和算符要分别纠正。</strong> 对实系数二次方程且 <code>a ≠ 0</code>，<a href="https://mathworld.wolfram.com/PolynomialDiscriminant.html">判别式</a>是 Δ = b² − 4ac；<a href="https://mathworld.wolfram.com/QuadraticFormula.html">求根公式</a>取的是 √Δ。若 Δ 为正有两个不同实根，为零则两根重合，为负则没有实根。把 √Δ 叫作判别式，会误导后续使用者再开一次方。按 <a href="https://eel.is/c++draft/expr.xor">C++ 工作草案</a>，内建 <code>^</code> 是按位异或，不是乘方，浮点操作数也不适用。下面取 x² − 5x + 4 = 0，把数值和名字一起核对：</p>
+<pre><code class="language-cpp">#include &lt;cmath&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    const double a = 1, b = -5, c = 4;
+    const double discriminant = b * b - 4 * a * c;
+    const double sqrtDiscriminant = std::sqrt(discriminant);
+    const double plusSolution = (-b + sqrtDiscriminant) / (2 * a);
+    const double minusSolution = (-b - sqrtDiscriminant) / (2 * a);
+    std::cout &lt;&lt; discriminant &lt;&lt; ' ' &lt;&lt; sqrtDiscriminant &lt;&lt; ' '
+              &lt;&lt; plusSolution &lt;&lt; ' ' &lt;&lt; minusSolution &lt;&lt; '\n';
+}
+</code></pre>
+<p>保存为 <code>quadratic.cpp</code>，运行 <code>c++ -std=c++17 quadratic.cpp -o quadratic &amp;&amp; ./quadratic</code>，预期一行 <code>9 3 4 1</code>：9 是判别式，3 是其平方根，4 与 1 才是方程的解。这里选小整数便于手算，不是一个承诺对任意浮点输入都稳定的求根器。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em lang="en">Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 11 章 <em lang="en">The Power of Variable Names</em>。以下是指定 PDF 页序，不是印刷页码。</p>
+<ul>
+<li>469 为章首；§11.1 <em lang="en">Considerations in Choosing Good Names</em>，470–480，含账单例、问题域、长度、作用域、计算限定词与反义词。</li>
+<li>§11.2 <em lang="en">Naming Specific Types of Data</em>，481–491：循环下标、状态、临时量、布尔量、枚举、常量。</li>
+<li>§11.3 <em lang="en">The Power of Naming Conventions</em>，492–496：约定的收益、适用时机、正式程度。</li>
+<li>§11.4 <em lang="en">Informal Naming Conventions</em>，497–509：跨语言和特定语言的约定、混合语言、表 11-3 至 11-5。</li>
+<li>§11.5 <em lang="en">Standardized Prefixes</em>，510–515：自定义类型缩写、语义前缀及利弊。</li>
+<li>§11.6 <em lang="en">Creating Short Names That Are Readable</em>，516–521：缩写、谐音、对照表及项目词表。</li>
+<li>§11.7 <em lang="en">Kinds of Names to Avoid</em>，522–525；检查表在 525–526，章末要点在 527。底片工单、图 11-1 和数值复算用于说明命名差异，不是原书数据。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch10.html" rel="prev"><span class="page-label">← 上一页 · 第 10 章</span><span class="page-title">使用变量的一般问题</span></a>
+  <a class="page-link next" href="ch12.html" rel="next"><span class="page-label">下一页 · 第 12 章 →</span><span class="page-title">基本数据类型</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

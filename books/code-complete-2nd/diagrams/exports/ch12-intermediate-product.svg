@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="321" viewBox="0 0 456 321" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">同一笔退款，两种乘法</title>
+<desc id="desc">同一笔满额订单：Java 先按 int 相乘，积为负 727,379,968，退款负 727 分；乘前转为 long，积为一万亿，退款一百万分。</desc>
+<style>:root{--paper:#fcfbf7;--ink:#262923;--muted:#535c56;--warn:#834b38;--warn-bg:#f6eee7;--good:#265e58;--good-bg:#ecf3ee;--hair:#a8b4ab}@media(prefers-color-scheme:dark){:root{--paper:#222623;--ink:#f1efe9;--muted:#c9cec5;--warn:#efb79e;--warn-bg:#382e29;--good:#a1d9ca;--good-bg:#293831;--hair:#849088}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="456" height="321" fill="var(--paper)"/>
+<text x="16" y="38" fill="var(--ink)" font-size="26">同一笔退款，两种乘法</text>
+<text x="17" y="71" fill="var(--muted)" font-size="21">100 万分 × 100 万枚 ÷ 100 万枚</text>
+<rect x="16" y="93" width="205" height="166" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="28" y="124" fill="var(--warn)" font-size="19">Java int · 32 位</text>
+<text x="28" y="156" fill="var(--muted)" font-size="17">乘积（分·枚）</text>
+<text x="28" y="182" fill="var(--ink)" font-size="20">−727,379,968</text>
+<text x="28" y="209" fill="var(--muted)" font-size="18">÷ 1,000,000 枚</text>
+<path d="M28 218h181" fill="none" stroke="var(--warn)"/>
+<text x="28" y="246" fill="var(--warn)" font-size="22">−727 分</text>
+<rect x="235" y="93" width="205" height="166" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.5"/>
+<text x="247" y="124" fill="var(--good)" font-size="19">先转 long · 64 位</text>
+<text x="247" y="156" fill="var(--muted)" font-size="17">乘积（分·枚）</text>
+<text x="247" y="182" fill="var(--ink)" font-size="20">1,000,000,000,000</text>
+<text x="247" y="209" fill="var(--muted)" font-size="18">÷ 1,000,000 枚</text>
+<path d="M247 218h181" fill="none" stroke="var(--good)"/>
+<text x="247" y="246" fill="var(--good)" font-size="22">1,000,000 分</text>
+<text x="16" y="299" fill="var(--ink)" font-size="20">乘前加宽才有效；除法找不回丢掉的高位。</text>
+</svg>

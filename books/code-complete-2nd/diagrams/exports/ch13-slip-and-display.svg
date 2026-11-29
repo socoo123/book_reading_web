@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="326" viewBox="0 0 430 326" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">一次借出，两种读数</title>
+  <desc id="desc">开班的东柜有两台在柜、零台借出。按值抄下的交班单是 2/0，闭柜后旧单仍为 2/0。东柜借出一台后是 1/1，只读屏读取现况，也是 1/1。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#252c28;--line:#627569;--soft:#f4f1e8;--edge:#737767;--wash:#e5f1ec;--accent:#427362}
+    @media(prefers-color-scheme:dark){:root{--paper:#202622;--ink:#eef2e9;--line:#bbc9bb;--soft:#30362f;--edge:#a1b09c;--wash:#293e34;--accent:#93c9ae}}
+    text{fill:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.title{font-size:24px;font-weight:650}.label{font-size:21px;font-weight:550}.hint{font-size:18px;fill:var(--line)}.desk{fill:var(--wash);stroke:var(--accent)}.copy{fill:var(--soft);stroke:var(--edge)}.desk,.copy{stroke-width:1.7}.arrow{fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4.5 0 9z" fill="var(--line)"/></marker></defs>
+  <rect width="430" height="326" rx="11" fill="var(--paper)"/>
+  <text x="20" y="32" class="title">一次借出，两种读数</text>
+  <g text-anchor="middle">
+    <rect x="129" y="49" width="172" height="43" rx="7" class="desk"/><text x="215" y="77" class="label">东柜 · 2 / 0</text>
+    <path d="M165 93v16h-58v40" class="arrow"/><text x="70" y="136" class="hint">抄录</text>
+    <path d="M265 93v16h58v40" class="arrow"/><text x="374" y="136" class="hint">借出一台</text>
+    <rect x="23" y="152" width="168" height="51" rx="7" class="copy"/><text x="107" y="185" class="label">交班单 · 2 / 0</text>
+    <rect x="239" y="152" width="168" height="51" rx="7" class="desk"/><text x="323" y="185" class="label">东柜 · 1 / 1</text>
+    <path d="M107 204v56" class="arrow"/><text x="64" y="242" class="hint">闭柜后</text>
+    <path d="M323 204v56" class="arrow" stroke-dasharray="5 4"/><text x="374" y="242" class="hint">读取现况</text>
+    <rect x="23" y="263" width="168" height="46" rx="7" class="copy"/><text x="107" y="293" class="label">旧单 · 2 / 0</text>
+    <rect x="239" y="263" width="168" height="46" rx="7" class="copy"/><text x="323" y="293" class="label">只读屏 · 1 / 1</text>
+  </g>
+</svg>

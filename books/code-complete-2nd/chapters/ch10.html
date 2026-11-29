@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 10 章中文导读：用档案扫描登记单解释初始化、作用域、引用跨度、存活期、持久性和绑定时机，核对纸书第 240 页命名勘误。">
+  <title>第 10 章｜使用变量的一般问题 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M18.8 12H21M3 12h2.2M12 18.8V21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 10 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#literacy">数据素养：先分清一张、一面和一卷</a></li>
+<li><a href="#declarations">声明：拼错一个名字，程序会不会照常跑？</a></li>
+<li><a href="#initialization">初始化：零属于本卷，不属于启动程序的那一刻</a></li>
+<li><a href="#scope">可见性、引用跨度、存活期：三种不同的问法</a></li>
+<li><a href="#persistence">持久性：函数返回、程序重启，还能留下什么？</a></li>
+<li><a href="#binding">绑定时机：调阈值，应该影响哪一批？</a></li>
+<li><a href="#shape">让分支和循环对应纸张清单</a></li>
+<li><a href="#purpose">一个变量一个目的，不是一个变量只能写一次</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html" aria-current="page">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+</ul></nav></aside>
+      <article class="article">
+<header class="article-header"><h1>第 10 章｜使用变量的一般问题</h1><p class="article-deck"><span lang="en">General Issues in Using Variables</span> · 第一卷要扫三面，为什么第二个空卷也报三面？</p></header>
+<p>档案馆准备扫描三卷材料。第一卷一张双面、一张单面，应扫三面；第二卷已确认是空卷；第三卷只有一张双面。登记表却列出 3、3、5 面，每个数字看起来都像真的。查第一卷找不出问题，要到换卷的那一刻，才看得见程序算的是“这一批到现在”，不是“这一卷”。</p>
+<p><a href="ch09.html">上一章</a>用伪代码追问“连续”的含义。这次规格已经定了：<strong>每卷</strong>登记应扫面数，达到本批阈值的卷另作复核标记。下面的档案馆、数据和程序均为<strong>本站假设</strong>。麦康奈尔本章把内置类型的变量和对象都纳入讨论；用好它们，不光是选个类型，还要能回答：谁可以读它？从什么时候起，它的值才算数？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#literacy">数据素养：先分清一张、一面和一卷</a></li>
+<li><a href="#declarations">声明：拼错一个名字，程序会不会照常跑？</a></li>
+<li><a href="#initialization">初始化：零属于本卷，不属于启动程序的那一刻</a></li>
+<li><a href="#scope">可见性、引用跨度、存活期：三种不同的问法</a></li>
+<li><a href="#persistence">持久性：函数返回、程序重启，还能留下什么？</a></li>
+<li><a href="#binding">绑定时机：调阈值，应该影响哪一批？</a></li>
+<li><a href="#shape">让分支和循环对应纸张清单</a></li>
+<li><a href="#purpose">一个变量一个目的，不是一个变量只能写一次</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html" aria-current="page">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+</ul></nav></details>
+<section id="literacy">
+<h2>数据素养：先分清一张、一面和一卷</h2>
+<p>§10.1 的“数据素养测验”不是考试。作者把数组、查找表、抽象数据类型、引用完整性等词放在一起，还故意混入几个并非这里的数据类型的词（如 <code>retroactive synapse</code>）。得分表带着玩笑；比认出术语更有用的自测，是能否举出一种数据，说明它能表达什么、不能表达什么。</p>
+<p>在扫描室里，“一张纸”是输入的单位，“一面”才是工作量。一列连续的单双面标签可以算全批面数，却没说哪里换卷，更无法表示夹在中间的空卷。于是输入取<strong>一批卷，每卷一列纸张标签</strong>，输出按卷保留一行。空列表示经确认没有纸张，不表示卷宗尚未送到；若将来要跟踪未送达，应给卷另设状态，而不是也塞一张空清单。此处选结构已经决定了以后能问哪些问题。</p>
+</section>
+<section id="declarations">
+<h2>声明：拼错一个名字，程序会不会照常跑？</h2>
+<p>§10.2 的 Visual Basic 例子里，程序员想重置 <code>acctNo</code>，实际清零的却是 <code>acctNum</code>。允许隐式声明时，拼写不一致就可能造出第二个变量；运行没有报错，旧的账户编号也没有改变。作者建议优先关闭隐式声明，做不到时也要主动声明、统一词尾，并查看交叉引用或未使用名字的警告。声明不能抓住一切：两个名字若都合法，仍要检查每个读写点是否在操作预期的那一个。</p>
+<p><strong>纸书 240 → 指定 PDF 437，仍是首印旧句。</strong> <a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf">出版社勘误（第 2 页）</a>把 <em>Use naming conventions</em> 下的 <code>common suffixes such as Option Explicit and No</code> 改为 <code>common suffixes such as Num and No</code>，更正日期为 2010-11-19。本 PDF 原句仍把 <code>Option Explicit</code> 列为词尾。这里应读作：对表示编号的 <code>Num</code>、<code>No</code> 等写法订下统一约定，不要让同一概念换两种拼法。上一段的 <code>Option Explicit</code> 则应该保留：它是控制显式声明的语句，<a href="https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/statements/option-explicit-statement">Microsoft 的 Visual Basic 说明</a>确认启用后未声明的名字会产生编译错误。一个是给人看的命名约定，一个是工具能执行的检查。</p>
+</section>
+<section id="initialization">
+<h2>初始化：零属于本卷，不属于启动程序的那一刻</h2>
+<p>§10.3 把初值问题分成三种：从未给值、给过但已过期、一个复合值只准备好一部分。原书例 10-1 在声明时初始化成绩数组，例 10-2 至 10-4 把散在例程开头的初始化移到第一次使用附近。把类的成员在构造时准备齐，也是在保证“对象交给别人时，各字段能合起来解释”。无论语言是否自动清零，默认的零都不能证明第二卷已经重新开始计数；语义上的起点要写在<strong>每次开始新卷都会经过</strong>的位置。</p>
+<p>下面是完整的 Python 3 程序。输入是一批已经分卷的纸张标签，只认“单面”和“双面”；阈值是正整数，等于阈值就复核。若标签未识别则拒绝整批，不拿部分计数冒充完成的登记。它只计算计划，不启动扫描器或保存文件。</p>
+<pre><code class="language-python">def plan_batch(volumes, review_at):
+    if type(review_at) is not int or review_at &lt; 1:
+        raise ValueError(&quot;复核阈值必须是正整数&quot;)
+    report = []
+    for sheets in volumes:
+        face_count = 0
+        for mode in sheets:
+            if mode == &quot;单面&quot;:
+                face_count += 1
+            elif mode == &quot;双面&quot;:
+                face_count += 2
+            else:
+                raise ValueError(&quot;未知纸张标签&quot;)
+        needs_review = face_count &gt;= review_at
+        report.append((face_count, needs_review))
+    return report
+
+
+batch = [[&quot;双面&quot;, &quot;单面&quot;], [], [&quot;双面&quot;]]
+assert plan_batch(batch, 3) == [(3, True), (0, False), (2, False)]
+assert plan_batch(batch, 2) == [(3, True), (0, False), (2, True)]
+assert plan_batch([], 3) == []
+for bad_batch, bad_limit in [([[&quot;待定&quot;]], 3), ([], 0)]:
+    try:
+        plan_batch(bad_batch, bad_limit)
+    except ValueError:
+        continue
+    raise AssertionError(&quot;没有拒绝无效输入&quot;)
+</code></pre>
+<p>保存为 <code>scan_plan.py</code>，运行 <code>python3 scan_plan.py</code>（不加 <code>-O</code>），预期无输出。第一条断言把空卷放在非空卷之后：若把 <code>face_count = 0</code> 提到外层循环之前，就会报 3、3、5，连空卷也被标为复核。若移进内层循环，每张都会清零，非空卷只剩最后一张的贡献；空卷没有机会清零，会沿用上一卷的数，若第一卷便为空则读取尚未赋值的局部名。按卷清零，才能保证每处理完一张，当前值恰好是<strong>本卷已处理纸张</strong>的面数。相反，<code>report</code> 应每批创建一次；若每卷都新建，前卷的记录会消失。</p>
+<p>作者还建议核对输入、启用未初始化警告、在合适的环境用内存检查器或调试填充值。它们能暴露部分未赋值的问题，却不认识“换卷”的业务事件。<strong>本站语言校读（非出版社勘误）：</strong> PDF 440 说 Visual Basic 不支持声明时初始化，不宜照搬到现代 .NET 版；<a href="https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/statements/dim-statement#specifying-an-initial-value">当前 <code>Dim</code> 文档</a>给出了带初值的声明。PDF 442 又把“定义”说成给变量一个具体值；按 <a href="https://eel.is/c++draft/basic.def#example-1">C++ 工作草案的声明与定义</a>，<code>extern int n;</code> 可以仅是声明，块内普通的 <code>int n;</code> 已是定义，<code>int n = 0;</code> 则还给出了显式初值。以后的 <code>n = 3;</code> 是赋值；不能为满足“已定义”就认定计数已经归零。</p>
+</section>
+<section id="scope">
+<h2>可见性、引用跨度、存活期：三种不同的问法</h2>
+<p>§10.4 先问<strong>可见性（scope）</strong>：在代码的什么位置，用这个名字能指到这个变量？再问代码实际怎样使用它。设登记员把第一卷的过录过程写成函数中的八条直线语句：①记卷号，②面数归零，③抄盒号，④面数加二，⑤面数加一，⑥抄日期，⑦写出面数，⑧签名。只为测量，每步算一条语句，每条只计一次引用位置，不把读写同一句拆成两条。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch10-reference-window.svg" target="_blank" rel="noopener" aria-label="放大查看：同一卷面数的四次引用（在新标签页打开）"><img src="../diagrams/exports/ch10-reference-window.svg" width="456" height="310" style="min-width:0" loading="lazy" alt="八条语句中，卷面数在第 2、4、5、7 条被引用，三段分别隔 1、0、1 条；首次至末次含 6 条，函数局部名覆盖整段。"></a><figcaption>图 10-1｜每格一条直线语句。上栏是名字能被解析的位置，中栏只标实际读写，下栏从首个引用连到末个引用；没有一栏表示运行耗时。本站按过录单绘制，非原书插图。</figcaption></figure>
+<ul>
+<li><strong>跨度（span）</strong>是相邻两次引用之间隔了几条语句，端点不算。卷面数在 2、4、5、7 被引用，跨度依次是 1、0、1，平均为 2/3 条。相邻两条都用到它，跨度是零，不是一。</li>
+<li><strong>本章称的存活期（live time）</strong>从首次引用数到末次，含两个端点，所以是 <code>7 − 2 + 1 = 6</code> 条。即使让第 3、6 条也都引用它，平均跨度变为零，存活期仍是六条。这里数的是源代码，不是运行毫秒数，也不是编译器针对某次赋值分析的活跃区间。</li>
+<li><strong>可见不等于已赋值，也不等于仍需使用。</strong> 若这八步同在一个 Python 函数里，且计数为普通局部名，第一步就会把这个名字解析为函数局部名；那时去读会得到 <code>UnboundLocalError</code>。第八步仍能读，按规格却不再需要读。Python 的普通 <code>for</code> 不另设函数内的局部作用域，前例每卷归零靠执行赋值，不是靠缩进创建新名字。见 <a href="https://docs.python.org/3/reference/executionmodel.html#resolution-of-names">Python 语言参考：名字解析</a>。</li>
+</ul>
+<p>原书例 10-7、10-8 的三个变量，按其行号算，平均存活期从约 54 缩到约 7；这是移动三处初始化后的<strong>示例算术</strong>，不是团队验收阈值。例 10-10、10-11 把旧、新收款的取数、求和、打印、保存分别放到一起，阅读一组时就不必同时追另一组。前提是两组工作可以这样重排；若必须先取同一时点的两份快照，就不能为了指标让取数时机错开。先让名字只在需要它的最小范围可见；确须共享时传结果或提供访问操作，比开放任意写入的全局计数好检查。</p>
+</section>
+<section id="persistence">
+<h2>持久性：函数返回、程序重启，还能留下什么？</h2>
+<p>§10.5 的持久性（persistence）问的是运行中这份数据<strong>能保留多久</strong>，不是它在源文件里跨了几行。作者依次讨论：块或一次调用所需的数据；由分配、释放或可达性决定的对象；可跨调用保留到程序结束的数据；写到文件或数据库后可跨运行恢复的值。书中的例子是用户设定的屏幕颜色：下次打开程序时，从文件读回的是保存的值，不是上次运行的那个变量还活着。“持久”也不表示永远不会被覆盖或删除。</p>
+<p><code>plan_batch</code> 返回后，调用者不能直接用局部名 <code>report</code>，但能拿到它返回的那张列表继续打印。反过来，一个名字很隐蔽，也不保证下次进来是新值：在 C++ 函数内写 <code>static int count = 0;</code>，名字限在块内，存储却贯穿程序，见 <a href="https://eel.is/c++draft/basic.stc.static#3">C++ 静态存储期</a>。拿这种计数器替代卷内的零，反而会串卷。若档案员要求次日补打昨天的表，接口应明确保存哪批报告、如何取回，而不是让调用方期待内存碰巧还在。</p>
+</section>
+<section id="binding">
+<h2>绑定时机：调阈值，应该影响哪一批？</h2>
+<p>§10.6 的绑定时机（binding time）问的是：<strong>谁在何时决定这里用哪个值</strong>？原书例 10-12 至 10-14 的标题栏颜色从代码里散写 <code>0xFF</code>，变成编译期可确定的命名常量，再变成读外部设置。即使都读设置，在程序载入、窗口创建、每次重绘时读取，看到新颜色的时机也不同。给值起名消除了散落的副本，并不自动让它变成运行时可调；反过来，“运行时决定”也不等于“每次使用都去读”。</p>
+<p>回到扫描室：若全馆永远同一阈值，集中用一个命名常量就足够。若下批可改、本批必须口径一致，交班员在开批时传入整数 <code>review_at</code> 即可；运行第二条断言，同样的面数 3、0、2，阈值从 3 降到 2，只有第三卷的复核标记改变。若处理每卷前都读可改的设置，班中调整一次，同批两个面数相同的卷可能一卷要复核、一卷不要。只有业务真的需要立即生效，才值得规定新旧值的分界，并在报告中记下各卷使用的规则。</p>
+<p>这里的“绑定”是策略选择的时点，不是说 Java 的字段赋值指令会在写代码时执行。原书的命名整数常量恰能由常量表达式确定；并非所有标上 <code>final</code> 的值都在编译期已知。<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.12.4">Java 语言规范 §4.12.4</a>要求常量变量是用常量表达式初始化的 <code>final</code> 基本类型或 <code>String</code> 变量；<code>final</code> 引用本身不可改指，也不代表对象内容不能改。</p>
+</section>
+<section id="shape">
+<h2>让分支和循环对应纸张清单</h2>
+<p>§10.7 引 Michael Jackson（1975）的观察：数据若按固定次序组成，处理步骤常也按序；若是几种形式中择一，代码常要选择；若有任意多项同类数据，就需要迭代。原书分别用依次读取员工字段、按时薪或薪金处理工资、遍历一串编号举例。这不是说看见数组就必须写某种 <code>for</code> 语法，而是拿输入形状检验控制流程有没有少处理一种情形。</p>
+<p>前例把三者嵌在一起：每卷按“起算、计数、出一行”的顺序完成；卷可以有多张纸，所以迭代纸张；每张纸的两种标签互斥，所以择一累加。外面再重复处理各卷。<strong>空卷</strong>跳过内层循环，仍出一行零面；<strong>没有卷的批次</strong>连外层也不进入，返回空表。若把输出挪进内层，每张纸都会多出一行，偏偏真正需要的空卷行却没了。此时该修正的是哪一层负责输出，而不是在函数末尾补零。</p>
+</section>
+<section id="purpose">
+<h2>一个变量一个目的，不是一个变量只能写一次</h2>
+<p>§10.8 的坏例（例 10-15）用 <code>temp</code> 暂存二次方程判别式的平方根，随后又拿同一变量交换两个根。算术可以正确，读者却得先证明前一种用途真的结束，才能理解后一次赋值。例 10-16 分开保存中间计算值和交换前的旧根。另一个原书反例让 <code>pageCount</code> 在非负时表示打印页数、在等于 −1 时表示出错：一次正常的求和就可能把失败偷偷算作少印一页。</p>
+<p>卷内的 <code>face_count</code> 会多次改变，意义却始终是“本卷截至当前的应扫面数”；<code>needs_review</code> 回答另一个问题。不用负数同时暗示“需要复核”或“标签未知”。已完成的空卷合法地产生 <code>(0, False)</code>；读到未知标签则不产生一份貌似完整的报告。若未来必须交付部分批次，把“处理失败”和“已完成且有面数”建成两种明确结果，再决定是否重算。光多添一个布尔标记，却允许“失败且又有可信面数”这种互相矛盾的组合，并没有解决问题。</p>
+<p>走查时可以反过来问：声明了却再也没有读者的名字，是否意味着少做了一步？若检查发现确实是废弃变量就删；若是算了复核标记却没写进登记表，修的应是遗漏的输出。<strong>声明负责抓另一个名字，初始化负责每卷归零，作用域限制能碰计数的人；三者不能互相代劳。</strong></p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 10 章 <em>General Issues in Using Variables</em>。以下为指定 PDF 页序，均从 1 起算，不是纸书页码。勘误与语言资料核对日期：2026-11-29。</p>
+<ul>
+<li>PDF 430–431 为章首；§10.1 <em>Data Literacy</em>，432–435；§10.2 <em>Making Variable Declarations Easy</em>，436–438，词尾勘误见 437。</li>
+<li>§10.3 <em>Guidelines for Initializing Variables</em>，439–444；§10.4 <em>Scope</em>，445–456，跨度在 446–447，存活期及行号算例在 448–451。</li>
+<li>§10.5 <em>Persistence</em>，457–458；§10.6 <em>Binding Time</em>，459–460；§10.7 <em>Relationship Between Data Types and Control Structures</em>，461–463。</li>
+<li>§10.8 <em>Using Each Variable for Exactly One Purpose</em>，464–466；通用检查表始于 466，续至 467，全章要点在 468。分卷扫描、八步过录单、图 10-1 和 Python 程序均为本站原创，不是原书示例的译文。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch09.html" rel="prev"><span class="page-label">← 上一页 · 第 9 章</span><span class="page-title">伪代码编程过程</span></a>
+  <a class="page-link next" href="ch11.html" rel="next"><span class="page-label">下一页 · 第 11 章 →</span><span class="page-title">变量名的力量</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
