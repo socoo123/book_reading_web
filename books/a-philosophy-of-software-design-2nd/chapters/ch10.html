@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 10 章中文导读：从 Tcl 临时变量清理到请求调度与 RAMCloud，区分改契约、底层恢复、上层聚合与明确终止。">
+  <title>第 10 章｜通过定义消除错误 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 10 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#handlers">§§10.1–10.2　数的是处理点，不是抛出点</a></li>
+<li><a href="#cleanup">§§10.2–10.3　清理承诺的是动作，还是结果？</a></li>
+<li><a href="#deletion">§10.4　删掉名字，不必让已经打开的文件失效</a></li>
+<li><a href="#substring">§10.5　同一对端点，三种取子串的答案</a></li>
+<li><a href="#masking">§10.6　底层屏蔽：把工作做成，而不是把报错拿掉</a></li>
+<li><a href="#aggregate">§10.7　上层聚合：五个缺参点，一个请求出口</a></li>
+<li><a href="#stop">§§10.8–10.10　停在哪里，取决于还敢保证什么</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html" aria-current="page">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 10 章｜通过定义消除错误</h1><p class="article-deck"><span lang="en">Define Errors Out Of Existence</span> · 清理四次，两次失败：哪些情况不必报错，哪一个失败必须让人知道？</p></header>
+<p>借还台导入一批记录，中途停了。善后程序照清单去清理三份临时资料，一份还没来得及生成，一份却确实存在，只是没有删除权限。如果把两者都报给值班员，他得反复确认第一份不用管；如果都当成成功，第二份就会留到下一班。</p>
+<p>第 9 章把几处短包告警合在一起，包太短这件事并没有消失。本章再往前问一步：<strong>调用者到底需要处理什么？</strong> 有时应改写成功的定义；有时失败仍然成立，却有一个比每个调用现场都更合适的处理点。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#handlers">§§10.1–10.2　数的是处理点，不是抛出点</a></li>
+<li><a href="#cleanup">§§10.2–10.3　清理承诺的是动作，还是结果？</a></li>
+<li><a href="#deletion">§10.4　删掉名字，不必让已经打开的文件失效</a></li>
+<li><a href="#substring">§10.5　同一对端点，三种取子串的答案</a></li>
+<li><a href="#masking">§10.6　底层屏蔽：把工作做成，而不是把报错拿掉</a></li>
+<li><a href="#aggregate">§10.7　上层聚合：五个缺参点，一个请求出口</a></li>
+<li><a href="#stop">§§10.8–10.10　停在哪里，取决于还敢保证什么</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html" aria-current="page">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="handlers">
+<h2>§§10.1–10.2　数的是处理点，不是抛出点</h2>
+<p>这里的“异常”不限于语言里的 <code>throw</code>。如果函数用一个特殊返回值表示没做成，调用者照样得决定下一步。一次写入做到一半失败，向上报之前要交代哪些改动已经生效；改为重发也不轻松，原消息若只是晚到，还得辨认重复项。异常路径又少有机会像正常路径那样反复运行。</p>
+<p>作者举过用 Java 从文件读取一批消息的例子：输入文件可以只装半批，读到最后一条本是正常结束；找不到文件、无法还原对象却不是同一回事。把每一种状况都交给各处的调用者，类的接口就不再只是“怎样读”：读者还得知道何时退出、何时恢复、何时放弃。<strong>处理点</strong>是必须作这种决定的地方，不是每一行发现异常的代码。</p>
+</section>
+<section id="cleanup">
+<h2>§§10.2–10.3　清理承诺的是动作，还是结果？</h2>
+<p>作者回顾自己设计的 Tcl <code>unset</code>：默认要求待删除的变量存在。偏偏善后程序最不清楚的是，上一步究竟执行到了哪儿。若接口承诺“删除一个已有变量”，没找到确实无法完成动作；若承诺“返回成功时，这个名字已不在”，没找到反而说明目标已达成。不必让每个善后脚本包一层 <code>catch</code>。这是作者对契约的改议，并非说 Tcl 默认如此；<a href="https://www.tcl-lang.org/man/tcl/TclCmd/unset.html">Tcl 的命令手册</a>另列了 <code>-nocomplain</code>，其抑错范围也不只缺少变量。</p>
+<p><strong>本站手算。</strong> 借还台给每批导入分配独立的临时区，清单依次是预览 A、索引 B、快照 C。假定没有其他写入者，底层能对每项明确答复“已删除”“本来就没有”或“拒绝删除”。清理逐项尝试，只有三项都已不在才能报告整批成功。起初有 A、C，C 不允许删除。</p>
+<ol>
+<li><strong>第一遍。</strong> 删除 A，B 本来就没有，C 拒绝删除。实删 1 项，剩下 C；整批失败，报告“C：无删除权限”，而不报告 B 缺失。</li>
+<li><strong>原样再跑。</strong> A、B 都不在，C 仍拒绝。实删 0 项，仍剩 C，仍须报告失败。重跑没有额外副作用，不表示重跑就能成功。</li>
+<li><strong>授权后再跑。</strong> A、B 不在，C 可以删除。实删 1 项，集合变空；第四遍三项都不在，实删 0 项，同样成功。最后两遍的动作不同，结束状态相同，这才是清理所需的幂等性。</li>
+</ol>
+<figure class="concept-figure"><a href="../diagrams/exports/ch10-cleanup-state.svg" target="_blank" rel="noopener" aria-label="放大查看：四遍清理，各剩几项？"><img src="../diagrams/exports/ch10-cleanup-state.svg" width="352" height="354" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="四遍清理：头两遍都剩下无权删除的 C，修正权限后清空，再跑一遍仍为空。"></a><figcaption>本站图 10-1｜沿同一批临时资料往下读。第二遍和第四遍都没删掉任何一项；前者失败、后者成功，差别在于目标状态是否已经达到。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch10-cleanup-state.mmd">可编辑图源</a></figcaption></figure>
+<p>若值班员得到的不是“本来就没有”，而是“查不到结果”，也不能标记已清理。<strong>没有证据证明东西还在，不等于已经证明它不在。</strong> 反过来，如果任务本身是在核对“上一步有没有生成快照”，缺失就有诊断价值；应保留严格的核对操作，不能拿善后接口代替它。</p>
+</section>
+<section id="deletion">
+<h2>§10.4　删掉名字，不必让已经打开的文件失效</h2>
+<p>书里写到一个让人头疼的场面：想删除文件，却要先找到谁开着它。作者欣赏的 Unix 设计把两个时刻拆开了：名字可以先从目录消失，已经打开文件的进程仍能用自己的描述符。这样，删除方不必要求读者先退出，读者也不会仅因名字消失而在下一次读取时出错。</p>
+<p>按 <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/unlink.html">POSIX 的 unlink 规范</a>，成功移除的是指定目录项，不是所有硬链接。最后一个链接去掉之后，如果还有打开的描述符或内存映射引用文件，内容的回收要等这些引用消失；权限不足等原因仍能令调用失败。<a href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew">Microsoft 的 DeleteFileW 文档</a>则区分共享方式：其他句柄打开时未允许 <code>FILE_SHARE_DELETE</code>，可能挡住删除；允许共享删除也不等于一定有删除权限。常规语义是标记待删除，最后一个句柄关闭才完成；文档另列了 POSIX 风格的删除。原书的对比在于名字和使用权是否必须同时消失，不是两个平台一概能删或不能删。</p>
+</section>
+<section id="substring">
+<h2>§10.5　同一对端点，三种取子串的答案</h2>
+<p>还是用四个 ASCII 字符 <code>CART</code>，下标分别为 0、1、2、3。请求从 −2 起、到 3 之前的字符。先别把“越界”当成问题本身，看看三种接口究竟在问什么：</p>
+<ul>
+<li><strong>Java 现行契约：端点合法吗？</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#substring%28int,int%29">Java SE 21 的 String 规范</a>要求 <code>0 ≤ begin ≤ end ≤ length</code>。<code>substring(-2, 3)</code> 抛出 <code>IndexOutOfBoundsException</code>，不返回文本。</li>
+<li><strong>作者提议：哪些现有字符落在请求范围内？</strong> 取同时满足 <code>−2 ≤ i &lt; 3</code> 的有效下标，只有 0、1、2，结果是 <code>CAR</code>。若起点大于终点，没有任何字符满足条件，结果为空。这是替代设计，不是 Java 的隐藏选项。</li>
+<li><strong>Python 的普通正向切片：负端点从末尾算。</strong> 按 <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python 序列规则</a>，<code>"CART"[-2:3]</code> 的起点是 <code>4 − 2 = 2</code>，只得到 <code>R</code>。超出右端也不必为空：<code>"CART"[2:9]</code> 得到 <code>RT</code>。切片对越界宽容，不等于采用了作者的交集定义。</li>
+</ul>
+<p>选择时看调用者的目的：预览栏只想显示能取到的文字，区间交集省掉了补边界的代码；若解析器必须核对报文宣称的字段长度，默默给它一段较短的文本，就抹掉了它辨认残缺报文的依据。</p>
+</section>
+<section id="masking">
+<h2>§10.6　底层屏蔽：把工作做成，而不是把报错拿掉</h2>
+<p>有些错误不能靠改定义消失。TCP 传输中字节不能少；丢包后可以重传，由传输层恢复次序并处理重复，应用就不必在每次读取时修补单个丢包。这叫<strong>屏蔽</strong>：异常确实发生了，底层有办法继续履行原来的承诺。它不保证断掉的连接仍会交付数据（见 <a href="https://www.rfc-editor.org/rfc/rfc9293.html">TCP 规范 RFC 9293，§§2.2、3.8.3</a>）。</p>
+<p>作者还用一种 NFS 客户端策略说明代价：文件服务器不响应时继续等待、重试，让编译器不必为每次读文件都写恢复逻辑。代价是编译器也跟着等。若上层任务明明可以在截止时间改用另一份输入，屏蔽到无限期等待就剥夺了那项选择。这里讨论的是书里的恢复取舍，不是所有挂载配置的行为。</p>
+</section>
+<section id="aggregate">
+<h2>§10.7　上层聚合：五个缺参点，一个请求出口</h2>
+<p>原书图 10.1 画出三个 URL 处理方法，各有 2、1、2 个位置读取必需参数。每处都各写一段捕获代码来组织错误响应。图 10.2 保留全部五处取参，只把捕获移到分派请求的调度器：取不到参数时，异常越过业务方法，在当前请求的边界处理。<strong>从五个处理点变成一个</strong>，数的是代码位置，不是说一条请求会读五个参数。缺参数的请求仍然失败。</p>
+<p>取参代码最清楚缺了哪个字段，所以由它描述原因；调度器最清楚怎样结束这次请求，于是由它生成错误响应、确保本次状态清理完毕，再接下一次。无效参数、无权操作也可以共用这个出口，而不必丢掉各自的类别和说明。整个进程的数据已损坏，却不能假装只是又来了一条坏请求。与屏蔽相反，聚合允许异常往上走，直到有足够上下文执行共同的善后。</p>
+<p>RAMCloud 的聚合不是多写一个 <code>catch</code>。它本来就必须能利用其他服务器上的副本，从一台服务器崩溃中恢复。书里说，遇到个别对象损坏时，它让承载对象的服务器停止，由已有的整机恢复机制接手，而不另建一条只修一个对象的流程。<strong>提升了故障的处理粒度</strong>，并没有减少这一次要恢复的数据。作者给出的取舍是：对象损坏罕见，值得换少一套难测的恢复逻辑；若每丢一个包都这样做，恢复成本就压过了好处。</p>
+</section>
+<section id="stop">
+<h2>§§10.8–10.10　停在哪里，取决于还敢保证什么</h2>
+<p>书里的 <code>ckalloc</code> 是第四种选择：应用统一通过它分配内存，失败就指出原因并终止，而不把“也许没分到”的检查散布到每一处调用，再等一次不明不白的崩溃。这不是底层替应用恢复，也不是只取消一个请求。适不适合停止整个应用，要看它的职责：工具发现内部结构不一致，继续写可能更糟；而靠副本保住数据正是复制存储服务的价值，只报错退出不能算交付了这个服务。</p>
+<p>§10.9 的学生网络模块提供了反例：它捕获所有通信异常后照常返回。上层既不知道消息有没有丢，也不知道对端是否还活着，无法决定怎样补救。这像清理程序把“拒绝删除 C”也折算成成功。<strong>能证明目标已达成，可以改契约消去特例；能在底层补救，可以屏蔽；只有上层能作共同决定，就聚合；无法安全继续，才在恰当范围内留下诊断并终止。</strong></p>
+<p>到<a href="ch11.html#review">第 11 章的评审练习</a>，不妨带上两份候选清理契约：“报告每一项是否真的删过”和“保证这批临时项已不在”。让同一位值班员拿它们处理上述四遍输入，比一下他在几处必须作决定，又还能不能看见那份删不掉的快照。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB。第 10 章在包内 <code>OEBPS/part0014.xhtml</code>；以下标识是该文件内的锚点，不是本站链接。</p>
+<ul>
+<li>§10.1（<code>#a299</code>）讨论异常路径、二次错误与测试难点；§10.2（<code>#a29A</code>）、§10.3（<code>#a29B</code>）从 Tcl 清理说明多余的异常与契约重写。</li>
+<li>§10.4（<code>#a29C</code>）比较打开文件的删除语义；§10.5（<code>#a29D</code>）提出宽容的 Java 子串替代契约。正文链接的 Tcl、POSIX、Microsoft、Oracle 与 Python 官方资料用于区分书中主张和实际接口（2026-11-29 核查）。</li>
+<li>§10.6（<code>#a29E</code>）是 TCP 与 NFS 的屏蔽；§10.7（<code>#a29F</code>）是请求异常聚合与 RAMCloud 故障提升。原书图 10.1（<code>#a2CD</code>）逐处捕获，图 10.2（<code>#a2CT</code>）移到调度器。</li>
+<li>§10.8（<code>#a29G</code>）、§10.9（<code>#a29H</code>）、§10.10（<code>#a29J</code>）依次讨论明确终止、过度隐藏及全章取舍。临时区四遍清理、本站图 10-1、<code>CART</code> 三种结果和报文反例为本站教学设计，不是原书实验或图表。</li>
+<li>原章脚注 1（<code>#a2CE</code>）引 <a href="https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf">Yuan 等的 OSDI 2014 论文</a>。研究者从五个分布式数据系统抽取了 198 个故障案例，其中 48 个属于灾难性故障（表 1）。在这 48 个案例中，92% 的起点是软件已经明确报告的非致命错误，后续处理不当才酿成灾难。这不是对所有软件故障的统计。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch09.html" rel="prev"><span class="page-label">← 上一页 · 第 9 章</span><span class="page-title">放在一起还是分开？</span></a>
+  <a class="page-link next" href="ch11.html" rel="next"><span class="page-label">下一页 · 第 11 章 →</span><span class="page-title">设计两次</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 352 354" width="352" height="354" role="img" aria-labelledby="title desc">
+  <title id="title">同一清单，四次清理</title>
+  <desc id="desc">始终按 A、B、C 清理。第一遍实删 A，第二遍没删，两遍都因 C 不可删而失败。开放权限后第三遍实删 C，第四遍没删，两遍都成功。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}.label{font-weight:650}.detail{font-size:15px}.transition{font-size:13px;fill:var(--line)}.status{text-anchor:end;font-weight:650}.failed{fill:var(--accent)}.box{fill:var(--box);stroke:var(--line)}.blocked{fill:var(--mark);stroke:var(--accent)}.edge{fill:none;stroke:var(--line);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <rect width="352" height="354" fill="var(--paper)"/>
+  <text class="label" x="12" y="20">清理清单：A、B、C</text>
+  <text class="detail" x="12" y="42">起点：只有 A、C；C 不可删</text>
+  <rect class="blocked" x="10" y="53" width="332" height="57" rx="7"/>
+  <text class="label" x="22" y="77">第一遍 · 实删 1 项</text><text class="status failed" x="329" y="77">失败 · 剩 C</text>
+  <text class="detail" x="22" y="100">A 已删，B 本无，C 拒绝</text>
+  <path class="edge" d="M26 111v13m-4-5 4 5 4-5"/>
+  <rect class="blocked" x="10" y="128" width="332" height="57" rx="7"/>
+  <text class="label" x="22" y="152">第二遍 · 实删 0 项</text><text class="status failed" x="329" y="152">失败 · 剩 C</text>
+  <text class="detail" x="22" y="175">A、B 本无，C 拒绝</text>
+  <path class="edge" d="M26 186v18m-4-5 4 5 4-5"/>
+  <text class="transition" x="38" y="201">开放 C 的删除权限</text>
+  <rect class="box" x="10" y="208" width="332" height="57" rx="7"/>
+  <text class="label" x="22" y="232">第三遍 · 实删 1 项</text><text class="status" x="329" y="232">成功 · 无剩余</text>
+  <text class="detail" x="22" y="255">A、B 本无，C 已删</text>
+  <path class="edge" d="M26 266v16m-4-5 4 5 4-5"/>
+  <rect class="box" x="10" y="286" width="332" height="57" rx="7"/>
+  <text class="label" x="22" y="310">第四遍 · 实删 0 项</text><text class="status" x="329" y="310">成功 · 无剩余</text>
+  <text class="detail" x="22" y="333">A、B、C 本无</text>
+</svg>

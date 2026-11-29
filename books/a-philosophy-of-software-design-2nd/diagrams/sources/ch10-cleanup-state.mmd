@@ -1,0 +1,11 @@
+flowchart TB
+    accTitle: 同一清单，四次清理
+    accDescr: 起初有 A、C，C 不可删除。第一遍删除 A，第二遍没有可删项，两遍都因 C 拒绝删除而失败。开放 C 的删除权限后，第三遍删除 C，第四遍不必再删，两遍都成功。
+    start["清单：A、B、C<br/>起点：只有 A、C；C 不可删"]
+    one["第一遍 · 实删 1 项<br/>A 已删，B 本无，C 拒绝<br/>失败 · 剩 C"]
+    two["第二遍 · 实删 0 项<br/>A、B 本无，C 拒绝<br/>失败 · 剩 C"]
+    three["第三遍 · 实删 1 项<br/>A、B 本无，C 已删<br/>成功 · 无剩余"]
+    four["第四遍 · 实删 0 项<br/>A、B、C 本无<br/>成功 · 无剩余"]
+    start --> one --> two
+    two -->|"开放 C 的删除权限"| three
+    three --> four

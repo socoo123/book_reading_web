@@ -1,0 +1,11 @@
+flowchart LR
+    accTitle: 同一选区，三份调用草案
+    accDescr: 竖线隔开保留的前缀 be、要删除的 d 换行 a、保留的后缀 nd。整行方案由上层拼出 bend、改第 0 行再删第 1 行；单字符方案在位置 2 连删 d、换行和 a；区间方案交出端点 2、5。三案最后都留下 bend。
+    input["同一选区 [2,5)<br/>be ｜ d ↵ a ｜ nd<br/>↵ 表示 LF"]
+    line["整行 · 拼 be 与 nd<br/>改第 0 行，删第 1 行"]
+    one["单字符 · 总在位置 2 删<br/>依次删 d、↵、a"]
+    range["区间 · 一次交端点<br/>erase(2, 5)"]
+    result["共同结果：bend"]
+    input --> line --> result
+    input --> one --> result
+    input --> range --> result

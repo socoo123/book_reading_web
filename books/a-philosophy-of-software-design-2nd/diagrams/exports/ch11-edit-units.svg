@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 360 302" width="360" height="302" role="img" aria-labelledby="title desc">
+  <title id="title">同一选区，三份调用草案</title>
+  <desc id="desc">be 和 nd 之间的 d、换行与 a 是要删的选区。整行方案由上层拼出 bend、改第 0 行再删第 1 行；单字符方案在位置 2 连删 d、换行和 a；区间方案只给端点 2、5。每一案独立执行，都会留下 bend。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}.label{font-weight:650}.note{font-size:14px;fill:var(--line)}.mono{font:18px ui-monospace,'SFMono-Regular',Consolas,monospace}.center{text-anchor:middle}.hot{fill:var(--accent)}.rule{stroke:var(--line);fill:none;stroke-width:1.4;stroke-linejoin:round}.card{stroke:var(--line);fill:var(--box)}
+  </style>
+  <rect width="360" height="302" rx="7" fill="var(--paper)"/>
+  <text class="label" x="12" y="25">删除 [2,5)</text><text class="note" x="343" y="25" text-anchor="end">↵ 表示一个 LF</text>
+  <rect class="card" x="12" y="37" width="82" height="35" rx="4"/><rect x="98" y="37" width="164" height="35" rx="4" fill="var(--mark)" stroke="var(--accent)"/><rect class="card" x="266" y="37" width="82" height="35" rx="4"/>
+  <text class="mono center" x="53" y="60">be</text><text class="mono center hot" x="180" y="60">d ↵ a</text><text class="mono center" x="307" y="60">nd</text>
+  <text class="note center" x="53" y="91">保留</text><text class="note center hot" x="180" y="91">删除</text><text class="note center" x="307" y="91">保留</text>
+  <text class="label" x="12" y="122">接口</text><text class="label" x="98" y="122">调用者交出的操作</text><path class="rule" d="M12 131h336"/>
+  <text class="label" x="12" y="157">整行</text><text x="98" y="154">拼 be 和 nd，改第 0 行</text><text x="98" y="176">再删第 1 行</text>
+  <path class="rule" d="M12 187h336"/>
+  <text class="label" x="12" y="213">单字符</text><text x="98" y="213">在位置 2 依次删 d、↵、a</text>
+  <path class="rule" d="M12 226h336"/>
+  <text class="label" x="12" y="252">区间</text><text x="98" y="252">交两个端点：erase(2, 5)</text>
+  <rect x="12" y="266" width="336" height="30" rx="4" fill="var(--mark)"/><text class="center label" x="180" y="287">共同结果：bend</text>
+</svg>

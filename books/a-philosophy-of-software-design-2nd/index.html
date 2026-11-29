@@ -17,7 +17,7 @@
 <section class="book-frontmatter" aria-labelledby="book-title"><p class="eyebrow">BOOK 007 / 软件设计</p><h1 id="book-title">软件设计的哲学（第 2 版）</h1><p class="book-subtitle" lang="en">A Philosophy of Software Design</p>
 <p class="book-description">图书馆把新预约的保留期从三天延长到五天。通知还没到期，书却已经被后台释放。看上去只需改个数字，为什么柜台、通知和后台的维护者都得重新弄懂一遍馆规？这是一道贯穿前三章的本站练习，也是读这本书的入口：设计做得好，下一位改程序的人可以少知道哪些事？</p>
 <p class="book-description">John Ousterhout 从自己的工程实践与斯坦福 CS 190 课程出发，把设计当作一件可以通过评审和改写来练习的事。适合已经会写代码、开始维护别人作品的开发者，也适合带着一次实际改动组织评审的团队。书里的建议用来比较方案，不用来给类的大小、注释的数量或设计工时划及格线。</p>
-<p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览目录</a></p><dl class="metadata"><dt>作者</dt><dd lang="en">John Ousterhout</dd><dt>底本</dt><dd>Yaknyam Press，2021 年 7 月，英文第二版 v2.0（EPUB）</dd><dt>版权页 ISBN</dt><dd>978-1-7321022-1-7</dd><dt>已收录</dt><dd>前言与第 1–9 章 · 共 22 章</dd></dl>
+<p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览目录</a></p><dl class="metadata"><dt>作者</dt><dd lang="en">John Ousterhout</dd><dt>底本</dt><dd>Yaknyam Press，2021 年 7 月，英文第二版 v2.0（EPUB）</dd><dt>版权页 ISBN</dt><dd>978-1-7321022-1-7</dd><dt>已收录</dt><dd>前言与第 1–11 章 · 共 22 章</dd></dl>
 <p class="source-note">底本版权页与<a href="https://web.stanford.edu/~ouster/cgi-bin/book.php">作者的版本说明</a>确认版次。第二版重写了第 6 章，新增第 21 章，还在方法长度和注释问题上与《代码整洁之道》对读。本站按 EPUB 的章、小节和图号定位，不引用阅读器随字号变化的页数。</p></section>
 <section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>前言 · 二十二章</span></div><p class="directory-note">前言与第 1–3 章用两张预约单练习诊断复杂性，第 4–6 章用文件、HTTP 请求和文本编辑器检验接口。第 7–9 章回到同一个编辑器：如果文本按行存，谁来拼接被删断的两行？光标常在选区的一端，为什么反而不宜用一个对象管两者？</p>
 <a class="chapter-entry" href="preface.html"><span class="entry-number">序</span><span><strong>怎样练习设计判断</strong><small lang="en">Preface</small><small>为什么要把同一份程序再写一稿？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
@@ -30,8 +30,9 @@
 <a class="chapter-entry" href="chapters/ch07.html"><span class="entry-number">07</span><span><strong>不同的层次，不同的抽象</strong><small lang="en">Different Layer, Different Abstraction</small><small>两个方法签名相同，一个只转手，一个选择处理者；哪一层值得保留？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch08.html"><span class="entry-number">08</span><span><strong>把复杂性往下放</strong><small lang="en">Pull Complexity Downwards</small><small>协议能观测请求的往返时间，却不知道哪笔业务更急。哪些选择该留给上层？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch09.html"><span class="entry-number">09</span><span><strong>放在一起还是分开？</strong><small lang="en">Better Together Or Better Apart?</small><small>为什么光标与选区可以分开，某条错误日志反而该回到发现错误的地方？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch10.html"><span class="entry-number">10</span><span><strong>通过定义消除错误</strong><small lang="en">Define Errors Out Of Existence</small><small>两次清理同一份临时状态，第二次为什么也能成功？哪些失败仍得告诉调用者？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch11.html"><span class="entry-number">11</span><span><strong>设计两次</strong><small lang="en">Design it Twice</small><small>同样删去一段跨行选区，怎样从调用者要做的工作里看出三种文本接口的区别？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <h3>后续章节 <small>／ 尚未收录</small></h3><p class="book-description">以下按后续批次分组，组名为本站导读，不是原书分篇。</p>
-<h4>比较接口与方案</h4><ol start="10"><li>通过定义消除错误</li><li>设计两次</li></ol>
 <h4>写给代码读者</h4><ol start="12"><li>为什么要写注释？四种借口</li><li>注释应该说明从代码中看不出的事</li><li>选择名称</li><li>先写注释</li></ol>
 <h4>维护与可读性</h4><ol start="16"><li>修改已有代码</li><li>一致性</li><li>代码应当显而易见</li></ol>
 <h4>检验设计选择</h4><ol start="19"><li>软件开发趋势</li><li>面向性能做设计</li><li>决定什么重要</li><li>结语</li></ol>
