@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="250" viewBox="0 0 386 250" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">通知函数在哪一步选定？</title>
+  <desc id="desc">上半图，链接测试可执行文件时为通知函数选定一个定义。下半图，改传函数表后，同一个测试程序可以在调用扫描代码时传入不同的通知函数。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --rule:#647d6d; --field:#f3f0e7; --method:#e2ede4; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --rule:#a5b9aa; --field:#35392f; --method:#2b4436; } }
+    text { fill:var(--ink); font:15px system-ui,"PingFang SC",sans-serif; } .label { font-weight:650; } .small { font-size:13px; }
+    .box,.focus { fill:var(--field); stroke:var(--rule); stroke-width:1.4; } .focus { fill:var(--method); }
+    .arrow { fill:none; stroke:var(--rule); stroke-width:1.6; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="386" height="250" fill="var(--paper)"/>
+  <text x="16" y="25" class="label">链接时选：一个测试程序，一份定义</text>
+  <rect class="box" x="16" y="40" width="116" height="36" rx="5"/><rect class="focus" x="226" y="40" width="145" height="36" rx="5"/>
+  <text x="74" y="63" text-anchor="middle">扫描代码</text><path class="arrow" d="M132 58h87"/><text x="298" y="63" text-anchor="middle">测试通知函数</text>
+  <text class="small" x="16" y="98">链接测试实现，不链接真实通知实现。</text>
+  <path d="M16 116h355" fill="none" stroke="var(--rule)" stroke-dasharray="4 4"/>
+  <text x="16" y="145" class="label">调用时选：同一程序，两次传入不同函数表</text>
+  <rect class="box" x="16" y="160" width="116" height="32" rx="5"/><rect class="box" x="16" y="203" width="116" height="32" rx="5"/>
+  <rect class="focus" x="226" y="160" width="145" height="32" rx="5"/><rect class="focus" x="226" y="203" width="145" height="32" rx="5"/>
+  <text x="74" y="182" text-anchor="middle">扫描 · 调用 A</text><path class="arrow" d="M132 176h87"/><text x="298" y="182" text-anchor="middle">只记通知次数</text>
+  <text x="74" y="225" text-anchor="middle">扫描 · 调用 B</text><path class="arrow" d="M132 219h87"/><text x="298" y="225" text-anchor="middle">记下通知内容</text>
+</svg>

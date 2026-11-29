@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 19 章｜非面向对象的项目怎样安全修改？ · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="不用改写成类，怎样让同一段 C 扫描逻辑在测试中不通知真实系统？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 19 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">先看能否直接测，再决定要圈多大（章首与 An Easy Case，pp. 231–232）</a></li><li><a href="#section-2">扫描数据包：换掉谁，由哪一步决定？（A Hard Case，pp. 232–236）</a></li><li><a href="#section-3">加新行为：有时返回一个值就够了，有时要记录调用顺序（Adding New Behavior，pp. 236–239）</a></li><li><a href="#section-4">有 OO 迁移路径时：包一层还不等于可替换（Taking Advantage of Object Orientation，pp. 239–242）</a></li><li><a href="#section-5">“整个程序是一个对象”不是要求造一个巨类（It’s All Object Oriented，pp. 242–244）</a></li><li><a href="#section-6">本站练习：空函数和空宏，真的都只是“不发工单”吗？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li aria-current="page">非面向对象的项目怎样安全修改？</li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / MY PROJECT IS NOT OBJECT ORIENTED. HOW DO I MAKE SAFE CHANGES?</p><h1>第 19 章｜非面向对象的项目怎样安全修改？</h1><p class="article-deck">不用改写成类，怎样让同一段 C 扫描逻辑在测试中不通知真实系统？</p></header>
+<p>给旧 C 程序改一条判断，最怕的未必是判断复杂，而是你只有把通知真的发给另一个系统，才知道它作了什么决定。Feathers 不要求先把程序改写成类。他先问：哪些输入能安排，哪些结果能看见，妨碍测试的调用又能在哪里换掉？这三个问题决定了是直接测一个函数、在构建时换掉一个库，还是先用一组测试护住较大的一片代码。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">先看能否直接测，再决定要圈多大（章首与 An Easy Case，pp. 231–232）</a></li><li><a href="#section-2">扫描数据包：换掉谁，由哪一步决定？（A Hard Case，pp. 232–236）</a></li><li><a href="#section-3">加新行为：有时返回一个值就够了，有时要记录调用顺序（Adding New Behavior，pp. 236–239）</a></li><li><a href="#section-4">有 OO 迁移路径时：包一层还不等于可替换（Taking Advantage of Object Orientation，pp. 239–242）</a></li><li><a href="#section-5">“整个程序是一个对象”不是要求造一个巨类（It’s All Object Oriented，pp. 242–244）</a></li><li><a href="#section-6">本站练习：空函数和空宏，真的都只是“不发工单”吗？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li aria-current="page">非面向对象的项目怎样安全修改？</li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>先看能否直接测，再决定要圈多大（章首与 An Easy Case，pp. 231–232）</h2>
+<p>原书先看 Linux 的 <code>set_writetime</code>。传入的缓冲区若不是脏的，函数就清零 <code>b_flushtime</code>；若是脏的，它按 <code>jiffies</code> 和 <code>flag</code> 所选的期限计算新时刻，仅当原时刻为零或晚于新时刻时才更新。安排好时钟值、期限配置和缓冲区状态，调用后直接查看结构体字段即可。例如给一个已有更早刷新时刻的脏缓冲区，预期是保留原值，而不是每次都重算覆盖。这里虽有全局数据，结果却不藏在进程外，不必为了测这一点就引入替身。</p>
+<p>反过来，调用链尽头若是设备、数据库或供应商库，为每个叶子函数单独开缝可能比这次改动还难。书中的起步办法是沿影响找<a href="ch12.html">第 12 章</a>所说的收束点（pinch point），让一组测试先观察一片相关代码的效果；仅打断那些不打断就无法把它放进测试环境的依赖。这样得到的反馈较粗，但不必等每个函数都能孤立运行才动手。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>扫描数据包：换掉谁，由哪一步决定？（A Hard Case，pp. 232–236）</h2>
+<p><code>scan_packets</code> 遍历包链，调用 <code>loc_scan</code> 扫描当前包；若扫描结果带有 <code>INVALID_PORT</code> 位，就把结果和<strong>当前包</strong>交给 <code>ksr_notify</code>。后者会通知第三方。保留扫描和分支、只隔离通知，有两种看似相同的做法：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>在哪里生效</th>
+<th>能证明什么，有何代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接接缝：提供同名同签名的 <code>ksr_notify</code></td>
+<td>编译扫描模块时保留外部调用。链接测试可执行文件时，为该符号提供测试实现，而不是生产库中的定义。调用处不必改。</td>
+<td>空实现能阻止外发，适合先钉住别的行为；要证明通知的次数、参数，得让替身记录。一个测试可执行文件对这个符号绑定一个定义。不同用例需要它表现不同时，可以让同一实现读取各用例设置的状态，但须设置和复原，并非每个用例都能重新选一次链接目标。</td>
+</tr>
+<tr>
+<td>预处理接缝：在 <code>TESTING</code> 下定义函数式宏</td>
+<td>在扫描模块包含库的声明之后、调用之前，定义一个展开为空的 <code>ksr_notify(code, packet)</code>；预处理器先消掉这处调用，后面无需解析它的外部符号。</td>
+<td>宏只影响看到它的源码，不会改写别的已编译模块；只给测试入口加 <code>-DTESTING</code> 也改不了已编好的扫描模块。空宏不执行通知，甚至不求值实参。测到的是这个条件编译版本，不是通知已按约定送达。</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书先把测试 <code>main</code> 和宏都放在扫描源文件里，又演示将替换定义移到上方包含的 <code>scannertestdefs.h</code>，测试代码移到下方包含的 <code>testscanner.tst</code>。拆成两个文件是为了好读；<code>#include</code> 之后，它们仍是同一个翻译单元，不是靠链接替换。只测扫描模块时可由测试版本带入自己的 <code>main</code>；要汇总多组测试，则让各文件提供测试函数，由一个入口调用。作者把这类宏的使用限制在测试构建里。没有宏预处理器的过程式语言，不必硬仿这一招，可回到链接替换和较大范围的测试。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>加新行为：有时返回一个值就够了，有时要记录调用顺序（Adding New Behavior，pp. 236–239）</h2>
+<p>原书偏向先为<strong>新函数</strong>写测试，不把所有新逻辑塞回旧函数。<code>send_command</code> 接受编号、姓名和命令串，按编号选择报文格式，再交给 <code>mart_key_send</code>。若组装和发送合在一起，要看一个分隔符是否正确也得截取发送调用。把组装放进 <code>form_command</code> 后，测试给定三项输入，直接比较返回的整条报文；薄薄的 <code>send_command</code> 再负责发送和释放。格式测试没有证明传输成功，但覆盖格式规则不再依赖传输。注意 p. 237 末段清单把返回指针命名为 <code>command</code>，却写成 <code>free(message)</code>；按示例意图应释放返回的 <code>command</code>，不能照抄那个变量名。</p>
+<p>贷款计息是另一种情形：<code>calculate_loan_interest</code> 按贷款编号读记录，再按贷方编号读记录，随后更新贷款记录。只抽出算术，无法证明“读谁、先后如何、写谁”。原书把 <code>retrieve</code>、<code>update</code> 等函数指针装进一个 <code>struct database</code>。让新函数通过这张表访问数据库，生产时指向真实函数，测试时指向记录操作的函数，再断言调用轨迹。与链接替换不同，若把表作为参数传入，同一可执行文件的两次调用就可以用不同实现，不必操纵一个替身的全局模式。代价是调用方要提供这张表，每处要观察的数据库调用也必须经过它；只要还有一处绕过表直连数据库，那一处就不受替身控制。其他语言若连这条间接调用的路也没有，书中承认：未必能为这样的函数先写单测，可以到更高一层检查结果。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch19-binding-time.svg" title="打开原尺寸图示"><img alt="链接时为测试程序选择通知函数；运行时为每次调用传入函数表" src="../diagrams/exports/ch19-binding-time.svg" width="386" height="250" style="min-width:0;max-width:386px;margin-inline:auto"></a><figcaption>本站图 19-1｜上半幅是扫描器的链接接缝：同一测试可执行文件为通知函数绑定一个定义。下半幅是假设把<strong>同一个通知动作</strong>改为经参数传入的函数表来调用：这一次可用记录器，下一次可换别的实现。下半幅是本站为比较选择时机而作的改写；原书的函数指针例子用的是数据库操作。</figcaption></figure>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>有 OO 迁移路径时：包一层还不等于可替换（Taking Advantage of Object Orientation，pp. 239–242）</h2>
+<p>回到 <code>ksr_notify</code>。若能将相关代码改用 C++ 编译，原书演示了怎样不动扫描规则，一步步从全局函数走到对象接缝。可以逐块迁移，不必先让整套 C 程序通过 C++ 编译；让有关代码在新编译方式下工作，本身就是成本。</p>
+<ol>
+<li><strong>先保持生产行为。</strong> 以 <code>ResultNotifier</code> 的虚方法包住通知，保留原来的名称和参数。在包装器的实现文件中以 <code>extern "C"</code> 声明旧函数，方法体调用 <code>::ksr_notify(...)</code>，这里的 <code>::</code> 指全局函数而非方法自身。让旧调用点不再直接看到全局函数的声明，可借编译错误找到要改经包装器的地方。</li>
+<li><strong>认清中间状态。</strong> <code>globalResultNotifier.ksr_notify(...)</code> 仍固定找那个全局实例。此时生产路径只是多了一层转发；测试即使新建一个假通知器，扫描代码也不会调用它。</li>
+<li><strong>让调用者能选择接收者。</strong> 将 <code>scan_packets</code> 收进 <code>Scanner</code>，让它通过成员引用 <code>notifier</code> 发通知。默认构造函数把引用绑定到全局真实对象，另一个构造函数接受调用方提供的 <code>ResultNotifier&amp;</code>。原有调用方改为通过 <code>Scanner</code> 调用；测试构造自己的 <code>Scanner</code>，交给它一个覆写虚方法的记录器。同一条扫描分支现在既能沿用旧通知，也能被观察，不必换链接目标。</li>
+</ol>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>“整个程序是一个对象”不是要求造一个巨类（It’s All Object Oriented，pp. 242–244）</h2>
+<p>作者的思想实验是把约一百个过程装进一个 <code>program</code> 类，从新 <code>main</code> 创建它并转调旧入口。假定只是这样的机械搬动，行为没有因此改变，依赖也没有自动分开。这个比喻的用意恰好在下一步：把通知这样的独立职责切出来，让需要它的代码能选择与谁合作。对象接缝不仅能测试，还能成为以后扩展的边界；若想继续整理，可按职责聚合函数、提取方法，见<a href="ch20.html">第 20 章</a>。</p>
+<p>作者建议有合适的 OO 后继语言时朝那个方向走，并没有说类是测试的前提。仍用 C 时，能算出来的结果可以直接返回，顺序重要的外部操作可以传函数表，暂时改不了调用点可以换链接目标。链接和预处理这两种接缝主要帮你把旧代码放进测试；构建成功，并不会自动澄清生产代码的职责。</p>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>本站练习：空函数和空宏，真的都只是“不发工单”吗？</h2>
+<p>假设仓库巡检按货位顺序扫描库存；每遇到零库存，发一张盘点工单，单号从 1 连续编号，并返回发单总数。生产实现会把单发给仓库，测试不应联系仓库。下面是完整测试所需的三个文件，使用 C99，无需外部库。</p>
+<p><code>review.h</code>：</p>
+<pre><code class="language-c">void recount(int bin, int ticket);
+int flag_empty(const int stock[], int n);
+</code></pre>
+<p><code>review.c</code>：</p>
+<pre><code class="language-c">#include &quot;review.h&quot;
+
+int flag_empty(const int stock[], int n)
+{
+    int found = 0;
+    for (int bin = 0; bin &lt; n; ++bin)
+        if (stock[bin] == 0)
+            recount(bin, ++found);
+    return found;
+}
+</code></pre>
+<p><code>check.c</code>（提供通知替身，不链接生产发单模块）：</p>
+<pre><code class="language-c">#include &lt;assert.h&gt;
+#include &quot;review.h&quot;
+
+static int calls;
+
+void recount(int bin, int ticket)
+{
+    assert((calls == 0 &amp;&amp; bin == 0) || (calls == 1 &amp;&amp; bin == 2));
+    assert(ticket == calls + 1);
+    ++calls;
+}
+
+int main(void)
+{
+    const int stock[] = {0, 5, 0};
+    int total = flag_empty(stock, 3);
+    assert(total == 2);
+    assert(calls == 2);
+    return 0;
+}
+</code></pre>
+<p><strong>先预测，再核对。</strong> 用 <code>cc -std=c99 review.c check.c -o check &amp;&amp; ./check</code> 构建测试版本（不定义 <code>NDEBUG</code>）。预期无输出，退出码为 0：货位 0、2 各触发一次，替身依次收到 <code>(0, 1)</code>、<code>(2, 2)</code>。即使把替身函数体换成空的，调用前的 <code>++found</code> 仍会执行，总数仍是 2；但那样就无法证明单发给了哪两个货位。</p>
+<p>现在只在纸上改：在 <code>review.c</code> 的 <code>#include</code> 后添一行 <code>#define recount(bin, ticket)</code>。两个应发单的分支各自展开成一个空语句，<code>++found</code> 不再出现；因此返回 <strong>0</strong>，不是“仍返回 2，只是不通知”。这正是链接时换实现与预处理时删调用的区别。若必须用空宏只隔离外发，应先把计数移到调用外，并确保计数和发单仍同在零库存分支里；若还要验证发单的参数和顺序，保留调用并记录，才有证据。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 19 章 <em>My Project Is Not Object Oriented. How Do I Make Safe Changes?</em>，印刷 pp. 231–244（PDF 第 254–267 页）。缓冲区刷新（p. 232）、扫描通知和测试构建（pp. 232–236）、命令组装与数据库函数表（pp. 236–239）、C++ 通知器与 <code>Scanner</code>（pp. 239–242）以及单一 <code>program</code> 的思想实验（pp. 242–244）来自原书。本站图 19-1、仓库巡检程序、替身与空宏的预测是本站讲解，不是原书清单；记录到调用不等于验证了真实外部系统。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch18.html"><span class="page-label">← 上一页</span><span class="page-title">测试代码碍事了</span></a><a class="page-link next" rel="next" href="ch20.html"><span class="page-label">下一页 →</span><span class="page-title">这个类太大了，不能让它继续长大</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

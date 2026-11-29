@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 20 章｜这个类太大了，不能让它继续长大 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="预订要算总价，费用计算器需要整个预订，还是只需要一个金额？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 20 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">先别继续长大：单一职责看的是变化理由（pp. 245–249）</a></li><li><a href="#section-2">用方法找线索，不让方法名替你决定（启发法 1–3，pp. 247–251）</a></li><li><a href="#section-3">画出谁使用谁：预订与费用的两种切法（启发法 4，pp. 251–260）</a></li><li><a href="#section-4">从客户眼里找主责：实现变小，接口不一定变小（启发法 5，pp. 260–264）</a></li><li><a href="#section-5">切口不清时做草稿；真正下刀时看当前工作（启发法 6–7，pp. 264–266）</a></li><li><a href="#section-6">从候选职责到安全提取：先留住入口（Moving Forward，pp. 266–268）</a></li><li><a href="#section-7">本站推演：一次还能编译的搬迁，丢的是哪一项行为？</a></li><li><a href="#section-8">提取之后：别为了追上草图再拆一次（After Extract Class，p. 268）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li aria-current="page">这个类太大了，不能让它继续长大</li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / THIS CLASS IS TOO BIG AND I DON’T WANT IT TO GET ANY BIGGER</p><h1>第 20 章｜这个类太大了，不能让它继续长大</h1><p class="article-deck">预订要算总价，费用计算器需要整个预订，还是只需要一个金额？</p></header>
+<p>租期延长一天，和账单多收一笔附加费，为什么要改同一个类？最初的理由往往很合理：数据就在这里，加几行最方便。等续租规则和收费规则都要改，两个人动到同一批字段，却很难说清各自影响了什么。本章把这件事分成两个问题：<strong>哪些代码其实在做不同的事？为了眼下的改动，能安全地把哪一件移出去？</strong> 前一个问题可以在纸上大胆试，后一个不能靠一张好看的设计图回答。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">先别继续长大：单一职责看的是变化理由（pp. 245–249）</a></li><li><a href="#section-2">用方法找线索，不让方法名替你决定（启发法 1–3，pp. 247–251）</a></li><li><a href="#section-3">画出谁使用谁：预订与费用的两种切法（启发法 4，pp. 251–260）</a></li><li><a href="#section-4">从客户眼里找主责：实现变小，接口不一定变小（启发法 5，pp. 260–264）</a></li><li><a href="#section-5">切口不清时做草稿；真正下刀时看当前工作（启发法 6–7，pp. 264–266）</a></li><li><a href="#section-6">从候选职责到安全提取：先留住入口（Moving Forward，pp. 266–268）</a></li><li><a href="#section-7">本站推演：一次还能编译的搬迁，丢的是哪一项行为？</a></li><li><a href="#section-8">提取之后：别为了追上草图再拆一次（After Extract Class，p. 268）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li aria-current="page">这个类太大了，不能让它继续长大</li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>先别继续长大：单一职责看的是变化理由（pp. 245–249）</h2>
+<p>Feathers 见过一支团队：架构图上几个主要类分工清楚，一翻实现，每个框里面却还装着约十个类的工作。问题不在超过了多少行，而在三件日常工作一起变难：读一个方法得提防许多共享字段；本可并行的需求挤在一个类上；想测其中一件事，又得建立整个对象、隔着不相干的行为观察结果。封装本来是为了缩小推理范围，把太多东西关在一起反而做不到这一点。</p>
+<p>新需求不必等整顿完才能动。若新行为能单独表达，可用 <em>Sprout Class</em>（萌芽类），让旧类只负责委派；若眼下只能留在原处，<em>Sprout Method</em>（萌芽方法）虽然多添了一个方法，至少给这项工作起了名字。两者都是给这次新增代码找落点，不等于已经拆掉旧职责。单一职责原则（SRP）问的是一个类在系统里有什么主要目的、因什么而改变，不是要求一个类只留一个方法。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>用方法找线索，不让方法名替你决定（启发法 1–3，pp. 247–251）</h2>
+<p><strong>1．按方法存在的理由分组。</strong> 原书的 <code>RuleParser</code> 公开 <code>evaluate</code> 和 <code>addVariable</code>。给变量 <code>a</code> 绑定值 1，再求 <code>a + 3</code> 得到 4；光说它“解析规则”漏掉了求值和管理变量。把方法名连同可见性写下来，还能看见另一层：一组以 <code>Expression</code> 结尾的方法接收节点、返回子表达式的值；<code>nextTerm</code> 与 <code>hasMoreTerms</code> 则都在处理下一项。这样辨出了语法解析、求值、切分词项、变量管理四种工作，<strong>不是因此就欠下四次提取</strong>。小语言可以边解析边求值；一张只把名字映射到整数的表，也未必值得再包成 <code>SymbolTable</code>。图 20.2 是假设从头设计时的一种可能，不是对现有实现的施工图。</p>
+<p><strong>2．看被藏起来的方法。</strong> 想单测 <code>nextTerm</code> 就把它改为公开？这样 <code>RuleParser</code> 的用户反而会疑惑：求值前还要自己推进游标吗？同一个方法放在 <code>TermTokenizer</code> 上却是恰当的公开操作。解析器可以私下使用这个分词对象，自己的用户仍然只看见求值入口。私有或受保护的方法很多是线索，不是把它们一律公开的理由。</p>
+<p><strong>3．看已经写死、但将来可能改的决定。</strong> 这里的“决定”不是数 <code>if</code> 分支。一个 <code>updateScreen()</code> 可以同时产生文本、排版、向几个界面对象发送结果；方法名只报出了最后的意图。同理，代码要取某项资料，不意味着“永远用这个数据库取”也是业务职责。先把取资料的语句提成以<strong>想取得什么</strong>命名的方法，而非以所用 API 命名。方法一度变多了，却容易看清哪些方法合起来可以把某一资源的访问关在边界内。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>画出谁使用谁：预订与费用的两种切法（启发法 4，pp. 251–260）</h2>
+<p>特征草图（feature sketch）把方法和实例字段都当作节点，从方法连向它调用的方法、读取或写入的字段。<code>extend</code> 改 <code>duration</code>，箭头就是 <code>extend → duration</code>。构造函数往往给大多数字段赋值，找分组时通常可以先不画。注意这和<a href="ch11.html">第 11 章</a>的影响草图问的正好相反：前者问“我用了谁”，后者从变化处问“谁会受影响”。</p>
+<p>沿图 20.4–20.9 看 <code>Reservation</code>，续租、按周续租和计算基础费的一组操作围着租期、日费率、日期和顾客；另一边，<code>addFee</code> 与 <code>getAdditionalFees</code> 操作附加费集合。<code>getTotalFee</code> 把两笔费用相加。两个簇之间只有它调用 <code>getPrincipalFee</code> 这条线。这样的窄连接有点像<a href="ch12.html">第 12 章</a>的收束点；不是每个类都有。把一簇圈起来时，跨圈的线提示了新接口需要传什么，不说明圈里的东西就一定值得变成类。</p>
+<ul>
+<li><strong>圈住续租与基础费。</strong> 可让新类提供 <code>extend</code>、<code>extendForWeek</code> 和 <code>getPrincipalFee</code>，原类委派续租，同时保留附加费。技术上行得通，但给新类取名时，最合适的名字似乎正是已经占用的 <code>Reservation</code>：搬走的是原类的本行。</li>
+<li><strong>反过来圈住附加费与合计。</strong> <code>Reservation</code> 保留决定基础费所需的顾客、费率和租期。每次求总额时，它先算出当前基础费，再调用 <code>calculator.getTotalFee(baseFee)</code>；加一笔附加费也委派给计算器。<code>FeeCalculator</code> 不必持有预订，更不必回调它或复制那几个字段。<code>getPrincipalFee</code> 虽然名字里也有“费”，按它实际使用的数据，留在原处更省事。这里的参数以 p. 259 代码为准；同页图 20.10 的方法框省略了这个参数。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch20-base-fee.svg" title="打开原尺寸图示"><img alt="预订把算好的基础费传给费用计算器，计算器不持有预订" src="../diagrams/exports/ch20-base-fee.svg" width="386" height="254" style="min-width:0;max-width:386px;margin-inline:auto"></a><figcaption>本站图 20-1｜箭头表示调用。预订每次重新计算基础费，再把金额交给费用计算器；计算器不回头查预订。</figcaption></figure>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>从客户眼里找主责：实现变小，接口不一定变小（启发法 5，pp. 260–264）</h2>
+<p>试用一句话说明客户要这个类做什么。若只能用一连串“并且”说下去，问哪个分句最像它的本行。原书 <code>ScheduledJob</code> 的接口里有作业前后关系、显示、资源申请、暂停与恢复。光数方法分不清两种情况：它可能亲自实现了所有这些行为，也可能只是替几个小对象转发请求。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>改哪一层</th>
+<th><code>ScheduledJob</code> 的变化</th>
+<th>客户要不要动？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实现（图 20.11–20.12）</td>
+<td>显示交给视图，执行控制交给控制器等；宽接口仍可留在旧类上。</td>
+<td>旧调用可以保持原样。门面仍显得很忙，但修改显示实现不必再碰控制逻辑。</td>
+</tr>
+<tr>
+<td>客户可见的接口（图 20.13）</td>
+<td>只关心执行的客户接受 <code>JobController</code>，只看见运行、暂停、恢复及运行状态；此时实现该接口的仍可以是 <code>ScheduledJob</code>。</td>
+<td>这些客户改用较窄的类型，不再依赖整份作业接口。这是按客户的用途隔离接口（ISP），并不自动搬走任何实现。</td>
+</tr>
+<tr>
+<td>进一步搬走入口（图 20.14）</td>
+<td><code>StandardJobController</code> 接收一个 <code>ScheduledJob</code> 并使用它；作业本身可以去掉那组控制方法。依赖方向和第一行相反。</td>
+<td>现在是执行客户取得控制器来操作作业。要改对象的创建与调用，有时还得给控制器开放原类的一些操作，所以需要客户侧的测试，不能当作一次内部搬家。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>切口不清时做草稿；真正下刀时看当前工作（启发法 6–7，pp. 264–266）</h2>
+<p>实在分不清，可以做<a href="ch16.html">第 16 章</a>的草稿重构：在可丢弃的副本中实际搬一搬，看什么会牵动什么，别把草稿当成正式改动。相反，若眼前的需求恰是“给同一件事再提供一种做法”，它已经给出了变化的证据，此时值得把这项职责分出来，使两种实现可替换。平时读别人的代码、对照类名与方法名，可以练习识别这种分工；七条启发法不是每次都要做完的手续。</p>
+<p>策略上，作者更倾向让团队先共享对候选职责的认识，<strong>碰到相应的修改再拆</strong>。若处在发布周期早期、有时间且接受短期不稳，集中重构并非禁忌；但即使边写测试边拆，一口气重排许多类也比逐次修改更难控制。识别出了十项职责，并不等于这次需求要承担十次搬迁的风险。</p>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>从候选职责到安全提取：先留住入口（Moving Forward，pp. 266–268）</h2>
+<p>先列出要一起搬的状态和方法，再问哪些可观察行为可能受影响。要从 <code>RuleParser</code> 提取分词器，候选不只是 <code>nextTerm</code> 和 <code>hasMoreTerms</code>，还有记录输入及游标的 <code>current</code> 和 <code>currentPosition</code>。两个方法都是私有的，不必为了测试先公开它们：若能把解析器放进测试夹具，用一组确实要逐项扫描的字符串调用 <code>evaluate</code>，锁住原有结果，再做常规的提取类（Extract Class）。若困难在建对象或运行入口，先分别参考<a href="ch09.html">第 9 章</a>和<a href="ch10.html">第 10 章</a>。</p>
+<p>暂时实在建不起测试，书中才给出一条<strong>风险仍较高</strong>的保守路径。关键不在照抄动作的数量，而在每一步保住什么：</p>
+<ol>
+<li>在旧类内先集中待迁字段。整段方法要走，就<strong>保留原方法及其签名</strong>，把方法体提到带有唯一共同前缀（书中举 <code>MOVING</code>）的新方法，由原入口转调；只搬某个片段，也把它提成同前缀的方法。候选代码现在在旧类中相邻，还没换对象。</li>
+<li>在当前类和所有子类中查找那些字段的使用，逐处确认待迁方法以外没有遗漏的读写，最好与同伴检查。此处不能只删声明等编译报错：子类字段可能遮住同名的父类字段，删掉前者，原来的赋值仍能编译，却写到了后者。</li>
+<li>把核清的字段和带前缀的方法搬入协作者，让旧入口委派。原方法若覆写了父类方法，保留入口尤其重要：把覆写直接搬走，旧客户的调用可能悄悄落回父类。到这时才用编译器帮助找出需要改接收者或名称的地方；搬好、能编译之后再去临时前缀。编译器能报找不到的名字，不能报“找到了另一个也合法的名字”。</li>
+</ol>
+</section>
+<section id="section-7"><h2><span class="section-number">07</span>本站推演：一次还能编译的搬迁，丢的是哪一项行为？</h2>
+<p>假设门禁只看晚到分钟数，普通证没有宽限，工作人员证起初宽限 10 分钟，收紧后是 2 分钟。下面是本站刻意保留了同名字段的 Java 例子，不是原书代码。<code>admits</code> 调用的方法按对象的实际类型分派；同名<strong>字段</strong>则不像方法那样分派。先预测一个晚到 7 分钟的人，会在哪次被放行。可保存为 <code>Demo.java</code>，用 <code>javac Demo.java &amp;&amp; java Demo</code> 核对原版。</p>
+<pre><code class="language-java">class Pass {
+    int allowance = 0;
+    int grace() { return allowance; }
+    boolean admits(int late) { return late &lt;= grace(); }
+}
+
+class CrewPass extends Pass {
+    int allowance = 10;
+    @Override int grace() { return allowance; }
+    void tighten() { allowance = 2; }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        CrewPass crew = new CrewPass();
+        Pass atGate = crew;
+        System.out.println(atGate.admits(7));
+        crew.tighten();
+        System.out.println(atGate.admits(7));
+    }
+}
+</code></pre>
+<p>现在要把工作人员的宽限值和规则移入一个新对象，普通证不动。假设每张工作人员证持有自己的新对象，初值仍为 10。对同一张证按上面的顺序做两次查询：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>收紧前 / 后</th>
+<th>差异从哪里来？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原版；或保留 <code>CrewPass.grace()</code> 的覆写并委派，<code>tighten()</code> 的写入也委派</td>
+<td><code>true</code> / <code>false</code></td>
+<td>两次看到的是同一份工作人员宽限，先为 10，后为 2。</td>
+</tr>
+<tr>
+<td>覆写整个搬走；收紧操作即使已改对</td>
+<td><code>false</code> / <code>false</code></td>
+<td>门禁仍调用旧对象。它只找得到继承的 <code>Pass.grace()</code>，读的是普通证字段 0，根本没问新对象。</td>
+</tr>
+<tr>
+<td>覆写保留并读新对象，但移除了子类字段，漏改 <code>tighten()</code></td>
+<td><code>true</code> / <code>true</code></td>
+<td>原赋值现在写到继承的 <code>Pass.allowance</code>，新对象的 10 没变。只测一次初始放行会以为搬对了。</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种错误都能通过编译。要发现覆写丢了，得沿<strong>门禁使用的旧入口</strong>调用；直接测试新对象可能一直是对的。要发现赋值写错地方，还得<strong>收紧宽限，再从同一入口查询</strong>。这两个观察解释了为什么要保留覆写、核清字段使用；它们不是“没有测试也安全”的保证。</p>
+</section>
+<section id="section-8"><h2><span class="section-number">08</span>提取之后：别为了追上草图再拆一次（After Extract Class，p. 268）</h2>
+<p>把一个类提出来，只说明前进了一步。原系统虽然难改，却已经能支持现有功能；事先画出的完整设计只证明还存在别的可能。如果收费规则已能单独修改，不能仅凭“基础费名字里也有费”就把它再搬一遍。到下一次需求来时，重新看数据依赖和真正要变的行为，再决定下一步。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 20 章 <em>This Class Is Too Big and I Don’t Want It to Get Any Bigger</em>，印刷 pp. 245–268。<code>RuleParser</code> 与职责分组见图 20.1–20.3；<code>Reservation</code> 的草图、两种分法及按值传递基础费的代码见 pp. 252–260；<code>ScheduledJob</code> 的委派、接口与方向调整见图 20.11–20.14。七条启发法属于 <em>Seeing Responsibilities</em>，不是提取类的七个实施步骤；正式提取的策略、战术和提取后的提醒在 pp. 265–268。本站图按 p. 259 代码重述，门禁程序与三种结果为本站设计的对照，不是书中示例。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch19.html"><span class="page-label">← 上一页</span><span class="page-title">非面向对象的项目怎样安全修改？</span></a><a class="page-link next" rel="next" href="ch21.html"><span class="page-label">下一页 →</span><span class="page-title">到处都在做相同的修改</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

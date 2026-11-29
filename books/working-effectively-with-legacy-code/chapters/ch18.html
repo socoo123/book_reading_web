@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 18 章｜测试代码碍事了 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="找到带断言的测试类，和保证不把它发给客户，为什么是两个问题？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 18 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">从类名看出它在测试中做什么（Class Naming Conventions，pp. 227–228）</a></li><li><a href="#section-2">测试放在哪里，和交付什么分开考虑（Test Location，pp. 228–229）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li aria-current="page">测试代码碍事了</li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / MY TEST CODE IS IN THE WAY</p><h1>第 18 章｜测试代码碍事了</h1><p class="article-deck">找到带断言的测试类，和保证不把它发给客户，为什么是两个问题？</p></header>
+<p>打开一个账户类，想看它有哪些测试，却先点进了一个专为测试写的账户子类。Feathers 说的“碍事”，指的就是这种找错、来回找的成本，不是说测试太多就该删。类叫什么、开发时在哪里找、发布时带不带，是三个可以分别决定的问题。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">从类名看出它在测试中做什么（Class Naming Conventions，pp. 227–228）</a></li><li><a href="#section-2">测试放在哪里，和交付什么分开考虑（Test Location，pp. 228–229）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li aria-current="page">测试代码碍事了</li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>从类名看出它在测试中做什么（Class Naming Conventions，pp. 227–228）</h2>
+<p><code>TestDBEngine</code> 和 <code>DBEngineTest</code> 都能表示“这里有针对 <code>DBEngine</code> 的测试”。作者偏好后缀 <code>Test</code>，理由很具体：IDE 按字母排序时，从 <code>DBEngine</code> 往下看就容易找到它的测试。书里用一个小型账务包区分了三种容易混淆的角色：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>原书示例</th>
+<th>打开它是为了什么？</th>
+<th>命名的理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CheckingAccountTest</code></td>
+<td>看哪些行为被检查、预期是什么。</td>
+<td>跟着被测类的名字排，便于来回切换。</td>
+</tr>
+<tr>
+<td><code>FakeAccountOwner</code></td>
+<td>给账户提供一个替身，代替它平时打交道的对象。</td>
+<td><code>Fake</code> 前缀把替身排在一起；它们所替代的类可能在别的目录。</td>
+</tr>
+<tr>
+<td><code>TestingCheckingAccount</code></td>
+<td>得到可供测试使用的账户子类，通过覆写方法隔开原有依赖。</td>
+<td><code>Testing</code> 前缀把这样的子类归在一处；它不是上面那个写断言的测试类。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这不是框架要求的拼写。判断约定好不好，要看维护者能否从生产类找到测试，再认出哪些只是帮测试搭环境的类。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>测试放在哪里，和交付什么分开考虑（Test Location，pp. 228–229）</h2>
+<p>同目录最省找寻。若服务跑在自己控制的服务器上，部署空间也宽裕，作者认为连测试二进制一起部署也可以；他举的“约两倍空间”是要人考虑能否承担这笔开销，不是产物大小的定律。若交付到客户机器，体积受限，可以分开生产与测试源码，也可以保留同目录，让构建设置或脚本从交付物中排除测试。后一种做法要认得出所有测试专用类，不能只排除名字以 <code>Test</code> 结尾的类。</p>
+<p>分目录的成本取决于工具。原书的 Java 例子把 <code>com.orderprocessing.dailyorders</code> 分别放在 <code>source</code> 和 <code>test</code> 两棵源码树里，逻辑上仍是同一个包；有些 IDE 甚至能合在一个视图里显示。反过来，若改一行、看一条测试都要爬上爬下好几层目录，只为让生产目录看着整齐而分开，就会让人越来越不愿意写测试。</p>
+<p><strong>本站反例：分源码根，不一定要分包。</strong> 假设是普通 Java classpath 项目，没有命名模块；测试编译时能看到生产类，发布 JAR 只取生产编译输出。<code>source/depot/Cutoff.java</code> 有个包可见的类 <code>Cutoff</code>，其包可见静态方法 <code>today(int minute)</code> 返回 <code>minute &lt; 30</code>。测试放在 <code>test/depot/CutoffTest.java</code>，与生产类一样声明 <code>package depot;</code>，就能直接核对 <code>Cutoff.today(29)</code> 为真、<code>Cutoff.today(30)</code> 为假，且客户拿不到测试类。若为了“不把测试发出去”再把测试移进 <code>depot.tests</code> 包，这两次调用反而过不了编译：Java 的子包不是原包，没有原包的访问权。交付物并没因此更小，也没必要把 <code>Cutoff</code> 改成 <code>public</code>。这里的访问结论只针对包可见成员；同包不意味着能直接访问 <code>private</code> 成员。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 18 章 <em>My Test Code Is in the Way</em>，印刷 pp. 227–229；p. 230 有意留白。账务包命名和 Java 双目录来自原书；<code>Cutoff</code> 的访问与打包推演是本站示例，不是原书代码。</p>
+<p>Java 包访问规则补充核对（2026-11-29）：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.6.1">Java SE 21 语言规范 §6.6.1</a>。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch17.html"><span class="page-label">← 上一页</span><span class="page-title">看不出应用的结构</span></a><a class="page-link next" rel="next" href="ch19.html"><span class="page-label">下一页 →</span><span class="page-title">非面向对象的项目怎样安全修改？</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
