@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章｜怎样增加功能？ · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="先让测试分辨新旧行为，再决定刚写的代码该留在哪里。">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 8 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">起点：旧对象还没法测，先做哪一步？（p. 87）</a></li><li><a href="#section-2">测试驱动开发：同一组数据，为什么要看两种答案？（pp. 88–94）</a></li><li><a href="#section-3">差异式编程：从一个能用的子类，走到不再需要它（pp. 94–104）</a></li><li><a href="#section-4">本站可运行练习：为什么前三个绿点看不出第四种组合？</a></li><li><a href="#section-5">小结：何时算加完功能？（p. 104）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li aria-current="page">怎样增加功能？</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / HOW DO I ADD A FEATURE?</p><h1>第 8 章｜怎样增加功能？</h1><p class="article-deck">先让测试分辨新旧行为，再决定刚写的代码该留在哪里。</p></header>
+<p>一个邮件列表转发成员的来信，默认保留原发件人。现在有一份列表要匿名：收件人看到的发件人应当是列表的匿名地址，而不是投稿人。只改一处取地址的方法，看起来就够了。第二个需求随即来了：有些列表还要把邮件密送给名单外的收件人。<strong>如果第一项改动造出了“匿名转发器”，第二项造出了“带密送的转发器”，两项都要的列表该用哪一个？</strong></p>
+<p>这是本章后半的原书例子。要解这个设计题，不一定要在第一天就想出最后的类。Feathers 的次序是：先保护这次要动的旧行为；用一个失败的例子说清新增行为；让它成立；最后在测试保护下调整结构。能放心扔掉第一次实现，同时留住它已经交付的行为，这才是测试在这里最大的用处。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">起点：旧对象还没法测，先做哪一步？（p. 87）</a></li><li><a href="#section-2">测试驱动开发：同一组数据，为什么要看两种答案？（pp. 88–94）</a></li><li><a href="#section-3">差异式编程：从一个能用的子类，走到不再需要它（pp. 94–104）</a></li><li><a href="#section-4">本站可运行练习：为什么前三个绿点看不出第四种组合？</a></li><li><a href="#section-5">小结：何时算加完功能？（p. 104）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li aria-current="page">怎样增加功能？</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>起点：旧对象还没法测，先做哪一步？（p. 87）</h2>
+<p><a href="ch06.html">第 6 章｜没多少时间，但代码非改不可</a>讲的是：旧代码眼下难以获得测试保护，怎样用萌芽（Sprout）把新逻辑另写、从旧处调用，或用包装（Wrap）在旧调用前后加行为。<strong>这些技法可以让新代码有测试，不等于让原来的代码也有了测试。</strong> 第 8 章开头专门解释为何不应把这个应急选择变成习惯：旧处不因多了一个新入口而变清楚；写到一半才发现的重复，可能因为旧处仍不敢改而永久留下。久而久之，人会把“这次还没保护它”误当作“这里根本不能碰”。</p>
+<p>先分清障碍，再选路径：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>眼前的问题</th>
+<th>优先做什么</th>
+<th>此时还不能断言什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连要改的类都无法在测试里创建，或者创建它就要启动真实系统</td>
+<td>先找阻碍构造的依赖，设法替换或绕开它，使该类能进入测试夹具。<strong>夹具</strong>就是能把代码叫起来、观察结果并重复运行测试的环境。原书在 p. 87 指向第 9 章。</td>
+<td>单独测通一个新工具类，不代表原来的类已经能测。</td>
+</tr>
+<tr>
+<td>对象能建，目标方法却不能单独调用，或调用时会触发外部动作</td>
+<td>找妨碍这次调用或观察的依赖，在那一处解开；这是 p. 87 区别列出的第 10 章问题。若能调用却不知道应保护什么，作者指向第 13 章。</td>
+<td>“没发出真邮件”不是结果断言；还要检查原本要发的是什么。</td>
+</tr>
+<tr>
+<td>已能在改动边界观察旧行为</td>
+<td>留住相关的旧例，再写要求<strong>新</strong>行为的失败用例，进入本章循环。</td>
+<td>新例变绿不代表所有未观察的旧行为都没变。</td>
+</tr>
+<tr>
+<td>时间确实不容许这次解开旧对象</td>
+<td>回到第 6 章，选择能隔离这次新增逻辑的萌芽或包装办法；分别说明新代码测到了哪里、哪一小段接线仍缺证据。</td>
+<td>不能把这条路径说成“已有足够保护，可以任意重构旧类”。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>测试驱动开发：同一组数据，为什么要看两种答案？（pp. 88–94）</h2>
+<p><strong>测试驱动开发</strong>（Test-Driven Development，TDD）在这里不是“写完补一个测试”。作者给的次序是：<strong>写一个应当失败的用例 → 让它能编译 → 只让它通过 → 消除重复 → 再来一轮</strong>。写测试时先站在调用者一边，决定用什么入口、拿什么结果来判对错。Java 里“方法不存在”与“方法存在但答案错了”是两道不同的关。以下是原书的金融程序例，类名是 <code>InstrumentCalculator</code>，目标是算一组数<strong>关于给定点的矩</strong>：对每个数减去给定点，将差取指定次幂，再取平均。这个点由调用者给出，不一定是数据的均值。</p>
+<h3>第一轮：先要到一个能失败的断言（pp. 88–89）</h3>
+<ol>
+<li><strong>写失败用例。</strong> 装入 <code>1.0</code>、<code>2.0</code>，询问 <code>firstMomentAbout(2.0)</code>。相对 2 的差是 −1 和 0，一阶矩是 <code>(−1 + 0) / 2 = −0.5</code>；断言按给定容差比较。这同时定下了接口：调用者说“求一阶矩”，不需要知道内部循环怎么写。</li>
+<li><strong>让它编译。</strong> 此时根本没有这个方法。先加签名，让它返回 <code>Double.NaN</code>（不是一个数）。测试终于能运行，却不会把这个结果错认成 −0.5。这一步验证的是用例真的能区分“有方法”和“给了对的答案”。</li>
+<li><strong>让它通过。</strong> 遍历元素，累加各自与给定点的差，最后除以元素数。作者特意说明，这对一轮 TDD 已算较大的一步；是因为这里的算法已知，而不是说每次都该写完一整个算法。</li>
+<li><strong>消除重复。</strong> 眼下只有一个这样的循环，没有两个实现要合并。不要为了完成这一步而凭空造一个通用框架。</li>
+</ol>
+<h3>第二轮：没有元素，不应给出一个数（pp. 89–90）</h3>
+<p>第一项测试完全没问过空集合。在这个应用里，没有数据就没有有意义的矩；作者选择用领域异常 <code>InvalidBasisException</code> 报告，而不是把某个数值塞给调用方。新的用例用一个全新的空计算器求一阶矩：<strong>预期异常才是本轮的成功结果</strong>。方法在入口检查集合，空就抛出该异常；有数据仍沿用原算法。此时无需提取公共代码，但第一轮的普通输入仍得通过，否则只是用一个行为换掉另一个行为。</p>
+<p><strong>底本勘误：不要按 pp. 89–90 的几句说明去预测 Java 的结果。</strong> 三处差别会直接影响你能不能信这条测试：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>原书叙述中的问题</th>
+<th>按所列代码、Java 规则应怎样读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p. 89 说此处除零会抛 <code>ArithmeticException</code>。</td>
+<td>分子是 <code>double</code>，空集合时是 <code>0.0</code>；整数大小 <code>0</code> 参与浮点除法。<code>0.0 / 0</code> 得到 <code>NaN</code>，<strong>不是</strong>整数除零异常。因此若没有主动检查，调用会正常返回，测试随后会走到 <code>fail</code>。见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2">Java 语言规范 §15.17.2</a>。</td>
+</tr>
+<tr>
+<td>p. 89 对“没抛异常或抛其他异常”是否通过的文字解释自相矛盾。</td>
+<td>看 <code>try</code> / <code>fail</code> / <code>catch</code> 的控制流：正常返回就执行 <code>fail</code>；抛出目标异常或其子类才进入空的 <code>catch</code>、跳过 <code>fail</code>；抛出别的异常不会被这条 <code>catch</code> 接住，同样不能算通过。见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.1">Java 语言规范 §14.20.1</a>。</td>
+</tr>
+<tr>
+<td>p. 90 说在签名里声明 <code>throws</code> 会迫使方法体实际写一条 <code>throw</code>。</td>
+<td>声明的是<strong>可能</strong>抛出的异常，不是实现必须抛出的异常。若它是受检异常，可能把它传出的方法须有适当声明，调用处也须处理或继续声明；反过来，声明本身不会制造异常。这里真正要求主动 <code>throw</code> 的是<strong>空输入的业务约定和断言</strong>，不是编译器。见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html#jls-11.2.3">Java 语言规范 §11.2.3</a>。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第三轮：先并排看出差异，再只留一份算法（pp. 91–94）</h3>
+<p>这回要的是 <code>secondMomentAbout(2.0)</code>。数据不换，两项差的平方是 1 和 0，所以二阶矩为 <code>0.5</code>。特意保留这组数据很有用：若二阶方法误用一阶公式，答案是 <strong>−0.5 而不是 +0.5</strong>，用例能看出两者的区别。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>循环走到哪里</th>
+<th>程序此刻是什么样</th>
+<th>这一步解决哪个问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>写失败用例、让它编译（pp. 91–92）</td>
+<td>暂时复制一阶方法并改名为二阶方法，保留空输入检查和原循环。</td>
+<td>先得到一个能调用但算错的二阶入口；不在签名还没定时逼所有调用者改用“第 N 阶”。</td>
+</tr>
+<tr>
+<td>让它通过（p. 92）</td>
+<td>只在二阶副本中把累加项换成差的平方。</td>
+<td>新旧答案现在都对。并排看得出真正的变化只有<strong>指数</strong>；若思路不对，也还留着旧实现可作对照。</td>
+</tr>
+<tr>
+<td>消除重复（p. 93）</td>
+<td>从二阶方法抽出私有的 <code>nthMomentAbout(point, n)</code>，先让二阶入口传 2；用测试守住结果，再让一阶入口传 1。</td>
+<td>空输入检查、遍历、求平均只维护一份；外面仍只有有意义的一阶、二阶入口，无须传任意 <code>n</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的复制有一个很短的寿命：先用两个用例看清差别，再用同一批用例保护合并。把流程停在“两个都能算”才是给下一位维护者留下一份重复算法。反过来，一发现数学规律就公开一个任意阶的 API，也是在替调用者承担一个他们并没要求的承诺。</p>
+<p>p. 94 把这套办法迁回遗留代码时，特意加了<strong>第 0 步：先让要改的类处在测试保护下</strong>；第 3 步则尽量先不改动原有代码。前者是为旧行为留证据，后者是把“我要引入一个不同的结果”与“我要整理两个实现”分开。在前一个阶段，得到不同结果是成功；在后一个阶段，同样输入的可观察结果发生变化反而是警报。这套循环不依赖继承，计算矩的循环本身就是例证。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>差异式编程：从一个能用的子类，走到不再需要它（pp. 94–104）</h2>
+<p><strong>差异式编程</strong>（Programming by Difference）先借用已有实现，只写出新行为不同的那一小部分。原书在面向对象的例子里用继承开这个头，并没有许诺“子类一定是最后的设计”。前提也与第 6 章不同：这里的转发器已受测试保护，作者才敢在新用例通过后继续改它。</p>
+<h3>第一个差异：匿名转发能否保留原转发流程？（pp. 94–96，图 8.1）</h3>
+<p>普通转发器的 <code>getFromAddress(message)</code> 取原邮件 <code>From</code> 的首个地址；没有地址时用默认发件人。<code>forwardMessage</code> 创建转发邮件时用这个结果设置发件人。新用例给转发器一封测试邮件，检查<strong>它转发出去的那封邮件</strong>的 <code>From</code> 应为 <code>anon-members@</code> 加列表所在域名。若只直接测试一个拼接地址的函数，就漏掉了“转发时确实用了这个地址”。</p>
+<p>图 8.1（p. 96）做的是一个很窄的变换：原来是 <code>private</code> 的取地址方法先改为 <code>protected</code>，让子类能<strong>重写</strong>它；测试改为创建 <code>AnonymousMessageForwarder</code>。重写（override）是让同一条方法调用在接收者是子类时执行子类实现。此时转发流程不必复制，只换“该用哪个发件人”这个决定。原书子类写的是 <code>"anon-" + listAddress</code>；与用例的期望相合，需要原列表地址形如 <code>members@该域名</code>。这不是对所有列表地址格式的证明，更不等于验证了邮件投递或彻底匿名。</p>
+<h3>第二个差异揭出第一个设计的限制（pp. 96–99，图 8.2）</h3>
+<p>第二项需求是给不在正式名单里的人发 <strong>BCC（密送）</strong>。图 8.2（p. 97）画出一个兄弟子类 <code>OffListMessageForwarder</code>，在处理消息时追加这项行为。现在按两个问题列选择：是否匿名？是否需要名单外密送？两个开关是独立的；Java 中创建一个或另一个兄弟子类，却只选到了其中一种差异。再造“匿名而且密送”的第三个子类可以救这一次，但下一种独立特性到来时，又得想它和谁组合。问题出在用一种类型选择表达了两个业务选择，不是继承永远做不到密送。</p>
+<p>作者没有急着完成第二个子类，而是先迁移已经有测试的匿名行为。让 <code>MessageForwarder</code> 的构造器接受一组属性；普通模式保留“取原发件人，否则用默认值”，匿名模式则根据配置给出列表地址。迁移的检验点容易错过：<strong>如果运行时还在用子类的重写，原来的绿点不能证明基类的新分支是对的。</strong> 书中先停用子类的取址实现，让相同的行为断言实际走新路径；匿名配置须在创建处给出，普通配置也应保持原来的含义。然后把创建匿名子类的地点改成创建带配置的转发器，删去已无行为的子类。现在可另设名单外收件人选项，两项不再互斥。原书这里是在提出密送的设计方向，没有展示一个跑通真实密送的完整测试。</p>
+<p><strong>读代码时留意访问权限。</strong> p. 96 为了允许重写，已把父类的 <code>getFromAddress</code> 改为 <code>protected</code>；p. 98 的基类清单却又印成 <code>private</code>。若按后者照抄，子类的同名方法不是重写，父类内部调用的就是自己的私有方法。要复现作者“先走子类，再停用重写”的对照，应在两份实现并存时保留 <code>protected</code>，待调用方迁完再收窄权限。见 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.1">Java 语言规范 §8.4.8.1</a>。</p>
+<p>在 p. 99 的中间版本，把“取匿名地址”和“取普通地址”分别提成小方法，转发器里的分支就容易读些。若只有这一个小判断，属性开关未必值得再加一个类；<strong>单一职责不是一个 <code>if</code> 就要对应一个类</strong>。值得继续挪动的信号，是多个选择散落在转发流程里，为改一条列表规则不得不四处寻找条件。</p>
+<h3>不要只把属性表搬家，要把决定也搬走（pp. 99–101，图 8.3–8.6）</h3>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>原书的设计快照</th>
+<th>转发器问的新问题</th>
+<th>比上一步多得到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图 8.3（p. 100）：把属性表包在 <code>MailingConfiguration</code> 中</td>
+<td>“某个字符串键的值是什么？”</td>
+<td>只是换了容器。调用方仍须解释键值，这本身没有解开业务耦合。</td>
+</tr>
+<tr>
+<td>图 8.4（p. 100）：把 <code>getFromAddress(message)</code> 移过去</td>
+<td>“这封邮件应该用哪个发件人？”</td>
+<td>如何选匿名、原始或默认地址，由一个对象作答。转发器不必读属性来替它决定，公开的属性读写接口也不再是必要条件。</td>
+</tr>
+<tr>
+<td>图 8.5（p. 100）：再让它提供 <code>buildRecipientList</code></td>
+<td>“这份列表该怎样构造收件人名单？”</td>
+<td>名单外收件人的规则也有了归属；转发器负责转发，不必兼职解释每个列表的选项。</td>
+</tr>
+<tr>
+<td>图 8.6（p. 101）：改名 <code>MailingList</code></td>
+<td>“请这份邮件列表决定地址和收件人。”</td>
+<td>改名不增加行为，却纠正了读者对责任的预期：它不是被动存设置，而是知道本列表怎样改变一封要转发的邮件。</td>
+</tr>
+</tbody>
+</table></div>
+<p>最终用的是<strong>委托</strong>：转发器持有另一个对象，让它回答一组相关的业务问题。它不是原先继承树再加一层。初始子类也不是白写：它让匿名规则尽早成为一条可观察的行为，后来正是这条行为测试帮忙把子类撤掉。书中赞赏“重命名类”，理由在此：先有足够行为让职责显形，再让名字把这个认识传给下一个读代码的人。</p>
+<h3>重写了具体方法，就一定能替换父类吗？（pp. 101–104，图 8.7）</h3>
+<p><strong>里氏替换原则</strong>（Liskov Substitution Principle，LSP）问的不是“编译器允不允许把子类赋给父类变量”，而是“依赖父类约定的调用者，换上子类后还能照常工作吗”。约定包括调用<strong>一串</strong>方法后可以依靠的结果。</p>
+<p>原书反例（pp. 101–102）是可分别设置宽、高的 <code>Rectangle</code>。调用者先设宽 3，再设高 4，预期面积 12。若 <code>Square</code> 继承这两个设置方法而不改，它能给出 12，却已经不是正方形；若重写它们以维持两边相等，第二次设置会把两边都变成 4，面积是 16，破坏了矩形调用者依靠的独立设值行为。两次调用都合法，没抛异常，错误却能悄悄传下去。<strong>不是几何学否认正方形是矩形，而是这套可变接口许下了正方形无法同时履行的承诺。</strong></p>
+<p>回到转发器：若调用者的约定只是“用这份列表选定的发件人”，普通和匿名实现都可能满足它；若调用者依赖的是“有原始发件人时必须保留它”，把匿名对象悄悄塞进去就可能破坏约定。不能单凭方法签名或一个匿名用例判定全系统都可以替换。p. 102 给的是两条经验，不是证明：尽可能别重写已有实现的<strong>具体方法</strong>；若确需重写，看看能否调用父实现、在其工作之上扩展。哪怕真的调用了父实现，随后改掉其结果，也仍得检查调用者依赖什么。</p>
+<p>如果两类转发确实值得长期分开，图 8.7（p. 103）给出另一种收尾，而不是前面配置方案的下一步：<code>MessageForwarder</code> 保留共同流程，但把取发件人的方法声明为<strong>抽象方法</strong>，不提供假定所有列表都保留地址的实现；<code>AddressPreservingForwarder</code> 和 <code>AnonymousForwarder</code> 各自实现它。作者称这样的结构为 <strong>normalized hierarchy（规范化继承层次）</strong>：在一条继承路径上，不再有子类重写继承来的具体实现；兄弟类仍可分别实现同一项抽象约定。读者看到抽象声明就知道要去具体类找，不会读了父类的一段代码却没意识到它可能根本不执行。这让实现更好找，并不能自动保证行为契约；也没有解决任意两种独立特性的组合问题。p. 104 并不要求把所有继承树一律改成这样：少数不破坏替换性的具体重写可以保留。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>本站可运行练习：为什么前三个绿点看不出第四种组合？</h2>
+<p>账单打印原来只生成一张带账单号的客户联。现在可以要求<strong>统一标题</strong>（不印账单号），也可以独立要求<strong>另出一张会计联</strong>。若两个要求都勾选，会计联也必须用统一标题。这里观察的是即将打印的联次和标题，不连接打印机。先读四条测试，想一想：若第一次实现用“统一标题打印器”子类过了第二条测试，第四条测试会怎样迫使你重新考虑类的分工？</p>
+<p>以下是迁移后的版本：公开入口 <code>make_slips</code> 不变，标题与联次由一个知道打印规则的对象决定。保存为 <code>slip_test.py</code>，用 <code>python3 slip_test.py -v</code> 运行，无须安装依赖。</p>
+<pre><code class="language-python">import unittest
+
+
+class SlipRules:
+    def __init__(self, *, plain_title, ledger_copy):
+        self.plain_title = plain_title
+        self.ledger_copy = ledger_copy
+
+    def title_for(self, number):
+        return &quot;账务通知&quot; if self.plain_title else f&quot;账单 {number}&quot;
+
+    def copies(self):
+        return (&quot;客户联&quot;, &quot;会计联&quot;) if self.ledger_copy else (&quot;客户联&quot;,)
+
+
+def make_slips(number, *, plain_title=False, ledger_copy=False):
+    rules = SlipRules(plain_title=plain_title, ledger_copy=ledger_copy)
+    title = rules.title_for(number)
+    return [(copy, title) for copy in rules.copies()]
+
+
+class SlipTest(unittest.TestCase):
+    def test_original(self):
+        self.assertEqual(make_slips(&quot;B-17&quot;), [(&quot;客户联&quot;, &quot;账单 B-17&quot;)])
+
+    def test_plain_title(self):
+        self.assertEqual(make_slips(&quot;B-17&quot;, plain_title=True),
+                         [(&quot;客户联&quot;, &quot;账务通知&quot;)])
+
+    def test_ledger_copy(self):
+        self.assertEqual(make_slips(&quot;B-17&quot;, ledger_copy=True),
+                         [(&quot;客户联&quot;, &quot;账单 B-17&quot;), (&quot;会计联&quot;, &quot;账单 B-17&quot;)])
+
+    def test_both(self):
+        self.assertEqual(make_slips(&quot;B-17&quot;, plain_title=True, ledger_copy=True),
+                         [(&quot;客户联&quot;, &quot;账务通知&quot;), (&quot;会计联&quot;, &quot;账务通知&quot;)])
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre>
+<p>预测：四项应当通过。在副本中故意让会计联绕开 <code>rules.title_for</code>，一律用 <code>f"账单 {number}"</code>；其他地方不动。默认和“只要统一标题”都没有会计联；“只要会计联”本来就要显示账单号。应当<strong>只有 <code>test_both</code> 失败</strong>，它会指出第二张联的标题不对。这个失败并不要求你回到某种类结构，而是指出哪个调用者承诺丢了。反过来，只要用户可见的结果不变，哪怕删除最初的变体子类，四条断言都不必改。这才是适合保护这次重构的观察位置。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>小结：何时算加完功能？（p. 104）</h2>
+<p>不仅要能回答“新例过了吗”，还要能回答：“被它碰到的旧行为在哪里还能观察？第一次实现并排复制的东西还在吗？新的选择能与已有选择一起工作吗？通过旧类型持有它的调用者还能信原约定吗？”作者把 TDD 和差异式编程提供给<strong>能先取得测试保护</strong>的代码。前一种用短循环分开新增和整理；后一种临时借继承写出差异，再按需要收回为委托、配置或明确的抽象约定。它们可以合用，不是两套非此即彼的设计方案。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 8 章 <em>How Do I Add a Feature?</em>，印刷 pp. 87–104。章首的取舍在 p. 87；<em>Test-Driven Development (TDD)</em> 在 pp. 88–94（含三轮 <em>Write a Failing Test Case / Get It to Compile / Make It Pass / Remove Duplication</em>，以及 p. 94 的遗留代码前置步骤）；<em>Programming by Difference</em> 在 pp. 94–104（图 8.1–8.7，含 pp. 101–102 的 LSP 侧栏）；<em>Summary</em> 在 p. 104。</p>
+<p>统计矩、异常意图、转发器、协作对象改名和矩形反例来自原书。首次介绍转发器时底本作 <code>MailForwarder</code>，后续示例和图多用 <code>MessageForwarder</code>，此处统一采用后者。书中各阶段代码是说明设计的片段，并非一份完整可编译的 Java 文件；空输入与重写权限的勘误依据所链接的 Java 语言规范（2026-11-29 核对）。障碍对照表、打印联次、四项 Python 用例及故意改错的推演为本站讲解，不是原书测试或邮件实现。前一章可读<a href="ch07.html">第 7 章｜为什么改一点就要等很久？</a>。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch07.html"><span class="page-label">← 上一页</span><span class="page-title">为什么改一点就要等很久？</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读完 →</span><span class="page-title">回到全书目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

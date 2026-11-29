@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章｜为什么改一点就要等很久？ · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="只改数据库实现，为什么连表单也要重新编译？沿着源码依赖找出多余的等待。">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 7 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">理解：找到第一处改点，能不能帮助你找到第二处？（Understanding，pp. 77–78）</a></li><li><a href="#section-2">反馈延迟：什么时候才知道刚才那一步的后果？（Lag Time，pp. 78–79）</a></li><li><a href="#section-3">解除依赖：先证明能测，再追问谁得跟着重编（Breaking Dependencies，pp. 79–85）</a></li><li><a href="#section-4">小结：从哪一种构建里省时间？（Summary，p. 85）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li aria-current="page">为什么改一点就要等很久？</li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / IT TAKES FOREVER TO MAKE A CHANGE</p><h1>第 7 章｜为什么改一点就要等很久？</h1><p class="article-deck">只改数据库实现，为什么连表单也要重新编译？沿着源码依赖找出多余的等待。</p></header>
+<p>五分钟就能改完的代码，为什么几小时后才能交付？先问维护者一句：<strong>这段时间里，你在找该改的那五行，还是已经改了五行，却不知道改得对不对？</strong> 换一台快机器或许能缩短第二种等待，对第一种却未必有用。Feathers 从这两种慢谈起，最后拿一组处理业务表单的类说明：为了让人能反复验证手头的改动，究竟该让哪些代码不必跟着编译。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">理解：找到第一处改点，能不能帮助你找到第二处？（Understanding，pp. 77–78）</a></li><li><a href="#section-2">反馈延迟：什么时候才知道刚才那一步的后果？（Lag Time，pp. 78–79）</a></li><li><a href="#section-3">解除依赖：先证明能测，再追问谁得跟着重编（Breaking Dependencies，pp. 79–85）</a></li><li><a href="#section-4">小结：从哪一种构建里省时间？（Summary，p. 85）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li aria-current="page">为什么改一点就要等很久？</li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>理解：找到第一处改点，能不能帮助你找到第二处？（Understanding，pp. 77–78）</h2>
+<p>陌生系统总要花时间读，不管功能是添在旧方法里，还是放进命名良好的新类里。作者区分维护良好的系统和遗留系统，并不是让两位新人比赛谁先找到第一行代码，而是看<strong>理解之后还剩什么困难</strong>。在前者里，一旦认出是谁负责这件事，修改往往就很直接，下次再来还能利用这次学到的结构。在后者里，即使找到入口，还得追许多隐蔽的牵连；交付以后，脑中可能只剩一条“这一次恰好从这里走”的路线。</p>
+<p>例如，接到“改变机会表单输出”的任务时，知道处理器在哪儿只是定位；还得分清谁取业务数据、谁生成输出，才能判断哪一处应该改、哪一处应该保持不变。小而命名清楚的部件有用，是因为名字和边界能留下这种分工，而不是因为文件越多越好。原书把读不懂局部实现、看不出整体结构分别留给第 16、17 章；本章集中解决的是另一种慢：<strong>即便改点完全清楚，下一步还是迟迟走不了。</strong></p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>反馈延迟：什么时候才知道刚才那一步的后果？（Lag Time，pp. 78–79）</h2>
+<p>这里的延迟从做出一次改动算起，到得到足以判断这次改动的真实反馈为止。它不是敲键所花的时间，也不一定要算到发布。编译通过能回答“类型和声明还接得上吗”；若改的是输出规则，就要等一项能分辨新旧输出的测试给出结果。运行得快却没检查这条规则的测试，不能替你停下这只钟。</p>
+<p>原书用“勇气号”火星车作比：按书中当时举的约数，信号单程七分钟。假如完全从地球手动驾驶，发出一条指令，十四分钟后才知道车到了哪里。开发者为了少等几轮构建，也容易把本可分别验证的改动攒在一起。若最后测试失败，现在要追问的是“一批改动中的哪一步造成了它”，而不再是“刚改的这一步哪里不对”。短反馈的好处不只是省掉等待：还能趁脑中保留着刚才的判断，立刻纠正它。</p>
+<p>作者给出一个有力度的目标：在多数主流语言环境中，设法让每个类或模块能在自己的<strong>测试夹具</strong>（能装入、驱动待测代码并报告结果的小环境）里单独编译、运行局部测试，争取十秒以内，很多情况下甚至五秒以内。这里计的是<strong>手头代码的一轮局部反馈</strong>，不是全系统从零构建、集成测试、发布都必须十秒完成。对编译型语言，最值得先查的是：我只是想试这个类，为什么非要连不关心的代码也编一遍？</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>解除依赖：先证明能测，再追问谁得跟着重编（Breaking Dependencies，pp. 79–85）</h2>
+<p>可以从一个具体动作开始：在夹具里创建要改的类。也许引入声明就行，也许构造对象时就被迫连接数据库。即使能创建对象，也还要调用这次关心的方法：方法可能访问硬件或网络。<strong>能构造、能独立运行、能检查与改动有关的行为，是三件事。</strong> 把外部资源隔开，通常能省去远大于方法本身的执行开销；但若方法本来就计算密集，换掉数据库并不会让那段计算变快。</p>
+<p>边界也不是越小越好。若一个庞大类的依赖多到测试尚未开始就要大动干戈，作者建议考虑把一小组类一起罩住，找多条相关执行路径汇到一处、方便施测的<strong>汇合点</strong>（pinch point）。代价是失败不一定能定位到单一类；收益是有机会先把这组代码作为整体的行为固定下来，再拆里面的责任。原书分别指向第 9 章的对象构造、第 10 章的方法调用、第 12 章的较大测试范围，以及第 22 章的大方法问题。</p>
+<h3>构建依赖（Build Dependencies，pp. 80–85）：从业务处理器顺着两个方向看</h3>
+<p>把一组类装进夹具，暴露的是“<strong>它需要谁</strong>”。要压缩构建时间，还要反过来查“<strong>谁需要它</strong>”。若外面的代码直接引用了一个经常变化的具体类，构建系统可能在那个类变化后重新编译外面的代码，尽管后者的逻辑根本没有改。这里的<strong>源码依赖</strong>是编译一方时必须认识另一方的名字或声明；<strong>运行调用</strong>则是程序执行时到底由哪个对象接下请求。下面的设计刻意让这两个方向不再重合。</p>
+<p><strong>第一步：让数据库可换，先看还漏了谁。</strong> 原书图 7.1（p. 81）全在同一个包里。<code>AddOpportunityFormHandler</code>（下称处理器）需要 XML 生成器 <code>AddOpportunityXMLGenerator</code>，构造它时还得传入具体的 <code>ConsultantSchedulerDB</code>。这个数据库类会连接数据库，并创建 <code>OpportunityItem</code>；处理器也直接认识这个条目类型。拿真实数据库对象来测一次表单处理，夹具就要承担一次本不属于这项检查的外部连接。</p>
+<p>图 7.2（p. 82）用<strong>提取实现类</strong>（Extract Implementer）：把已有实现移到 <code>ConsultantSchedulerDBImpl</code>，将旧名字 <code>ConsultantSchedulerDB</code> 留给接口，即调用者所需的操作约定。负责创建真实数据库对象的地方得改为创建实现类；只需接受这个约定的地方不用跟着换名字。构造处理器时，生产程序可以传真实实现，测试可以传满足同一约定的替身。接口不变时，单改数据库实现不再要求重新编译处理器。但如果改的是条目的具体定义呢？这一步还没有切断处理器对 <code>OpportunityItem</code> 的直接依赖。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch07-dependencies.svg" title="打开原尺寸图示"><img alt="切割前处理器直接依赖具体数据库类；切割后处理器和数据库实现类分别依赖数据库接口" width="440" height="418" style="min-width:0;max-width:440px;margin-inline:auto" src="../diagrams/exports/ch07-dependencies.svg"></a><figcaption>本站图 7-1｜只取原书图 7.1（p. 81）到图 7.2（p. 82）的数据库支线。切割前，处理器指向具体的 <code>ConsultantSchedulerDB</code>；切割后，处理器与 <code>ConsultantSchedulerDBImpl</code> 都指向名为 <code>ConsultantSchedulerDB</code> 的接口。箭头表示源码依赖，不是运行时调用方向。条目类与 XML 生成器在这张简图里省略，没有因此消失。<a href="https://github.com/socoo123/book_reading_web/blob/main/books/working-effectively-with-legacy-code/diagrams/sources/ch07-dependencies.svg">可编辑图源（SVG）</a></figcaption></figure>
+<p><strong>第二步：把条目的具体表示也留在实现侧。</strong> 图 7.3（p. 83）对 <code>OpportunityItem</code> 再提取一次实现类。处理器使用条目接口；创建 <code>OpportunityItemImpl</code> 的是 <code>ConsultantSchedulerDBImpl</code>。这样，数据库如何取得条目、条目内部怎么表示，都可以在不改两个接口的条件下修改，不再沿着旧依赖迫使处理器及其使用者重编。这就是书里的“编译防火墙”：隔开的是某一类改动的<strong>编译影响</strong>，不是隔开生产流量。运行时处理器通过接口发出的请求，照样可以由真正的数据库实现执行。</p>
+<p><strong>第三步：让包边界说出同一件事。</strong> 图 7.4 将处理器和 XML 生成器留在 <code>OpportunityProcessing</code>，两个接口放进 <code>DatabaseGateway</code>，两个具体实现放进 <code>DatabaseImplementation</code>。处理包需要网关包，数据库实现包为了实现那两个接口也需要网关包；处理包不需要数据库实现包。这就是 p. 84 边栏的<strong>依赖倒置原则</strong>在本例中的含义：高层处理逻辑不把具体数据库类当成编译前提，底层实现反而要服从双方依赖的约定。不是把“数据库被调用”倒过来变成“数据库调用表单”。接口通常比实现稳定才有此收益；若接口本身改了，使用者和实现者仍要重新核对，必要时重编、重测。</p>
+<p><strong>第四步：再转身看处理包自己的客户。</strong> 图 7.5（p. 84）把测试放回各自的包里：处理器和 XML 生成器的测试在处理包，两个数据库实现类的测试在实现包。这里能清楚数出：排除测试类，处理包唯一公开的生产类仍是 <code>AddOpportunityFormHandler</code>。前面的改造保护了它<strong>不受数据库实现改动牵连</strong>，还没有保护包外那些<strong>直接依赖它</strong>的客户。作者在 p. 85 建议，若这里也常发生无谓重编，可以对处理器再提取接口（Extract Interface：选出客户所需操作，让客户引用新接口），或再用一次提取实现类。图 7.5 本身并没有画出这最后一次切割。在 C++ 等环境，两种技法的迁移成本也不一样：保留旧名能少改许多类型引用，却不能免掉创建具体实例处的修改。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>小结：从哪一种构建里省时间？（Summary，p. 85）</h2>
+<p>作者要缩短的是<strong>日常按需构建的平均时间</strong>，不是保证每一次构建都更快。拆包会增加编译单元、配置和找代码的成本；若从零开始全部重建，甚至会比原来慢一点。划算的情形是：实现经常改，接口不常改，构建工具也确实能复用没有失效的产物。另一方面，能用替身迅速检查处理规则，不证明真实数据库能读写、或者双方对接口含义的理解一致；那是另外的测试责任，不能用“处理包不必重编”来免除。原书最后把接口与包的更一般用法留给 Robert C. Martin 的 <em>Agile Software Development: Principles, Patterns, and Practices</em>。</p>
+<h3>本站手推：一个编译目标拆成三个，全量更慢，五轮反馈为什么反而更快？</h3>
+<p>为便于手算，假设旧工程只有一个编译目标，任何修改都重编它，耗时 9 秒。新工程按图 7.4 分为三个按包编译的目标：网关 1 秒、处理 5 秒、实现 4 秒。串行构建；目标被修改或它依赖的接口改变才重编，其余复用；每轮再花 2 秒运行与该次改动相关的小测试。不计其他开销。这是本站给定的模型，不是原书的性能测量。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>一轮改动</th>
+<th>旧工程要编什么</th>
+<th>新工程要编什么</th>
+<th>从改完到小测试返回（旧／新）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只改数据库实现内部，接口不动</td>
+<td>整个目标</td>
+<td>实现包</td>
+<td>11 秒／6 秒</td>
+</tr>
+<tr>
+<td>网关的公共接口改变，处理和实现侧均须适配</td>
+<td>整个目标</td>
+<td>网关、处理、实现</td>
+<td>11 秒／12 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>若本周局部迭代了五轮，四轮属于第一行、一轮属于第二行，旧工程要等 <code>5 × 11 = 55</code> 秒；新工程是 <code>4 × 6 + 12 = 36</code> 秒。只看从零编译，新工程却要 <code>1 + 5 + 4 = 10</code> 秒，旧工程只要 9 秒。反过来想，若五轮全改公共接口，新工程就不会占这个便宜。回到自己的项目，应当记录的是<strong>最常见的一类修改使哪些目标失效、要等到哪项有意义的检查完成</strong>，而不是单凭包数或一次全量构建给设计打分。</p>
+<p>相邻阅读：<a href="ch06.html">第 6 章｜没多少时间，但代码非改不可</a>讨论如何在眼前的交付约束下落脚；<a href="ch08.html">第 8 章｜怎样增加功能？</a>接着讨论取得测试反馈之后，如何逐步得到新行为。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 7 章 <em>It Takes Forever to Make a Change</em>，印刷 pp. 77–85。p. 85 是本章末页，后接空白页，第 8 章始于 p. 87。原书正文小节为 <em>Understanding</em>、<em>Lag Time</em>、<em>Breaking Dependencies</em>（含 <em>Build Dependencies</em> 与依赖倒置边栏）、<em>Summary</em>。火星车比喻、局部反馈时间目标、类与包的演进及图 7.1–7.5 均据原书；配图为本站示意，不是原图翻印。</p>
+<p>“修改表单输出”的阅读设问、测试责任的对照和五轮构建算例是本站讲解。秒数依赖练习中给定的编译粒度、失效规则与编辑分布；一次实际修改究竟触发编译、链接还是仅需重跑测试，要看具体语言、构建配置以及被改动的声明。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch06.html"><span class="page-label">← 上一页</span><span class="page-title">没多少时间，但代码非改不可</span></a><a class="page-link next" rel="next" href="ch08.html"><span class="page-label">下一章 →</span><span class="page-title">怎样增加功能？</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

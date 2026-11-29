@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章｜没多少时间，但代码非改不可 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="新规则要插在旧流程中间，还是能放在它前后？这决定了第一刀切在哪里。">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 6 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">先算哪笔时间账？（pp. 57–59）</a></li><li><a href="#section-2">萌芽方法（Sprout Method）：旧算法还能读，就把新步骤接进去（pp. 59–63）</a></li><li><a href="#section-3">萌芽类（Sprout Class）：连旧宿主都起不来，怎样测试新工作？（pp. 63–67）</a></li><li><a href="#section-4">包装方法（Wrap Method）：是每次调用都加，还是由调用者选？（pp. 67–70）</a></li><li><a href="#section-5">包装类（Wrap Class）：原类不加方法，在哪儿换对象？（pp. 71–76）</a></li><li><a href="#section-6">本站练习：给夜间账单登记加提醒，不碰手工补登</a></li><li><a href="#section-7">小结：四种做法留下哪笔欠账？（pp. 74–76）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li aria-current="page">没多少时间，但代码非改不可</li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / I DON’T HAVE MUCH TIME AND I HAVE TO CHANGE IT</p><h1>第 6 章｜没多少时间，但代码非改不可</h1><p class="article-deck">新规则要插在旧流程中间，还是能放在它前后？这决定了第一刀切在哪里。</p></header>
+<p>夜间登记账单时要多做一件事：登记成功后，给逾期且未付款的客户发提醒。手工补登走的是同一套登记逻辑，却不能发提醒。把判断塞进旧登记方法，两个入口就都会发；只写一个算得很准的“该不该提醒”函数，两个入口又都不会发。<strong>规则是否正确，和哪条旧路径在什么时候使用规则，是两个问题。</strong></p>
+<p>Feathers 在这一章给了四种做法。它们都试图让新增的行为从第一天起就有测试；区别在于谁调谁，以及在哪里把新行为接进系统。它们不是四种让旧代码自动获得测试覆盖的办法。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">先算哪笔时间账？（pp. 57–59）</a></li><li><a href="#section-2">萌芽方法（Sprout Method）：旧算法还能读，就把新步骤接进去（pp. 59–63）</a></li><li><a href="#section-3">萌芽类（Sprout Class）：连旧宿主都起不来，怎样测试新工作？（pp. 63–67）</a></li><li><a href="#section-4">包装方法（Wrap Method）：是每次调用都加，还是由调用者选？（pp. 67–70）</a></li><li><a href="#section-5">包装类（Wrap Class）：原类不加方法，在哪儿换对象？（pp. 71–76）</a></li><li><a href="#section-6">本站练习：给夜间账单登记加提醒，不碰手工补登</a></li><li><a href="#section-7">小结：四种做法留下哪笔欠账？（pp. 74–76）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li aria-current="page">没多少时间，但代码非改不可</li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>先算哪笔时间账？（pp. 57–59）</h2>
+<p>作者假设，花了两小时解除依赖、写测试，真正改功能只用了一刻钟。不能直接宣布“两小时浪费了”：没走过的那条路上，直接改要用多久、出错后要找多久，都不知道。也不能许诺这两小时今天就能收回。收益较容易发生在下一次：改动常聚集在相邻的代码，即使只回来读，能从小测试看懂一个分支也有价值。作者让团队做过一个迭代的实验：每次改动先有覆盖；谁认为测不到，先找大家开个短会，一起看是否真的测不到。起初进度感变差，等到再次修改那些有测试的地方，才有可比较的经验。</p>
+<p>p. 58 的插栏把选择说得很具体：今天在十处各改一遍，五点或许能交；真正没有着落的是“明天再收拾”。作者并不主张先设计一套新架构。他的第一步是<strong>试着在测试夹具里创建原来的类、运行要改的方法</strong>。夹具就是能重复运行代码并观察结果的测试环境，可对照<a href="ch05.html">第 5 章｜工具</a>。若只隔开一个依赖就能测旧路径，直接测它通常比绕道更好。确实来不及时，再问：新增的工作能否完整地写成新代码？如果必须改写旧循环的终止条件，且分不出一道清楚的边界，给旁边另起一个类并不会使那次改写安全。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>萌芽方法（Sprout Method）：旧算法还能读，就把新步骤接进去（pp. 59–63）</h2>
+<p><strong>原书例。</strong> Java 类 <code>TransactionGate</code> 的 <code>postEntries</code> 先挨个给传入的分录调用 <code>postDate()</code>，再把整批分录交给 <code>transactionBundle</code> 的列表管理器。新要求是：包里已经有的分录，不要再给它登记日期，也不要再加入。直接在循环里加判断似乎最省事，却要求维护者同时推敲两件事：哪一条应当保留，哪一条此刻要发生副作用。那个临时的“待加入列表”还会吸引下一次针对这批数据的处理，也写进循环里。</p>
+<p>换一种读法：<strong>先选出分录，再沿用原来的两步处理。</strong> 新方法 <code>uniqueEntries(entries)</code> 询问管理器哪些分录已存在，返回不在包内的那些分录。旧方法在循环<strong>之前</strong>调用它；后面的循环和最后的批量添加都改用这个返回值。假设包里已有 A，输入为 A、B：新方法的测试可以给管理器安排这一状态，断言结果只有 B。这里查的是<strong>已有包</strong>，不是承诺把输入批次内部的两个新 B 也合并。<code>uniqueEntries</code> 这个名字不能代替测试说明比较的范围。</p>
+<p>作者的步骤（pp. 61–62）可以用来检查选点：先在旧方法中写下设想的调用并暂时注释；逐个找出新步骤要读的局部量，把它们列为参数；找出后续步骤要用的结果，让它从方法返回。在调用尚未启用时，用测试驱动开发（先写一条会失败的行为测试，再实现使它通过）完成新方法，最后才接通。原书的 <code>uniqueEntries</code> 还读了当前对象持有的 <code>transactionBundle</code>，所以并非天然不需要依赖；测试须能提供可控的已有分录。如果只是原类的构造太重，书中提到可以对该路径确定不用的构造参数传空值，或者暂时做成可直接调用的静态方法，把实际需要的实例数据传入。后者是暂放的位置，不是为了测试就永久扩充公共接口的理由。</p>
+<p><strong>优势与代价（pp. 62–63）。</strong> 读者可以从一次有名字的调用看出新决定的输入和输出；旧算法仍是叙事主线。可旧方法并没有因此变得可测：即便筛选测试全绿，最后一行错把原 <code>entries</code> 交给管理器，A 仍会被重复加入。要排除这个错误，得实际调用 <code>postEntries</code>，观察谁被登记日期、哪一批被加入。暂时做不到，就应承认旧方法里留下了一个未经验证的接点；等它可测时，再看散落的方法是否应合并为一个有共同数据的对象。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>萌芽类（Sprout Class）：连旧宿主都起不来，怎样测试新工作？（pp. 63–67）</h2>
+<p><strong>原书例。</strong> C++ 的 <code>QuarterlyReportGenerator::generate()</code> 查数据库，拼 HTML 表格，并处理查询为空的情形。需求只是给表格加一行表头，四列依次为部门、经理、利润、费用。假设为了在夹具里创建整个报表生成器要花一天，给它加一个普通成员方法解决不了测试的第一步。于是作者让 <code>QuarterlyReportTableHeaderProducer</code> 只生成表头：测试直接创建这个小对象，检查输出的行、列名及次序，不必准备哪一个季度的数据库。在旧方法已写入开表标签、尚未写数据行的位置，创建它，把 <code>makeHeader()</code> 的结果追加到正文。原有查询、明细行和无结果处理不搬家。</p>
+<p>这个例子有两种不同的验收。表头对象的测试可以逐项核对四个格子，不能证明最后一份报表真的包含表头。如果调用不慎被放入“结果不为空”的分支，空季度的报表仍然没有表头。<strong>底本对照（p. 64）：</strong> 示意实现把声明中的 <code>QuarterlyReportTableHeaderProducer</code> 写成了 <code>QuarterlyReportTableProducer</code>，定义时应使用声明的类名。返回串也少了目标示例末尾的 <code>&lt;/tr&gt;</code>。若约定是生成这段文本，就应明确写出行尾；若约定只是让页面显示四个列名，就检查渲染出的表格，不要把字符串逐字相等当成页面正确的唯一证据。</p>
+<p>为什么让一小行文字拥有一个类？一开始理由可能只有“我能单独测它”。作者又试着改名为 <code>QuarterlyReportTableHeaderGenerator</code>，让它和整份报表一样，以 <code>generate()</code> 生成一段 HTML；共同的 <code>HTMLGenerator</code> 接口这才有了由来。<strong>先发现现有概念能否容纳它，而不是为了给表头造类，预先给所有 HTML 建一个体系。</strong> 另一种正当理由甚至与测试障碍无关：书中税务例的“某项扣除在这个时段是否可用”本来就未必属于计算税额的 <code>TaxCalculator</code>。</p>
+<p><strong>步骤与取舍（pp. 66–67）。</strong> 仍先在旧方法里草拟创建对象、调用方法、接回结果的位置，暂不启用；把所需局部数据传给新对象的构造器，给旧方法需要的产物一个明确的取回方式。独立写测试和实现，最后才启用那几行。C++ 中，新类的头文件可以只被旧类的实现文件包含，这一改动不必把新声明塞进旧头文件、牵动它的所有使用者。代价是概念变多：如果只是因为旧类难以构造才拆散本应放在一起的工作，后来的人得在好几个小类之间拼回原意。旧类得到测试后，是把新类移回去，还是让它长成系统真正需要的概念，要看后续需求，而不是看它当初有多小。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>包装方法（Wrap Method）：是每次调用都加，还是由调用者选？（pp. 67–70）</h2>
+<p><strong>原书例。</strong> <code>Employee.pay()</code> 汇总工时卡、计算金额，把付款信息交给 <code>PayDispatcher</code>。现在报表软件需要一份文件，记录给谁发薪。“发薪时还要写文件”说明<strong>时序耦合</strong>：两件事被放在一起的理由只是执行时刻相关，不代表计算工资的循环应该了解报表文件。区别于萌芽方法在旧步骤之间插一笔，包装方法把<strong>原来整段工作当成一次调用</strong>，在它前面或后面排入新步骤。有两种入口契约：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>谁应获得新增行为</th>
+<th>保留下来的是什么</th>
+<th>在哪里接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有从原 <code>pay()</code> 进入的调用（pp. 68–69）</td>
+<td>客户仍认原来的名字和参数；旧方法体完整保留，另命名为私有的 <code>dispatchPayment()</code></td>
+<td>新 <code>pay()</code> 先 <code>logPayment()</code> 再 <code>dispatchPayment()</code>；不要把旧客户的调用也改向内层方法，否则它会绕过日志</td>
+</tr>
+<tr>
+<td>只有显式选择记录的客户（p. 69）</td>
+<td>原 <code>pay()</code> 连名字、行为都不改</td>
+<td>另加 <code>makeLoggedPayment()</code>，先记再调 <code>pay()</code>；只有改用这个新入口的客户受影响</td>
+</tr>
+</tbody>
+</table></div>
+<p>先用测试驱动新工作，例如用可观察的记录目标核对姓名，再用短方法编排两次调用。<strong>测准姓名，不等于证实发薪入口写了文件。</strong> 若能测试入口，用记录调用的协作者检查日志和付款请求的先后、次数；对于第二种写法，还需检查原入口不记日志。书中“先记再付”的顺序还有可观察的含义：若付款抛错，日志也许已经存在，不能据此宣称款已付成。</p>
+<p><strong>优势与代价（p. 70）。</strong> 无须在旧方法体中再添判断，新旧工作可以独立讨论；前提是新工作确实能放在整体之前或之后。如果它要读循环第三次迭代的局部状态，光包住整个 <code>pay()</code> 就拿不到。另一个代价是名字：<code>dispatchPayment()</code> 听似仅负责派发，实际还算了金额。作者希望将来有可靠保护时，把计算提为 <code>calculatePay()</code>，让公开入口能依次读作“记录、计算、派发”。这不是要求今天在无测试的情况下顺手重写工资算法。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>包装类（Wrap Class）：原类不加方法，在哪儿换对象？（pp. 71–76）</h2>
+<p><strong>原书例。</strong> 继续看 <code>Employee</code>。<code>LoggingEmployee</code> 持有一个雇员对象，自己也能响应 <code>pay()</code>：先记日志，再把付款委托给持有的对象。若想让许多老客户不改调用语句就获得日志，在创建和分配对象的地方，把包装对象而不是裸雇员交给这些客户。<strong>它只对拿到包装对象的路径透明生效</strong>；直接持有旧雇员的路径不会自动切换。原类难以在夹具里创建时，可把客户需要的操作抽为共同的类型；原书提到提取实现类（Extract Implementer，保留原类型名表示契约，另外安放原实现）或提取接口。这样测试可把一个会记录 <code>pay()</code> 请求的替身交给包装器，不必启动真正的薪资系统。<a href="ch07.html">第 7 章</a>用数据库类说明保留原名为什么还能缩小重编范围。</p>
+<p><strong>装饰器插栏（pp. 72–73）。</strong> 这种能被当作原对象使用的包装器叫装饰器（Decorator）。它要支持客户依赖的整套接口，没增强的操作也要正确转交。原书的工具控制器有升、降、步进、开、关五个操作。先写一个默认全部转交的装饰器，再让一层负责通知其他控制器，另一层负责报警，最内层的具体控制器真正执行动作。这样不必为每种功能组合各写一个子类，还能在运行时选择组合。反过来，层次及次序决定最终行为；漏转交一次，外层通知可能全对，里面的机器却没有动作。测试包装器时应观察一次调用经过的顺序，也观察不该改变的操作有没有传下去。层层寻找真正的执行者，本身就是这种设计的阅读成本。</p>
+<p><strong>并非都要装饰（pp. 73–75）。</strong> 如果只在一个地点需要记账，作者另举 <code>LoggingPayDispatcher</code>：让这个特定调用点创建调度对象，它先调旧雇员的 <code>pay()</code>，然后才记日志。它不必冒充完整的 <code>Employee</code>。这和前例“先记再付”的先后确实不同：只有付款正常返回后，这里的日志步骤才会执行。两段示例展示的是接入选择，并非声明两种顺序可以不经需求确认随意互换。</p>
+<p>作者给包装类设的门槛比给包装方法高：新行为与原类职责独立，不值得让原类了解它；或者原类已经扛了十几种职责，决定从这次起不再继续堆。做法是选出需要增强的方法，让新类通过构造器持有原对象，先测并实现新增工作，再写串起新旧工作的入口，最后<strong>在需要生效的位置</strong>创建包装对象。好处是旧类不再长大；欠下的则是“谁拿到哪一种对象”的接线，以及最内层那一大块仍然没测的代码。测试里手工包了对象，不说明生产入口也包了对象。</p>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>本站练习：给夜间账单登记加提醒，不碰手工补登</h2>
+<p>回到开头的账单。把需求写到能辨别先后的程度：每次调用只登记一张；夜间登记<strong>正常返回</strong>才允许提醒，且只提醒逾期、未付的账单；手工补登永不提醒；两条路径都要原样返回旧登记的回执。两个既有入口原来都直接调用 <code>ledger.post(bill)</code>。假定我们能控制夜间入口拿到的账本和发送函数，不能在单元测试里启动真实账本。选择一个<strong>只在夜间组装的包装类</strong>：既不用改账本，也不用让所有调用者认识“是不是夜间”的布尔开关。</p>
+<p>动手顺序：先列出逾期、已付两个条件的四种组合，单测规则；再在旧入口边界写下“登记 B-17，接着提醒 B-17，回执仍是旧回执”。只完成条件判断时，第二个测试理应失败，因为旧入口暂时还只登记。最后才把包装器接在夜间入口，保留手工入口。下面是一份可走完这个过程的完成版；保存为 <code>billing_notice.py</code>，用 <code>python3 billing_notice.py -v</code> 运行，只用标准库。</p>
+<pre><code class="language-python">from collections import namedtuple
+import unittest
+
+
+Bill = namedtuple(&quot;Bill&quot;, &quot;number overdue paid&quot;)
+
+
+def needs_notice(bill):
+    return bill.overdue and not bill.paid
+
+
+class PostingWithNotice:
+    def __init__(self, ledger, send):
+        self.ledger = ledger
+        self.send = send
+
+    def post(self, bill):
+        receipt = self.ledger.post(bill)
+        if needs_notice(bill):
+            self.send(bill.number)
+        return receipt
+
+
+def post_nightly(bill, ledger, send):
+    return PostingWithNotice(ledger, send).post(bill)
+
+
+def post_manually(bill, ledger):
+    return ledger.post(bill)
+
+
+class RuleTest(unittest.TestCase):
+    def test_four_combinations(self):
+        for overdue, paid, expected in [(True, False, True), (True, True, False),
+                                       (False, False, False), (False, True, False)]:
+            with self.subTest(overdue=overdue, paid=paid):
+                self.assertEqual(needs_notice(Bill(&quot;B-17&quot;, overdue, paid)), expected)
+
+
+class RecordingLedger:
+    def __init__(self, events):
+        self.events = events
+        self.receipt = object()
+        self.fail = False
+
+    def post(self, bill):
+        self.events.append((&quot;post&quot;, bill.number))
+        if self.fail:
+            raise OSError(&quot;ledger unavailable&quot;)
+        return self.receipt
+
+
+class EntryTest(unittest.TestCase):
+    def setUp(self):
+        self.events = []
+        self.ledger = RecordingLedger(self.events)
+        self.unpaid = Bill(&quot;B-17&quot;, overdue=True, paid=False)
+
+    def send(self, number):
+        self.events.append((&quot;notice&quot;, number))
+
+    def test_night_posts_before_notice_and_keeps_receipt(self):
+        result = post_nightly(self.unpaid, self.ledger, self.send)
+        self.assertIs(result, self.ledger.receipt)
+        self.assertEqual(self.events, [(&quot;post&quot;, &quot;B-17&quot;), (&quot;notice&quot;, &quot;B-17&quot;)])
+
+    def test_night_posts_paid_bill_without_notice(self):
+        post_nightly(Bill(&quot;B-19&quot;, overdue=True, paid=True), self.ledger, self.send)
+        self.assertEqual(self.events, [(&quot;post&quot;, &quot;B-19&quot;)])
+
+    def test_failed_night_post_never_notifies(self):
+        self.ledger.fail = True
+        with self.assertRaises(OSError):
+            post_nightly(self.unpaid, self.ledger, self.send)
+        self.assertEqual(self.events, [(&quot;post&quot;, &quot;B-17&quot;)])
+
+    def test_manual_only_posts_and_keeps_receipt(self):
+        result = post_manually(self.unpaid, self.ledger)
+        self.assertIs(result, self.ledger.receipt)
+        self.assertEqual(self.events, [(&quot;post&quot;, &quot;B-17&quot;)])
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre>
+<p><strong>用两个小改动辨认保护范围，每次改后恢复。</strong></p>
+<ol>
+<li>在副本里只把 <code>post_nightly</code> 的方法体改回 <code>return ledger.post(bill)</code>。这就还原了“规则与包装器均已写好、但旧调用点忘了接”的阶段。预期 <code>RuleTest</code> 的四种组合仍全对；夜间成功用例则应报告事件里缺少 <code>("notice", "B-17")</code>。如果入口测试也手工创建包装器、从不调用 <code>post_nightly</code>，它就会漏掉这个错误。</li>
+<li>恢复接线，再把 <code>PostingWithNotice.post</code> 中取得 <code>receipt</code> 的那一行移到发送判断<strong>之后</strong>。夜间的成功用例应报告次序颠倒；失败用例应发现账本抛错前已经发出了提醒。一次单独的“应发给 B-17”断言抓不到这个差别。</li>
+</ol>
+<p>完成版的预期是五个测试方法通过，其中一个覆盖四种条件组合。入口测试通过说明的是<strong>这个小程序的两个入口</strong>如何使用账本和发送函数；记录器里的 <code>post</code> 表示收到了尝试，不是数据库已经提交，<code>notice</code> 也不是邮件已经投递。它们不保证真实定时任务选了夜间入口，不解决发送失败后的重试，也不保护未被调用的旧登记实现。要验证真实应用选中了这套组装，下一道证据应来自实际选择入口的那一层，而不是再给 <code>needs_notice</code> 添一组账单号。</p>
+</section>
+<section id="section-7"><h2><span class="section-number">07</span>小结：四种做法留下哪笔欠账？（pp. 74–76）</h2>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>这次改动的形状</th>
+<th>较合适的选择</th>
+<th>下次回到这里，先核对什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧算法仍讲得通，只缺中间一个可独立命名的步骤</td>
+<td>萌芽方法：由旧调新</td>
+<td>旧方法是否在正确的位置传入数据、用回了结果？</td>
+</tr>
+<tr>
+<td>插入点找得到，但旧类难以构造或编译，或者新增的是另一项职责</td>
+<td>萌芽类：由旧使用新对象</td>
+<td>单独测过的产物是否进了最终输出？这个拆分是不是仅因旧类测不到？</td>
+</tr>
+<tr>
+<td>新旧工作同样重要，整个旧操作可以成为一个前后分明的步骤</td>
+<td>包装方法：由新入口调旧体</td>
+<td>谁继续走老入口、谁得到新行为？内层名字是否掩盖了职责？</td>
+</tr>
+<tr>
+<td>不该再让旧类长大，且能在需要的位置更换交给客户的对象</td>
+<td>包装类：由外围对象调旧对象</td>
+<td>真实调用者拿到的是哪个对象？顺序、转交和旧对象行为分别有什么证据？</td>
+</tr>
+</tbody>
+</table></div>
+<p>p. 76 的小结没有把“新代码已测”当成终点。有些新边界确实分开了不同职责；另一些边界只是今天绕开旧大类的办法。每次都得回到同一段旧代码找插入点，既会让人更熟悉它，也是在提醒团队：下次最值得测的也许不再是另一个新方法，而是那个反复被绕开的旧入口。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 6 章 <em>I Don’t Have Much Time and I Have to Change It</em>，印刷 pp. 57–76。开场及限时交付插栏在 pp. 57–59；<em>Sprout Method</em> 在 pp. 59–63（优劣 pp. 62–63）；<em>Sprout Class</em> 在 pp. 63–67（优劣 p. 67）；<em>Wrap Method</em> 在 pp. 67–70（优劣 p. 70）；<em>Wrap Class</em> 在 pp. 71–76（装饰器插栏 pp. 72–73，选法 pp. 74–76）；<em>Summary</em> 在 p. 76。本章无编号插图。</p>
+<p>分录、季度报表、税务扣除、工资记录及工具控制器来自原书。A、B 的推演、失败时对次序的追问、账单需求、Python 代码及改错练习是本站用来辨认测试边界的例子，不是原书的业务规定，也不是生产账务或投递方案。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch05.html"><span class="page-label">← 上一页</span><span class="page-title">工具</span></a><a class="page-link next" rel="next" href="ch07.html"><span class="page-label">下一章 →</span><span class="page-title">为什么改一点就要等很久？</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

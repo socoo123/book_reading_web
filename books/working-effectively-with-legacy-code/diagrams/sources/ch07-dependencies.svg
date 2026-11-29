@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 418" width="440" height="418" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">改数据库实现，为什么不用重编表单？</title>
+  <desc id="desc">改前表单源码引用具体数据库类。改后表单和具体实现分别依赖同一份数据库接口；只改实现，接口不变，表单源码就不需要随它重新编译。箭头不表示运行时调用。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --muted:#465b50; --rule:#647d6d; --box:#f3f0e7; --api:#e2ede4; }
+    @media (prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --muted:#c2d0c5; --rule:#a5b9aa; --box:#35392f; --api:#2b4436; } }
+    text { fill:var(--ink); font:16px system-ui,"PingFang SC",sans-serif; }
+    .title { font-size:21px; font-weight:700; } .step { font-size:17px; font-weight:650; } .small { font-size:14px; fill:var(--muted); }
+    .node { fill:var(--box); stroke:var(--rule); } .contract { fill:var(--api); stroke:var(--rule); stroke-dasharray:5 3; }
+    .arrow { stroke:var(--rule); stroke-width:2; fill:none; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="440" height="418" fill="var(--paper)"/>
+  <text x="18" y="32" class="title">改数据库实现，会牵动谁？</text>
+  <text x="18" y="57" class="small">A → B 表示 A 的源码依赖 B，不表示请求往哪里发。</text>
+  <text x="18" y="100" class="step">改前 · 表单直接引用具体数据库类</text>
+  <rect x="18" y="118" width="147" height="58" rx="7" class="node"/><rect x="255" y="118" width="167" height="58" rx="7" class="node"/>
+  <path d="M165 147H252" class="arrow"/>
+  <g text-anchor="middle"><text x="91" y="153">表单处理器</text><text x="338" y="153">具体数据库类</text></g>
+  <text x="18" y="225" class="step">改后 · 两边都引用接口</text>
+  <rect x="18" y="242" width="147" height="50" rx="7" class="node"/><rect x="255" y="242" width="167" height="50" rx="7" class="contract"/>
+  <rect x="255" y="335" width="167" height="50" rx="7" class="node"/>
+  <path d="M165 267H252" class="arrow"/><path d="M338 335V295" class="arrow"/>
+  <g text-anchor="middle"><text x="91" y="273">表单处理器</text><text x="338" y="273">数据库接口</text><text x="338" y="366">数据库实现</text></g>
+  <text x="18" y="351" class="small">实现换了，接口没变：</text><text x="18" y="373">表单不必跟着重编。</text>
+</svg>
