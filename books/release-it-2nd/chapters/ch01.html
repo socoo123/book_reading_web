@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章｜在生产环境中运行 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="发版时少写的那一步，会不会变成值班人员每月都得做的一件事？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 1 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#qa">QA 通过，究竟证明了什么？</a></li>
+<li><a href="#scale">什么时候不能沿用小系统的经验？</a></li>
+<li><a href="#cost">每月停五分钟，五年要付多少？</a></li>
+<li><a href="#decisions">最难撤销的决定，偏偏最早要做</a></li>
+<li><a href="#architecture">务实的架构师怎样决定能不能发版？</a></li>
+<li><a href="#delivery">交付时，接班人手里有什么？</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul><h2>本书已收录</h2><ul>
+<li><a href="../preface.html">前言</a></li>
+<li aria-current="page">第 1 章 · 在生产环境中运行</li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><h1>第 1 章｜在生产环境中运行</h1><p class="article-deck">发版时少写的那一步，会不会变成值班人员每月都得做的一件事？</p></header>
+<p>一次预约已经写入数据库，确认页却没能送到用户手上。对数据库而言，这笔业务成了；对用户而言，页面超时，他连要不要再点一次都不知道。这是本站设想的情形。Nygard 在章首问的是同一类问题：<strong>功能做齐了，能否把它交给别人，让他们在真实条件下把服务办下去？</strong></p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#qa">QA 通过，究竟证明了什么？</a></li>
+<li><a href="#scale">什么时候不能沿用小系统的经验？</a></li>
+<li><a href="#cost">每月停五分钟，五年要付多少？</a></li>
+<li><a href="#decisions">最难撤销的决定，偏偏最早要做</a></li>
+<li><a href="#architecture">务实的架构师怎样决定能不能发版？</a></li>
+<li><a href="#delivery">交付时，接班人手里有什么？</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul><h2>本书已收录</h2><ul>
+<li><a href="../preface.html">前言</a></li>
+<li aria-current="page">第 1 章 · 在生产环境中运行</li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="qa"><h2><span class="section-number">01</span>QA 通过，究竟证明了什么？</h2>
+<p>章首及 <em>Aiming for the Right Target</em>，印刷页 1–3。</p>
+<p>作者举的验收规则很小：客户的名和姓必填，中间名首字母可不填。测试用例把中间名留空，看到表单接受；再把姓留空，看到表单拒绝。这些结果很有用：如果改版后可选项忽然变成必填，测试就能指出具体哪条约定坏了。但测试没有问过“请求已经写入，回执丢了会怎样”。用例全过，不会凭空多出这条证据。</p>
+<p>质量保证（QA）不限于表单检查，也完全可以做长时间运行、容量或故障恢复测试。区别在于<strong>测试的条件</strong>和<strong>打算据此作出的承诺</strong>：几天或几周里重现过某种故障，并不等于预见了未来三到十年的每一种组合。章首要求设计者再写下哪些结果绝不能接受，例如数据丢失；能预防的先预防，预防落空时还要让系统整体有恢复的办法。</p>
+<h3>本站练习：让一次超时留下可核对的结果</h3>
+<ol>
+<li><strong>先定业务约定。</strong> 假设只剩一个名额，同一位用户用同一个预约编号重复提交，应能查到同一笔结果，不能再次扣减。这里假定服务保存预约编号，用户断线后仍能提供它。</li>
+<li><strong>只改变一个条件。</strong> 在测试环境中，让首次提交完成写入后不向用户交付确认页。此时只看浏览器里的“超时”，无法区分根本没写入与写成后没回执。</li>
+<li><strong>从两端核对。</strong> 用相同编号再提交并查询：用户应能看到原预约；值班人员按编号应只查到一条生效记录，剩余名额应为零。只有错误提示、只有一条日志，甚至只有“没有重复扣减”，都不足以证明用户找得回预约。</li>
+</ol>
+<p>这是一个特意限定在“已写入、未收到答复”的检验，不涵盖存储损坏或跨机房切换。原书用制造业作类比：图纸上的螺钉如果装配时根本够不到，麻烦就被留给了工厂。软件交接时也一样；把上述编号和查询办法留给运维，比要求他们每次打电话让开发者翻数据库，更接近作者所说的面向生产设计（design for production）。</p>
+</section>
+<section id="scale"><h2><span class="section-number">02</span>什么时候不能沿用小系统的经验？</h2>
+<p><em>The Scope of the Challenge</em>，印刷页 3。</p>
+<p>本节对照的是少量并发的客户机／服务器应用和跨地域的大型服务。变化不只是账户多了：以前可以等大家下班再停机，如今一个地区的深夜可能是另一个地区的营业时间；独立站点里能由一个人处理的异常，在多个相互依赖的系统里可能同时挤占许多人的时间。既要尽快交付，又要用户用得上、团队养得起，方案就不能只按开发时省多少工来选。</p>
+<p>作者提到大型机时代的“五个九”（可用时间占比 99.999%）和电商服务的全天候营业预期，<strong>不是</strong>给每个站点规定同一个指标。全天候营业回答“哪些时段需要服务”，不是说系统已经达到了某个可用率。评审预约系统时，先查放号那一分钟的实际并发，而非累计注册人数；再问这个时段能否暂停接单、暂停后错过的预约是否还能补办。流量大小和中断的后果，是两个不同的输入。</p>
+</section>
+<section id="cost"><h2><span class="section-number">03</span>每月停五分钟，五年要付多少？</h2>
+<p><em>A Million Dollars Here, a Million Dollars There</em>，印刷页 3–4。</p>
+<p>项目经理眼前看到的是本期交付要多花的钱；付钱经营这套系统的组织还要承担历次发布的停机、日常运维和软件维护费用。今天少花一笔，并没有消灭以后反复发生的支出。作者还区分了开始盈利与收回建造投入：即使这个月服务带来的收入超过运行成本，也不代表当初的开发费用已经赚了回来。</p>
+<h3>原书设例，按给定数字复算</h3>
+<p>作者请读者假设：服务用五年，每月发一次，每次停五分钟；每分钟停机损失 3,000 美元。如果一次投入 50,000 美元建发布流水线和部署流程，就能免去这种发布停机。<strong>这是投资假设，不是某家企业已经发生的损失或已经实现的回报。</strong></p>
+<ol>
+<li>五年共发布 5 × 12 = 60 次，累计停机 60 × 5 = <strong>300 分钟</strong>。</li>
+<li>若每分钟损失恒定，不折现，可避免的毛损失为 300 × 3,000 = <strong>900,000 美元</strong>。按例子只扣掉新增的一次性投入，净收益为 900,000 − 50,000 = <strong>850,000 美元</strong>。</li>
+<li>若按“净收益 ÷ 投入”计算普通净投资回报率（ROI），五年合计为 850,000 ÷ 50,000 = <strong>1,700%</strong>，不是年化回报。原书概称损失为约 100 万美元，并以 2,000% 强调回报量级。把约数或毛收益与投入之比写成精确的净 ROI，会把两种口径混在一起。</li>
+</ol>
+<p>原书提醒要考虑资金的时间价值，但没有给折现率，不能据此算出精确现值。按上面的未折现口径，每免去一次发布停机省 15,000 美元，到第 4 次才超过 50,000 美元。若系统只再发两次、维护流水线另有开销，或者低谷期大多数预约只是推迟，并非永久流失，这个决定就要重算。更频繁交付可能有额外收益；不把还没证实的市场份额算进这 85 万美元。</p>
+</section>
+<section id="decisions"><h2><span class="section-number">04</span>最难撤销的决定，偏偏最早要做</h2>
+<p><em>Use the Force</em>，印刷页 4–5。</p>
+<p>先把哪些事放在一个系统里、哪些事分给别的系统，表面上是划模块。不久以后，人按模块分组，预算和项目进度分开记，连工时都归到不同科目。再改边界就不只是移动几段代码，还得改变谁出钱、谁排期、谁在凌晨负责恢复。作者称团队的分配已经勾勒了第一版架构；偏偏在分组的那一刻，团队手里的运行证据最少。</p>
+<p>作者倾向尽早交付，再根据真实使用逐步改进。这不是把未知风险都留给用户，也不是要求设计者预言未来。动手前，可以把实现成本相近的选择并排比较：某个依赖不可用时，用户还能完成什么（可用性）？高峰时先耗尽哪一项资源（容量）？若压力分布改变，能否只改动或替换那一部分（灵活性）？尽早取得的运行数据，应该能推翻初版答案。</p>
+<p><strong>本站取舍题。</strong> 假设预约编号足以入场，邮件只是副本。如果把“邮件发送成功”也设为预约成功的必要条件，那么通知服务停机也会让用户无法拿到成功答复。若改为先让用户看到已保存的预约，再补发邮件，就要有人负责查出哪些邮件仍未发出；不能把这项工作从估算里抹掉。反过来，若业务规定只有邮件里的凭证才能入场，延后邮件就影响实际服务，不能再称它是可有可无的副本。决定边界前，先向入场核验人员问清楚他们究竟认哪一种凭证。</p>
+</section>
+<section id="architecture"><h2><span class="section-number">05</span>务实的架构师怎样决定能不能发版？</h2>
+<p><em>Pragmatic Architecture</em>，印刷页 5–6。</p>
+<p>作者批评的不是画图或制定共同标准，而是只凭图和标准就宣布方案成立。抽象能帮人看清边界；当它把 CPU、内存、网络带宽以及实际使用者的不便遮住时，设计者得能走到实现旁边核实。比起描述一个永远不必再改的终态，务实的架构师更关心：怎样发版而不用全部重启，收哪些数据能知道该先换哪一部分？</p>
+<p><strong>本站算例：两台实例不等于可以随时停一台。</strong> 假设两台实例都能受理预约，已确认只剩一台时，在当前数据库和请求组合下每秒最多完成 25 笔。要发布新版，其中一台得退出整整一分钟。恰逢连续一分钟每秒到来 35 笔，起初无积压，所有请求都等、不放弃：这分钟来了 2,100 笔，最多办完 1,500 笔，结束时至少还有 <strong>600 笔在等</strong>。如果队列装不下，部分用户会更早遭到拒绝，而不是凭空多出处理能力。</p>
+<p>因此，不要仅凭“两台机器、可以轮换”签字。拿放号时段的到达量、单台服务的完成量、用户的实际等待时间来核对；若选低谷发布，要知道低谷有多长，能不能覆盖退出和恢复。若选择临时增开实例，则要检查几台是否一起卡在同一个数据库上。这里的 25 和 35 都是为了推演而设，不是容量基准；只算出一分钟的积压，也不能据此给出某个用户的精确等待时间。</p>
+</section>
+<section id="delivery"><h2><span class="section-number">06</span>交付时，接班人手里有什么？</h2>
+<p><em>Wrapping Up</em>，印刷页 6。</p>
+<p>Nygard 把首次发布当作另一段工作的开始：用户在实际运行中获得价值，此后负载、功能和依赖还会继续变。回到那笔没有确认页的预约：如果明早你不在场，接班人凭哪一个编号能告诉用户有没有约上？如果今晚得换掉一台实例，值班人员看哪两条曲线能决定照常发版还是避开高峰？这样的交接问题，能把“应该能运行”变成别人可以核实的判断。</p>
+<p>下一章<a href="../chapters/ch02.html">一次异常为何让航司停摆</a>转向真实事故：一次维护看似成功，为什么过了几个小时，旅客还是办不了值机？留意“设备还在运行”和“用户办得成事”分别需要什么证据。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary><ul>
+<li>底本：Michael T. Nygard，<em>Release It!</em>（英文第 2 版，P1.0，2018 年 1 月），第 1 章 <em>Living in Production</em>，印刷页 1–6。<a href="https://pragprog.com/titles/mnee2/release-it-second-edition/">出版社书页</a>。本文所标为书内印刷页，不是 PDF 阅读器的页序。</li>
+<li>表单规则、制造业类比、每月发布的成本假设及团队分配与架构的关系来自本章。具体复算和回报口径辨析为本站说明；本章没有给出某个企业的实际停机损失数据。</li>
+<li>预约回执、邮件凭证、双实例容量及相应的核对方法均为本站自拟情形。例中的测试和观测只支持各自写明的结论。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="../preface.html"><span class="page-label">← 上一页</span><span class="page-title">前言</span></a><a class="page-link next" rel="next" href="ch02.html"><span class="page-label">下一章 →</span><span class="page-title">一次异常为何让航司停摆</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

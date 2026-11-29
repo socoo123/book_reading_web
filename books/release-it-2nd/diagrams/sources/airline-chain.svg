@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 360 414" role="img" aria-labelledby="title desc">
+  <title id="title">数据库切换怎样影响到机场值机</title>
+  <desc id="desc">五步自上往下读：数据库切换使旧会话失效；清理异常使连接未归还；CF 业务线程等连接；值机和语音等不到查询结果；机场的旅客积压和延误延续到服务恢复以后。箭头表示影响传播，不表示精确的时间间隔。</desc>
+  <style>
+    :root { --surface: #fcfbf8; --ink: #292824; --muted: #5d574d; --accent: #9a4d32; --tint: #f4ebdd; }
+    @media (prefers-color-scheme: dark) {
+      :root { --surface: #252524; --ink: #e6e3dc; --muted: #c5bfb5; --accent: #dda083; --tint: #332c25; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
+    .paper { fill: var(--surface); }
+    .station { fill: var(--tint); stroke: var(--accent); stroke-width: 1.5; }
+    .number { text-anchor: middle; font-size: 15px; font-weight: 600; fill: var(--accent); }
+    .label { font-size: 20px; font-weight: 600; fill: var(--ink); }
+    .detail { font-size: 16px; fill: var(--muted); }
+    .edge { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect class="paper" width="360" height="414"/>
+  <g id="failover" transform="translate(0,36)">
+    <circle class="station" cx="26" cy="0" r="13"/>
+    <text class="number" x="26" y="5">1</text>
+    <text class="label" x="52" y="5">数据库切换</text>
+    <text class="detail" x="52" y="32">地址可以接管，旧 TCP 会话不会迁移</text>
+    <path class="edge" d="M26 19v39m-4-5 4 5 4-5"/>
+  </g>
+  <g id="cleanup" transform="translate(0,116)">
+    <circle class="station" cx="26" cy="0" r="13"/>
+    <text class="number" x="26" y="5">2</text>
+    <text class="label" x="52" y="5">连接没有归还</text>
+    <text class="detail" x="52" y="32">关闭语句报错，连接的清理被跳过</text>
+    <path class="edge" d="M26 19v39m-4-5 4 5 4-5"/>
+  </g>
+  <g id="pool" transform="translate(0,196)">
+    <circle class="station" cx="26" cy="0" r="13"/>
+    <text class="number" x="26" y="5">3</text>
+    <text class="label" x="52" y="5">CF 业务线程等待连接</text>
+    <text class="detail" x="52" y="32">池里无可借名额，HTTP 状态页仍可用</text>
+    <path class="edge" d="M26 19v39m-4-5 4 5 4-5"/>
+  </g>
+  <g id="callers" transform="translate(0,276)">
+    <circle class="station" cx="26" cy="0" r="13"/>
+    <text class="number" x="26" y="5">4</text>
+    <text class="label" x="52" y="5">值机和语音得不到答复</text>
+    <text class="detail" x="52" y="32">值机一侧的 40 条线程都在等查询响应</text>
+    <path class="edge" d="M26 19v39m-4-5 4 5 4-5"/>
+  </g>
+  <g id="airport" transform="translate(0,356)">
+    <circle class="station" cx="26" cy="0" r="13"/>
+    <text class="number" x="26" y="5">5</text>
+    <text class="label" x="52" y="5">积压留在机场</text>
+    <text class="detail" x="52" y="32">即便系统恢复，队伍也不会立刻消失</text>
+  </g>
+</svg>

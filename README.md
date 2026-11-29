@@ -1,8 +1,10 @@
 # 架构提升读书笔记
 
-当前接入 **8 本书**，正文沿用 16px。在线阅读：<https://socoo123.github.io/book_reading_web/>。
+当前接入 **9 本书**，正文沿用 16px。在线阅读：<https://socoo123.github.io/book_reading_web/>。
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
+
+**第九本《Release It!（第 2 版）》**（Michael T. Nygard，The Pragmatic Bookshelf，英文第二版 P1.0，2018 年 1 月）：[概览与全书目录](books/release-it-2nd/index.html) · [七批计划与交接](books/release-it-2nd/PLAN.md)。第 01 批从[前言：监控绿灯是谁的绿灯？](books/release-it-2nd/preface.html)出发，用[第 1 章](books/release-it-2nd/chapters/ch01.html)核算每月发布停机的代价，从[航司事故](books/release-it-2nd/chapters/ch02.html)分开看数据库切换、资源泄漏、调用方等待和业务积压，再用[第 3 章](books/release-it-2nd/chapters/ch03.html)判断哪些业务应当继续、在哪一层阻断传播。
 
 **第八本《有效处理遗留代码》**（Michael C. Feathers，*Working Effectively with Legacy Code*，Prentice Hall PTR，2004 年 9 月首印）：[概览与全书目录](books/working-effectively-with-legacy-code/index.html) · [分批计划与交接](books/working-effectively-with-legacy-code/PLAN.md)。第 01 批收录[序、前言与引言](books/working-effectively-with-legacy-code/preface.html)及第一部全部五章：[修改软件](books/working-effectively-with-legacy-code/chapters/ch01.html)、[在反馈中工作](books/working-effectively-with-legacy-code/chapters/ch02.html)、[感知与分离](books/working-effectively-with-legacy-code/chapters/ch03.html)、[接缝模型](books/working-effectively-with-legacy-code/chapters/ch04.html)、[工具](books/working-effectively-with-legacy-code/chapters/ch05.html)。
 
