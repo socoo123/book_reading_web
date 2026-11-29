@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="313" viewBox="0 0 486 313" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同一次发布，缺的是什么？</title>
+  <desc id="desc">同一次发布有三种求助：找不到回滚入口，直接给入口与条件；拿不准回滚时机，一起演练并由同事判断；多队漏记负责人，把提醒放进发布模板。 三行之间没有先后次序。</desc>
+  <style>:root{--paper:#fcfbf8;--ink:#292824;--soft:#efede7;--line:#746d5e;--accent:#814229;--wash:#f4ebdd;--muted:#605b51}@media (prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--soft:#2d2c29;--line:#aca596;--accent:#e1a78b;--wash:#383027;--muted:#c0bcb3}}</style>
+  <rect width="486" height="313" fill="var(--paper)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="16" y="36" font-size="26" fill="var(--ink)">同一次发布，缺的是什么？</text>
+    <text x="24" y="73" font-size="20" fill="var(--muted)">同事卡在哪里</text>
+    <text x="263" y="73" font-size="20" fill="var(--accent)">此刻怎样帮</text>
+    <path d="M25 88 Q107 87.3 190 88 Q200 88.3 200 98 L199.7 132 Q200 142 189 142 Q107 142.4 24 141.8 Q14 142 14 132 L14.4 98 Q14 88 25 88 Z" stroke="var(--line)" stroke-width="1.65" fill="var(--soft)"/>
+    <text x="30" y="123.25" font-size="22" fill="var(--ink)">找不到回滚入口</text>
+    <path d="M207 115 Q227 113.9 245 115 M237 110 L245 115 L237 120" stroke="var(--line)" stroke-width="2.1" fill="none"/>
+    <path d="M263 88 Q362 87.3 462 88 Q472 88.3 472 98 L471.7 132 Q472 142 461 142 Q362 142.4 262 141.8 Q252 142 252 132 L252.4 98 Q252 88 263 88 Z" stroke="var(--accent)" stroke-width="1.65" fill="var(--wash)"/>
+    <text x="274" y="123.25" font-size="22" fill="var(--ink)">给入口和使用条件</text>
+    <path d="M25 161 Q107 160.3 190 161 Q200 161.3 200 171 L199.7 205 Q200 215 189 215 Q107 215.4 24 214.8 Q14 215 14 205 L14.4 171 Q14 161 25 161 Z" stroke="var(--line)" stroke-width="1.65" fill="var(--soft)"/>
+    <text x="30" y="196.25" font-size="22" fill="var(--ink)">拿不准回滚时机</text>
+    <path d="M207 188 Q227 186.9 245 188 M237 183 L245 188 L237 193" stroke="var(--line)" stroke-width="2.1" fill="none"/>
+    <path d="M263 161 Q362 160.3 462 161 Q472 161.3 472 171 L471.7 205 Q472 215 461 215 Q362 215.4 262 214.8 Q252 215 252 205 L252.4 171 Q252 161 263 161 Z" stroke="var(--accent)" stroke-width="1.65" fill="var(--wash)"/>
+    <text x="274" y="196.25" font-size="22" fill="var(--ink)">让同事演练并判断</text>
+    <path d="M25 234 Q107 233.3 190 234 Q200 234.3 200 244 L199.7 278 Q200 288 189 288 Q107 288.4 24 287.8 Q14 288 14 278 L14.4 244 Q14 234 25 234 Z" stroke="var(--line)" stroke-width="1.65" fill="var(--soft)"/>
+    <text x="30" y="269.25" font-size="22" fill="var(--ink)">多队漏记负责人</text>
+    <path d="M207 261 Q227 259.9 245 261 M237 256 L245 261 L237 266" stroke="var(--line)" stroke-width="2.1" fill="none"/>
+    <path d="M263 234 Q362 233.3 462 234 Q472 234.3 472 244 L471.7 278 Q472 288 461 288 Q362 288.4 262 287.8 Q252 288 252 278 L252.4 244 Q252 234 263 234 Z" stroke="var(--accent)" stroke-width="1.65" fill="var(--wash)"/>
+    <text x="285" y="269.25" font-size="22" fill="var(--ink)">把提醒放进模板</text>
+  </g>
+</svg>

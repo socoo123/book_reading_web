@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="404" viewBox="0 0 476 404" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">下次还会有人早说吗？</title>
+  <desc id="desc">同一起点是同事报告变更后出现异常。若先追问谁犯错，旁人可能等证据齐了才报；若先问当时看到了什么，旁人会知道不确定的线索也可以早说。实线代表当场回应，虚线代表旁人可能得出的结论。</desc>
+  <style>:root{--paper:#fcfbf8;--ink:#292824;--muted:#605b51;--line:#746d5e;--soft:#efede7;--accent:#814229;--wash:#f4ebdd}@media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--muted:#c0bcb3;--line:#aca596;--soft:#2d2c29;--accent:#e1a78b;--wash:#383027}}</style>
+  <rect width="476" height="404" fill="var(--paper)"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M66 81 Q238 80.3 410 81.2 Q420 81 420 91 L419.75 129 Q420 139 410 139 Q238 139.8 66 138.8 Q56 139 56 129 L56.2 91 Q56 81 66 81 Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.8"/>
+    <path d="M22 185 Q122 184.3 222 185.2 Q232 185 232 195 L231.75 246 Q232 256 222 256 Q122 256.8 22 255.8 Q12 256 12 246 L12.2 195 Q12 185 22 185 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="1.8"/>
+    <path d="M254 185 Q354 184.3 454 185.2 Q464 185 464 195 L463.75 246 Q464 256 454 256 Q354 256.8 254 255.8 Q244 256 244 246 L244.2 195 Q244 185 254 185 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="1.8"/>
+    <path d="M22 302 Q122 301.3 222 302.2 Q232 302 232 312 L231.75 374 Q232 384 222 384 Q122 384.8 22 383.8 Q12 384 12 374 L12.2 312 Q12 302 22 302 Z" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/>
+    <path d="M254 302 Q354 301.3 454 302.2 Q464 302 464 312 L463.75 374 Q464 384 454 384 Q354 384.8 254 383.8 Q244 384 244 374 L244.2 312 Q244 302 254 302 Z" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/>
+    <g stroke="var(--accent)" stroke-width="2" fill="none"><path d="M180 143 Q150.4 161.7 122 180"/><path d="M127.4 171.8 L122 180 L131.7 178.5"/></g>
+    <g stroke="var(--accent)" stroke-width="2" fill="none"><path d="M296 143 Q324.4 161.7 354 180"/><path d="M344.3 178.5 L354 180 L348.6 171.8"/></g>
+    <g stroke="var(--line)" stroke-width="2" fill="none"><path d="M122 260 Q121.4 278.7 122 297" stroke-dasharray="6 5"/><path d="M118 288 L122 297 L126 288"/></g>
+    <g stroke="var(--line)" stroke-width="2" fill="none"><path d="M354 260 Q353.4 278.7 354 297" stroke-dasharray="6 5"/><path d="M350 288 L354 297 L358 288"/></g>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="16" y="39" font-size="27" fill="var(--ink)">下次还会有人早说吗？</text>
+    <text x="17" y="68" font-size="17" fill="var(--muted)">实线：当场回应　虚线：可能学到的规矩</text>
+    <text x="238" y="118" font-size="23" fill="var(--ink)" text-anchor="middle">同事：我的变更后出现了异常</text>
+    <text x="122" y="211" font-size="17" fill="var(--muted)" text-anchor="middle">追究个人</text>
+    <text x="122" y="241" font-size="21" fill="var(--ink)" text-anchor="middle">这次是谁的错？</text>
+    <text x="354" y="211" font-size="17" fill="var(--muted)" text-anchor="middle">追问经过</text>
+    <text x="354" y="241" font-size="21" fill="var(--ink)" text-anchor="middle">当时看到了什么？</text>
+    <text x="122" y="330" font-size="19" fill="var(--muted)" text-anchor="middle">先证明我没错</text>
+    <text x="122" y="367" font-size="23" fill="var(--ink)" text-anchor="middle">等定论再开口</text>
+    <text x="354" y="330" font-size="19" fill="var(--muted)" text-anchor="middle">线索不全也能说</text>
+    <text x="354" y="367" font-size="23" fill="var(--ink)" text-anchor="middle">下次提早报信</text>
+  </g>
+</svg>

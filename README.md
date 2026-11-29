@@ -4,7 +4,11 @@
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
 
-**第五本《The Staff Engineer’s Path》**（Tanya Reilly，O’Reilly 英文第一版，2022）：[书籍概览与九章目录](books/the-staff-engineers-path/index.html) · [引言导读](books/the-staff-engineers-path/introduction.html)。第一部讨论[职责](books/the-staff-engineers-path/chapters/ch01.html)、[组织](books/the-staff-engineers-path/chapters/ch02.html)与[技术方向](books/the-staff-engineers-path/chapters/ch03.html)。第二部「项目执行」沿着三个决定阅读：[分配有限时间](books/the-staff-engineers-path/chapters/ch04.html)（要不要接）、[带跨团队项目](books/the-staff-engineers-path/chapters/ch05.html)（怎样一起做）、[诊断停滞](books/the-staff-engineers-path/chapters/ch06.html)（该排障、改道还是收尾）。第三部尚未收录；范围与轮次记录见[本书计划](books/the-staff-engineers-path/PLAN.md)。
+**第五本《The Staff Engineer’s Path》**（Tanya Reilly，O’Reilly 英文第一版，2022）：[引言导读](books/the-staff-engineers-path/introduction.html)与[三部九章](books/the-staff-engineers-path/index.html#chapters)已收录。可[按手头的问题选读](books/the-staff-engineers-path/index.html#reading-routes)，或查阅[术语对照](books/the-staff-engineers-path/index.html#terms)。
+
+- 全局思考：[说清自己的职责](books/the-staff-engineers-path/chapters/ch01.html)、[读懂组织的三张地图](books/the-staff-engineers-path/chapters/ch02.html)、[形成技术方向](books/the-staff-engineers-path/chapters/ch03.html)。
+- 项目执行：[分配有限时间](books/the-staff-engineers-path/chapters/ch04.html)、[带跨团队项目](books/the-staff-engineers-path/chapters/ch05.html)、[诊断停滞](books/the-staff-engineers-path/chapters/ch06.html)。
+- 帮助他人成长：[看见榜样效应](books/the-staff-engineers-path/chapters/ch07.html)、[扩大正向影响](books/the-staff-engineers-path/chapters/ch08.html)、[选择下一步](books/the-staff-engineers-path/chapters/ch09.html)。底本、页序与核查记录见[本书计划](books/the-staff-engineers-path/PLAN.md)。
 
 **第四本《Designing Data-Intensive Applications》英文第二版（2026），第5轮全书整合已完成、待验收。** [概览与目录](books/designing-data-intensive-applications-2nd/index.html)开放全部14章；[全书导航](books/designing-data-intensive-applications-2nd/guide.html)提供五条路线、术语、保证范围、案例、来源及纠错。正文保留250节、64幅章节图及原有深度，另有1幅概览图；前四轮待验收状态保留。完整安排见 [`PLAN.md`](PLAN.md)，最终交接见 [`CONTINUE.md`](CONTINUE.md)。
 

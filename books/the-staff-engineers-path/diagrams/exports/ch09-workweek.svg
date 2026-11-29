@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="387" viewBox="0 0 434 387" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">哪一周更接近阿宁想要的工作？</title>
+  <desc id="desc">三个假设岗位每周各有十个半天，能完整写代码的分别有二、四、六个。前两岗周三可以准时离开，第三岗的值班安排尚未确认。 实心格表示可连续写代码的半天，空心格表示其他工作。</desc>
+  <style>:root{--paper:#fcfbf8;--ink:#292824;--minor:#605b51;--line:#756e61;--accent:#87452f} @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--minor:#c0bcb3;--line:#a59e92;--accent:#e4ae94}}</style>
+  <rect width="434" height="387" fill="var(--paper)"/>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="18" y="35" font-size="25" fill="var(--ink)">哪一周更接近阿宁想要的工作？</text>
+    <text x="20" y="69" font-size="19" fill="var(--minor)">每格半天；实心格是可连续写代码的时间</text>
+    <text x="19" y="115" font-size="22" fill="var(--ink)">原组晋升</text>
+    <text x="334" y="114" font-size="19" fill="var(--ink)">2 个半天</text>
+    <path d="M23 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M63 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M103 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M143 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M183 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M223 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M263 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M303 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M343 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M383 126q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <text x="20" y="168" font-size="19" fill="var(--minor)">周三：可准时离开</text>
+    <text x="19" y="214" font-size="22" fill="var(--ink)">同级轮岗</text>
+    <text x="334" y="213" font-size="19" fill="var(--ink)">4 个半天</text>
+    <path d="M23 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M63 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M103 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M143 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M183 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M223 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M263 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M303 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M343 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M383 225q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <text x="20" y="267" font-size="19" fill="var(--minor)">周三：已约好交接</text>
+    <text x="19" y="313" font-size="22" fill="var(--ink)">低一级外聘</text>
+    <text x="334" y="312" font-size="19" fill="var(--ink)">6 个半天</text>
+    <path d="M23 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M63 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M103 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M143 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M183 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M223 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent)"/>
+    <path d="M263 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M303 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M343 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <path d="M383 324q14 -.4 26 0 3 0 3 3v12q0 3 -3 3 -13 .4 -26 0 -3 0 -3 -3v-12q0 -3 3 -3Z" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+    <text x="20" y="366" font-size="19" fill="var(--accent)">周三：值班能否换？尚待确认</text>
+  </g>
+</svg>
