@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书籍概览 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="改一张已付账单的提醒规则，最怕的不是函数报错，而是它正常返回、客户却收到一封不该寄的信。能否在动手前，让程序照常判断，但把它原本要交给邮件网关的信息留在测试里？">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>架构提升读书笔记</a>
+    <span class="header-caption" lang="en">A PERSONAL LIBRARY</span>
+    <div class="theme-control" role="group" aria-label="外观" hidden>
+      <button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button>
+      <button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button>
+      <button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button>
+    </div>
+  </div></header>
+<main id="main" class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">书架</a></li><li aria-current="page">书籍概览</li></ol></nav>
+<div class="book-overview"><div class="overview-cover"><div class="book-cover"><img src="../../assets/covers/working-effectively-with-legacy-code.jpg" width="525" height="696" alt="Working Effectively with Legacy Code 英文版封面"></div><p class="cover-caption">英文版封面 · Prentice Hall PTR</p></div>
+<section class="book-frontmatter" aria-labelledby="book-title"><p class="eyebrow">BOOK 008 / 软件维护与测试</p><h1 id="book-title">有效处理遗留代码</h1><p class="book-subtitle" lang="en">Working Effectively with Legacy Code</p>
+<p class="book-description">改一张已付账单的提醒规则，最怕的不是函数报错，而是它正常返回、客户却收到一封不该寄的信。能否在动手前，让程序照常判断，但把它原本要交给邮件网关的信息留在测试里？</p>
+<p class="book-description">Feathers 写给要在现有系统中交付改动的程序员。读第一部时，可以一直拿同一段提醒代码作对照：哪些行为不能丢？在哪里观察？测试能否决定执行哪个实现？真正要学的不是给每个依赖配一个替身，而是判断哪一个妨碍了这次修改。</p>
+<p class="button-row"><a class="button primary" href="preface.html">从导读开始 →</a><a class="button" href="#chapters">浏览目录</a></p><dl class="metadata"><dt>作者</dt><dd lang="en">Michael C. Feathers</dd><dt>底本</dt><dd>Prentice Hall PTR 英文版，2004 年 9 月首印，版权 © 2005 Pearson Education</dd><dt>ISBN</dt><dd>0-13-117705-2</dd><dt>已收录</dt><dd>序、前言、引言与第 1–5 章（第一部）</dd></dl>
+<p class="source-note">书目信息据所用 PDF 的书名页与版权页。中文题名为本站译名，不据中文译本；笔记中的页码指该版印刷页码，不是 PDF 查看器的页序。账单提醒为本站练习，原书案例另行标示。</p></section>
+<section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>三部 · 二十五章 · 附录</span></div><p class="directory-note">初读可顺读第一部。带着已有问题来查，可以直接读第 3、4 章：前者说明为什么换，后者说明在哪里换。第二部按维护者遇到的问题编排，第三部按技法查阅；未收录章节只列题名。</p>
+<a class="chapter-entry" href="preface.html"><span class="entry-number">序</span><span><strong>序、前言与引言</strong><small lang="en">Foreword · Preface · Introduction</small><small>为什么一段昨天刚写、今天还能工作的程序，也可能是遗留代码？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<h3>第一部 · 变更的机制</h3>
+<a class="chapter-entry" href="chapters/ch01.html"><span class="entry-number">01</span><span><strong>修改软件</strong><small lang="en">Changing Software</small><small>修缺陷还是加功能？从使用者依赖的行为看，哪一部分该变，哪一部分不能变？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch02.html"><span class="entry-number">02</span><span><strong>在反馈中工作</strong><small lang="en">Working with Feedback</small><small>交付前跑一次完整场景，与每改一小步就得到反馈，回答的是两个问题。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch03.html"><span class="entry-number">03</span><span><strong>感知与分离</strong><small lang="en">Sensing and Separation</small><small>让代码不再真的发信，和知道它本来会给谁发信，是两件事。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch04.html"><span class="entry-number">04</span><span><strong>接缝模型</strong><small lang="en">The Seam Model</small><small>调用语句可以不动；选择哪份实现的开关到底在哪里？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch05.html"><span class="entry-number">05</span><span><strong>工具</strong><small lang="en">Tools</small><small>重构工具、替身和测试框架，各自能给出什么证据，又会漏掉什么？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<h3>第二部 · 修改软件（待整理）</h3>
+<div class="chapter-entry"><span class="entry-number">06</span><span><strong>没多少时间，但代码非改不可</strong><small lang="en">I Don’t Have Much Time and I Have to Change It</small></span></div>
+<div class="chapter-entry"><span class="entry-number">07</span><span><strong>为什么改一点就要等很久？</strong><small lang="en">It Takes Forever to Make a Change</small></span></div>
+<div class="chapter-entry"><span class="entry-number">08</span><span><strong>怎样增加功能？</strong><small lang="en">How Do I Add a Feature?</small></span></div>
+<div class="chapter-entry"><span class="entry-number">09</span><span><strong>没法把这个类放进测试夹具</strong><small lang="en">I Can’t Get This Class into a Test Harness</small></span></div>
+<div class="chapter-entry"><span class="entry-number">10</span><span><strong>没法在测试夹具里运行这个方法</strong><small lang="en">I Can’t Run This Method in a Test Harness</small></span></div>
+<div class="chapter-entry"><span class="entry-number">11</span><span><strong>要做一处改动，该测哪些方法？</strong><small lang="en">I Need to Make a Change. What Methods Should I Test?</small></span></div>
+<div class="chapter-entry"><span class="entry-number">12</span><span><strong>要在一个区域做许多改动</strong><small lang="en">I Need to Make Many Changes in One Area</small></span></div>
+<div class="chapter-entry"><span class="entry-number">13</span><span><strong>想改代码，却不知道写什么测试</strong><small lang="en">I Need to Make a Change, but I Don’t Know What Tests to Write</small></span></div>
+<div class="chapter-entry"><span class="entry-number">14</span><span><strong>库依赖让修改变得困难</strong><small lang="en">Dependencies on Libraries Are Killing Me</small></span></div>
+<div class="chapter-entry"><span class="entry-number">15</span><span><strong>应用里全是 API 调用</strong><small lang="en">My Application Is All API Calls</small></span></div>
+<div class="chapter-entry"><span class="entry-number">16</span><span><strong>看不懂代码，不敢动手</strong><small lang="en">I Don’t Understand the Code Well Enough to Change It</small></span></div>
+<div class="chapter-entry"><span class="entry-number">17</span><span><strong>看不出应用的结构</strong><small lang="en">My Application Has No Structure</small></span></div>
+<div class="chapter-entry"><span class="entry-number">18</span><span><strong>测试代码碍事了</strong><small lang="en">My Test Code Is in the Way</small></span></div>
+<div class="chapter-entry"><span class="entry-number">19</span><span><strong>非面向对象的项目怎样安全修改？</strong><small lang="en">My Project Is Not Object Oriented. How Do I Make Safe Changes?</small></span></div>
+<div class="chapter-entry"><span class="entry-number">20</span><span><strong>这个类太大了，不能让它继续长大</strong><small lang="en">This Class Is Too Big and I Don’t Want It to Get Any Bigger</small></span></div>
+<div class="chapter-entry"><span class="entry-number">21</span><span><strong>到处都在做相同的修改</strong><small lang="en">I’m Changing the Same Code All Over the Place</small></span></div>
+<div class="chapter-entry"><span class="entry-number">22</span><span><strong>要改一个庞大的方法，却写不出测试</strong><small lang="en">I Need to Change a Monster Method and I Can’t Write Tests for It</small></span></div>
+<div class="chapter-entry"><span class="entry-number">23</span><span><strong>怎样知道没有改坏别处？</strong><small lang="en">How Do I Know That I’m Not Breaking Anything?</small></span></div>
+<div class="chapter-entry"><span class="entry-number">24</span><span><strong>面对旧系统，团队觉得无从下手</strong><small lang="en">We Feel Overwhelmed. It Isn’t Going to Get Any Better</small></span></div>
+<h3>第三部 · 解除依赖（待整理）</h3>
+<div class="chapter-entry"><span class="entry-number">25</span><span><strong>解除依赖的技法</strong><small lang="en">Dependency-Breaking Techniques</small></span></div>
+<h3>书末材料（待整理）</h3><p class="directory-note">附录：重构（提取方法） · 术语表 · 原书索引。</p>
+</section></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

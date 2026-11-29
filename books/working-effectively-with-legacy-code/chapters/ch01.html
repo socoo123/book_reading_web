@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章｜修改软件 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="修缺陷还是加功能？从使用者依赖的行为看，哪一部分该变，哪一部分不能变？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 1 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">修改软件的四个理由（Four Reasons to Change Software，pp. 3–7）</a></li><li><a href="#section-2">有风险的修改（Risky Change，pp. 7–8）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li aria-current="page">修改软件</li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / CHANGING SOFTWARE</p><h1>第 1 章｜修改软件</h1><p class="article-deck">修缺陷还是加功能？从使用者依赖的行为看，哪一部分该变，哪一部分不能变？</p></header>
+<p>一位客户已经付了账单，却收到催款邮件。把发送邮件的那行代码删掉，明天她就不会再收到催款了。可是，那位确实逾期未付的客户呢？<strong>不再误发</strong>和<strong>仍会正确地发</strong>是两个不同的判断，只验证前一个，连关掉整个提醒功能都算修好了。</p>
+<p>这是本站旧账单提醒程序的假设情境。Feathers 在 <em>Changing Software</em> 里先不讲怎样写测试，而是问一个先于工具的问题：我们想改变的究竟是哪一小块行为？其余哪些行为，是用户已经在依赖、这次必须一并带到新版去的？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">修改软件的四个理由（Four Reasons to Change Software，pp. 3–7）</a></li><li><a href="#section-2">有风险的修改（Risky Change，pp. 7–8）</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li aria-current="page">修改软件</li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>修改软件的四个理由（Four Reasons to Change Software，pp. 3–7）</h2>
+<p>作者列出四种常见动机：增加功能、修复缺陷、改进设计、优化资源使用。它们说的是<strong>为什么动手</strong>，没有直接告诉我们<strong>用户会看到什么变化</strong>。要把一张工单变成可以实施的修改，还得把后一个问题问清楚。</p>
+<h3>增加功能与修复缺陷：工单标签不能代替行为说明（pp. 3–5）</h3>
+<p>原书里，经理想把网页左边的公司标志移到右边，谈下去才知道，她还希望下一版的标志能动起来。客户认为当前页面不对，要求纠正；开发者记得原来就是按要求放在左边的，如今还得编写动画，当然是在做新功能。有的组织因合同或质量统计，确实必须在 bug 和 feature 之间选一个。作者并不否认记账的需要；他指出，选好标签也没有替程序员作出技术判断。</p>
+<p>把同一件事按用户所见重述：右边会出现标志，左边原有的标志会消失，静态显示还可能变成动画。即使改成“从来没有标志，现在只在右边加一个”，也得问：那个位置原先显示什么？新标志会不会遮挡它？<strong>新增了某个结果，不能推出原有结果都没有变。</strong> 改 HTML 也和改应用代码一样，可能改变现有行为。</p>
+<p><code>CDPlayer</code> 的原例从另一面说明，数代码行不是数行为。这个 Java 类已有 <code>addTrackListing</code>；再写一个 <code>replaceTrackListing</code>，如果应用里没有路径调用它，此时用户既不能多做一件事，也没少做一件事。等到播放器界面真的接上了“替换曲目”的按钮，用户才获得新操作；与此同时，旧界面已经长得不一样，绘制还可能略慢。这里有三个不同的问题：实现写出来了吗？用户能触发它吗？接入之后，原来的体验还是一样的吗？“我只加了代码”只能回答第一个，后两个要顺着实际调用和可见结果去判断。</p>
+<h3>改进设计：重构的约束是功能不变（p. 5）</h3>
+<p>如果目的是让下次修改更容易，那么本次可以改变方法、类以及它们之间的分工，<strong>不应顺手改变功能</strong>。作者所说的重构，不只是换缩进这类低风险整理，也不是大段重写后凭印象说“看起来等价”。它是一串小的结构调整，每步有测试帮助判断原有行为是否还在。若把账单判断提取成独立方法，刚好发现它忘了排除已付款的账单，可以修，但应把“搬动判断”和“纠正判断”分开：前一步看同样的账单是否仍得到同样的结果；后一步恰恰要求一个结果变得不同。</p>
+<h3>优化：要变的是哪一项资源（p. 6）</h3>
+<p>重构和优化都有一个约束：保持功能。两者的目标却不能互换。重构主要改结构，让下一位维护者更容易动手；优化主要改时间、内存等资源的使用。重构可能让程序快一点，也可能慢一点，并不因此变成一次成功或失败的优化。反过来，账单提醒如果因为跳过了本应发送的邮件而变快，节省的时间不能算原功能的性能改善。得先比较同样的工作是否仍然做完，再比较资源开销。</p>
+<h3>把四种变化放在一起：为什么作者在同一页列两张表（pp. 6–7）</h3>
+<p>第 6 页先看三个维度。下表的“变”对应原表的 <em>Changes</em>，“—”表示在该类改动的典型描述中不变，不表示实现上保证毫无波动。尤其不能把优化一栏的结构“—”读成“优化禁止改结构”。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察维度</th>
+<th>加功能</th>
+<th>修缺陷</th>
+<th>重构</th>
+<th>优化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构</td>
+<td>变</td>
+<td>变</td>
+<td>变</td>
+<td>—</td>
+</tr>
+<tr>
+<td>功能（未区分新旧）</td>
+<td>变</td>
+<td>变</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>资源使用</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>变</td>
+</tr>
+</tbody>
+</table></div>
+<p>只看这张表，前两种工作像是一组，后两种像是另一组。作者随即把“新功能”和“既有功能”分开记账，其他行不动：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察维度</th>
+<th>加功能</th>
+<th>修缺陷</th>
+<th>重构</th>
+<th>优化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构</td>
+<td>变</td>
+<td>变</td>
+<td>变</td>
+<td>—</td>
+</tr>
+<tr>
+<td>新功能</td>
+<td>变</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>既有功能</td>
+<td>—</td>
+<td>变</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>资源使用</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>变</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二张表换了问题：不是“功能总量有没有变”，而是“原来能做的那些事有没有变”。典型的功能添加和重构、优化一样，希望把既有功能留下来；就算是修缺陷，获准改变的通常也只是既有行为中的一小块。标志和播放器的例子之所以放在表前，正好能提醒读者：这是用来辨认意图的简图，不是说某一格画了横线，就可以免于检查。</p>
+<p>第 7 页图 1.1 强调的正是要保留的行为通常远多于要改的行为。困难还不只是它多，而是事先不一定知道哪些会受牵连。没有编辑某个调用者，不等于它继续得到相同的结果；它所调用的判断可能已经变了。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>有风险的修改（Risky Change，pp. 7–8）</h2>
+<p>Feathers 把风险拆成三个问题。把它们逐一用在章首的账单上，答案就不再是笼统的“改完多测测”。</p>
+<ol>
+<li><strong>非改什么不可？</strong> 本站约定一次处理一张账单，仅逾期且未付款时才向邮件网关请求发送一次提醒。假设旧实现只看“逾期”：这一次要取消的是对逾期但已付账单的发送请求，不是取消整个发送动作。</li>
+<li><strong>凭什么知道这一处改对了？</strong> 单独处理一张逾期且已付的账单 B，用空的记录器代替真网关。旧条件会记录一次 B；修复后记录应为空。这是这张工单要求出现的差异。只看函数是否正常返回，不足以区分两个版本。</li>
+<li><strong>凭什么知道别处没有改坏？</strong> 对逾期未付的 A，记录仍须恰为一次 A；对未逾期的账单，无论是否付款，记录都仍应为空。这些原本正确的例子与 B 用的是同一段判断。如果只验证 B，删掉整个发送动作也能过关；如果把条件错写成“只要没付就发”，A、B 都能过关，却会催一张还没逾期的账单。</li>
+</ol>
+<p><strong>本站演示（Python 3）。</strong> 以下是修正后的最小程序。<code>overdue</code> 和 <code>paid</code> 是已知事实，不在这里计算到期日；<code>recorded.append</code> 就是本例的网关记录器，只记下请求中的账单号，不发邮件。每行输入各处理一次，各用一份新的记录。</p>
+<pre><code class="language-python">def remind(bill_id, overdue, paid, send):
+    if overdue and not paid:
+        send(bill_id)
+
+
+for bill_id, overdue, paid, expected in [
+    (&quot;A&quot;, True,  False, [&quot;A&quot;]),  # 原来就应发送
+    (&quot;B&quot;, True,  True,  []),     # 本次要纠正的误发
+    (&quot;C&quot;, False, False, []),     # 还没逾期，不能催
+    (&quot;D&quot;, False, True,  []),     # 同样不应发送
+]:
+    recorded = []
+    remind(bill_id, overdue, paid, recorded.append)
+    assert recorded == expected, (bill_id, recorded, expected)
+</code></pre>
+<p>按示例运行，预期四个断言均通过、没有输出。把条件换回 <code>if overdue:</code>，预期首先在 B 处失败：实际记录为 <code>["B"]</code>，不是 <code>[]</code>。若换成 <code>if not paid:</code>，则首先在 C 处失败。四个例子穷尽了这两个布尔条件的组合，但它们只观察<strong>请求发给网关的账单号与次数</strong>，不能证明真实邮件已送达，也不涉及多次处理或重试。</p>
+<p>为什么不靠“尽可能少动几行”来规避风险？原书写到，维护者不敢另建方法，就把几行新逻辑继续塞进眼前的大方法，觉得这样一切尽在眼底。这次少了一处编辑，下次却得先弄懂多一段互相影响的代码。团队越不拆大类，就越少练习辨认拆分会碰坏什么；本来可以练熟的动作渐渐成了险招，害怕改动又促使大家继续往原处堆。作者不是催人贸然重写，而是指出这项保守策略有自己的长期成本。</p>
+<p>多请一个人推敲条件，多给一天读代码，都有助于发现疑点，却不能回答“刚才那个改动在 B 上究竟产生了什么结果”。读懂代码有助于选择要观察的行为；实际观察又能戳破一个貌似合理的判断。带着这一区别读<a href="../chapters/ch02.html">第 2 章：在反馈中工作</a>，就能理解为什么下一章讨论的是修改过程中拿到证据，而不只是交付前再多看一遍。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>依据 Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 1 章 <em>Changing Software</em>，印刷页 3–8。以正文页为准：<em>Four Reasons to Change Software</em> 及网页标志案例起于 p. 3，<code>CDPlayer</code> 在 pp. 4–5，重构在 p. 5，优化及两张对照表在 p. 6；图 1.1 和 <em>Risky Change</em> 起于 p. 7，风险三问与回避修改的后果在 p. 8。</li>
+<li>网页标志、播放器、两表的分类以及关于保留行为的论证来自原书。旧账单提醒、故障条件、记录器和四个可复核结果均为本站假设，用来把“变的部分”和“不应变的部分”区分开，不是原书程序或实测结果。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="../preface.html"><span class="page-label">← 上一页</span><span class="page-title">序、前言与引言</span></a><a class="page-link next" rel="next" href="ch02.html"><span class="page-label">下一章 →</span><span class="page-title">在反馈中工作</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

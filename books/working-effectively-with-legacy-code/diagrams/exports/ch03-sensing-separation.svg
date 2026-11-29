@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="278" viewBox="0 0 552 278" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">能脱离真网关，与能查到发送请求，是两件事</title>
+  <desc id="desc">每列回答运行是否还需要真网关，每行回答能否感知发送调用的入参。真网关而无记录：没有分离也不能感知。吞掉请求的空实现：只有分离。可查询入口日志的真网关：只有感知。本地保存调用的记录器：兼有两者。</desc>
+  <style>
+    :root { --paper: #fcfbf8; --ink: #252823; --muted: #51594f; --line: #a9ada1; --cell: #f1f1e9; --accent: #30594a; --tint: #e4efe6; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #262824; --ink: #f3f1e7; --muted: #c4c9bb; --line: #7b8276; --cell: #31342f; --accent: #add5ba; --tint: #2c3e33; } }
+    :root[data-theme="light"] { --paper: #fcfbf8; --ink: #252823; --muted: #51594f; --line: #a9ada1; --cell: #f1f1e9; --accent: #30594a; --tint: #e4efe6; }
+    :root[data-theme="dark"] { --paper: #262824; --ink: #f3f1e7; --muted: #c4c9bb; --line: #7b8276; --cell: #31342f; --accent: #add5ba; --tint: #2c3e33; }
+    text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--ink); }
+    .paper { fill: var(--paper); } .cell { fill: var(--cell); stroke: var(--line); }
+    .both { fill: var(--tint); stroke: var(--accent); stroke-width: 2; } .rule { stroke: var(--line); }
+    .key { font-size: 17px; font-weight: 600; fill: var(--muted); } .name { font-size: 22px; font-weight: 650; }
+    .detail { font-size: 18px; fill: var(--muted); } .accent { fill: var(--accent); }
+  </style>
+  <rect class="paper" width="552" height="278" rx="12"/>
+  <g text-anchor="middle">
+    <text class="key" x="315" y="28">运行仍需要真网关吗？</text>
+    <path class="rule" d="M103 40H532"/>
+    <text class="key" x="207" y="64">需要 · 未分离</text>
+    <text class="key" x="427" y="64">不需要 · 已分离</text>
+    <text class="key" x="55" y="116">不能感知</text>
+    <text class="key" x="55" y="140">调用</text>
+    <text class="key" x="55" y="211">可以感知</text>
+    <text class="key" x="55" y="235">调用</text>
+    <rect class="cell" x="103" y="79" width="209" height="82" rx="8"/>
+    <rect class="cell" x="322" y="79" width="210" height="82" rx="8"/>
+    <rect class="cell" x="103" y="174" width="209" height="82" rx="8"/>
+    <rect class="both" x="322" y="174" width="210" height="82" rx="8"/>
+    <text class="name" x="207" y="114">真网关</text>
+    <text class="detail" x="207" y="143">不留可读记录</text>
+    <text class="name" x="427" y="114">空实现</text>
+    <text class="detail" x="427" y="143">直接丢弃请求</text>
+    <text class="name" x="207" y="209">真网关</text>
+    <text class="detail" x="207" y="238">入口日志可查入参</text>
+    <text class="name accent" x="427" y="209">记录器</text>
+    <text class="detail" x="427" y="238">把调用保存到列表</text>
+  </g>
+</svg>

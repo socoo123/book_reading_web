@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="490" viewBox="0 0 420 490" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">同一条故障通知调用的三种启用点</title>
+  <desc id="desc">三条独立支线汇入 Init 中同一条未限定的 PostReceiveError 调用。预处理方案以测试编译符号选宏；链接方案以构建目标选库；对象方案添加虚成员后，以创建何种实例选择是否转发。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --muted:#465b50; --rule:#647d6d; --target:#e2ede4; --choice:#f3f0e7; }
+    @media (prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --muted:#c2d0c5; --rule:#a5b9aa; --target:#2b4436; --choice:#35392f; } }
+    text { fill:var(--ink); font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+    .heading { font-size:22px; font-weight:700; }
+    .kind { font-size:19px; font-weight:650; }
+    .label { font-size:15px; fill:var(--muted); }
+    .line { font-size:16px; }
+    .code { font:600 20px ui-monospace,Menlo,Consolas,monospace; }
+    .box { stroke:var(--rule); stroke-width:1.25; }
+    .path { fill:none; stroke:var(--rule); stroke-width:2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="5.5" markerHeight="5.5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker>
+  </defs>
+  <rect width="420" height="490" fill="var(--paper)"/>
+  <text class="heading" x="18" y="33">哪里选择行为，哪里保持不动？</text>
+  <rect class="box" x="17" y="52" width="386" height="74" rx="9" fill="var(--target)"/>
+  <text class="label" x="32" y="77">不编辑这行　｜　Init 方法中的故障通知</text>
+  <text class="code" x="32" y="107">PostReceiveError(…)</text>
+  <g class="path">
+    <path d="M32 398V128" marker-end="url(#arrow)"/>
+    <path d="M55 192H32 M55 295H32 M55 398H32"/>
+  </g>
+  <g fill="var(--rule)"><circle cx="32" cy="192" r="3.2"/><circle cx="32" cy="295" r="3.2"/><circle cx="32" cy="398" r="3.2"/></g>
+  <g>
+    <rect class="box" x="55" y="148" width="348" height="88" rx="8" fill="var(--choice)"/>
+    <text class="kind" x="69" y="174">预处理接缝</text>
+    <text class="label" x="388" y="173" text-anchor="end">选文本</text>
+    <text class="line" x="69" y="199">启用点：编译时是否定义 TESTING</text>
+    <text class="line" x="69" y="222">生产不替换；测试用同名宏接手。</text>
+  </g>
+  <g>
+    <rect class="box" x="55" y="251" width="348" height="88" rx="8" fill="var(--choice)"/>
+    <text class="kind" x="69" y="277">链接接缝</text>
+    <text class="label" x="388" y="276" text-anchor="end">选符号实现</text>
+    <text class="line" x="69" y="302">启用点：构建目标选择哪个库</text>
+    <text class="line" x="69" y="325">生产用真实库；测试库提供同名函数。</text>
+  </g>
+  <g>
+    <rect class="box" x="55" y="354" width="348" height="88" rx="8" fill="var(--choice)"/>
+    <text class="kind" x="69" y="380">对象接缝</text>
+    <text class="label" x="388" y="379" text-anchor="end">选接收对象</text>
+    <text class="line" x="69" y="405">启用点：决定创建哪种实例的地方</text>
+    <text class="line" x="69" y="428">原类的虚成员转发；测试子类覆盖。</text>
+  </g>
+  <text class="label" x="18" y="473">读图：任选一条支线向上读，不是逐步执行。</text>
+</svg>

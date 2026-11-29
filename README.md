@@ -1,8 +1,10 @@
 # 架构提升读书笔记
 
-当前接入 **7 本书**，正文沿用 16px。在线阅读：<https://socoo123.github.io/book_reading_web/>。
+当前接入 **8 本书**，正文沿用 16px。在线阅读：<https://socoo123.github.io/book_reading_web/>。
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
+
+**第八本《有效处理遗留代码》**（Michael C. Feathers，*Working Effectively with Legacy Code*，Prentice Hall PTR，2004 年 9 月首印）：[概览与全书目录](books/working-effectively-with-legacy-code/index.html) · [分批计划与交接](books/working-effectively-with-legacy-code/PLAN.md)。第 01 批收录[序、前言与引言](books/working-effectively-with-legacy-code/preface.html)及第一部全部五章：[修改软件](books/working-effectively-with-legacy-code/chapters/ch01.html)、[在反馈中工作](books/working-effectively-with-legacy-code/chapters/ch02.html)、[感知与分离](books/working-effectively-with-legacy-code/chapters/ch03.html)、[接缝模型](books/working-effectively-with-legacy-code/chapters/ch04.html)、[工具](books/working-effectively-with-legacy-code/chapters/ch05.html)。
 
 **第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言、全部 22 章及书末两份索引。
 

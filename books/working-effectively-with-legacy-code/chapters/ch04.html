@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章｜接缝模型 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="调用语句可以不动；选择哪份实现的开关到底在哪里？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 4 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">一张巨大的程序清单：为什么分成了类还拿不出来？（pp. 29–30）</a></li><li><a href="#section-2">接缝：不编辑的是哪一处？（pp. 30–33）</a></li><li><a href="#section-3">接缝的种类：从源文本追到运行时（p. 33）</a></li><li><a href="#section-4">预处理接缝：编译器看到的是哪段文本？（pp. 33–36）</a></li><li><a href="#section-5">链接接缝：同一个外部名称，谁提供实现？（pp. 36–40）</a></li><li><a href="#section-6">对象接缝：有方法调用，为什么还不够？（pp. 40–43）</a></li><li><a href="#section-7">同一条报警调用，三条路选哪条？（pp. 43–44）</a></li><li><a href="#section-8">本站演示：不碰网关，也不跳过提醒判断</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li aria-current="page">接缝模型</li><li><a href="ch05.html">第 5 章 · 工具</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / THE SEAM MODEL</p><h1>第 4 章｜接缝模型</h1><p class="article-deck">调用语句可以不动；选择哪份实现的开关到底在哪里？</p></header>
+<p>旧程序一次处理一张账单，仅在它逾期且未付款时向邮件网关发出提醒。把发送语句注释掉，确实不会发信，可测试也就不能告诉我们程序有没有发起过提醒。反过来，如果测试替身接管了整个处理函数，连“逾期且未付款”的判断都不再执行，那测到的只是替身。我们要保留做判断的代码，也保留它向外发出请求的那一行；改变的是请求到了谁手里。</p>
+<p><a href="../chapters/ch03.html">第 3 章</a>区分了两种目的：<strong>分离</strong>（separation）让测试不必带上真实依赖，<strong>感知</strong>（sensing）让测试能看到原本看不见的结果。这一章换个角度问：代码里哪些地方允许我们这样做？由谁决定是否换上替代实现？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">一张巨大的程序清单：为什么分成了类还拿不出来？（pp. 29–30）</a></li><li><a href="#section-2">接缝：不编辑的是哪一处？（pp. 30–33）</a></li><li><a href="#section-3">接缝的种类：从源文本追到运行时（p. 33）</a></li><li><a href="#section-4">预处理接缝：编译器看到的是哪段文本？（pp. 33–36）</a></li><li><a href="#section-5">链接接缝：同一个外部名称，谁提供实现？（pp. 36–40）</a></li><li><a href="#section-6">对象接缝：有方法调用，为什么还不够？（pp. 40–43）</a></li><li><a href="#section-7">同一条报警调用，三条路选哪条？（pp. 43–44）</a></li><li><a href="#section-8">本站演示：不碰网关，也不跳过提醒判断</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li aria-current="page">接缝模型</li><li><a href="ch05.html">第 5 章 · 工具</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>一张巨大的程序清单：为什么分成了类还拿不出来？（pp. 29–30）</h2>
+<p>Feathers 回忆，在学校用终端向 VAX 提交编译任务时，每次编译都要从有限的机时账上扣费。他会拿着打印出来的清单，逐行推演程序是否算得对。在这种读法里，改变行为就是找到一行，再改掉那一行。即使代码分成了若干类，只要不必把其中一个类单独拿出来运行，就很难察觉它的独立性到底有多少。</p>
+<p>给旧代码补测试时，问题变了。眼前的业务方法也许很短，却会经全局函数触发另一个子系统；一条看似普通的构造语句，可能决定它非得用某个具体实现不可。只看文件和类的边界，容易以为这些东西已经分开。作者主张再读一遍，不过这次不是问“这几行是什么意思”，而是问：<strong>这一行执行哪一份行为，究竟在哪儿定下来的？</strong></p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>接缝：不编辑的是哪一处？（pp. 30–33）</h2>
+<p><strong>接缝（seam）是程序中这样一个位置：不编辑那个位置，就能改变在那儿发生的行为。</strong> “那个位置”有范围，不是说整个项目一个字符也不能改。与它配对的<strong>启用点（enabling point）</strong>是决定采用哪种行为的地方（作者在 p. 36 正式给出这一定义）。一句话可以把二者分开：<strong>在接缝处看到差异，在启用点作出选择。</strong></p>
+<p>原例是 C++ 的 <code>CAsyncSslRec::Init()</code>。它做初始化，涉及库句柄和状态标志；在尚未发送故障通知的路径上，它会调用全局函数 <code>PostReceiveError(SOCKETCALLBACK, SSL_FAILURE)</code>。这个函数联系另一个难在测试中使用的子系统。删掉调用会连生产行为一并删掉；给测试提供一份删过代码的 <code>Init</code>，以后两份逻辑又可能分叉。作者保留 <code>Init</code> 的方法体，动的是另外两处：</p>
+<ol>
+<li>在类上增加一个与全局函数同名、签名相同的<strong>虚成员函数</strong>。在类成员的作用域里，原来那条没有写作用域限定符的调用现在会找到这个成员。生产实现只把原参数转发给 <code>::PostReceiveError</code>；前面的 <code>::</code> 很关键，它明确指向全局函数，而不是让成员函数再调用自己。</li>
+<li>测试子类覆盖这个虚成员，不向子系统发送通知。生产代码照旧创建原类实例，测试改为创建子类实例。两边执行的是继承来的同一份 <code>Init</code>，走到原来那行时，才因接收对象不同而执行不同实现。</li>
+</ol>
+<p><strong>接缝</strong>是 <code>Init</code> 里那次未限定的调用；这个对象方案的<strong>启用点</strong>是决定创建原类还是测试子类的地方。加入转发函数是在建立可用的替换路径，选择实例才是在使用它。作者的空实现只做了分离：它既没有证明通知本该发出，也没有消除 <code>Init</code> 中其余的库依赖。若测试必须知道通知的种类和错误码，就得让覆盖实现记下参数，再对记录作断言。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>接缝的种类：从源文本追到运行时（p. 33）</h2>
+<p>同一行源码从写好到执行，要经过不止一次选择。预处理器可以换掉编译器将要看到的文本；链接器或类加载机制可以为同一个外部名称提供不同实现；执行到一个可动态分派的方法时，又可能由接收对象决定进入哪个方法体。这就是本章三类接缝的来历。它们不是每门语言都具备的三项功能，也不是每个测试必须依次走的三步。下面分别找出它们真正的启用点。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>预处理接缝：编译器看到的是哪段文本？（pp. 33–36）</h2>
+<p>原书先用 C++ 测试宏说明，一小段测试声明经宏展开后，在编译器眼中可以是一整个类和一段断言代码。这种落差既给了测试一个机会，也是风险：嵌套的条件编译会让一份源码实际上包含好几种程序；读调用的人未必知道自己眼前的文本会展开成什么。因此，作者不是建议给每个业务分支塞一个 <code>#ifdef</code>。</p>
+<p>具体问题来自 C 的 <code>account_update</code>。它根据账户是否激活、记录是否带日期戳以及数量是否超过上限，决定是否为当前账户更新数据库、用普通项目还是备用项目；最后还会为 <code>MASTER_ACCOUNT</code> 更新普通项目。更新函数名为 <code>db_update</code>，直接运行会碰真实数据库。</p>
+<p>作者在外部函数声明之后、业务函数之前引入局部头文件 <code>localdefs.h</code>。测试构建若定义了预处理符号 <code>TESTING</code>，头文件就定义一个名为 <code>db_update</code> 的函数式宏，把后面各个调用展开为记录账户号和项目指针的语句；生产构建不定义 <code>TESTING</code>，那些调用仍指向真正的函数。<strong>接缝是调用处的文本，启用点是构建时是否定义 <code>TESTING</code>。</strong> 添加头文件仍是源码改动，但不必逐个改写分支里的调用。也不能在一个已编好的可执行文件中临时改个变量，就指望宏重新展开。</p>
+<p>这里还藏着一个关于感知的问题。原例的两个变量只记<strong>最后</strong>一组参数。假定当前账户是 17，项目是 A：未激活时只有“总账户、A”一次更新；已激活且日期戳和数量均满足条件时，先有“17、A”，然后还是“总账户、A”。<strong>两次运行最后留下的值完全相同。</strong> 这不是接缝失效，而是观测手段不足。如果要验证前一次更新，就记录有序的参数序列；如果只关心最后一次，不必为此实现整套假数据库。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>链接接缝：同一个外部名称，谁提供实现？（pp. 36–40）</h2>
+<p>这次不改调用文本，也不用宏改写它。调用方按原有名字和签名使用外部代码；为这个名字配上哪一个实现，由程序正文以外的构建或装载配置决定。书里特意给了两种外观很不一样的例子：</p>
+<ul>
+<li><strong>Java 的 <code>FitFilter</code>。</strong> <code>process</code> 中有 <code>new Parse(input)</code>。在书中使用普通类路径的环境里，测试可提供另一份全限定名同为 <code>fit.Parse</code>、且具有所需构造器与方法的类，让测试类路径选中它。<strong>接缝</strong>是 <code>new Parse(input)</code>；<strong>启用点</strong>是类路径（classpath）的配置，而不是那条 <code>import</code> 语句。这里不是把一个 <code>Parse</code> 子类传给构造器；换的是系统为 <code>fit.Parse</code> 这个名字找到的类定义。</li>
+<li><strong>C/C++ 的 CAD 绘图代码。</strong> <code>CrossPlaneFigure::rerender</code> 等地方散布着 <code>drawText</code>、<code>drawLine</code> 之类的图形库调用。测试目标可以不链接生产图形库，改链接导出相应函数的测试库。<strong>接缝</strong>是原来的绘图调用；<strong>启用点</strong>是测试目标选择链接哪个库的构建设置。若只想让无屏幕的测试运行，绘图函数可以什么也不画；若要验证画了什么，就让替代库顺序记录“画标签”“从哪里画线到哪里”等动作，再检查记录的数量、次序和坐标。不再需要凭肉眼盯着屏幕判断。</li>
+</ul>
+<p>绘图很适合这样拆，因为调用方多半只发命令。如果调用方还根据库返回的状态选择下一步，随手返回一个“成功”并不等于正确替代：测试可能永远走不到要验证的分支。反过来，仅为了断言一条线的起点终点，也不需要模拟像素渲染。<strong>返回值要足以驱动相关路径，记录要足以区分关心的结果。</strong></p>
+<p>原书 pp. 39–40 的绘图动作清单展示的是这个验证思路，不宜逐字当作标准 C++ 编译：它声明 <code>std::queue</code>，却调用了 <code>push_back</code>，还试图从 <code>pop_front()</code> 取得返回值。按<a href="https://eel.is/c++draft/queue.defn">标准 C++ 的 <code>queue</code> 接口</a>，应以 <code>push(action)</code> 入队；先在非空队列上用 <code>front()</code> 取值，再用不返回值的 <code>pop()</code> 移除。修正的是容器用法，不是动作记录的顺序。</p>
+<p>与显式传入对象相比，链接接缝容易被忽视：单看 <code>drawLine</code> 不知道这次会不会画到屏幕上。作者在 p. 40 特别提醒，把测试和生产配置的差异做得明显。设立名称明确的测试构建目标，比要求每位开发者记住发布前手动换回某个库可靠得多。</p>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>对象接缝：有方法调用，为什么还不够？（pp. 40–43）</h2>
+<p>先看书中表格程序的 <code>cell.Recalculate()</code>。<code>Cell</code> 的接口告诉编译器这个调用是合法的，却没有说一定执行哪个实现。<code>ValueCell</code> 和 <code>FormulaCell</code> 都可以实现这个方法；对于可覆盖的实例方法，运行时根据 <strong><code>cell</code> 当时指向的实际对象</strong>选择方法体。这叫<strong>动态分派</strong>。它提供了替换的机制，但单凭调用上有一个点号，还不能证明测试掌握了选择权。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>buildMartSheet</code> 如何得到 <code>cell</code></th>
+<th>测试能否让同一份方法体调用另一种 <code>Recalculate</code>？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法体中直接 <code>new FormulaCell(...)</code>，随后在这个局部对象上调用方法</td>
+<td><strong>不是可从外部启用的对象接缝。</strong> 即使运行时分派，实际对象仍然每次都由这里创建。测试写十个 <code>Cell</code> 子类，方法也不会使用它们。</td>
+</tr>
+<tr>
+<td>方法接受 <code>Cell cell</code> 参数，再调用 <code>cell.Recalculate()</code></td>
+<td><strong>是。</strong> 启用点是 <code>buildMartSheet</code> 的参数入口：生产调用者给公式单元格，测试可以给一个记录重算次数的单元格。调用行和被测方法体都无需随测试而改。</td>
+</tr>
+</tbody>
+</table></div>
+<p>上面第一种说的是<strong>没有对象接缝</strong>，不是说所有途径都封死了。它与 <code>FitFilter</code> 看似矛盾，其实回答的是两个问题：方法里自己 <code>new</code>，调用者不能靠传对象替换它；特定测试环境仍可能靠类路径替换那个名字的定义，那属于<strong>链接接缝</strong>，选择权不在接收对象的传入处。</p>
+<p>作者紧接着给出更容易误判的一例：表格方法调用的是本类的 <code>Recalculate(cell)</code>，被调用者声明为 <code>private static</code>。此时不能靠创建测试子类来覆盖这个静态方法；传入别的 <code>Cell</code> 也不会改变这里选中哪个 <code>Recalculate</code> 方法体。作者仍把这行看作可利用的接缝，因为<strong>不需要编辑调用它的 <code>buildMartSheet</code></strong>：把辅助方法本身改成可覆盖的 <code>protected</code> 实例方法，再由测试子类覆盖。现在分派看的是表格对象 <code>this</code>，不再是上一例的单元格对象；启用点也变成了创建哪种表格实例的地方。若把这段话简写为“Java 静态方法也能被覆盖”，恰好说反了。初次准备这个接缝要改声明，后续在测试中选择实现才不必再改业务方法。</p>
+</section>
+<section id="section-7"><h2><span class="section-number">07</span>同一条报警调用，三条路选哪条？（pp. 43–44）</h2>
+<figure class="concept-figure"><a href="../diagrams/exports/ch04-seam-choices.svg" title="打开原尺寸图示"><img alt="Init 中的故障通知调用保持不动。可分别由预处理符号、链接目标、创建哪种接收对象来决定这次调用是否进入实际子系统。" src="../diagrams/exports/ch04-seam-choices.svg"></a><figcaption>图 4-1｜本站原创。每一条支线都是回到同一个 <code>PostReceiveError</code> 调用的独立方案，不是先后步骤。找一条线，从启用点向上读：测试究竟控制了什么，生产又怎样保有原行为？原书图 4.1 画的是 <code>Cell</code> 类层次，与本图不同。<a href="https://github.com/socoo123/book_reading_web/blob/main/books/working-effectively-with-legacy-code/diagrams/sources/ch04-seam-choices.svg">可编辑图源（SVG）</a></figcaption></figure>
+<p>回看 <code>Init</code>，如果生产实现来自一个单独链接的库，就可以让测试目标链接同符号的替代库；如果使用 C/C++ 预处理器，可以让测试专用的宏接手这条调用；如果能够修改类声明，就可采用开头的虚成员转发方案。三种办法都保留了调用行，<strong>代价并不相同</strong>。测试库可能一举隔离很多散落的调用，也可能让整个测试目标都换了库；宏的作用受预处理配置和可见范围支配；对象方案则可以在同一进程中为不同实例作不同选择，传参或构造的地方也更容易读出来。</p>
+<p>所以作者在面向对象的代码里通常先选对象接缝，把另两种留给依赖分布很广、没有更好替代办法的时候。这不是为了给每个类都补一个接口。若手头的修改只有一个跨系统调用需要隔离，先问“能否只控制这一次调用并观察到需要的结果”，而不是先决定把整个子系统重新设计。</p>
+</section>
+<section id="section-8"><h2><span class="section-number">08</span>本站演示：不碰网关，也不跳过提醒判断</h2>
+<p>下面用 Java 演示对象接缝。生产入口可以传真实邮件网关；演示只创建记录器，每次调用只处理一张账单。<code>remindOne</code> 本身虽然是静态方法，<strong>需要替换的是它里面的 <code>gateway.send(id)</code></strong>，而这是对传入实例的调用。把下面整段保存为 <code>ReminderDemo.java</code>，用 JDK 11 或以上运行 <code>java ReminderDemo.java</code>：</p>
+<pre><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+class ReminderDemo {
+    interface Gateway {
+        void send(String billId);
+    }
+
+    static class RecordingGateway implements Gateway {
+        final List&lt;String&gt; requests = new ArrayList&lt;&gt;();
+
+        public void send(String billId) {
+            requests.add(billId);
+        }
+    }
+
+    static void remindOne(String id, boolean overdue, boolean paid, Gateway gateway) {
+        if (overdue &amp;&amp; !paid) {
+            gateway.send(id);
+        }
+    }
+
+    static void check(String id, boolean overdue, boolean paid, List&lt;String&gt; expected) {
+        RecordingGateway recorder = new RecordingGateway();
+        remindOne(id, overdue, paid, recorder);
+        if (!recorder.requests.equals(expected)) {
+            throw new AssertionError(id + &quot;: &quot; + recorder.requests + &quot; != &quot; + expected);
+        }
+    }
+
+    public static void main(String[] args) {
+        check(&quot;B-17&quot;, true,  false, List.of(&quot;B-17&quot;));
+        check(&quot;B-19&quot;, true,  true,  List.of());
+        check(&quot;B-20&quot;, false, false, List.of());
+        check(&quot;B-22&quot;, false, true,  List.of());
+        System.out.println(&quot;4 cases passed&quot;);
+    }
+}
+</code></pre>
+<p>预期输出是 <code>4 cases passed</code>。第一份记录必须恰好是 <code>[B-17]</code>，只检查“非空”会漏掉重复请求或错误账单号；其余三份必须各为空，每次用新记录器，不让上一个样例的发送痕迹混进来。如果误把条件写成只判断 <code>overdue</code>，第二例会收到 <code>[B-19]</code> 并报错。这就是保留业务判断的价值。<strong>启用点</strong>是调用 <code>remindOne</code> 时给 <code>gateway</code> 参数的实参；<strong>接缝</strong>是函数内的发送调用；<strong>证据</strong>是记录器收到的账单号序列。它能说明程序在这些输入下有没有请求发送，不能证明邮件已经投递。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首次印刷（版权页 © 2005），第 4 章 <em>The Seam Model</em>，印刷页 29–44。</li>
+<li>原书小节：<em>A Huge Sheet of Text</em>（pp. 29–30）；<em>Seams</em>（pp. 30–33）；<em>Seam Types</em>（pp. 33–44），下分 <em>Preprocessing Seams</em>（pp. 33–36）、<em>Link Seams</em>（pp. 36–40）、<em>Object Seams</em>（pp. 40–44）。章末对同一报警调用的三种解法属于最后一节，并非原书第四类接缝。</li>
+<li><code>Init</code>、<code>db_update</code>、<code>FitFilter</code>、CAD 绘图与单元格均为原书案例，本笔记以自己的语言解释。总账户覆盖早先记录的推演、选路图和账单提醒程序为本站讲解。Java 类路径示例限于可由相应配置选取替代类定义的环境，不意味着所有模块或类加载器都能任意遮蔽同名类。账单例不连接真实服务，不讨论重试或投递保证。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch03.html"><span class="page-label">← 上一页</span><span class="page-title">感知与分离</span></a><a class="page-link next" rel="next" href="ch05.html"><span class="page-label">下一章 →</span><span class="page-title">工具</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
