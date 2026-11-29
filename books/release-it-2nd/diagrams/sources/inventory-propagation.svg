@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" role="img" aria-labelledby="title desc" viewBox="0 0 368 255">
+  <title id="title">一次库存故障，沿两种关系传播</title>
+  <desc id="desc">下排实线向右：库存副本 A 摘除后，负载均衡器把它的请求分给 B 和 C。虚线向上：如果结算线程一直等待库存答复，原本不查库存的收据查询也可能拿不到线程。</desc>
+  <style>
+    :root { --ink: #302b26; --muted: #585148; --edge: #995334; --box: #f5efe6; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #eee9e2; --muted: #c9c2b9; --edge: #e4a781; --box: #302b26; } }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: var(--ink); }
+    .box { fill: var(--box); stroke: var(--muted); stroke-width: 1.2; }
+    .head { font-size: 18px; font-weight: 600; }
+    .note { font-size: 15px; fill: var(--muted); }
+    .edge { fill: none; stroke: var(--edge); stroke-width: 2.5; }
+  </style>
+  <g id="caller">
+    <rect class="box" x="10" y="10" width="348" height="68" rx="8"/>
+    <text class="head" x="22" y="36">结算服务 · 共用处理线程</text>
+    <text class="note" x="22" y="60">收据查询不读库存，也得先拿到线程</text>
+  </g>
+  <g id="dependency">
+    <path class="edge" stroke-dasharray="5 4" d="M280 158V84"/>
+    <path class="edge" d="m274 90 6-7 6 7"/>
+    <text class="head" x="22" y="113">跨层：等待传回调用方</text>
+    <text class="note" x="22" y="137">库存迟迟不答，结算线程不能归还</text>
+  </g>
+  <g id="peers">
+    <rect class="box" x="10" y="160" width="116" height="78" rx="8"/>
+    <text class="head" x="22" y="190">库存副本 A</text>
+    <text class="note" x="22" y="216">退出轮转</text>
+    <path class="edge" d="M131 204h65m-7-6 7 6-7 6"/>
+    <text class="note" x="149" y="192">改派</text>
+    <rect class="box" x="201" y="160" width="157" height="78" rx="8"/>
+    <text class="head" x="213" y="190">库存副本 B、C</text>
+    <text class="note" x="213" y="216">各自分到更多请求</text>
+  </g>
+</svg>
