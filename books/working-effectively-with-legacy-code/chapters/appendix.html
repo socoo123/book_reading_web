@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录｜重构：提取方法 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="把算式提成方法时，哪些值要穿过新边界，哪些决定要留在原处？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">附录</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#extract-method">提取方法（Extract Method，印刷 pp. 415–419）</a></li><li><a href="#exercise">本站小实验：打印批次在哪里结束？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li><a href="ch25d.html">技法 13–16 · 在哪里换掉依赖？</a></li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li><a href="ch25f.html">技法 21–24 · 替换何时生效</a></li><li aria-current="page">附录 · 重构：提取方法</li><li><a href="glossary.html">术语表 · 中英对照</a></li><li><a href="lookup.html">全书速查 · 问题与技法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / APPENDIX / REFACTORING</p><h1>附录｜重构：提取方法</h1><p class="article-deck">把算式提成方法时，哪些值要穿过新边界，哪些决定要留在原处？</p></header>
+<p>另一处预订流程也要算高级预订的手续费。可以把算式抄过去，也可以给这项计算起个名字，让两处调用同一个方法。Feathers 选择后者，但只搬<strong>怎么算这一笔钱</strong>，不搬<strong>何时收这笔钱</strong>，也不让新方法接管总额。选对这条边界，比剪切哪一行更重要。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#extract-method">提取方法（Extract Method，印刷 pp. 415–419）</a></li><li><a href="#exercise">本站小实验：打印批次在哪里结束？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li><a href="ch25d.html">技法 13–16 · 在哪里换掉依赖？</a></li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li><a href="ch25f.html">技法 21–24 · 替换何时生效</a></li><li aria-current="page">附录 · 重构：提取方法</li><li><a href="glossary.html">术语表 · 中英对照</a></li><li><a href="lookup.html">全书速查 · 问题与技法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="extract-method"><h2><span class="section-number">01</span>提取方法（Extract Method，印刷 pp. 415–419）</h2>
+<h3>手工提取：从原入口出发，也回到原入口检查（pp. 415–416）</h3>
+<p>这份做法的前提是原方法已有测试，能走过本次要动的路径，并核对可观察的结果。如果现在只有一段看不懂的旧代码，可以先用<a href="ch13.html">第 13 章的刻画测试</a>记下它在关键输入上的实际表现。只在改完后单测新方法，会漏掉一种常见错误：新方法算对了，旧入口却没有在该调用它的地方调用它。</p>
+<ol>
+<li>先选一段能用一句话说清用途的代码。把原段暂时注释，在原位置调用按这个用途命名的新方法，再把原段复制进新方法的空壳。Feathers 留注释是为了测试失败时容易退回，不是要保留两份实现。</li>
+<li>编译，查清哪些值穿过了新边界。新方法读取的外层局部量或形参要传进来；只在里面使用的临时量可以留在里面。若片段算出的值在后文还要用，就把它返回，让调用者接到原来该去的地方。不要只为消掉“找不到变量”的错误就在新方法里声明一个同名变量：它不是原来的值。</li>
+<li>调整新方法的参数、返回类型和原位置的调用，一起重新编译。再从<strong>旧入口</strong>跑原有测试；失败就对照原段找差异，能恢复原行为后才删注释。编译能抓住不在作用域中的名字，却抓不住许多同类型的接线错误。</li>
+</ol>
+<h3>书例：返回高级预订的费用，不返回累计总额（pp. 416–418）</h3>
+<p>Java 类 <code>Reservation</code> 的 <code>calculateHandlingFee(int amount)</code> 从零开始累计。<code>amount &lt; 100</code> 时调用 <code>getBaseFee(amount)</code>；否则才按调整系数和附加费计算高级预订的费用。另一处需要复用的是后一个算式，而不是整套分支判断。</p>
+<p>原来 <code>else</code> 里的一行既读 <code>amount</code> 又把结果加进 <code>result</code>。照搬到无参的 <code>getPremiumFee()</code>，两个名字都不在新方法的局部作用域内。解决办法不是把两个数都传进去：<strong><code>amount</code> 是计算的输入，算出的费用是输出，累加仍归调用者。</strong> 所以新方法接收一个 <code>int amount</code>，返回本次费用；旧方法只把原来的那一行换成 <code>result += getPremiumFee(amount)</code>。这样调用仍发生在同一个 <code>else</code> 内，金额恰为 100 时仍走高级分支。若要为这个切口补测试，可以从原入口分别传 99 和 100，核对原实现各自的费用；书里没有给费率数值，不能据此杜撰两个期望金额。</p>
+<p><strong>怎样读首印清单。</strong> p. 417 的空 <code>int</code> 方法没有返回语句，下一版又刻意留下尚未传入的名字；它们是用来暴露问题的中间态，并非 p. 418 的成品漏了参数。首印也没有给出系数和附加费的类型。若把这段套进自己的 Java 代码，别凭 <code>result</code> 是 <code>int</code> 就推断算式也是 <code>int</code>：旧写法 <code>+=</code> 可以包含隐式窄化，直接从 <code>int</code> 方法返回一个 <code>double</code> 表达式却不能编译。这是<a href="ch13.html">第 13 章燃料计费例</a>里值得回来核对的类型差别，不是断定本附录印错了费率。</p>
+<h3>适用边界：一次调用之后，控制会回到哪里？（p. 419；本站说明）</h3>
+<p>书中说，语义重构工具可以先检查选区能否提取，再询问名字。手续费例容易提，是因为选区只有一个计算结果，执行完自然回到原分支。如果同时有几个外层局部量被改写、后文还分别要读，先试着缩小选区，别悄悄丢掉一个输出。即使没有返回值，写字段、向外发送消息等效果也仍须在相同条件下、按相同次序发生。</p>
+<p>还要看值以外的东西：原来方法里的 <code>return</code> 能结束原方法，搬到小方法里却只结束小方法；原来跳出或继续外层循环的 <code>break</code>、<code>continue</code> 也不能跨方法边界。最简单的做法常是把判断与跳转留给原调用者，只提取判断后的计算。若大方法眼下根本测不到，<a href="ch22.html">第 22 章的怪物方法</a>另讲怎样用可靠工具或一个足够小的切口建立第一个观察点；这和本附录在已有测试保护下手工搬代码不是同一前提。</p>
+</section>
+<section id="exercise"><h2><span class="section-number">02</span>本站小实验：打印批次在哪里结束？</h2>
+<p>双面打印按作业分别用纸。机器先用了若干张校准纸；之后的正数是各作业的页数，首个 <code>0</code> 表示本批结束，后面的作业不属于本批。原循环在结束判断之后直接执行 <code>used += pages / 2 + pages % 2;</code>：三页要两张，两页只要一张。只提取“一个作业用几张”，把结束判断和累计留在原位。</p>
+<p>把下面的完整例子存为 <code>PrintBatch.java</code>，用 JDK 11 或以上执行 <code>java PrintBatch.java</code>。两组检查都从原入口 <code>sheets</code> 调用，不直接测小方法。</p>
+<pre><code class="language-java">class PrintBatch {
+    static int sheets(int setupSheets, int... jobs) {
+        int used = setupSheets;
+        for (int pages : jobs) {
+            if (pages == 0) break;
+            used += sheetsForJob(pages);
+        }
+        return used;
+    }
+
+    private static int sheetsForJob(int pages) {
+        return pages / 2 + pages % 2;
+    }
+
+    public static void main(String[] args) {
+        int normal = sheets(1, 3, 2, 0, 9);
+        int closed = sheets(1, 0, 9);
+        if (normal != 4 || closed != 1)
+            throw new AssertionError(normal + &quot;, &quot; + closed);
+        System.out.println(normal + &quot;, &quot; + closed);
+    }
+}
+</code></pre>
+<p>预期输出 <code>4, 1</code>。第一批是 <code>1 + 2 + 1</code>，第二批只耗校准纸。这两笔输入能拆穿两种编译器不报错的改法：若把 <code>used +=</code> 改成 <code>used =</code>，第一批只剩最后一个有效作业的一张，得到 <code>1, 1</code>；若把 <code>break</code> 改成 <code>continue</code>（把“结束本批”误当“这条记录用零张”），两批都会多算末尾九页的五张，得到 <code>9, 6</code>。分别只改一处再运行，断言应报出对应的数对。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，附录 <em>Refactoring</em>，印刷 pp. 415–419（PDF 页序 438–442）。作者在 p. 415 把更完整的重构论述指向 Martin Fowler 的 <em>Refactoring: Improving the Design of Existing Code</em>（1999），本附录实际只示范 Extract Method。手工步骤和 <code>Reservation</code> 属原书；阈值用例、类型与控制流说明、打印批次实验属本站讲解。印刷 p. 420 留白，p. 421 起已不属本附录。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch25f.html"><span class="page-label">← 上一页</span><span class="page-title">技法 21–24 · 替换何时生效</span></a><a class="page-link next" rel="next" href="glossary.html"><span class="page-label">下一页 →</span><span class="page-title">术语表 · 中英对照</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

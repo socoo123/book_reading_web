@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 25 章｜在哪里换掉依赖？（技法 13–16） · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="让整个测试程序换库，让一个对象换协作者，还是只给一次调用传参？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 25 章 · 技法 13–16</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#link-substitution">13 · 链接替换</a></li><li><a href="#parameterize-constructor">14 · 构造器参数化</a></li><li><a href="#parameterize-method">15 · 方法参数化</a></li><li><a href="#primitivize-parameter">16 · 改用基本值传参</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li aria-current="page">技法 13–16 · 在哪里换掉依赖？</li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li><a href="ch25f.html">技法 21–24 · 替换何时生效</a></li><li><a href="appendix.html">附录 · 重构：提取方法</a></li><li><a href="glossary.html">术语表 · 中英对照</a></li><li><a href="lookup.html">全书速查 · 问题与技法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DEPENDENCY-BREAKING TECHNIQUES</p><h1>第 25 章｜在哪里换掉依赖？（技法 13–16）</h1><p class="article-deck">让整个测试程序换库，让一个对象换协作者，还是只给一次调用传参？</p></header>
+<p>要让测试不碰外部设备，有时一行调用代码都不用改，只须换掉测试程序链接的库。有时却要让同一程序里的两个对象、甚至同一对象的两次调用，各自选用不同的协作者。前三项技法的分界是<strong>谁在什么时候做选择</strong>；第四项问的是另一件事：如果计算只需要几个值，何必把整个对象带进测试？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#link-substitution">13 · 链接替换</a></li><li><a href="#parameterize-constructor">14 · 构造器参数化</a></li><li><a href="#parameterize-method">15 · 方法参数化</a></li><li><a href="#primitivize-parameter">16 · 改用基本值传参</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li aria-current="page">技法 13–16 · 在哪里换掉依赖？</li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li><a href="ch25f.html">技法 21–24 · 替换何时生效</a></li><li><a href="appendix.html">附录 · 重构：提取方法</a></li><li><a href="glossary.html">术语表 · 中英对照</a></li><li><a href="lookup.html">全书速查 · 问题与技法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="link-substitution"><h2><span class="section-number">13</span>链接替换（Link Substitution，印刷 pp. 377–378）</h2>
+<p><code>account_deposit(amount)</code> 是一个普通的 C 函数调用。测试准备好另一份存款函数，并不会使这行代码自动调用它。Feathers 的做法是让测试库提供<strong>同名、同签名</strong>的定义；构建测试可执行文件时选它，不选生产定义。调用方可以沿用原来的目标文件。接缝在那次外部调用，<strong>启用点在测试目标的链接配置</strong>，不在运行到这一行的时候。这正是<a href="ch04.html">第 4 章 CAD 绘图调用</a>可以不改源码就换画笔的原因。</p>
+<p>原例的替代函数并不真的存款，而是向一张共享调用表追加一条记录，标出“存款”和实参金额。若多个替代函数都记到这张表，就可以断言先做了什么、后做了什么。空实现只能隔离外部动作，不能区分“存两次 10”和“存一次 20”；只查总额也不能。用全局表时，各用例要从空记录开始。库若像绘图设备那样主要接收命令、客户很少依赖返回值，这个办法尤其省事；若客户的下一步取决于上一步查询结果，替代库还得兑现相应的返回协议。</p>
+<p>只替换确实经外部符号解析的调用；若调用已内联或在源文件内绑定，单换一个库未必有用。生产与替代定义最好共用声明，符号同名不等于参数或返回值一定兼容。作者推荐的是替换外部 C 库，并明确说自己未试过对 C++ 类这样做；Java 的近似做法是让测试类路径为同一全限定名选中另一份兼容的类，而不是覆写一个方法。与<a href="ch19.html">第 19 章的函数指针表</a>相比，链接替换不用逐个改调用点，但在同一个普通静态链接目标里，不能让两个调用点各自绑定这个符号的不同定义。与<a href="ch25c.html">上一页的静态 setter</a>相比，这里也没有一项要在测试结束后设回去的运行时配置；需要分清的是测试产物与发布产物。</p>
+</section>
+<section id="parameterize-constructor"><h2><span class="section-number">14</span>构造器参数化（Parameterize Constructor，印刷 pp. 379–382）</h2>
+<p><code>MailChecker</code> 的客户原来只给一个检查间隔。构造器把间隔存好，却也自行 <code>new MailReceiver()</code>；测试想控制后续收信，用旧入口构造时就已经错过了选择点。在<a href="ch09.html">第 9 章的邮件分发器</a>里，这种时机差别更明显：服务连接和注册就发生在构造期间，等构造完再换字段太迟。</p>
+<p>书中增加一个同时接收 <code>MailReceiver</code> 和间隔的构造器。这个入口把传入的接收器存入字段，不再另造一个，也保留原来的间隔初始化。原先只收间隔的构造器则负责创建真正的接收器，再用 <code>this(new MailReceiver(), checkPeriodSeconds)</code> 转到新入口。<strong>保留两种创建方式，只保留一份初始化逻辑。</strong> 旧客户不必改；测试可以同时创建两个检查器，各自保存不同接收器，既不共享设置，也不用事后恢复。前提是传入类型确实能提供所需的替代行为；增加一个仍在内部被 <code>new</code> 覆盖的参数毫无用处。</p>
+<p>代价是原来藏在类里的依赖类型出现在构造签名上，新的生产客户也可能依赖它。p. 382 还比较了 C++ 的默认实参：把 <code>new EquipmentDispatcher</code> 写进 <code>AssemblyPoint</code> 的构造声明，的确能少写一个重载，但求值要见到 <code>EquipmentDispatcher</code> 的完整定义；原本声明一个指针只需前置声明，现在头文件要带进另一份头文件。<strong>首印 p. 382 步骤 3 有方向笔误：</strong>前一分句说旧构造器调用旧构造器；按 p. 381 的完成例，应是旧入口创建默认对象后调用<strong>新</strong>入口，不是自己调用自己。</p>
+</section>
+<section id="parameterize-method"><h2><span class="section-number">15</span>方法参数化（Parameterize Method，印刷 pp. 383–384）</h2>
+<p>C++ 的 <code>TestCase::run()</code> 原本在每次运行时删除先前的 <code>m_result</code>，新建 <code>TestResult</code>，然后执行准备、测试和收尾。测试若要接住某一次运行的失败，应当在<strong>那次调用</strong>上指定接收结果的对象，不必为了换接收者重造整个 <code>TestCase</code>。书中让 <code>run(TestResult *result)</code> 把传入指针存为 <code>m_result</code>，让测试体使用它、让失败分支向它报告；无参 <code>run()</code> 只创建默认 <code>TestResult</code> 并转发。旧客户仍是每次运行得到新结果，而不是构造 <code>TestCase</code> 时建好一份，以后反复使用。与构造器参数化的差别在<strong>何时能选</strong>，并不意味着方法形参一定不会被保存。</p>
+<p>这里有两个不能照抄的细节。<strong>首印 p. 383 第一段无参清单</strong>在 <code>catch</code> 里写 <code>result-&gt;addFailure</code>，这段里没有名为 <code>result</code> 的形参；按所示字段应向 <code>m_result</code> 报告。其次，每次调用还会 <code>delete m_result</code>：传入的指针并非只借用到返回为止。若把栈对象地址传进去，下次就可能非法删除；若再次传回当前保存的同一指针，就会先删再用。移植这段代码时，应先定清谁拥有、谁销毁结果，不能把测试方便传入的任何指针都当作可接管的对象。</p>
+<p>这个入口也会把 <code>TestResult</code> 暴露给更多客户。重载不易辨认时，书中建议新入口可取名 <code>runWithTestResult</code>；若根本不想公开这个参数，可比较<a href="ch25b.html">提取并覆写工厂方法</a>：把创建放在可覆写的方法里，让测试子类选择，普通客户仍只见 <code>run()</code>。这两种办法都能替换内部创建，但只有传参能让持有同一对象的客户逐次显式选择。</p>
+</section>
+<section id="primitivize-parameter"><h2><span class="section-number">16</span>改用基本值传参（Primitivize Parameter，印刷 pp. 385–387）</h2>
+<p>音乐编排工具要判断一段音型放不放得进序列的空隙。理想入口是 <code>Sequence::hasGapFor(pattern)</code>，但造 <code>Sequence</code> 会牵出领域对象和持久化框架；改传一组 <code>Event</code> 仍甩不掉构建依赖。<strong>关键发现不是“可以传整数”，而是这项判断只读各事件的时长。</strong> 这与<a href="ch02.html">第 2 章的 responder 只需要发票 ID、不需要整个 servlet</a>是同一个问题。</p>
+<p>书中先用两个 <code>vector&lt;unsigned int&gt;</code> 表示原序列与音型的时长，在夹具里直接测自由函数 <code>SequenceHasGapFor</code>；所示的一个正例是原序列 <code>[1, 0, 0]</code> 配音型 <code>[1, 2]</code>，预期能放下。书里没有给出完整的空隙判定算法，不能据此断言“比较两个总时长”就是规则。然后才接回领域入口：<code>Sequence::hasGapFor</code> 分别从自己和 <code>pattern</code> 取得时长副本，把两者交给自由函数。与方法参数化不同，这里不是给某项服务选一个替身，而是让真正的判断在不创建领域对象的情况下运行。</p>
+<p>绿色的自由函数测试没有覆盖“从哪个对象、按什么顺序读出了哪些时长”。为取得这点隔离，表示细节离开了类、数据被复制、行为散在类外，原有持久化依赖也还在。p. 386 的 <code>getDurationsCopy() const</code> 清单还用 <code>vector&lt;Event&gt;::iterator</code> 遍历；若 <code>events</code> 是普通非 <code>mutable</code> 成员，应使用 <code>const_iterator</code> 或让编译器推导，不能从常量容器取得可写迭代器。Feathers 把这项技法当作愿意回来补救时的权宜之计，不是把领域接口永久拆成整数袋。待原类能进夹具，补测取值与委托，把计算收回类中；若空隙查找已长成独立职责，也可沿着<a href="ch06.html">第 6 章的萌芽类</a>形成 <code>GapFinder</code>。</p>
+<h3>本站小实验：同一个分拣口，谁决定亮什么灯？</h3>
+<p>以下是原创 C++11 实验。包裹宽度<strong>恰好等于</strong>货架限宽时亮绿灯。<code>fits</code> 的测试不需要造包裹；货架在建分拣口时选定；面板可以只为一次检查更换；不传面板时，外部符号 <code>lamp</code> 的实现则由链接决定。把下面的代码存为 <code>gate.cpp</code>：</p>
+<pre><code class="language-cpp">#include &lt;cassert&gt;
+
+extern &quot;C&quot; void lamp(int green);
+struct Parcel { unsigned width; };
+struct Rack { unsigned limit; };
+struct Panel { void (*show)(int); };
+
+bool fits(unsigned width, unsigned limit) { return width &lt;= limit; }
+
+class Gate {
+    Rack rack;
+public:
+    Gate() : Gate(Rack{4}) {}
+    explicit Gate(Rack selected) : rack(selected) {}
+    void check(const Parcel&amp; parcel) const { check(parcel, Panel{lamp}); }
+    void check(const Parcel&amp; parcel, Panel panel) const {
+        panel.show(fits(parcel.width, rack.limit));
+    }
+};
+
+int main() {
+    assert(fits(4, 4) &amp;&amp; !fits(5, 4));
+    const Parcel box{4};
+    Gate{}.check(box);
+    Gate narrow(Rack{3});
+    static int observed = -1;
+    narrow.check(box, Panel{[](int green) { observed = green; }});
+    assert(observed == 0);
+    narrow.check(box);
+}
+</code></pre>
+<p>在存放 <code>gate.cpp</code> 的空工作目录执行。两个 C 文件只是同一个外部符号的两种定义，演示版生产面板也只打印，不操作设备：</p>
+<pre><code class="language-sh">printf '%s\n' '#include &lt;stdio.h&gt;' 'void lamp(int green) { puts(green ? &quot;lamp green&quot; : &quot;lamp red&quot;); }' &gt; panel.c
+printf '%s\n' '#include &lt;stdio.h&gt;' 'void lamp(int green) { puts(green ? &quot;trace 1&quot; : &quot;trace 0&quot;); }' &gt; trace.c
+c++ -std=c++11 -c gate.cpp -o gate.o
+cc -c panel.c -o panel.o
+cc -c trace.c -o trace.o
+c++ gate.o panel.o -o gate-panel &amp;&amp; ./gate-panel
+c++ gate.o trace.o -o gate-trace &amp;&amp; ./gate-trace
+</code></pre>
+<p>第一份程序依次打印 <code>lamp green</code>、<code>lamp red</code>；第二份依次打印 <code>trace 1</code>、<code>trace 0</code>。同一个 <code>gate.o</code> 没有重编。三次检查却各只打印两行：中间那次由传入的记录面板接住了红灯，最后一次仍走默认面板。若误把限宽比较写成 <code>&lt;</code>，恰好等宽的断言会失败；若带参方法仍使用默认面板，<code>observed</code> 就停在 <code>-1</code>。这几个观察分别核对了规则和接线，不能证明真实设备会亮灯。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 25 章 <em>Dependency-Breaking Techniques</em>，印刷 pp. 377–387（PDF 页序 400–410）。存款记录、邮件接收器、测试结果与音乐序列均为对应节的书例，并非同一程序的连续改造。对指针所有权、常量迭代器的说明与分拣口实验是本站分析；没有据一个音乐正例补写原书未给出的算法。印刷 p. 388 起为 <em>Pull Up Feature</em>，不在本页范围内。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch25c.html"><span class="page-label">← 上一页</span><span class="page-title">技法 9–12 · 接口与静态依赖</span></a><a class="page-link next" rel="next" href="ch25e.html"><span class="page-label">下一页 →</span><span class="page-title">技法 17–20 · 上移特性、下移依赖与替换调用目标</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

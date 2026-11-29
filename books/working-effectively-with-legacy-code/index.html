@@ -17,9 +17,9 @@
 <section class="book-frontmatter" aria-labelledby="book-title"><p class="eyebrow">BOOK 008 / 软件维护与测试</p><h1 id="book-title">有效处理遗留代码</h1><p class="book-subtitle" lang="en">Working Effectively with Legacy Code</p>
 <p class="book-description">改一张已付账单的提醒规则，最怕的不是函数报错，而是它正常返回、客户却收到一封不该寄的信。能否在动手前，让程序照常判断，但把它原本要交给邮件网关的信息留在测试里？</p>
 <p class="book-description">Feathers 写给要在现有系统中交付改动的程序员。读第一部时，可以一直拿同一段提醒代码作对照：哪些行为不能丢？在哪里观察？测试能否决定执行哪个实现？真正要学的不是给每个依赖配一个替身，而是判断哪一个妨碍了这次修改。</p>
-<p class="button-row"><a class="button primary" href="preface.html">从导读开始 →</a><a class="button" href="#chapters">浏览目录</a></p><dl class="metadata"><dt>作者</dt><dd lang="en">Michael C. Feathers</dd><dt>底本</dt><dd>Prentice Hall PTR 英文版，2004 年 9 月首印，版权 © 2005 Pearson Education</dd><dt>ISBN</dt><dd>0-13-117705-2</dd><dt>已收录</dt><dd>序、前言、引言，第 1–24 章及第 25 章前 12 项技法</dd></dl>
+<p class="button-row"><a class="button primary" href="preface.html">从导读开始 →</a><a class="button" href="#chapters">浏览目录</a><a class="button" href="chapters/lookup.html">按问题查技法</a></p><dl class="metadata"><dt>作者</dt><dd lang="en">Michael C. Feathers</dd><dt>底本</dt><dd>Prentice Hall PTR 英文版，2004 年 9 月首印，版权 © 2005 Pearson Education</dd><dt>ISBN</dt><dd>0-13-117705-2</dd><dt>已收录</dt><dd>序、前言与引言，三部全部 25 章、重构附录与术语表</dd></dl>
 <p class="source-note">书目信息据所用 PDF 的书名页与版权页。中文题名为本站译名，不据中文译本；笔记中的页码指该版印刷页码，不是 PDF 查看器的页序。账单提醒为本站练习，原书案例另行标示。</p></section>
-<section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>三部 · 二十五章 · 附录</span></div><p class="directory-note">初读可顺读第一部。带着已有问题来查，可以直接读第 3、4 章：前者说明为什么换，后者说明在哪里换。第二部按维护者遇到的问题编排，第三部按技法查阅；未收录章节只列题名。</p>
+<section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>三部 · 二十五章 · 书末材料</span></div><p class="directory-note">初读可顺读第一部。带着已有问题来查，可以直接读第 3、4 章：前者说明为什么换，后者说明在哪里换。第二部按维护者遇到的问题编排，第三部按技法查阅。</p>
 <a class="chapter-entry" href="preface.html"><span class="entry-number">序</span><span><strong>序、前言与引言</strong><small lang="en">Foreword · Preface · Introduction</small><small>为什么一段昨天刚写、今天还能工作的程序，也可能是遗留代码？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <h3>第一部 · 变更的机制</h3>
 <a class="chapter-entry" href="chapters/ch01.html"><span class="entry-number">01</span><span><strong>修改软件</strong><small lang="en">Changing Software</small><small>修缺陷还是加功能？从使用者依赖的行为看，哪一部分该变，哪一部分不能变？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
@@ -48,11 +48,17 @@
 <a class="chapter-entry" href="chapters/ch23.html"><span class="entry-number">23</span><span><strong>怎样知道没有改坏别处？</strong><small lang="en">How Do I Know That I’m Not Breaking Anything?</small><small>删掉一个方法，所有调用仍能编译：是没人用它，还是悄悄换了实现？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch24.html"><span class="entry-number">24</span><span><strong>面对旧系统，团队觉得无从下手</strong><small lang="en">We Feel Overwhelmed. It Isn’t Going to Get Any Better</small><small>替代系统还在开发，客户今天就要改动。维护旧系统的人能给下一次修改留下什么？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <h3>第三部 · 解除依赖</h3>
-<p class="directory-note">第 25 章「解除依赖的技法」（Dependency-Breaking Techniques）按原书顺序分组阅读。已收录前 12 项；第 13–24 项待整理。</p>
+<p class="directory-note">第 25 章「解除依赖的技法」（Dependency-Breaking Techniques）按原书顺序分六组。要直接定位某一项，用<a href="chapters/lookup.html#techniques">24 项技法速查</a>。</p>
 <a class="chapter-entry" href="chapters/ch25a.html"><span class="entry-number">25</span><span><strong>参数、长方法与全局引用</strong><small>技法 1–4 · Adapt Parameter 至 Encapsulate Global References</small><small>测一个方法，为什么要先造一整个请求、一个画图控件，甚至链接进另一套系统？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch25b.html"><span class="entry-number">25</span><span><strong>绕开构造与覆写调用</strong><small>技法 5–8 · Expose Static Method 至 Extract and Override Getter</small><small>是要避开创建对象，还是只想截住对象里的一次调用？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch25c.html"><span class="entry-number">25</span><span><strong>接口与静态依赖</strong><small>技法 9–12 · Extract Implementer 至 Introduce Static Setter</small><small>谁需要换名字、谁能选择替身、这次替换还会影响哪个调用者？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
-<h3>书末材料（待整理）</h3><p class="directory-note">附录：重构（提取方法） · 术语表 · 原书索引。</p>
+<a class="chapter-entry" href="chapters/ch25d.html"><span class="entry-number">25</span><span><strong>在哪里换掉依赖？</strong><small>技法 13–16 · Link Substitution 至 Primitivize Parameter</small><small>让整个测试程序换库，让一个对象换协作者，还是只给一次调用传参？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch25e.html"><span class="entry-number">25</span><span><strong>上移特性、下移依赖与替换调用目标</strong><small>技法 17–20 · Pull Up Feature 至 Replace Global Reference with Getter</small><small>该搬走要测的规则，还是搬走规则周围的界面代码？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch25f.html"><span class="entry-number">25</span><span><strong>替换何时生效</strong><small>技法 21–24 · Subclass and Override Method 至 Text Redefinition</small><small>覆盖一个调用、更换一个成员，与重新定义全类的方法，分别会影响谁？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<h3>书末材料与检索</h3>
+<a class="chapter-entry" href="chapters/appendix.html"><span class="entry-number">附</span><span><strong>重构：提取方法</strong><small lang="en">Appendix: Refactoring · Extract Method</small><small>让费用计算跨过新边界，把分支和累加留在原处。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/glossary.html"><span class="entry-number">词</span><span><strong>中英术语表</strong><small lang="en">Glossary</small><small>18 个原书词条：在哪里改、在哪里看，以及在哪里选用另一份实现。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/lookup.html"><span class="entry-number">查</span><span><strong>全书速查</strong><small>本站阅读索引</small><small>按症状找章节，按英文名直达 24 项技法；附原书索引页码范围。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 </section></div></main>
 <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
 </body></html>

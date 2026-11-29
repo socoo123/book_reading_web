@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="220" viewBox="0 0 384 220" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">借书规则：两种草图的箭头为什么不同？</title>
+  <desc id="desc">上图按使用关系画：借出操作和库存查询都使用册数。下图按影响画：更改借出操作可改变册数，继而影响查询的结果。</desc>
+  <style>
+    :root{color-scheme:light dark;--bg:#fcfbf7;--ink:#24372e;--line:#566c60;--node:#e7eee8}
+    @media(prefers-color-scheme:dark){:root{--bg:#202623;--ink:#f2f4eb;--line:#b2c5b7;--node:#304339}}
+    text{fill:var(--ink);font:15px system-ui,"PingFang SC",sans-serif}.head{font-weight:650}.node{fill:var(--node);stroke:var(--line)}.arrow{fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="384" height="220" fill="var(--bg)"/>
+  <text class="head" x="14" y="26">特征草图　箭头指向用到的成员</text>
+  <g class="node"><rect x="12" y="46" width="101" height="38" rx="6"/><rect x="149" y="46" width="86" height="38" rx="6"/><rect x="271" y="46" width="101" height="38" rx="6"/></g>
+  <g text-anchor="middle"><text x="62" y="70">lendOne()</text><text x="192" y="70">copies</text><text x="322" y="70">available()</text></g>
+  <path class="arrow" d="M116 65h29"/><path class="arrow" d="M268 65h-29"/>
+  <text class="head" x="14" y="129">影响草图　箭头指向可能改变的值</text>
+  <g class="node"><rect x="12" y="148" width="101" height="44" rx="6"/><rect x="149" y="148" width="86" height="44" rx="6"/><rect x="271" y="148" width="101" height="44" rx="6"/></g>
+  <g text-anchor="middle"><text x="62" y="176">lendOne()</text><text x="192" y="176">copies</text><text x="322" y="166">available()</text><text x="322" y="184">的返回值</text></g>
+  <path class="arrow" d="M116 170h29"/><path class="arrow" d="M238 170h29"/>
+</svg>

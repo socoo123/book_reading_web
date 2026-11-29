@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 25 章｜替换何时生效（技法 21–24） · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="测试子类已经写好，为什么刚创建对象就连上了硬件？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 25 章 · 技法 21–24</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#subclass-and-override-method">21 · 子类化并覆写方法</a></li><li><a href="#supersede-instance-variable">22 · 取代实例变量</a></li><li><a href="#template-redefinition">23 · 模板重定义</a></li><li><a href="#text-redefinition">24 · 文本重定义</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li><a href="ch25d.html">技法 13–16 · 在哪里换掉依赖？</a></li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li aria-current="page">技法 21–24 · 替换何时生效</li><li><a href="appendix.html">附录 · 重构：提取方法</a></li><li><a href="glossary.html">术语表 · 中英对照</a></li><li><a href="lookup.html">全书速查 · 问题与技法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DEPENDENCY-BREAKING TECHNIQUES</p><h1>第 25 章｜替换何时生效（技法 21–24）</h1><p class="article-deck">测试子类已经写好，为什么刚创建对象就连上了硬件？</p></header>
+<p>测试明明造了一个不会连硬件的子类，为什么刚创建对象就连上了硬件？判断替换是否管用，要沿着调用顺序问两件事：<strong>第一次不想要的动作发生前，谁已经选定了实现？这个选择还会影响哪些对象？</strong> 下面四节换的分别是接收对象上的方法、某个对象持有的部件、编译进类型的部件，以及整个类对一个方法名的解释。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#subclass-and-override-method">21 · 子类化并覆写方法</a></li><li><a href="#supersede-instance-variable">22 · 取代实例变量</a></li><li><a href="#template-redefinition">23 · 模板重定义</a></li><li><a href="#text-redefinition">24 · 文本重定义</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li><a href="ch25d.html">技法 13–16 · 在哪里换掉依赖？</a></li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li aria-current="page">技法 21–24 · 替换何时生效</li><li><a href="appendix.html">附录 · 重构：提取方法</a></li><li><a href="glossary.html">术语表 · 中英对照</a></li><li><a href="lookup.html">全书速查 · 问题与技法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="subclass-and-override-method"><h2><span class="section-number">21</span>子类化并覆写方法（Subclass and Override Method，印刷 pp. 401–403）</h2>
+<p><code>MessageForwarder</code> 的公开操作会调用私有方法 <code>createForwardMessage</code>。后者拿邮件会话创建 <code>MimeMessage</code>，填写地址、主题和正文。若要测的是消息能否转交到下一站，没必要为了构造消息而打开真实会话。Feathers 把这个已有的 Java 方法从 <code>private</code> 改成 <code>protected</code>，让 <code>TestingMessageForwarder</code> 覆写它，返回根据输入构造的 <code>FakeMessage</code>。<strong>测试要创建这个子类，却仍要调用继承来的公开操作</strong>；生产仍创建 <code>MessageForwarder</code>。决定走哪一份方法体的是调用时的接收对象，而不是当前是否在跑测试。</p>
+<p>选能达到目的的最小一组已有方法。覆写可以隔开外设，也可以记录参数：<a href="ch10.html">第 10 章的命令处理器</a>让测试子类接住显示文字，真正解析命令、拼出文字的代码仍在运行。反过来，假如需求是“转发时保留主题”，把整个 <code>createForwardMessage</code> 换成自己填好主题的假消息，恰好绕过了该验证的代码。图 25.6 用透明纸叠在账户代码上说明这种选择：盖住存款日志，不盖住余额更新。若两者还没分成方法，抽取本身也是一次需要保护的改动，不宜只为测试便利就大拆方法。</p>
+<p><strong>首印 p. 403 的可见性口诀要按语言读。</strong> Java 的 <code>private</code> 不参与覆写，<code>final</code> 禁止覆写，<code>static</code> 不是这个实例分派点；书例改成 <code>protected</code> 可让包外子类覆写，但同包子类也能覆写包可见的实例方法，并非一律至少要 <code>protected</code>。C++ 则要求基类提供虚函数，<code>private virtual</code> 也能被派生类覆写；用 <code>override</code> 可让编译器发现签名没对上。即便签名对上了，构造中的调用仍有另一条边界。</p>
+</section>
+<section id="supersede-instance-variable"><h2><span class="section-number">22</span>取代实例变量（Supersede Instance Variable，印刷 pp. 404–407）</h2>
+<p>书里先用 C++ 的 <code>Pager</code> 出一道判断题。它在构造器里调用虚方法 <code>formConnection()</code>，也在 <code>sendMessage()</code> 里调用同一方法。创建 <code>TestingPager</code> 时，正在执行 <code>Pager</code> 构造器，对正在构造的自身作虚调用，选中的是 <code>Pager::formConnection</code>，<strong>不是</strong>更派生的空实现；等构造完成，从继承来的 <code>sendMessage()</code> 发起的调用才走测试版。不是“C++ 构造器不能调用虚函数”，而是此时不能越过正在构造的这一层。p. 405 正文的 <code>Page::formConnection</code> 指前页的 <code>Pager::formConnection</code>。Java 此时可以进入子类覆写，但子类字段可能尚未初始化，也不能把它当成任意使用子类状态的机会。</p>
+<p><code>Pager</code> 说明<strong>覆写来不及</strong>，并不是说事后换个字段就能取消这次硬件访问。技法的正例是另一类 <code>BlendingPen</code>：构造器通过 <code>ParameterFactory</code> 建立 <code>m_param</code>，给它加入三种选择，并设置初始选项。测试能接受这个初始化，只想观察画笔<strong>以后的</strong>请求。于是先正常造笔，再调用专用的 <code>supersedeParameter</code>，让该笔的 <code>m_param</code> 指向记录器，最后才调用要测的操作。若该操作通过 <code>m_param</code> 发出一次请求，记录器只应看到这一次；不应期待它收到构造时的三次 <code>addChoice</code>。如果后续行为需要那些选项，必须给替身准备相应状态。</p>
+<p>书中的替换口先 <code>delete</code> 旧指针指向的对象，再保存新指针。这要求先弄清所有权：旧对象能否由这支笔销毁，别的成员或外部客户是否仍引用它，新对象以后由谁释放？直接把旧地址传回去，或把栈上对象交给一个稍后会 <code>delete</code> 它的所有者，都不成立。<code>supersede</code> 这个少见前缀便于排查生产代码有没有误用；它不是鼓励给每个部件都加公共 setter。与修改全局工厂不同，它只换这一支笔，而且只影响随后从这个字段取得对象的调用。</p>
+<p><a href="ch09.html">第 9 章的画布光标</a>适合这样权衡：内部装配很绕，旧部件可以安全建立，只须观察后来的绘制。若旧部件直到构造后才用，可考虑<a href="ch25b.html">提取并覆写 getter</a>，延迟到第一次使用再选择；若真实连接在构造时就不可接受，应让构造器从一开始收到替代依赖。两者都不同于先接受构造副作用，再换部件。</p>
+</section>
+<section id="template-redefinition"><h2><span class="section-number">23</span>模板重定义（Template Redefinition，印刷 pp. 408–411）</h2>
+<p><a href="ch03.html">第 3 章的网桥</a>不该为了验证路由就非得接上设备。这里的 C++ <code>AsyncReceptionPort</code> 有同类困难：接收循环要测试分段逻辑，套接字却是一个按值存放的 <code>CSocket</code> 成员，测试手里拿一只假套接字也放不进去。</p>
+<p>作者把端口改名为类模板 <code>AsyncReceptionPortImpl&lt;SOCKET&gt;</code>，把那个成员的类型换成 <code>SOCKET</code>，让模板实现对实例化处可见。生产用 <code>typedef</code> 把 <code>AsyncReceptionPortImpl&lt;CSocket&gt;</code> 命名为原来的 <code>AsyncReceptionPort</code>；测试则实例化 <code>AsyncReceptionPortImpl&lt;FakeSocket&gt;</code>。假类型只须支持这段代码实际用到的构造和 <code>receive</code> 操作，不必继承 <code>CSocket</code>。<strong>在编译时选择模板实参，得到的是不同类型</strong>：两者可在同一进程并存，却不能把已造好的生产端口临时切到测试类型。别名保住了普通客户源码中的旧名字；它不保证原有 <code>class AsyncReceptionPort;</code> 前置声明仍合法，也不保证二进制兼容。</p>
+<p>代价和原问题相反：省了虚分派和运行时装配，却通常要把原在 <code>.cpp</code> 里的方法体放进头文件，客户可能因实现改动而重新编译。书中更看好一种本已模板化的场合：<code>CollaborationManager</code> 原来让测试选联系人类型，却固定持有 <code>ContactManager&lt;联系人类型&gt;</code>；把模板参数改为<strong>管理器类型本身</strong>，测试才能替换真正挡路的成员。不宜只为替换一段方法体就凭空找个无关的类型参数。</p>
+<p><strong>首印 pp. 408、409 有一处会改变结果的疏漏。</strong> 两份循环都印作 <code>if (n = m_segmentSize - 1)</code>，这是赋值。假设共有三段，整段 4 字节，末段 2 字节：第一轮便把 <code>n</code> 改成 2，条件为真，只请求 2 字节，随后递增到 3 退出。若要判断“当前是末段”，应为 <code>==</code>，相应记录是 <code>[4, 4, 2]</code>。更换成员类型本身不会修好循环；接手真实代码时要把记录现状与批准修错分开。</p>
+<p><strong>本站小实验：只数总量和逐段记录有何不同？</strong> 下面另用分段器表达“末段用剩余长度”的约定，不是原书清单。两种部件不共享基类，也不进行网络操作。存为 <code>segments.cpp</code>，运行 <code>c++ -std=c++17 segments.cpp -o segments &amp;&amp; ./segments</code>；预期正常退出，无输出。</p>
+<pre><code class="language-cpp">#include &lt;array&gt;
+#include &lt;cassert&gt;
+#include &lt;cstddef&gt;
+
+struct Meter {
+    int total = 0;
+    void take(int size) { total += size; }
+};
+struct Trace {
+    std::array&lt;int, 3&gt; sizes{};
+    std::size_t count = 0;
+    void take(int size) { sizes.at(count++) = size; }
+};
+
+template&lt;class Sink&gt; struct SplitterImpl {
+    Sink sink;
+    void split(int count, int full, int last) {
+        for (int i = 0; i &lt; count; ++i)
+            sink.take(i == count - 1 ? last : full);
+    }
+};
+using Splitter = SplitterImpl&lt;Meter&gt;;
+
+int main() {
+    Splitter ordinary;
+    SplitterImpl&lt;Trace&gt; probe;
+    ordinary.split(3, 4, 2);
+    probe.split(3, 4, 2);
+    assert(ordinary.sink.total == 10);
+    assert((probe.sink.sizes == std::array&lt;int, 3&gt;{4, 4, 2}));
+}
+</code></pre>
+<p>两边运行同一段分段逻辑。如果误把短段放在最前，<code>[2, 4, 4]</code> 的总量仍是 10，第一条断言抓不住；第二条可以。它验证的是按什么次序请求多少字节，不是套接字能否真的收到数据。</p>
+</section>
+<section id="text-redefinition"><h2><span class="section-number">24</span>文本重定义（Text Redefinition，印刷 pp. 412–413）</h2>
+<p>Ruby 原例先 <code>require</code> 定义 <code>Account</code> 的文件，然后在测试文件中再次写 <code>class Account</code>，只重新定义 <code>report_deposit</code>，让它不发报告。<code>deposit</code> 仍由原类实现，照样更新余额并调用这个名字。这里既没复制整个类，也没创建测试子类：<strong>执行到新的定义时，同一个类的方法变了</strong>。之后通常会查找到这个类上该方法的调用都受影响，包括已经创建的账户。把重定义写在某个测试文件里，并不会把效力限制在这一个文件或这一条用例内。</p>
+<p><strong>本站小实验：已有的对象也会变吗？</strong> 同一段票号生成逻辑，只换前缀。把代码存为 <code>ticket.rb</code>，单独运行 <code>ruby ticket.rb</code>，预期依次输出 <code>P7 T7</code>、<code>R7 R7 T7</code>。</p>
+<pre><code class="language-ruby">class Ticket
+  def prefix; &quot;P&quot;; end
+  def label(n); &quot;#{prefix}#{n}&quot;; end
+end
+class TestTicket &lt; Ticket
+  def prefix; &quot;T&quot;; end
+end
+
+old = Ticket.new
+local = TestTicket.new
+puts [old.label(7), local.label(7)].join(&quot; &quot;)
+
+class Ticket
+  def prefix; &quot;R&quot;; end
+end
+puts [old.label(7), Ticket.new.label(7), local.label(7)].join(&quot; &quot;)
+</code></pre>
+<p>第一行只有测试子类用 <code>T</code>。第二行中，旧票和新票都用 <code>R</code>，说明改的是类定义而不是下一次构造；测试子类仍用 <code>T</code>，因为查找先命中它自己的方法。如果另一条测试期待 <code>P7</code>，不能指望上条测试返回就自动还原。最简单的隔离是像示例一样用独立进程；即使保存旧定义、结束时再恢复，同进程里并发执行的其他测试也可能在恢复前看到新定义。</p>
+<p>作者还指向<a href="ch04.html">第 4 章的 C/C++ 预处理接缝</a>。那里也是替换文本，但在<strong>编译以前</strong>由构建选项和宏的可见范围决定哪份文本进入翻译单元；它不会把一个已运行进程里的类改掉。不要把 Ruby 的加载顺序、C++ 的模板实例化和预处理宏视为同一个启用点。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 25 章 <em>Dependency-Breaking Techniques</em>，印刷 pp. 401–413（PDF 页序 424–436）。邮件转发器、寻呼机与画笔、接收端口与联系人管理器、Ruby 账户均为各节书例。分段断言、票号实验及所有权和进程隔离的推演由本站另写。印刷 p. 414 为空白页；p. 415 起进入附录 <em>Refactoring</em>，其中的 <em>Extract Method</em> 不是本目录的第 25 种依赖打破技法。</p>
+<p>语言规则核对（2026-11-29）：<a href="https://eel.is/c++draft/class.cdtor#4">C++ 标准草案，构造与析构期间的虚调用</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.1">Java 语言规范 §8.4.8.1，实例方法覆写</a>；<a href="https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html#defining-a-class">Ruby 文档，定义与重新打开类</a>。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch25e.html"><span class="page-label">← 上一页</span><span class="page-title">技法 17–20 · 上移特性、下移依赖与替换调用目标</span></a><a class="page-link next" rel="next" href="appendix.html"><span class="page-label">下一页 →</span><span class="page-title">附录 · 重构：提取方法</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

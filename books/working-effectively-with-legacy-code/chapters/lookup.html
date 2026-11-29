@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全书速查｜按问题找章节，按英文名找技法 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="从当前症状追到具体章节，或按英文名直达第 25 章的 24 项技法。">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">全书速查</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#change">改动究竟需要什么保护？（导读及第 1–8 章）</a></li><li><a href="#test-points">是启动不了，还是断言看不出差别？（第 9–15 章）</a></li><li><a href="#structure">看不懂、拆不动，还是团队已经不敢碰？（第 16–24 章）</a></li><li><a href="#techniques">第 25 章技法索引：哪一处选择权不在测试手上？</a></li><li><a href="#back-matter">书末材料与查找示例</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li><a href="ch25d.html">技法 13–16 · 在哪里换掉依赖？</a></li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li><a href="ch25f.html">技法 21–24 · 替换何时生效</a></li><li><a href="appendix.html">附录 · 重构：提取方法</a></li><li><a href="glossary.html">术语表 · 中英对照</a></li><li aria-current="page">全书速查 · 问题与技法</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / READING GUIDE / QUICK REFERENCE</p><h1>全书速查｜按问题找章节，按英文名找技法</h1><p class="article-deck">从当前症状追到具体章节，或按英文名直达第 25 章的 24 项技法。</p></header>
+<p>如果手上已经有一个改动，先用一句话说清<strong>挡住下一步的现象</strong>。例如“测试启动时打开了窗口”，还不是“我要做依赖注入”：窗口若在构造时打开，与点保存后才打开，切口就不同。下面先按症状定位前文章节，再列出第 25 章全部 24 项技法，链接直接到做法。也可以用浏览器页内查找搜英文技法名；不需要脚本或站外搜索。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#change">改动究竟需要什么保护？（导读及第 1–8 章）</a></li><li><a href="#test-points">是启动不了，还是断言看不出差别？（第 9–15 章）</a></li><li><a href="#structure">看不懂、拆不动，还是团队已经不敢碰？（第 16–24 章）</a></li><li><a href="#techniques">第 25 章技法索引：哪一处选择权不在测试手上？</a></li><li><a href="#back-matter">书末材料与查找示例</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li><li><a href="ch25d.html">技法 13–16 · 在哪里换掉依赖？</a></li><li><a href="ch25e.html">技法 17–20 · 上移特性、下移依赖与替换调用目标</a></li><li><a href="ch25f.html">技法 21–24 · 替换何时生效</a></li><li><a href="appendix.html">附录 · 重构：提取方法</a></li><li><a href="glossary.html">术语表 · 中英对照</a></li><li aria-current="page">全书速查 · 问题与技法</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="change"><h2><span class="section-number">01</span>改动究竟需要什么保护？（导读及第 1–8 章）</h2>
+<ul>
+<li>刚写的程序为什么也可能是遗留代码？从<a href="../preface.html">序、前言与引言</a>了解本书的工作定义；到<a href="ch01.html">第 1 章</a>把本次有意改变的行为与要保持的行为分开，再用<a href="ch02.html#section-5">第 2 章的五步变更算法</a>定第一步。</li>
+<li>账单不会真的发信了，测试却也看不出会给谁发信：<a href="ch03.html">第 3 章</a>分清感知与分离，<a href="ch04.html">第 4 章</a>找到选择生产或测试实现的启用点，<a href="ch05.html">第 5 章</a>再选夹具与替身。</li>
+<li>今天就得交新功能，旧入口仍要工作：<a href="ch06.html">第 6 章</a>判断新行为能否萌芽或包装；若每次检查都要等大半天，<a href="ch07.html">第 7 章</a>追构建依赖；能构造出测试后，再按<a href="ch08.html">第 8 章</a>引入新行为，并在测试保护下整理。</li>
+</ul>
+</section>
+<section id="test-points"><h2><span class="section-number">02</span>是启动不了，还是断言看不出差别？（第 9–15 章）</h2>
+<ul>
+<li><code>new</code> 都过不去，看<a href="ch09.html">第 9 章</a>：先定位第一个会连接服务、加载界面或索取难造参数的动作。能建对象却调不到方法、传不进实参，或调用之后看不到效果，是<a href="ch10.html">第 10 章</a>的三个不同病例。</li>
+<li>知道改哪行，不知道断言写哪儿：<a href="ch11.html">第 11 章</a>从一处改动沿影响向外追；要保护多处一起改的逻辑，用<a href="ch12.html">第 12 章</a>找共同的观察点；找到出口后，用<a href="ch13.html">第 13 章</a>挑能让错改暴露的输入，而非只确认“不抛异常”。</li>
+<li>测试绕不开某个库，先用<a href="ch14.html">第 14 章</a>圈出这次真要替换的操作；如果应用的规则已经淹没在 API 调用中，<a href="ch15.html">第 15 章</a>用邮件转发说明如何让业务决定和工具调用分开。</li>
+</ul>
+</section>
+<section id="structure"><h2><span class="section-number">03</span>看不懂、拆不动，还是团队已经不敢碰？（第 16–24 章）</h2>
+<ul>
+<li>看不懂<strong>一段代码</strong>：<a href="ch16.html">第 16 章</a>在清单上标记、在可丢弃的副本上试改；看不见<strong>整套结构</strong>：<a href="ch17.html">第 17 章</a>让人分别讲系统故事，再核对职责关系。</li>
+<li>测试文件混进交付物：<a href="ch18.html">第 18 章</a>分开处理测试的命名、位置与打包。系统主要由 C 函数组成：<a href="ch19.html">第 19 章</a>比较换链接定义与换函数指针，不必先造一棵继承树。</li>
+<li>一个类总接到不相干的需求：<a href="ch20.html">第 20 章</a>找变化理由与方法使用的字段。一次格式修改要动好几处：<a href="ch21.html">第 21 章</a>沿写入与长度计算找重复。一个方法跨越许多分支、眼下又没测试：<a href="ch22.html">第 22 章</a>找小切口；若已有保护，直接看<a href="appendix.html">附录：提取方法</a>。</li>
+<li>编译成功，仍担心行为悄悄变了：<a href="ch23.html">第 23 章</a>用小步编辑、编译反馈与结对缩小盲区。替换系统遥遥无期，旧系统还得做需求：<a href="ch24.html">第 24 章</a>讨论如何通过一起解决一个真实难点恢复信心。</li>
+</ul>
+</section>
+<section id="techniques"><h2><span class="section-number">04</span>第 25 章技法索引：哪一处选择权不在测试手上？</h2>
+<p>以下编号按印刷顺序，页码是<strong>技法起页</strong>。同一种症状往往有不止一种解法：优先选能保护这次修改、又最少改变其他调用者的切口，而不是从 01 依次尝试到 24。</p>
+<h3>参数、长方法与全局引用</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="技法对照"><table>
+<thead>
+<tr>
+<th>技法（起页）</th>
+<th>从哪种阻力进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch25a.html#adapt-parameter">01 · Adapt Parameter</a>（326）</td>
+<td>难造的库参数很宽，客户只用其中一小部分；让窄接口表达这点需要。</td>
+</tr>
+<tr>
+<td><a href="ch25a.html#break-out-method-object">02 · Break Out Method Object</a>（330）</td>
+<td>长方法跨段使用许多局部量；让一次执行拥有自己的对象，再从里面拆小方法。</td>
+</tr>
+<tr>
+<td><a href="ch25a.html#definition-completion">03 · Definition Completion</a>（337）</td>
+<td>头文件已有声明，测试链接却缺定义；为测试目标提供所需定义。</td>
+</tr>
+<tr>
+<td><a href="ch25a.html#encapsulate-global-references">04 · Encapsulate Global References</a>（339）</td>
+<td>操作散落在几份全局数据周围；先把相关访问收进对象，再决定在哪里替换它。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>绕开构造与覆写调用</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="技法对照"><table>
+<thead>
+<tr>
+<th>技法（起页）</th>
+<th>从哪种阻力进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch25b.html#expose-static-method">05 · Expose Static Method</a>（345）</td>
+<td>目标计算不靠实例状态，创建宿主却很重；给计算一个不必构造宿主的入口。</td>
+</tr>
+<tr>
+<td><a href="ch25b.html#extract-and-override-call">06 · Extract and Override Call</a>（348）</td>
+<td>业务中夹了一次不想执行的调用；先包成能覆写的方法，只截这一步。</td>
+</tr>
+<tr>
+<td><a href="ch25b.html#extract-and-override-factory-method">07 · Extract and Override Factory Method</a>（350）</td>
+<td>需要在创建协作者时换实现；先确认那个时刻允许分派给测试版本。</td>
+</tr>
+<tr>
+<td><a href="ch25b.html#extract-and-override-getter">08 · Extract and Override Getter</a>（352）</td>
+<td>把协作者的取得收进一个可换入口；若改为首次使用才创建，还须核对创建的时机。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>接口与静态依赖</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="技法对照"><table>
+<thead>
+<tr>
+<th>技法（起页）</th>
+<th>从哪种阻力进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch25c.html#extract-implementer">09 · Extract Implementer</a>（356）</td>
+<td>要让旧类型名留给契约；把具体行为搬到新的实现类。</td>
+</tr>
+<tr>
+<td><a href="ch25c.html#extract-interface">10 · Extract Interface</a>（362）</td>
+<td>要让旧类与旧名不动；提取客户实际需要的操作，让客户接受接口。</td>
+</tr>
+<tr>
+<td><a href="ch25c.html#introduce-instance-delegator">11 · Introduce Instance Delegator</a>（369）</td>
+<td>静态调用没法靠换接收者拦住；在当前链路里引入可替换的实例委托。</td>
+</tr>
+<tr>
+<td><a href="ch25c.html#introduce-static-setter">12 · Introduce Static Setter</a>（372）</td>
+<td>调用者都从同一处取实例；替换共享入口前，先确定还会影响谁以及如何恢复。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>链接与参数：何时把依赖交进来？</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="技法对照"><table>
+<thead>
+<tr>
+<th>技法（起页）</th>
+<th>从哪种阻力进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch25d.html#link-substitution">13 · Link Substitution</a>（377）</td>
+<td>调用散落但已有链接接缝；由测试目标选择替代实现，不改每个调用点。</td>
+</tr>
+<tr>
+<td><a href="ch25d.html#parameterize-constructor">14 · Parameterize Constructor</a>（379）</td>
+<td>构造时就选定协作者；让测试在构造前备好它，旧入口仍给生产默认值。</td>
+</tr>
+<tr>
+<td><a href="ch25d.html#parameterize-method">15 · Parameterize Method</a>（383）</td>
+<td>是每次执行方法时才创建；让调用者为这一次执行提供对象。</td>
+</tr>
+<tr>
+<td><a href="ch25d.html#primitivize-parameter">16 · Primitivize Parameter</a>（385）</td>
+<td>整个领域对象暂时进不了测试；只用简单值实现新计算，明确转换层还没测。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>类层次、函数指针与全局读取</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="技法对照"><table>
+<thead>
+<tr>
+<th>技法（起页）</th>
+<th>从哪种阻力进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch25e.html#pull-up-feature">17 · Pull Up Feature</a>（388）</td>
+<td>想测的一簇行为能脱离原类；往上搬这一簇，让难处留在原类。</td>
+</tr>
+<tr>
+<td><a href="ch25e.html#push-down-dependency">18 · Push Down Dependency</a>（392）</td>
+<td>只有少数实现依赖平台；往下搬这些实现，让测试复用原类中的规则。</td>
+</tr>
+<tr>
+<td><a href="ch25e.html#replace-function-with-function-pointer">19 · Replace Function with Function Pointer</a>（396）</td>
+<td>C 调用固定到外部函数；用类型相符的指针选择实现，留意初始化与共享范围。</td>
+</tr>
+<tr>
+<td><a href="ch25e.html#replace-global-reference-with-getter">20 · Replace Global Reference with Getter</a>（399）</td>
+<td>只想让一个客户不再取真单例；让这个客户经可覆写的 getter 读取，不改全局入口。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>覆写、实例变量与重定义</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="技法对照"><table>
+<thead>
+<tr>
+<th>技法（起页）</th>
+<th>从哪种阻力进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch25f.html#subclass-and-override-method">21 · Subclass and Override Method</a>（401）</td>
+<td>难处已集中在一个方法里；用测试子类替换那段行为，不要连待测规则也覆写掉。</td>
+</tr>
+<tr>
+<td><a href="ch25f.html#supersede-instance-variable">22 · Supersede Instance Variable</a>（404）</td>
+<td>对象能完成构造，但随后必须换掉内部协作者；事后替换不能撤销构造副作用。</td>
+</tr>
+<tr>
+<td><a href="ch25f.html#template-redefinition">23 · Template Redefinition</a>（408）</td>
+<td>C++ 协作者的具体类型被写死；让测试用替代类型实例化同一个模板。</td>
+</tr>
+<tr>
+<td><a href="ch25f.html#text-redefinition">24 · Text Redefinition</a>（412）</td>
+<td>可以让同名方法改用另一份定义；先确认替换会不会泄漏到同进程的其他测试。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="back-matter"><h2><span class="section-number">05</span>书末材料与查找示例</h2>
+<p><strong>一个具体走法：</strong> 销售登记会按条码查询全局库存，但测试只想核对当前这笔销售。先从<a href="ch09.html#section-5">第 9 章的全局依赖</a>理解为什么改共享入口会影响别的客户，再比较<a href="ch25c.html#introduce-static-setter">技法 12：换共享实例</a>与<a href="ch25e.html#replace-global-reference-with-getter">技法 20：只换这个客户读到的实例</a>。若后一条足够，就不必让其他销售登记也跟着换库存。</p>
+<p>能调用原入口，却不知道怎么算安全提取，读<a href="appendix.html">重构附录</a>；想区分 effect sketch 和 feature sketch，或找作者对 unit test 的口径，读<a href="glossary.html">中英术语表</a>。原书 Index 在印刷 pp. 423–434，适合拿着纸书按英文词头查人物、类名和页码；这里按本站阅读任务编排，不是原索引的翻译或转载。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>依据 Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印的目录、各章、第 25 章技法题头及书末材料。技法英文名、顺序和起页对应原版；问题分组、比较与阅读路线是本站整理。回到<a href="../index.html#chapters">全书目录</a>可按原书顺序阅读。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="glossary.html"><span class="page-label">← 上一页</span><span class="page-title">术语表 · 中英对照</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">全书读完 →</span><span class="page-title">回到全书目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

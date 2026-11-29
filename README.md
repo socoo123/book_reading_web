@@ -20,6 +20,8 @@
 
 第 08 批进入第 25 章，按挡住测试的依赖查前 12 项技法：[参数、长方法与全局引用](books/working-effectively-with-legacy-code/chapters/ch25a.html)从宽参数、绘图方法和链接依赖下手；[绕开构造与覆写调用](books/working-effectively-with-legacy-code/chapters/ch25b.html)对照构造时与首次使用时创建协作者的差别；[接口与静态依赖](books/working-effectively-with-legacy-code/chapters/ch25c.html)区分局部换一个接收者与全局换一个单例。
 
+第 09 批收齐全书：[在哪里换掉依赖？](books/working-effectively-with-legacy-code/chapters/ch25d.html)比较链接、构造与调用时传参；[上移特性、下移依赖与替换调用目标](books/working-effectively-with-legacy-code/chapters/ch25e.html)对照搬走规则与搬走平台实现；[替换何时生效](books/working-effectively-with-legacy-code/chapters/ch25f.html)区分对象、模板和文本重定义。书末含[重构附录：提取方法](books/working-effectively-with-legacy-code/chapters/appendix.html)、[18 个中英术语](books/working-effectively-with-legacy-code/chapters/glossary.html)与[全书问题及 24 项技法速查](books/working-effectively-with-legacy-code/chapters/lookup.html)。
+
 **第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言、全部 22 章及书末两份索引。
 
 - 用一次预约规则变更诊断复杂性：[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。
