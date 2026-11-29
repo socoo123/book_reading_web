@@ -34,6 +34,9 @@
 <li><a href="ch09.html">第 9 章 · 系统互连</a></li>
 <li><a href="ch10.html">第 10 章 · 控制平面</a></li>
 <li aria-current="page">第 11 章 · 安全</li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / SECURITY</p><h1>第 11 章｜安全</h1><p class="article-deck">客服已经登录，报表服务也有证书，为什么还不能交付这张发货单？</p></header>
 <p><a href="../chapters/ch10.html">第 10 章</a>讲如何控制运行中的系统。本章先问另一个问题：谁有权让它做这件事？作者在印刷页 215 提醒，安全事故不仅会泄露资料，也可能让本来就很忙的医院无法接诊，或使一张假单据被当成真的。拿发货单来说，地址要对不该看的人保密，转运指令也必须来自有权更改它的人。这是两项不同的承诺。</p>
@@ -62,6 +65,9 @@
 <li><a href="ch09.html">第 9 章 · 系统互连</a></li>
 <li><a href="ch10.html">第 10 章 · 控制平面</a></li>
 <li aria-current="page">第 11 章 · 安全</li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="owasp-top-10"><h2><span class="section-number">01</span>OWASP 十大风险：先认清是哪一版（The OWASP Top 10，印刷页 216–231）</h2>
 <p><strong>原书用的是候选稿，不是定稿。</strong> 印刷页 216 明说依据 2017 年的 Release Candidate 1（RC1）。一个识别办法是看第 7、8、10 项：<a href="https://github.com/OWASP/Top10/blob/e0964951fe87defce769720ab83138c37bebf60e/2017/OWASP%20Top%2010%20-%202017%20RC1-English.pdf">OWASP 留存的 RC1</a>分别列防护不足、跨站请求伪造（CSRF）、API 保护不足；<a href="https://owasp.org/www-project-top-ten/2017/">2017 正式版</a>的同一位置则是跨站脚本（XSS）、不安全的反序列化、日志与监控不足。书中把 XML 外部实体放在注入一节讲，正式版却把它单列为 A4。作者预告了可能改版，不宜把后来不同的编号算作作者写错，更不能把 RC1 当成今天的发布标准。</p>
@@ -111,6 +117,6 @@
 <li>促销链接串用会话、旧软件长期以管理员登录、支持包夹带凭据的风险，以及不要只守网络外围，源于本章。发货单灰度、两租户样本、凭据换代的证据与放行标准是本站练习，不是作者披露的事故。</li>
 <li>版本差异以正文所链 OWASP 候选稿、2017 定稿和 2025 定稿为据；协议语义、用户口令、机器凭据及内部信任分别对照正文所链的规范和维护方资料，核查日期均为 2026-11-29。榜单是风险意识材料，不是完整的安全审计或合规证明。</li>
 </ul></details>
-<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch10.html"><span class="page-label">← 上一章</span><span class="page-title">控制平面</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍目录</span></a></nav></article></div></main>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch10.html"><span class="page-label">← 上一章</span><span class="page-title">控制平面</span></a><a class="page-link next" rel="next" href="ch12.html"><span class="page-label">下一章 →</span><span class="page-title">案例：等待戈多</span></a></nav></article></div></main>
 <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
 </body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章｜案例：等待戈多 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="凌晨 1:17，业务人员已经起床验收，发布手册却还停在前一晚的 23:50。他们在等谁？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 12 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#two-clocks">两只钟 · 谁在等谁</a></li>
+<li><a href="#sysops-turn">运维的回合 · 切换不等于验收</a></li>
+<li><a href="#uat-evidence">两次失败 · 哪一次足以否决发布</a></li>
+<li><a href="#release-cost">一次发布的账 · 人也在计时</a></li>
+<li><a href="#field-exercise">自拟演练 · 应该补哪条证据</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li aria-current="page">第 12 章 · 案例：等待戈多</li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / WAITING FOR GODOT</p><h1>第 12 章｜案例：等待戈多</h1><p class="article-deck">凌晨 1:17，业务人员已经起床验收，发布手册却还停在前一晚的 23:50。他们在等谁？</p></header>
+<p>代码早已送到服务器，离顾客用上新功能却还隔着三件事：有人要把服务器切到新代码，有人要拿生产内容检查页面，还有人要在检查不通过时收回这次变更。这是原书第三部开场的一个发布夜。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#two-clocks">两只钟 · 谁在等谁</a></li>
+<li><a href="#sysops-turn">运维的回合 · 切换不等于验收</a></li>
+<li><a href="#uat-evidence">两次失败 · 哪一次足以否决发布</a></li>
+<li><a href="#release-cost">一次发布的账 · 人也在计时</a></li>
+<li><a href="#field-exercise">自拟演练 · 应该补哪条证据</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li aria-current="page">第 12 章 · 案例：等待戈多</li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li><a href="ch14.html">第 14 章 · 处理版本</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="two-clocks"><h2><span class="section-number">01</span>手册上的时间和墙上的时间（印刷页 237–238）</h2>
+<p>发布前两天，发布指挥就开始逐行审手册。每次审两三个小时，根据本次改动增删步骤，确认哪些人要留下排障。前一天下午，开发、QA、内容、商品、订单管理等团队轮流报状态。15:00 大家同意继续，QA 同时说明测试尚未做完，仍可能发现足以叫停的问题。<strong>这里同意的是开始发布，不是签收新功能。</strong></p>
+<p>放行邮件也是业务人员的作息通知：回家、提前吃饭、睡一会儿，赶在凌晨 1:00–3:00 的用户验收测试（UAT）窗口起来试新功能。到 1:17，他们已在等；电话里，数据库管理员（DBA）说有个 SQL 脚本没按预期工作，他换了用户身份运行才算处理完。手册上这批 SQL 的预计完成时间是 23:50。作者借「逻辑时钟」打比方：墙上的时间照走，队伍走到了哪一行，却取决于上一步有没有交接。<strong>这两个钟面相差 87 分钟，不是某条 SQL 的运行时长。</strong></p>
+<p>现场二十多人围着会议桌，另有差不多同样多的人从四个地点接入。四十多人卷入一轮横跨 24 小时的发布，不等于每个人都连续工作了 24 小时。一部分运维被明确排去睡觉，好让早班能处理遗留问题；这也是一次操作失误被归因于疲劳后，才写进手册的步骤。</p>
+</section>
+<section id="sysops-turn"><h2><span class="section-number">02</span>轮到运维时，他究竟做了什么（印刷页 237–238）</h2>
+<p>作者是这晚的系统运维（Sys Ops）。手册要到 00:40 左右才用到他；那是排程，不是他实际按键的时间。等候期间他盯着一张图：几年前一次发布时，图上的数字曾朝坏的方向变过。相关代码早已重写，但这行检查还在，指挥有时还要听他报数。图上数字没变坏，回答不了新页面能不能用。</p>
+<p>指挥叫他更新符号链接时，他才在已连入跳板机的 PuTTY 窗口按回车。目标机器只接受从这台跳板机发起的 SSH 连接。几个小时前，另一支脚本已经分发了代码；他这支脚本在每台机器上把符号链接改指新代码，预编译 JSP，然后启动服务进程。做完这三件事，他又要等业务验收。把按回车这一步变快，既不会让前面的 SQL 提早交接，也测不到后面的页面问题。</p>
+</section>
+<section id="uat-evidence"><h2><span class="section-number">03</span>电话里说不行，和真正没有通过验收（印刷页 238–239）</h2>
+<p>电话里先有人报页面不行。追问才知道，测的不是这次改动的页面，那里两三年前就有一个已知缺陷。这条报告值得记，但凭它不能断定是新版本引入了回归；排除了这条报告，也还没有证明新版本可用。</p>
+<p><strong>真正让 UAT 失败的是一项在 QA 环境里通过的功能。</strong> 生产环境比 QA 多了一段内容，其中的 JavaScript 会改写来自第三方的部分页面。新页面结构一换，这段改写不再奏效。QA 的通过记录对应的是不含这段额外内容的组合；服务器启动也不会执行浏览器里的这项操作。这才解释了为什么到业务人员验收时，先前的好消息仍然不够。</p>
+<p>这次发布回退了。约凌晨 5 点是回退流程结束的时间，不是开始时间。当天下午，大家又为两天后的第二次尝试作准备。作者没有给出回退每一步的内容，也没有说第二次一定成功。</p>
+</section>
+<section id="release-cost"><h2><span class="section-number">04</span>真正昂贵的是把四十多人约在同一晚（印刷页 238–239）</h2>
+<p>作者不知道公司的实际成本结构，只能粗算：按约每人每小时 100 美元估人力，再加上网站在低流量时段停业少做的生意，一次发布约 10 万美元，一年要做四到六次。这不是财务审计，也不是说网站连续停了 24 小时。等待口令、为排障待命、半夜起床，即使没有一行命令在执行，也占用了人。</p>
+<p>多年后，作者在 Etsy 看到一名来访投资人按下 deployinator 的发布按钮。那是另一家公司、另一次发布，不是这支队伍后来整改成功的记录。这个对照指向的是分工：重复的切换可以交给程序，人应当去判断例外、追查证据，而不必整夜等一句口令。一个按钮本身也不能补上 QA 缺失的那段内容。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">05</span>自拟值守练习：三个绿灯够不够</h2>
+<p><strong>以下是本站练习，不是原书的测试记录。</strong> 假设你负责一张取货页。候选版本已经启动，QA 测过的普通页面能够显示，值班员也认出电话里报的是另一页的旧错。业务方要你签的是「带门店附加内容的顾客，仍能选中取货时段」。你会签吗？</p>
+<p>先不签。保留一份脱敏的门店内容和同一份第三方页面样本，在隔离环境中让旧版和候选版各跑一次同样的选时段操作；同时保留无附加内容的候选版作对照。验收看选中的时段是否真的进入取货确认单，而不是只看页面能打开。若旧版和无附加内容的候选版都能写入，唯独带附加内容的候选版不能，就有针对这项变更的拒绝依据。若旧版也失败，这份样本还不能把问题归因给新版本；若样本齐过，也只能给覆盖的组合签字。</p>
+<p>在这道题里，两版用同一份隔离样本就能比较结果。真实发布若已经更改共享数据库或发出下游要处理的新格式，单把符号链接指回去未必能恢复旧行为。原书没有披露那晚 SQL 的内容，不能从约 5 点回退结束倒推出 SQL 可逆。带着这个边界读<a href="../chapters/ch13.html">下一章：面向部署设计</a>。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary><ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月）。第 12 章 <em>Case Study: Waiting for Godot</em>，印刷页 237–239，对应本 PDF 物理页 244–246。全章没有具名小节；上面的中文小标题为本站导读。版次与章名可对照<a href="https://pragprog.com/titles/mnee2/release-it-second-edition/">出版社首印记录与目录</a>。</li>
+<li>值守过程、两条不同的页面问题、成本估算和后来在 Etsy 的见闻来自本章。当晚各脚本的耗时、切换实际时刻、数据库回退细节均未披露。取货页样本、确认单与放行判断均为本站自拟。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch11.html"><span class="page-label">← 上一章</span><span class="page-title">安全</span></a><a class="page-link next" rel="next" href="ch13.html"><span class="page-label">下一章 →</span><span class="page-title">面向部署设计</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

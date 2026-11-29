@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 560 378" role="img" aria-labelledby="title desc">
+  <title id="title">电话号码列更名：旧程序的退路在哪一步消失？</title>
+  <desc id="desc">从上到下是三个先后发生的数据库状态。扩张时保留旧列，建立两列的写入同步，再回填核对；滚动切换时两列表示同一个电话号码，新旧应用各用各的列。直到旧读写方退场并决定结束回退期，才删除旧列；此后仅换回旧程序不能恢复服务。</desc>
+  <style>
+    :root {color-scheme:light dark;--ink:#292824;--paper:#fcfbf8;--line:#9a9285;--accent:#9a4d32}
+    @media (prefers-color-scheme:dark) {:root {--ink:#e6e3dc;--paper:#252524;--line:#918b81;--accent:#dda083}}
+    text {fill:var(--ink);font:20px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+    .stage {fill:var(--accent);font-weight:650}.col {font:20px ui-monospace,Menlo,monospace}.note {font-size:18px}
+    .card {fill:var(--paper);stroke:var(--line)}.arrow {fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+  </style>
+  <rect class="card" x="12" y="10" width="536" height="82" rx="8"/>
+  <text class="stage" x="28" y="43">① 扩张</text><text x="146" y="43">旧应用仍读写 phone</text>
+  <text class="note" x="28" y="74">添加 contact_phone，先同步写入，再回填并核对旧数据。</text>
+  <path class="arrow" d="M44 96v30m-5-6 5 6 5-6"/>
+  <rect class="card" x="12" y="132" width="536" height="99" rx="8"/>
+  <text class="stage" x="28" y="164">② 共存</text><text class="col" x="146" y="164">phone</text><path class="arrow" d="M219 157h65m-6-5 6 5-6 5m-53-10-6 5 6 5"/><text class="col" x="303" y="164">contact_phone</text>
+  <text class="note" x="28" y="194">旧应用写左列，新应用写右列；两边须读到同一号码。</text>
+  <text class="note" x="28" y="219">保留两列和同步，才为切回旧应用保留数据条件。</text>
+  <path class="arrow" d="M44 235v37m-5-6 5 6 5-6"/><text class="note" x="68" y="258">旧读写方均已退出，并决定关闭回退窗口</text>
+  <rect class="card" x="12" y="279" width="536" height="86" rx="8"/>
+  <text class="stage" x="28" y="311">③ 收缩</text><text x="146" y="311">删除旧列与同步逻辑</text>
+  <text class="note" x="28" y="344">此时只换回旧程序，它会找不到 phone。</text>
+</svg>

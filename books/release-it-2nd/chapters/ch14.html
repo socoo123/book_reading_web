@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章｜处理版本 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="仓库只想试算运费，为什么承运商已经生成了取件单？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 14 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#agreements">接口契约 · 不只约定字段</a></li>
+<li><a href="#directions">兼容方向 · 请求与响应</a></li>
+<li><a href="#breaking">破坏性变化 · 显式版本</a></li>
+<li><a href="#contracts">消费者测试 · 三种不同证据</a></li>
+<li><a href="#field-exercise">兼容练习 · 生产会遇到哪一格</a></li>
+<li><a href="#wrapping-up">章末 · 何时可以撤旧</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li aria-current="page">第 14 章 · 处理版本</li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / HANDLING VERSIONS</p><h1>第 14 章｜处理版本</h1><p class="article-deck">仓库只想试算运费，为什么承运商已经生成了取件单？</p></header>
+<p><a href="../chapters/ch13.html">第 13 章</a>讨论新旧程序如何在部署时共存。本章把边界移到两个团队之间：仓库软件几个月才升级一次，承运商却可能每天发布。仓库是接口的消费者，承运商是提供者；发请求时仓库生产消息，回响应时承运商才是消息的生产者。说两个版本「兼容」，要先说清哪一端换了、另一端还会发什么或据此做什么。取件是本站自拟的贯穿例子。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#agreements">接口契约 · 不只约定字段</a></li>
+<li><a href="#directions">兼容方向 · 请求与响应</a></li>
+<li><a href="#breaking">破坏性变化 · 显式版本</a></li>
+<li><a href="#contracts">消费者测试 · 三种不同证据</a></li>
+<li><a href="#field-exercise">兼容练习 · 生产会遇到哪一格</a></li>
+<li><a href="#wrapping-up">章末 · 何时可以撤旧</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+<li><a href="ch12.html">第 12 章 · 案例：等待戈多</a></li>
+<li><a href="ch13.html">第 13 章 · 面向部署设计</a></li>
+<li aria-current="page">第 14 章 · 处理版本</li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="agreements"><h2><span class="section-number">01</span>别把自己的发布日期变成别人的期限（Help Others Handle Your Versions，印刷页 263–270）</h2>
+<p>如果每次承运商升级，都要求仓库同晚升级，仓库还得等它的门店和夜班任务一起就绪。作者在页 263 讨论的成本不是一次改字段有多难，而是一方发布把多少团队拖进了同一个维护窗口。通常应由准备改变的一方多做一点工作，让现有调用者仍能按各自的日程迁移。</p>
+<p>两边的约定从连接怎么建立、消息在哪里结束，一直延伸到路由、编码、字段含义、权限和失败时的行为。「都用 HTTP 和 JSON」答不出旧客户端还能不能创建取件单；字段没变，把旧地址撤掉，或要求旧调用者多一种权限，也会让原本能完成的操作失败。安全上确需收紧时，可以接受这是一次破坏性变更，不能因此称它兼容。</p>
+<p><strong>页 264 纠错：怎么读，不等于读到哪里。</strong> 原书把当时的 HTTP/1.1 规范计为五份；<a href="https://httpwg.org/specs/rfc7230.html#introduction">RFC 7230 §1</a>列出的是 7230–7235 共六份，第一份正是消息语法与路由。按现行 <a href="https://httpwg.org/specs/rfc9112.html#message.body">RFC 9112 §6</a>，HTTP/1.1 请求有没有正文、到哪里结束，要看其消息分帧规则，例如有效的长度或分块编码；<a href="https://httpwg.org/specs/rfc9110.html#field.content-type">Content-Type</a>说明如何解释表示，不负责划出 HTTP 消息的边界。</p>
+</section>
+<section id="directions"><h2><span class="section-number">02</span>兼容要分两个方向判断（Nonbreaking API Changes，印刷页 263–268）</h2>
+<p><strong>旧消费者发请求，新提供者来接。</strong> 过去能预约的请求现在仍须能预约。可以少要求一个参数，或多接受一种可选信息；旧调用者不提供新信息时，默认处理要维持原意。把原本可选的时段改成必填，或把「不填就安排全天」改成「不填就不受理」，都收紧了旧请求的条件。</p>
+<p><strong>新提供者回响应，旧消费者来读。</strong> 对同样的旧请求，不能撤掉保证存在的单号，也不能让同一个金额字段从「分」变成「元」。页 265 所说的响应可给「更多」，在可扩展的对象里可以是多一个备注字段：前提是旧读取器确实能跳过它，跳过后仍能办对事。它不是让已有字段任意多出取值；假设旧契约只允许「已预约／已取消」，旧程序把非取消一律排车，新回一个「待审核」就可能派错车。两边都能解析字符串，仍不兼容。参看 <a href="https://google.aip.dev/180">Google AIP-180 对默认行为、响应枚举与语义兼容的区分</a>。</p>
+<p><strong>不要从一个方向推出另一个方向。</strong> 新服务能接旧请求，不等于新客户端能向旧服务发新指令；新客户端若依赖新增响应字段，也不能假设旧服务会返回它。页 265 的协变、逆变措辞容易使方向颠倒：若类比可替换的函数，通常说<a href="https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance#generic-delegates-with-variant-type-parameters">参数逆变、返回类型协变</a>。不用背术语：代回旧客户端，看它原来能发的是否仍被接受，它原来依赖的承诺是否仍然成立。</p>
+<p><strong>隐含契约从哪里来？</strong> 原书页 265–266 举了一个文档要求填 URL、实现却一直保存任意字符串的例子。补上校验可能让运行已久的作业突然失败。上线前用规范生成边界样本，比较说明与实际行为；上线后先从拒绝前的观测、消费者用例和责任团队查出谁依赖旧行为，约定迁移办法。没有观察到某类输入，不等于没有低频调用者。作者强调实际依赖不能当作不存在；这不等于永久接受危险输入。<a href="https://www.rfc-editor.org/rfc/rfc9413.html#section-2.2">IAB 的 RFC 9413</a>主张明确规定扩展和错误处理，而不是赌每个接收方对意外输入的猜测都一样。</p>
+</section>
+<section id="breaking"><h2><span class="section-number">03</span>版本号帮人选协议，不替人翻译（Breaking API Changes，印刷页 268–270）</h2>
+<p>作者建议在请求和响应中标明<strong>消息格式版本</strong>。同一服务构建可以同时说 v1 和 v2；记录「这次按 v1 收、按 v1 回」能解释报错，而只记构建号不行。对不认得的必要语义，接收方应明确拒绝或走已声明支持的版本，不应猜一个版本照常执行。</p>
+<p>书中比较四个位置：URL 的路径或查询参数醒目，路由和按版本查日志都容易，代价是同一业务对象有多个地址；协商媒体类型可保留地址，<code>Accept</code> 表示想收到的格式，<code>Content-Type</code> 表示实际发送的格式，中间缓存也要能区分响应的变体；专用请求头够灵活，但网关和双方都得认识它；写在请求体中适用于有相应正文的操作，不能覆盖普通的 GET。作者偏好 URL，并建议这种做法把整套路线一同升版，不是让每个消费者记一张「哪个端点到了 v2」的表。</p>
+<p><strong>并行支持要在同一张单上验。</strong> 旧入口可以把 v1 请求转成当前业务模型，再把结果转回 v1，不必复制一套业务代码。分别在两套空库里跑通 v1、v2，不代表迁移成功。用 v1 创建，再通过 v2 读取；反过来用 v2 创建，让 v1 读取、修改后再回 v2 查看，新资料不能被旧写入悄悄抹掉。如果新状态根本不能用旧格式如实表示，就不能简单映成「已预约」；要隔开这类对象或暂缓写入新状态。撤旧前按版本核对调用、低频任务和回退需求，不能只看新入口今天有流量。</p>
+</section>
+<section id="contracts"><h2><span class="section-number">04</span>对方换版本时，到底测了谁（Handle Others’ Versions，印刷页 270–273）</h2>
+<p>原书页 271 的贷款例指出：新增抵押物类别、信用分和风险调整，并不意味着它们会成套出现。类型正确的数字也不保证足以作出某家银行的审批决定。对每个实际需要的组合，先约定沿用旧流程、补取信息，还是拒绝办理；缺少依据时不能默认为低风险。调用依赖也一样，昨天能成功的请求今天可能被拒绝。</p>
+<p><strong>提供者测自身，消费者测对方。</strong> 提供者用发布的规范生成边界输入，是在检查自己的实现是否守约。页 267 的异地团队案例则由消费团队写 FIT 用例，针对提供方的预发布系统验证双方对同一份约定的理解；第一轮几乎全没通过。消费者契约测试应写它真正依赖的交互：哪个请求在什么前提下能取得什么结果，而不是把响应全文当成永远不能变的快照。通过只能为这位消费者、这些用例和受测提供者版本作证，不能推给未登记的客户端，也不证明线上路由、容量或可用性。</p>
+<p><strong>另有两项本地测试，不调用提供者。</strong> 页 272–273 将调用者代码拆开测：从「试算」动作捕获它实际构造的请求，核对有没有按约定传出不下单的意图；再把允许的成功、拒绝等响应直接交给真实的响应处理代码，核对显示的是报价还是失败，是否误发后续指令。后一组不应要求对方在生产代码埋一个触发错误的开关。前一组也不能证明对方真没下单：这条副作用承诺要在提供方的受控数据上另验。只有一次全链路成功，这三种证据都不能省略为「接口已测」。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">05</span>兼容判定练习：能先开「只试算」吗？</h2>
+<p><strong>本站自拟，以下均为题设。</strong> 生产只有仓库客户端 C4 和承运商服务 P80。调用现有预约接口会同步生成取件单。候选 C5 除了预约，还在同一路径发送 <code>previewOnly: true</code> 试算运费；候选 P81 认识这个字段。P80 对陌生字段一向忽略。新旧版本混跑时，请求不固定到某台实例。你拿到下列隔离测试记录，先决定能否直接上线 C5，以及能否改为先上 P81。</p>
+<div class="table-scroll" role="region" aria-label="隔离测试记录：客户端与服务制品的组合" tabindex="0"><table><thead><tr><th scope="col">消费者（行）／提供者（列）</th><th scope="col">P80（生产制品）</th><th scope="col">P81（候选制品）</th></tr></thead><tbody>
+<tr><th scope="row">C4（生产制品）</th><td>通过：预约新增 1 单，有单号。</td><td>未测：不带新字段的旧预约。</td></tr>
+<tr><th scope="row">C5（候选制品）</th><td>失败：试算返回成功，却新增 1 单。</td><td>通过：预约新增 1 单；试算有报价，新增 0 单。</td></tr>
+</tbody></table></div>
+<p><strong>先上哪一方？目前两方都不能直接放行。</strong> C5 对 P80 的失败不是版本号不漂亮：旧服务把「不要下单」当成无关信息删掉了。C5 对 P81 的通过也没回答 C4 对 P81 会怎样；空格是未知，不是失败，更不是通过。先让 P81 接收 C4 实际发出的旧请求，确认不带试算字段时仍只建 1 单、单号可被 C4 读取。补过这一格，才有依据先推 P81；同时保留旧行为。</p>
+<p><strong>什么时候能开启 C5？</strong> 以生产路由和接单实例的制品标识为据，确认试算不可能再到 P80，再开新功能。C5 已在发试算后，不能把服务单独回退到 P80：先停止并排空所有在途或待重发的试算请求，再退；否则须继续把这些请求送给 P81。回退不会撤销已经生成的取件单，需要按业务记录另行处理。更稳妥的接口设计是给试算独立操作：让不支持它的端点明确报不支持，客户端不得把试算自动降级成预约。</p>
+<p>矩阵的行列是可追溯的程序制品，不是「测试环境」和「生产环境」两个标签。换一方制品就要重新找对应证据；一条预发布记录能否用于这次决策，要看受测制品、适用配置与生产可能相遇的组合。<a href="https://docs.pact.io/pact_broker/can_i_deploy">Pact Broker 的发布判定说明</a>把双方版本的契约验证结果与实际部署记录分开。表中另查取件单数量是本题对业务效果的验收，不是工具仅凭契约匹配就能提供的保证。</p>
+</section>
+<section id="wrapping-up"><h2><span class="section-number">06</span>把迁移成本留在能够控制它的一方（Wrapping Up，印刷页 273）</h2>
+<p>能独立发布，不是双方永远不商量，而是不用约定同时按下按钮。提供者给旧调用留出工作窗口，消费者只依赖已约定的行为，并能应对依赖暂时失效；后者的运行时防护可回看<a href="../chapters/ch05.html">第 5 章</a>。下一次有人说「新版已经测过」，请他指出生产现有的另一端、混跑期间可能遇到的组合，以及哪一次新写入或新请求会让旧版不再是安全退路。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月），第 14 章 <em>Handling Versions</em>，印刷页 263–273，对应所给 PDF 物理页 269–279。<em>Nonbreaking API Changes</em> 与 <em>Breaking API Changes</em> 是 <em>Help Others Handle Your Versions</em> 之下的两个小节。</li>
+<li>URL 校验、异地团队的 FIT 用例、贷款资料和四种版本位置源于原书。页 268 的表是贷款 API 的路由示例，不是部署矩阵；仓库试算、制品号、四格判定与回退推演均为本站自拟。</li>
+<li>协议分帧、扩展的处理、函数类型、API 兼容与制品矩阵分别对照正文所链规范或维护方文档，核查于 2026-11-29。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch13.html"><span class="page-label">← 上一章</span><span class="page-title">面向部署设计</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

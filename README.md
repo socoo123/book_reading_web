@@ -12,6 +12,8 @@
 
 第 05 批读完第二部：[系统互连](books/release-it-2nd/chapters/ch09.html)跟踪一笔请求，区分 DNS 答案、已建连接和实际处理实例；[控制平面](books/release-it-2nd/chapters/ch10.html)沿一次报价规则变更核对发布记录、实例版本和顾客结果；[安全](books/release-it-2nd/chapters/ch11.html)把原书写作时的 OWASP 清单与 2025 正式版分开，说明即便请求来自内网，仍要验证调用者对具体资源的权限。
 
+第 06 批收录第三部「交付系统」：[等待戈多](books/release-it-2nd/chapters/ch12.html)还原四十多人值守却未通过业务验收的一夜；[面向部署设计](books/release-it-2nd/chapters/ch13.html)用电话号码列更名解释为什么要先扩张、分批换程序、最后才收缩；[处理版本](books/release-it-2nd/chapters/ch14.html)分别检查老请求是否仍被接受、老消费者是否仍能解释新响应。
+
 **第八本《有效处理遗留代码》**（Michael C. Feathers，*Working Effectively with Legacy Code*，Prentice Hall PTR，2004 年 9 月首印）：[概览与全书目录](books/working-effectively-with-legacy-code/index.html) · [分批计划与交接](books/working-effectively-with-legacy-code/PLAN.md)。第 01 批收录[序、前言与引言](books/working-effectively-with-legacy-code/preface.html)及第一部全部五章：[修改软件](books/working-effectively-with-legacy-code/chapters/ch01.html)、[在反馈中工作](books/working-effectively-with-legacy-code/chapters/ch02.html)、[感知与分离](books/working-effectively-with-legacy-code/chapters/ch03.html)、[接缝模型](books/working-effectively-with-legacy-code/chapters/ch04.html)、[工具](books/working-effectively-with-legacy-code/chapters/ch05.html)。
 
 第 02 批进入第二部：[没多少时间，但代码非改不可](books/working-effectively-with-legacy-code/chapters/ch06.html)对照四种萌芽与包装技法；[为什么改一点就要等很久？](books/working-effectively-with-legacy-code/chapters/ch07.html)用表单处理器说明哪些改动不必触发重新编译；[怎样增加功能？](books/working-effectively-with-legacy-code/chapters/ch08.html)从统计矩和邮件转发器说明何时先写失败测试，何时用测试护住设计调整。
