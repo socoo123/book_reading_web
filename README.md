@@ -8,6 +8,8 @@
 
 第 02 批进入第二部：[没多少时间，但代码非改不可](books/working-effectively-with-legacy-code/chapters/ch06.html)对照四种萌芽与包装技法；[为什么改一点就要等很久？](books/working-effectively-with-legacy-code/chapters/ch07.html)用表单处理器说明哪些改动不必触发重新编译；[怎样增加功能？](books/working-effectively-with-legacy-code/chapters/ch08.html)从统计矩和邮件转发器说明何时先写失败测试，何时用测试护住设计调整。
 
+第 03 批把“测不起来”拆成两级：[没法把这个类放进测试夹具](books/working-effectively-with-legacy-code/chapters/ch09.html)沿构造参数、隐藏依赖和全局状态找到第一个障碍；[没法在测试夹具里运行这个方法](books/working-effectively-with-legacy-code/chapters/ch10.html)从私有入口、封闭的库参数和不可观察的界面输出，判断应该改哪一处。
+
 **第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言、全部 22 章及书末两份索引。
 
 - 用一次预约规则变更诊断复杂性：[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。

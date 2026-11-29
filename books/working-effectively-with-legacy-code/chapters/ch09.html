@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章｜没法把这个类放进测试夹具 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="构造面板却被要求连上整套调度系统：哪一层依赖才是这次测试真正需要的？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 9 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">先写一条构造测试：是编不过，还是来不及换？（pp. 105–107）</a></li><li><a href="#section-2">棘手的参数：哪个实参值得换？（Irritating Parameter，pp. 106–113）</a></li><li><a href="#section-3">隐藏的依赖：无参，不等于无外部动作（Hidden Dependency，pp. 113–116）</a></li><li><a href="#section-4">构造纠结成团：事后替换能解决哪一半？（Construction Blob，pp. 116–118）</a></li><li><a href="#section-5">棘手的全局依赖：要换的是谁都能取到的那一份（Irritating Global Dependency，pp. 118–127）</a></li><li><a href="#section-6">难缠的头文件依赖：编译缺声明，还是链接缺定义？（Horrible Include Dependencies，pp. 127–130）</a></li><li><a href="#section-7">洋葱参数：只剥到面板真正使用的那一层（Onion Parameter，pp. 130–132）</a></li><li><a href="#section-8">别名参数：替身除了能回答，还得能当作原来那张证（Aliased Parameter，pp. 133–136）</a></li><li><a href="#section-9">本站可运行练习：两张盘点单长得一样，改动会落在哪张？</a></li><li><a href="#section-10">下一关：我有对象了，为什么还是测不了方法？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li aria-current="page">没法把这个类放进测试夹具</li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / I CAN’T GET THIS CLASS INTO A TEST HARNESS</p><h1>第 9 章｜没法把这个类放进测试夹具</h1><p class="article-deck">构造面板却被要求连上整套调度系统：哪一层依赖才是这次测试真正需要的？</p></header>
+<p>想给信用审核器加一个“成功率”。写下第一条测试，还没审核任何顾客，程序已经在连接报表服务器了。换到一个邮件系统，问题恰好相反：构造器<strong>一个参数都不要</strong>，但调用它就会向邮件服务注册。两处都不能靠“等对象造好再换个假对象”来阻止连接：那时连接已经发生了。</p>
+<p><a href="ch08.html">第 8 章｜怎样增加功能？</a>把“先让要改的旧代码有测试保护”列为第 0 步。这一章从更小的一步开始：<strong>在夹具里写下创建这个类的那一行。它究竟在哪一步行不通？</strong> Feathers 在 p. 105 区分了四种困难：对象不好造；测试程序很难连同这个类一起构建；构造器会产生不能接受的副作用；构造器本身做了重要的事，而测试得能看见它。以下七个案例不是七种互斥的病：同一个许可证构造器，既有全局查询，也有同一个对象经不同类型传递的问题。动手前，先指出这一条测试要越过哪一道关。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">先写一条构造测试：是编不过，还是来不及换？（pp. 105–107）</a></li><li><a href="#section-2">棘手的参数：哪个实参值得换？（Irritating Parameter，pp. 106–113）</a></li><li><a href="#section-3">隐藏的依赖：无参，不等于无外部动作（Hidden Dependency，pp. 113–116）</a></li><li><a href="#section-4">构造纠结成团：事后替换能解决哪一半？（Construction Blob，pp. 116–118）</a></li><li><a href="#section-5">棘手的全局依赖：要换的是谁都能取到的那一份（Irritating Global Dependency，pp. 118–127）</a></li><li><a href="#section-6">难缠的头文件依赖：编译缺声明，还是链接缺定义？（Horrible Include Dependencies，pp. 127–130）</a></li><li><a href="#section-7">洋葱参数：只剥到面板真正使用的那一层（Onion Parameter，pp. 130–132）</a></li><li><a href="#section-8">别名参数：替身除了能回答，还得能当作原来那张证（Aliased Parameter，pp. 133–136）</a></li><li><a href="#section-9">本站可运行练习：两张盘点单长得一样，改动会落在哪张？</a></li><li><a href="#section-10">下一关：我有对象了，为什么还是测不了方法？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li aria-current="page">没法把这个类放进测试夹具</li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>先写一条构造测试：是编不过，还是来不及换？（pp. 105–107）</h2>
+<p>作者先写 <code>testCreate</code>，只做 <code>new CreditValidator()</code>，没写断言。编译器说没有无参构造器，才去查签名。这条测试不是在证明信用规则正确；它是在把猜测换成一条具体线索。待能创建对象，就删掉这项临时测试，或把它改成有业务断言的用例。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>停在哪里</th>
+<th>要查的证据</th>
+<th>怎样才算过了这一关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试程序还不存在</td>
+<td>编译时是否缺类型声明、构造参数不对？若已编译，链接时是否缺方法的定义？</td>
+<td>测试程序能构建；这时还没证明构造器能运行。</td>
+</tr>
+<tr>
+<td>调用构造器时</td>
+<td>是<strong>先构造实参</strong>就连上服务器，还是<strong>进入目标构造器后</strong>才打开连接、查全局仓库或登记自身？</td>
+<td>在第一次不想要的动作之前，测试已能选择协作者。</td>
+</tr>
+<tr>
+<td>对象已造好</td>
+<td>测试要观察的是刚才构造时的登记，还是下一次调用才会用到的部件？别处还握着部件的引用吗？</td>
+<td>观察点装得够早，看到的确是被测对象使用的那一份；不能用两个对象内容碰巧相等来证明它们共享状态。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>棘手的参数：哪个实参值得换？（Irritating Parameter，pp. 106–113）</h2>
+<p>计费系统里的 <code>CreditValidator</code> 收到连接 <code>RGHConnection</code>、信用政策 <code>CreditMaster</code> 和一个字符串标识。<code>validateCustomer</code> 成功时给一张说明信用额度的证书，失败时抛 <code>InvalidCredit</code>。需求是报告<strong>这个审核器在其生命周期内</strong>审核成功的调用占比，不是“最近一次是否通过”。要验证它，得能安排审核结果，又不想把“服务器今天恰好在线”写进通过条件。</p>
+<ul>
+<li><strong>先不要把所有参数都替换掉。</strong> 真实 <code>RGHConnection</code> 的构造器会连远端，既慢又未必可用。<code>CreditMaster</code> 虽也读文件，但这里是很快就能加载的只读政策文件，作者第一步保留它。这个取舍只适用于给定文件可用、数据合适的夹具，并不是“文件访问从来不算依赖”。</li>
+<li><strong>需要报告，就传能给报告的对象。</strong> 对 <code>RGHConnection</code> 做 <strong>Extract Interface（提取接口）</strong>，令审核器接受接口；真连接实现它，测试连接则从内存返回用例安排的 <code>RFDIReport</code>。无须实现网络重试、打包等私有细节。这样测的仍是真审核器：给它能使审核通过的报告，实际调用一次 <code>validateCustomer</code>，再按容差检查成功率为 <code>100.0</code>。只把报告塞进替身却不调用审核，不会产生这一次成功。这一例也还没区分“统计一生”与“只看最后一次”；若要区分，两次调用一成一败才有辨别力（本站补充）。</li>
+<li><strong>完全用不着的对象，与只需一点行为的对象，不是同一种替身。</strong> 对这条路径不需要的 <code>CreditMaster</code>，书中提出只在测试里尝试 <strong>Pass Null（传空引用）</strong>；也可以从两个空实参的构造探针起步，再补齐实际用到的对象。在 Java 或 C#，普通的空引用解引用会抛异常，从失败位置能反查所缺行为。若代码主动判空、跳过了本应执行的分支，则“没抛错”不是证明；仍要断言结果。不要据此给正式入口加一堆判空。C/C++ 中不能依赖空指针解引用一定变成夹具能捕获的异常。</li>
+<li><strong>若只坏在某一个可重写的方法，不一定非抽接口。</strong> 假如 Java 版连接构造器确实通过可重写的 <code>connect()</code> 建连，测试子类可用 <strong>Subclass and Override Method（子类化并重写方法）</strong> 截断它。若建连直接写在构造器体内，这一招没有切入点；若重写的恰好是要验证的审核逻辑，则绿点失去意义。</li>
+</ul>
+<p><strong>Pass Null 不等于 Null Object。</strong> p. 112 的 <code>NullEmployee</code> 是一个真能接受 <code>pay()</code> 的对象，语义是“没有这个员工，不支付”。只要调用者不必知道是否付出钱，这种约定能避免到处判空。但若每发出一次 <code>pay()</code> 就把“已付款员工数”加一，空员工也会被算进去。前一种做法是测试中用失败探测未用参数；后一种是程序对“没有对象”给出了明确行为，需要业务上说得通。</p>
+<p>读 pp. 109–110 的 Java 片段要分清两种视角：<code>report</code> 是 <code>FakeConnection</code> 的测试设置字段，不是 <code>IRGHConnection</code> 的成员。若像清单那样把局部变量声明成接口类型，再写 <code>connection.report = …</code>，按列出的声明不能编译。测试保留一个具体 <code>FakeConnection</code> 引用设置报告，把<strong>同一实例</strong>以接口类型传给审核器即可。替身可以有方便测试的设置口，不必把这口子也加进生产接口；几个用例一再重复的公共准备则适合归到 <code>setUp</code>。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>隐藏的依赖：无参，不等于无外部动作（Hidden Dependency，pp. 113–116）</h2>
+<p>C++ 的 <code>mailing_list_dispatcher</code> 表面上直接就能构造，初始化列表里却有 <code>new mail_service</code>。随后它连接服务、检查状态；可用时用客户类型 <code>12</code> 注册<strong>这个分发器自身</strong>并设置选项，不可用就把自身状态标为 <code>MAIL_OFFLINE</code>。还没调用 <code>send_message</code>，测试就背上邮件库和服务配置；真去发送，则要等真实邮箱收件。后者可以是有价值的系统测试，但不是每次改分发规则都要付的代价。</p>
+<p><strong>Parameterize Constructor（构造器参数化）换的是“谁决定服务是哪一个”，不是把构造器的工作全删掉。</strong> 让带参入口接收服务；真服务还是按原协议连接，测试服务则能报告“可用”或“不可用”、记下收到的注册请求。要验证可用时的初始化，可在 <code>new</code> 之前备好记录器，在构造返回后检查它登记的是哪台分发器、用了什么选项；不可用时则不应登记。换成只吞掉一切的空实现，虽然不发信，却看不出漏掉注册的错误。</p>
+<p>书中为了不逼所有老调用方迁移，把公共初始化提到 <code>initialize(service)</code>：旧无参入口仍创建真服务，新入口接受测试给的服务，两者走同一段初始化。书中 C# 写法则让无参构造器直接委托给带参构造器。<strong>照搬 C++ 节选时要补上一项检查：</strong> 原类有一个供后续方法使用的 <code>service</code> 成员，pp. 114–115 所示片段只清楚展示了通过形参调用；若后续仍读该成员，必须让成员保存传入的同一服务，例如在带参构造器初始化列表中写 <code>service(service)</code>，并明确由谁销毁它。单有一个同名参数不会给指针成员赋值。</p>
+<p>作者还列了提取并重写 getter、提取并重写工厂方法和事后替换成员等选择。这里一个新建的服务就挡住了构造，外送一个参数便能既截住副作用、又观察初始化；若等构造结束才改成员，真实的注册早就发生了。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>构造纠结成团：事后替换能解决哪一半？（Construction Blob，pp. 116–118）</h2>
+<p><code>WatercolorPane</code> 不是简单地 <code>new</code> 一个光标。它用 <code>border</code> 建前面板，用 <code>brush</code> 的前景色设边框，再用 <code>border</code> 和 <code>backdrop</code> 建背景面板，最后用<strong>那一块背景面板</strong>和 <code>brush</code> 建 <code>FocusWidget</code>，存入 <code>cursor</code>。若想从测试光标观察随后的绘制，硬把新光标搬出构造器，会遇到一个实际问题：调用方要从哪里拿到内部才创建的背景面板？让每个调用方都复制这张装配单，增加的既是参数，也是把两块不同面板误当同一块的机会。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>选择</th>
+<th>何时有用，何时会失效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extract and Override Factory Method</strong>：提取创建部件的方法，由测试子类重写</td>
+<td>不再把整套装配知识外推给调用者。Java/C# 在构造阶段可能分派到重写，但此时对象尚未全部初始化，重写不能假定相关字段已就绪。C++ 中在基类构造器里调用虚方法，不会分派到派生测试类的重写；照搬 Java 招数拦不住真实创建。</td>
+</tr>
+<tr>
+<td><strong>Supersede Instance Variable</strong>：提供专用入口 <code>supersedeCursor</code>，先正常构造，再换成测试部件</td>
+<td>只有<strong>旧光标允许被构造</strong>、关注点在<strong>替换后的调用</strong>时才有用。旧光标的创建或早期事件不能重放给新光标；别处若还留有旧引用，也不会随字段赋值自动改指向。可给 <code>FocusWidget</code> 提取接口或实现类，让后续行为有便于观察的替身。</td>
+</tr>
+</tbody>
+</table></div>
+<p>书中 C++ 替换口先 <code>delete cursor</code> 再保存新指针。这不是通用 setter 的模板：原指针是否独占、析构会不会连背景面板一起释放、还有谁在用旧指针、新部件由谁销毁，都得先弄清。Java 的垃圾收集免去了手动释放内存，却不会因为字段改指向就自动关闭旧对象占的其他资源。p. 118 给出的示意测试安装 <code>TestingFocusWidget</code> 后断言的是 <code>pane.getComponentCount()</code>，并没有用该断言证明最初的光标怎样创建。作者把事后替换当作不得已的办法，不把测试用替换口当作生产对象可随时更换部件的承诺。</p>
+</section>
+<section id="section-5"><h2><span class="section-number">05</span>棘手的全局依赖：要换的是谁都能取到的那一份（Irritating Global Dependency，pp. 118–127）</h2>
+<p>政府建筑许可系统的 <code>Facility</code> 构造器接受 <code>PermitNotice</code>，签名里没有仓库；内部却通过 <code>PermitRepository.getInstance().findAssociatedPermit(notice)</code> 查关联许可证。光是 <code>new Facility(...)</code> 可以编译，下一步要验证不同许可情况时才发现：用例必须控制仓库里<strong>这份通知对应哪张许可证</strong>。类似访问还散布在另外十个类的构造器、普通方法和静态方法里。只在一个测试的局部变量里造出假仓库，生产代码照样从全局入口取真仓库。</p>
+<ol>
+<li><strong>先决定是否真要改全局入口。</strong> 若只有一两处访问，给构造器或方法增加参数，或把那次访问提为可以重写的调用，就能在局部解决。若很多地方都调用同一个入口，作者选择 <strong>Introduce Static Setter（引入静态设置方法）</strong>：保留 <code>getInstance()</code> 的懒初始化逻辑，在测试创建 <code>Facility</code> <strong>之前</strong>用 <code>setTestingInstance</code> 把静态槽位指向已准备的仓库。之后再查这个入口的对象都看到同一份替身；已经缓存了旧引用的对象不会因此倒换仓库。</li>
+<li><strong>有 setter，不等于有可用的实例。</strong> 原仓库构造器是 <code>private</code>。若真实仓库够轻，且公开方法足以添加所需许可证，可放宽构造权限，让每个用例造自己的实例。另一条路是 <code>resetForTesting()</code> 清空静态槽位，下一次访问就产生新实例；书中建议在 <code>setUp</code> 重置，也在 <code>tearDown</code> 清理。它只适用于<strong>重建真仓库且用公开协议设状态就足够</strong>的情形；重建一个仍会查真实数据库的仓库，并没有解开数据库依赖。</li>
+<li><strong>按查询行为选择替身。</strong> 若 <code>findAssociatedPermit</code> 会开库、按通知筛选并检查唯一结果，可把构造器放宽到 <code>protected</code>，在测试子类里用通知到许可证的内存映射回答查询。调用方仍持有 <code>PermitRepository</code> 类型。若父类本身带来太多依赖，也可抽 <code>IPermitRepository</code>：静态槽位、setter 参数、getter 返回值以及那些只消费仓库的变量都改用接口，编译器能指明剩余类型冲突。无自动重构支持时也可考虑 <strong>Extract Implementer（提取实现类）</strong>，保留旧名给抽象角色，把具体行为移到另一个实现类。</li>
+<li><strong>可替换不等于已隔离。</strong> setter 让测试能重定向全局访问，不会把全局状态变成测试私有。每个用例都要有自己的初态，结束时即便断言失败也要恢复约定状态。本站补充：若两个用例并发改同一个静态槽位，各有 <code>tearDown</code> 仍不能阻止它们在执行中互相覆盖；要么不要同时运行这些用例，要么把依赖改为各对象独有的显式参数。</li>
+</ol>
+<p>作者先问“为什么一定得只有一份”：是现实里只有这一份资源、多个控制者会冲突、许可或内存确实有限，还是仅仅因为随处获取比传参数方便？最后一种并非唯一性要求；前三种则不能只为测试随意取消约束。<code>protected</code> 使派生类能构造，并不再保证全系统永远只能有一个对象。原书建议视风险用团队约定、构建时限制正式代码调用测试 setter，或用运行时防护。<strong>共享一个真实资源</strong>和<strong>所有业务类都要能静态地取得它</strong>也是两回事：读库的对象可以把数据交给只负责计算的对象，后者不需要仓库引用。逐步把全局依赖改为方法或构造参数会多出方法、字段和传递路径；先查清实际使用地、分开存取与计算，往往比给所有类都塞一个仓库字段更省事。</p>
+</section>
+<section id="section-6"><h2><span class="section-number">06</span>难缠的头文件依赖：编译缺声明，还是链接缺定义？（Horrible Include Dependencies，pp. 127–130）</h2>
+<p>C++ 的 <code>Scheduler</code> 有两百多个方法；测试此刻只想创建 <code>Scheduler("fred")</code>。但预处理器会把 <code>Scheduler.h</code> 以及它继续 <code>#include</code> 的内容逐层展开，会议、邮件、显示器等声明都可能跟进来。<strong>没有执行相应的方法，不代表不需要解析相关声明。</strong> 原书先把 <code>SchedulerTests</code> 放到调度器源文件所在目录，减少旧项目不一致的 include 路径造成的干扰；只引入测试框架和 <code>Scheduler.h</code> 开始尝试，而不是把实现文件顶端所有 include 原封不动地搬过来。</p>
+<ul>
+<li><strong>编译关：</strong> 让报错告诉你哪个声明或完整类型真的缺失，一项项处理。某个头文件能让错误暂时消失，也可能只是它间接引来了真正需要的声明。这里处理的是每个翻译单元能否编译；能生成目标文件，还没有把测试变成可执行程序。</li>
+<li><strong>链接关：</strong> 构造器里要用 <code>SchedulerDisplay::displayEntry</code>。已经知道方法签名而缺合适定义时，再写一遍 <code>#include</code> 不是替代实现。书中让<strong>单独的测试可执行程序</strong>链接一个同签名、什么也不显示的定义，而不链接该方法的真实定义；生产程序仍选真显示器。它与<a href="ch04.html">第 4 章</a>的链接接缝相呼应：不是运行时选择子类，也不是删掉构造器里的显示调用。</li>
+<li><strong>代价关：</strong> 替代定义可整理起来供多组测试使用，但同一个测试程序不能同时装入这个普通非内联方法的真假两个定义。原书的 <code>Fakes.h</code> 在组合多个测试源文件时也要守住这点；可让多处共享声明、定义只编译一次。每次签名变化替身都得跟着维护，独立构建也要照管；这条路没有把生产类之间的源码依赖理顺。作者把它留给将要逐步拆开、眼下依赖特别严重的大类，待拆出的类各有自己的测试，这个临时测试程序可以退休。</li>
+</ul>
+</section>
+<section id="section-7"><h2><span class="section-number">07</span>洋葱参数：只剥到面板真正使用的那一层（Onion Parameter，pp. 130–132）</h2>
+<p>Java 的 <code>SchedulingTaskPane</code> 只要一个 <code>SchedulingTask</code>，看上去比信用审核器简单。可是真任务唯一的构造器又要 <code>Scheduler</code> 和 <code>MeetingResolver</code>；为准备其中任何一个，还可能继续追到下一层。“一个参数”说的是签名长度，不是搭建这条测试所需的对象数。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch09-onion.svg" title="打开原尺寸图示"><img alt="面板需要任务，构造真实任务还需要调度器和会议解析器；在任务边界传替身就不用继续构造内层对象" width="392" height="318" style="min-width:0;max-width:392px;margin-inline:auto" src="../diagrams/exports/ch09-onion.svg"></a><figcaption>本站图 9-1｜从左到右表示<strong>构造时需要提供的依赖</strong>，不是面板运行时依次调用这些对象。若测试只需要任务这一层的行为，就在这里传假任务，不必再造调度器和会议解析器。面板测试通过，不证明真实任务的调度正确。<a href="https://github.com/socoo123/book_reading_web/blob/main/books/working-effectively-with-legacy-code/diagrams/sources/ch09-onion.svg">可编辑图源（SVG）</a></figcaption></figure>
+<p>先问面板用例需要任务做什么。既不使用也不观察它，在支持相应错误检测的语言里可以先试 Pass Null；只需任务响应一个动作，就在<strong>最近的依赖 <code>SchedulingTask</code></strong> 抽接口或提取实现类，让面板接受这个角色。不要先替最深层的会议解析器造一个假对象，然后仍被迫构造所有中间层。反过来，若用例的目的就是验证任务、调度器、解析器之间的真实合作，截在任务边界就截掉了题目本身。</p>
+<p>图 9.3 的难点不在接口名字，而在 <strong><code>run()</code> 的实现原来在哪儿</strong>。<code>SchedulingTask</code> 只重写一些受保护方法，供面板调用的公开 <code>run()</code> 继承自 <code>SerialTask</code>。Java 中，接口可以声明这个公开方法，具体任务继承到的实现已能履行接口约定，无须把父类也改成接口。若照原书把这棵树移到 C++：一条基类路径是有实现的 <code>SerialTask::run()</code>，另一条独立路径是 <code>ISchedulingTask::run() = 0</code>，前一条的实现并不会自动满足后一条。要让具体类能构造，可在 <code>SchedulingTask</code> 显式重写 <code>run()</code>，其中转调 <code>SerialTask::run()</code>。语言改变的是接线方式，不是面板真正需要的能力。</p>
+</section>
+<section id="section-8"><h2><span class="section-number">08</span>别名参数：替身除了能回答，还得能当作原来那张证（Aliased Parameter，pp. 133–136）</h2>
+<p>许可证系统的另一个类 <code>IndustrialFacility</code> 接受 <code>OriginationPermit</code>。它把传入的证交给全局仓库的 <code>findAssociatedFromOrigination</code>，得到一个 <code>Permit</code>。可照本章“棘手的全局依赖”一节的办法控制查询。<strong>但即使仓库已换成假的，传入的证本身也不好替换。</strong> 顺着 p. 133 的构造器看，设施最后保存哪一张？</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>传入的原始证</th>
+<th>查回来的关联证</th>
+<th>按所列条件发生的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>尚未有效</td>
+<td>有效</td>
+<td><code>basePermit</code> 指向查回的关联证，不去验证原始证。</td>
+</tr>
+<tr>
+<td>尚未有效</td>
+<td>无效</td>
+<td>调用传入那张证的 <code>validate()</code>，然后让 <code>basePermit</code> 指向<strong>刚刚被验证的那个实例</strong>。不是再造一张内容相同的 <code>Permit</code>。</td>
+</tr>
+<tr>
+<td>已经有效</td>
+<td>不论其有效性</td>
+<td>两个分支都不满足，进入抛 <code>PermitViolation</code> 的分支。</td>
+</tr>
+</tbody>
+</table></div>
+<p>表按代码的 <code>isValid()</code> 条件说明，前提是查询返回能接受该调用的 <code>Permit</code>。p. 134 的文字简写成“找到／没找到”；不要据此以为代码已处理 <code>null</code> 返回值。这里所谓<strong>别名</strong>，可以具体指给人看：同一个 <code>OriginationPermit</code> 先以具体形参传递，后来可能被类型为 <code>Permit</code> 的字段指着；之前持有它的调用方仍握着原引用。它是经 <code>FacilityPermit</code> 继承自 <code>Permit</code> 的（图 9.4）。<strong>同一实例可以有不同静态类型的引用；两个接口碰巧有相同方法，却不等于能赋给同一个具体类字段。</strong></p>
+<p>若只提取 <code>IOriginationPermit</code>，仓库接收具体原始证的地方就得调整；即使调了，Java 接口不是 <code>Permit</code> 的子类，仍不能直接存入 <code>Permit basePermit</code>。一种解法是把字段也改成 <code>IPermit</code>，沿层次给 <code>FacilityPermit</code> 和 <code>OriginationPermit</code> 都配接口（图 9.5）。这条路可行，却是为越过一处外部访问，先给整棵类型树配了一棵平行树。遇到这种改动范围，先问：<strong>这个参数究竟坏在“类型不对”，还是坏在“某个方法一运行就访问数据库”？</strong></p>
+<p>此处真正讨厌的是 <code>OriginationPermit.validate()</code>：它连库、查资料、设有效标志、关连接。原书用测试子类 <code>FakeOriginationPermit</code> 提供受控改变有效状态的办法，再在测试方法内定义 <code>AlwaysValidPermit</code>，重写 <code>validate()</code> 为让自身变有效。它仍然是可传给仓库、也可作为 <code>Permit</code> 保存的原始证；被测的设施构造逻辑不改。名字里的 Always 指的是<strong>验证后</strong>能使其有效，不是要一开始就给已有效证——那样会走异常分支。书中第一条断言是 <code>facility.hasPermits()</code>；若要专查“到底保留哪张证”，这条布尔断言还不够。若连库和必须保留的规则混在一个大方法里，重写整个方法就抹掉了规则；先把外部操作提炼成可截断的方法，再重写那一小段。这种测试也不验证真实许可证查询或数据库规则。</p>
+</section>
+<section id="section-9"><h2><span class="section-number">09</span>本站可运行练习：两张盘点单长得一样，改动会落在哪张？</h2>
+<p>仓库开一个盘点台时，若登记簿已有这个货架的草稿，就应续用它；否则把盘点员交来的那张登记为草稿。<strong>选择发生在构造期间；后续盘点要更新登记簿中同一张单。</strong> 下面用内存登记簿在构造前给定答案并记录操作，不需要数据库。第一个用例故意让已有草稿和交来的单都写着“C-4，7 件”。如果盘点台选错了单子，只检查货架号和初始数量，哪一项也不会报错。</p>
+<p>保存为 <code>count_desk_test.py</code>，使用 <code>python3 count_desk_test.py -v</code> 运行，只需 Python 标准库。</p>
+<pre><code class="language-python">from dataclasses import dataclass
+import unittest
+
+
+@dataclass
+class Sheet:
+    shelf: str
+    units: int
+
+
+class MemoryDrafts:
+    def __init__(self, *sheets):
+        self.by_shelf = {sheet.shelf: sheet for sheet in sheets}
+        self.events = []
+
+    def find(self, shelf):
+        self.events.append((&quot;find&quot;, shelf))
+        return self.by_shelf.get(shelf)
+
+    def add(self, sheet):
+        self.events.append((&quot;add&quot;, sheet.shelf))
+        self.by_shelf[sheet.shelf] = sheet
+
+
+class CountDesk:
+    def __init__(self, incoming, drafts):
+        current = drafts.find(incoming.shelf)
+        if current is None:
+            drafts.add(incoming)
+            self.sheet = incoming
+        else:
+            self.sheet = current
+
+    def count_one(self):
+        self.sheet.units += 1
+
+
+class CountDeskTest(unittest.TestCase):
+    def test_resume_existing_draft(self):
+        saved, incoming = Sheet(&quot;C-4&quot;, 7), Sheet(&quot;C-4&quot;, 7)
+        drafts = MemoryDrafts(saved)
+        desk = CountDesk(incoming, drafts)
+        self.assertEqual(drafts.events, [(&quot;find&quot;, &quot;C-4&quot;)])
+        self.assertEqual(saved, incoming)  # 同值有意为之
+        self.assertIs(desk.sheet, saved)  # 但台面必须握着登记簿原件
+        desk.count_one()
+        self.assertEqual((drafts.by_shelf[&quot;C-4&quot;].units, incoming.units), (8, 7))
+
+    def test_register_incoming_draft(self):
+        incoming = Sheet(&quot;C-4&quot;, 0)
+        drafts = MemoryDrafts()
+        desk = CountDesk(incoming, drafts)
+        self.assertEqual(drafts.events, [(&quot;find&quot;, &quot;C-4&quot;), (&quot;add&quot;, &quot;C-4&quot;)])
+        self.assertIs(drafts.by_shelf[&quot;C-4&quot;], incoming)
+        desk.count_one()
+        self.assertEqual(incoming.units, 1)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre>
+<p>预测：两条都应通过。把 <code>else</code> 里的 <code>self.sheet = current</code> 故意改成 <code>self.sheet = incoming</code>。查找次数和两张单的值还都对，<code>test_register_incoming_draft</code> 不受影响；<strong>只有 <code>test_resume_existing_draft</code> 应在 <code>assertIs</code> 失败</strong>。即使去掉这个身份断言，随后从两位持有者观察到的数量也会是 <code>(7, 8)</code>，而不是 <code>(8, 7)</code>。相反，若只删掉 <code>drafts.add(incoming)</code>，已有草稿的用例仍通过，缺草稿的用例会在<strong>构造刚结束</strong>时报告少了一次登记。前一个故障关乎多个引用是否共享状态，后一个关乎构造器是否执行了约定动作，不是一个“能 new 出对象”就能回答的问题。</p>
+</section>
+<section id="section-10"><h2><span class="section-number">10</span>下一关：我有对象了，为什么还是测不了方法？</h2>
+<p>离开本章前，可以把构造测试换成一句更强的说明：“我的测试可执行程序能构建；我能在不启动真实外部系统的前提下创建对象；若构造过程本身是目标，我能看见它做了什么。”这仍不代表业务方法能调用。若障碍变成方法不可见、方法的参数难造、调用会产生外部作用，或没有地方观察结果，就转到<a href="ch10.html">第 10 章｜没法在测试夹具里运行这个方法</a>（p. 137 起）。此时再去替换构造器中一个与方法无关的参数，并不能解决真正的问题。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 9 章 <em>I Can’t Get This Class into a Test Harness</em>，印刷 pp. 105–136（所用 PDF 页序 128–159）。起点在 p. 105；七例依次为 pp. 106–113、113–116、116–118、118–127、127–130、130–132、133–136。原书图 9.1–9.2 为报表连接接口的提取，图 9.3 为任务接口与父类实现，图 9.4–9.5 为原始许可证层次及其平行接口方案。第 10 章起于印刷 p. 137；上文对 Extract Implementer 的术语说明另参同书 p. 356。</p>
+<p>信用审核、邮件服务、水彩面板、建筑许可证、调度器，以及七处依赖的选择都来自原书，以中文重述。Java 替身变量的静态类型、C++ 示例中形参与成员的区分、许可证分支表，是按所列片段澄清读法，不把书中节选当成可直接编译的完整程序。诊断对照表、洋葱简图、共享状态与并行测试的提醒、盘点台及改错预测均为本站讲解；Python 练习不模拟 C++ 编译链接、构造期虚分派或数据库访问。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch08.html"><span class="page-label">← 上一页</span><span class="page-title">怎样增加功能？</span></a><a class="page-link next" rel="next" href="ch10.html"><span class="page-label">下一页 →</span><span class="page-title">没法在测试夹具里运行这个方法</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
