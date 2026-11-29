@@ -36,6 +36,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li><a href="ch07.html">第 7 章 · 基础设施</a></li>
 <li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / STABILITY PATTERNS</p><h1>第 5 章｜稳定性模式</h1><p class="article-deck">库存查询超时后，下一单还要再等一次吗？</p></header>
 <p><a href="../chapters/ch04.html#field-exercise">第 4 章的收据查询</a>没有访问库存，却和下单请求一起排在结算线程池外。现在可以把修复目标写得更准确：即使库存不答，下单也要在约定时间内告诉顾客“暂不能确认”，收据则应照常可查。这两条承诺不同：给库存读取加超时，能限制一次等待，却不能保证一群同时到达的下单请求给收据留出线程。</p>
@@ -66,6 +69,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li><a href="ch07.html">第 7 章 · 基础设施</a></li>
 <li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <p>作者在章首（印刷页 91）提醒：用了多少种模式，不是质量指标。读下面十二节时，先定故障发生在哪里，再问设计改变了什么：是这一次等待的期限、下一次调用能否发出，还是别的业务可用的容量？若故障来自管理机器的自动化，就该约束它的动作，而不是给顾客的请求限流。</p>
 <section id="timeouts"><h2><span class="section-number">01</span>超时（Timeouts，印刷页 91–95）</h2>

@@ -35,6 +35,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li><a href="ch07.html">第 7 章 · 基础设施</a></li>
 <li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / STABILITY ANTIPATTERNS</p><h1>第 4 章｜稳定性反模式</h1><p class="article-deck">库存少了一台，为什么不查库存的收据查询也停了？</p></header>
 <p><a href="../chapters/ch03.html">第 3 章</a>说要截断故障，本章先练习找传播的证据。库存副本相继退出，可能是幸存者接手流量后也被压垮，也可能是它们同时失去了共同依赖。只有第一种解释需要“请求被改派”这条证据。先读前三节区分两条传播方向，再读线程、流量和数据量怎样参与其中；也可以先做<a href="../chapters/ch04.html#field-exercise">章末现场题</a>，带着缺失的证据回来查。</p>
@@ -64,6 +67,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li><a href="ch07.html">第 7 章 · 基础设施</a></li>
 <li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <p>作者在章首（印刷页 31–33）区分两件事：系统的依赖太多，人可能没看见它们；系统耦合太紧，一个部件出事，就会立刻改变另一个部件的负载。反模式不是给事故选一个名字，而是描述故障发生后，一部分工作如何妨碍另一部分工作。同一场事故完全可能用到下面好几节。</p>
 <section id="integration-points"><h2><span class="section-number">01</span>集成点（Integration Points，印刷页 33–46）</h2>

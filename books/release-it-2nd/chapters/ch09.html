@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章｜系统互连 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="同一个运费报价地址一直能解析，为什么刚才那笔请求还是断了？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 9 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#scale">规模 · 谁跟得上变更</a></li>
+<li><a href="#dns">DNS · 名字指向哪里</a></li>
+<li><a href="#load-balancing">负载均衡 · 连接还是请求</a></li>
+<li><a href="#demand-control">需求控制 · 来得及做吗</a></li>
+<li><a href="#network-routing">网络路由 · 实际走哪条路</a></li>
+<li><a href="#service-discovery">服务发现 · 哪份名单生效</a></li>
+<li><a href="#migratory-vip">VIP 切换 · 什么没跟过去</a></li>
+<li><a href="#field-exercise">值守练习 · 该不该切区</a></li>
+<li><a href="#wrapping-up">章末 · 怎样交接</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li aria-current="page">第 9 章 · 系统互连</li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / INTERCONNECT</p><h1>第 9 章｜系统互连</h1><p class="article-deck">同一个运费报价地址一直能解析，为什么刚才那笔请求还是断了？</p></header>
+<p>结账服务要显示运费，发出一笔只读报价请求 Q17，愿意等 300 毫秒。它认得的是报价服务的名字，不认得处理报价的进程，更不知道费率数据库的主机刚刚换过。<a href="../chapters/ch08.html">第 8 章</a>教我们辨认一个进程是否就绪；本章沿着 Q17 往返一次，问每一层能提供什么证据。Q17、实例代号和时间均为本站自拟，原书从印刷页 171 开始讨论这些机制。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#scale">规模 · 谁跟得上变更</a></li>
+<li><a href="#dns">DNS · 名字指向哪里</a></li>
+<li><a href="#load-balancing">负载均衡 · 连接还是请求</a></li>
+<li><a href="#demand-control">需求控制 · 来得及做吗</a></li>
+<li><a href="#network-routing">网络路由 · 实际走哪条路</a></li>
+<li><a href="#service-discovery">服务发现 · 哪份名单生效</a></li>
+<li><a href="#migratory-vip">VIP 切换 · 什么没跟过去</a></li>
+<li><a href="#field-exercise">值守练习 · 该不该切区</a></li>
+<li><a href="#wrapping-up">章末 · 怎样交接</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li aria-current="page">第 9 章 · 系统互连</li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="scale"><h2><span class="section-number">01</span>按变化速度选方案（Solutions at Different Scales，印刷页 172–173）</h2>
+<p>如果报价服务一年只换两次入口，一处稳定的逻辑名、一位能更新记录的负责人，就可能够用。若几十个团队一天替换多批实例，要求每个调用方及时改地址，就等于要求每个人都知道别人的每次发布。作者给了三个比团队人数更有用的问题：<strong>地址和成员变得多快，谁养得起管理工具，正确运行要求多少人掌握全局信息？</strong></p>
+<p>动态发现把「到处改配置」变成「维护一份能查询的成员清单」，代价是这份清单也要值守、升级、在故障后恢复。两种办法不冲突：本例让结账服务长期只记一个名字；让实例更替频繁的报价团队自己维护入口后面的池。别为解决内部扩缩容，把所有调用方都变成平台管理员。</p>
+</section>
+<section id="dns"><h2><span class="section-number">02</span>DNS：一份答案管到哪里（DNS，印刷页 173–177）</h2>
+<p>结账服务配置的是逻辑名 <code>rates.example.com</code>，不是某台机器的主机名。最简单的发现仍靠人：先向服务团队问到这个名字。普通 DNS 轮询可以让同一个名字有多个地址，改变回答中的排列；客户端实际拿到的可能是一组地址，还要自己选用。它必须能直达所选地址。没有另接健康机制的 DNS 不知道实例是否能报价，也不经手报价报文。轮换地址并不轮换每笔请求，更谈不上平分慢查询。</p>
+<p>Q17 的部署多了一层：全局流量管理（GSLB）在<strong>解析时</strong>依据区域及池的健康情况，给出东区入口 E 的地址；结账服务连上 E，才由当地的均衡器挑实例。「附近」是网络意义上的；答案还可能是递归解析器缓存的，不保证每位用户都直问多个权威服务器并选最快的答复。域名和服务若共用一个故障域，就会出现机器活着、冷启动调用者却找不到入口的情形。作者连对外状态页的 DNS 都建议另作安排。</p>
+<p><strong>TTL 不是切流完成时间。</strong> 例如递归解析器在 09:59:50 收到 E，TTL 为 60 秒；即使权威记录在 10:00:00 改成西区 W，它在 10:00:10 仍可能从缓存答 E。现在降低权威端的 TTL 也不能收回先前已发出的答案。TTL 限制的是记录通常可当作新鲜数据使用的时间，不会定时拆掉已建连接；<a href="https://www.rfc-editor.org/rfc/rfc8767.html">RFC 8767</a>还规定了无法从权威端刷新时可提供陈旧数据的条件。分开记下权威端此刻给什么、调用方当时拿到什么、实际连接的对端是谁。</p>
+<p>页 174 对 Java 客户端长期钉住首个地址的警告，不是所有 Java 版本和配置的规范。例如 <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html">JDK 21 的 InetAddress 文档</a>区分成功与失败解析的缓存；成功结果的默认期限还取决于是否安装安全管理器，且可由安全属性配置。即使解析缓存已刷新，连接池仍可能复用先前连到 E 的连接。要判定 Q17 去了哪里，不能拿值班员电脑上刚查到的 W 当作它的对端。</p>
+</section>
+<section id="load-balancing"><h2><span class="section-number">03</span>负载均衡：谁把这笔报价派给了 R2（Load Balancing，印刷页 177–182）</h2>
+<p>E 是一个虚拟 IP（VIP），不是某个报价进程。当地入口终止 TLS、读到 HTTP 路径，把交互式报价送入快池，把批量重算放到另一池；若只是透传加密的 TCP 字节流，就不能凭 URL 分流。池策略还规定探什么、连续失败几次停派、是否保持会话亲和、无人可派时怎样回答。Q17 在 E 的访问记录写着「快池，R2」，R2 的接单记录也有 Q17；两者比「R2 的探针刚通过」多证明了一步。</p>
+<p><strong>先问调度单位，再比较实现。</strong> 四层 TCP 均衡通常按连接选后端；七层 HTTP 代理可以按请求选。按 <a href="https://www.rfc-editor.org/rfc/rfc9113.html#section-5">HTTP/2 规范</a>，同一条 TCP 连接上可并发多个请求流，前端的一条连接不等于后端的一笔工作。原书比较了当时常见的廉价软件反向代理和专用设备的吞吐与运维成本，不是「软件只能做七层，硬件必然更快」的定律：<a href="https://www.haproxy.com/documentation/haproxy-configuration-tutorials/protocol-support/tcp/">HAProxy 的 TCP 模式</a>就是软件按连接转发。要用相同的协议、流量与延迟目标比较容量。</p>
+<p>有状态服务用 cookie 把会话留在同一台机器，可能少取几次远端数据，也可能让几个昂贵的会话压住同一个实例。按源 IP 粘住客户端，在上游有共享代理时尤其容易把许多用户误当一个人。本例的只读报价不靠会话记忆，不为 Q17 强求亲和。反向代理若缓存可复用的回答，后端负担会降；它自己若已是瓶颈，继续在后端加实例并不能替它转发更多流量。</p>
+</section>
+<section id="demand-control"><h2><span class="section-number">04</span>需求控制：排到队不等于来得及做（Demand Control，印刷页 182–186）</h2>
+<p>300 毫秒是结账服务的等待预算，不是留给 R2 的纯计算时间。新连接可能先等进程接受，报文会在有限的收发缓冲里等，请求进了进程还要等数据库连接。下游慢下来，每项工作占有连接和执行资源更久；上游等不及又重试，队列里甚至有一些是用户已经放弃的工作。只量「拿到数据库连接以后花了几毫秒」，恰好漏掉最该拒绝新工作的时段。</p>
+<p>让入口在工作扇出之前判断能否接纳：如果只剩 80 毫秒，估计光等可用连接就需 100 毫秒，排进队列对调用者没有价值。有能力说 HTTP 的入口可在无人能及时服务时按约定尽早返回 503；TCP 的监听队列满并不自动产生 HTTP 503，客户端也可能一直等到超时。要分别数入口拒绝、已派在途、已完成，而不是把用户看到的每个失败都归为过载。Q17 有 R2 接单的证据，不能解释成「入口从未放行」。</p>
+<p>缩短等待能保住尚可完成的流量，但阈值太紧也会拒绝短暂的峰值。用真实服务时间与排队分布校准，不照抄页 185 的队列长度经验式。该页的 TIME_WAIT 针对 TCP 关闭过程，通常由主动关闭连接的一端承担，不是每个 HTTP 请求完成就占一个新临时端口；不能从请求量直接推出端口耗尽，更不能把缩短 TCP 保护时间当作通用处方。</p>
+</section>
+<section id="network-routing"><h2><span class="section-number">05</span>网络路由：目的地址对，出口也对吗（Network Routing，印刷页 186–188）</h2>
+<p>R2 从前端网接报价，从后端网去费率库。路由表回答的是「发往数据库地址的包，从哪里、经哪一跳送出」，不是「快池该选 R1 还是 R2」。<a href="../chapters/ch07.html">第 7 章</a>用管理网与业务网区分观测位置；这里同样不能拿管理机的连通测试证明 R2 的业务路径。原书有两台同型号机器，端口枚举顺序竟不一致，结果一台把流量送向管理交换机。相同的接口编号不是相同接线的证据。</p>
+<p>作者建议为每个外部集成留下目的名、地址和预期路径，尤其是约定经专线或 VPN 的伙伴。本站在交接表上再留两格：发起进程所在网络实际选出的出口，以及对应连接在出口或对端留下的流量记录。Q17 中，要把 R2 记录的数据库连接标识与后端接口的流记录对上；路由配置说明本应怎么走，记录才说明这条连接确实走过。即使业务回答成功，也不能以此证明它走了规定的链路。</p>
+</section>
+<section id="service-discovery"><h2><span class="section-number">06</span>服务发现：登记、查到、接单是三件事（Discovering Services，印刷页 188–189）</h2>
+<p>是谁把 R2 放进 E 的快池？发现有写入和读取两面：实例或平台登记地址和端口，消费者查到一份可用端点。本例由 E 消费成员更新，再按就绪检查决定派不派活；结账服务只认识 E。也可以让调用方自己查成员并选择，但成员变化、失败处理和缓存责任就跟着移到了调用方。查名是接口，不限定背后是一张静态 DNS 表。</p>
+<p>三份记录要按时间对：注册处何时收下 R2，E 何时应用了包含 R2 的名单，<a href="../chapters/ch08.html#health-checks">R2 何时就绪</a>。有登记而 E 还在用旧名单，R2 就不会因此接到 Q17；三份记录都齐了，也得看派单日志才能说是它接的。发现服务失联时，短时沿用上一份名单能让老调用者继续工作，也可能继续向已撤下的地址发请求；没有缓存的新启动者连这条退路也没有。</p>
+<p>作者提醒不要让每个客户端自己重写分布式发现，或只按工具名称猜故障行为。页 189 用 AP 标签概括 Consul；今天若要判断一次读取能否陈旧，还要区分写入和读取模式。<a href="https://developer.hashicorp.com/consul/api-docs/features/consistency">Consul 的一致性说明</a>区分需多数派确认的状态变更和允许读到旧数据的查询。清单在分区中仍能读出来，不等于它一定最新，也不等于两边都能登记新成员。</p>
+</section>
+<section id="migratory-vip"><h2><span class="section-number">07</span>可迁移虚拟 IP：门牌能搬，连接没跟过去（Migratory Virtual IP Addresses，印刷页 189–190）</h2>
+<p>本例里有两个不同用途的 VIP。E 是报价入口，一个地址代表一个或多个池；费率库的地址 D 则在主备数据库之间<strong>转移归属</strong>，正常情况下同一时刻只应由一方持有。入口本身也可能做成主备，但「选一个池成员」和「换一个地址持有者」是不同动作。数据库切换时 DNS 名字和 D 都不必改变。</p>
+<p>书中的局域网 IPv4 示意是：备机检测到心跳缺失，接管所需资源、启动服务并接手地址，通知同一链路的邻居更新 IP 到 MAC 的映射。ARP 更新的不是整个网络的路由表；也不能照搬成所有云网络的地址迁移流程。心跳没到不等于原主机已经停止写入，故障切换还要有隔离旧主的证据，不能把两台同时认领 D 当成冗余成功。</p>
+<p>即使新主可以受理新连接，它通常没有原主的 TCP 状态、数据库会话和未提交事务。R2 借出的旧连接可能在读结果时才报错，而不只是在建立连接时失败。只读报价若还有预算，可丢弃坏连接，重新连接后限制重试次数；若换成扣费，连接断了既不能证明「没提交」，也不能证明「已扣款」。先凭业务键核对或用明确的幂等约定，不能把恢复地址解释成可以盲目重放写操作。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">08</span>值守练习：该为 Q17 改 DNS 吗？</h2>
+<p><strong>本站自拟记录。</strong> 10:00:10，结账服务从解析缓存得到东区 E 并建立新连接；Q17 的期限是 10:00:10.300。E 加载的快池名单有 R1、R2，它接纳并把 Q17 派给 R2。R2 将此次查询关联到池中已有的数据库连接 c8；后端网的流记录表明 c8 的对端是 D。10:00:10.080，R2 从 c8 读费率时连接被重置；入口记录 Q17 返回 503，结账服务没有得到报价。有人建议「503 就是池满，缩短 TTL，把流量切到西区」。这些证据支持哪一步？</p>
+<p><strong>决定：暂不按这个理由切区。</strong> 这笔请求已经穿过 E 到达 R2，失败发生在读数据库结果时；入口返回了 503，不意味着它在准入处拒单。先按 R2 的连接标识对齐数据库集群的时间线。演练的补充记录显示：旧主已被隔离，D 转由新主持有；10:00:13，从 R2 新建的连接经 D 在新主上查到正确的费率。它证明这个观察点上的新连接已能完成查询，不证明之前的 c8 已迁移，也不证明 Q17 的用户得到了结果。此时 Q17 的期限已过，不再为它补发查询。</p>
+<p>若没有新主上的查询结果，最多能交接「地址已被接手」，不能宣布报价恢复。若要判断是否需要区域级切换，再分区域对照入口拒绝数、同一用户路径的新报价结果和备用区的承载余量。一次旧连接失败不足以替几类互不相同的故障作决定。</p>
+</section>
+<section id="wrapping-up"><h2><span class="section-number">09</span>章末：把一次失败交给下一班（Wrapping Up，印刷页 191）</h2>
+<p>把 Q17 的交接写成一句具体的话：「调用者去了东区；入口没拒绝，R2 接了；R2 的旧数据库连接在读结果时中断；新主后来接过一笔新的只读查询；原来的报价没有返回。」这比「网络波动，现已正常」更有用：下一班知道哪些结论有证据，还需要从哪个用户入口验证恢复。<a href="../chapters/ch10.html">第 10 章</a>接着讨论谁能看见这些状态，谁能安全地改变它们。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月）。第 9 章 <em>Interconnect</em>，印刷页 171–191（PDF 物理页 180–200）。各节标题附英文原名与印刷页。</li>
+<li>组织规模、DNS 与区域流量管理、池策略、过载排队、网卡枚举、发现和主备地址迁移来自本章。页 174 示意图的第二次 DNS 应答尾号与实例列头不一致，不能据此断定命中哪一台。Q17、缓存时间线、数据路径与交接练习是本站构造，不是作者的事故报告。</li>
+<li>解析缓存与陈旧答案、软件四层代理、HTTP/2 多路复用和 Consul 读取模式，据正文所链 Oracle、IETF、HAProxy、HashiCorp 一手资料核对（2026-11-29）。软件产品的当年价位、性能排位和默认行为不作为今天的容量或恢复承诺。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch08.html"><span class="page-label">← 上一章</span><span class="page-title">机器上的进程</span></a><a class="page-link next" rel="next" href="ch10.html"><span class="page-label">下一章 →</span><span class="page-title">控制平面</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

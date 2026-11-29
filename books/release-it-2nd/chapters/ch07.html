@@ -30,6 +30,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li aria-current="page">第 7 章 · 基础设施</li>
 <li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / FOUNDATIONS</p><h1>第 7 章｜基础设施</h1><p class="article-deck">顾客查不到配送时段，管理网却报正常：这两个请求走的是同一条路吗？</p></header>
 <p><a href="../chapters/ch06.html">第 6 章的假日事故</a>有一条清楚的权责分界：作者不能修复配送排期服务器，却能看见网店在等什么，并让值守人员调节专用连接池。能改的是自己这边发出的负载，不是对方的处理能力。第 7 章把这个问题带到部署现场：如果告警只说“服务器慢”，接班的人能不能指出是哪一台机器、哪一条路、谁手里有下一份证据？</p>
@@ -54,6 +57,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li aria-current="page">第 7 章 · 基础设施</li>
 <li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="responsibility"><h2><span class="section-number">01</span>从机房到值班席：每一层谁能改？（印刷页 141–142）</h2>
 <p>作者说，运维人员也是用户。他们看到的“界面”不是结账按钮，而是运行状态、配置和控制入口。书中把生产系统分成五层。<strong>基础设施</strong>提供机器、地址和链路；<strong>实例</strong>这一层关心一份程序在单台机器上的安装，以及运行起来的进程和组件；<strong>互连</strong>决定一笔流量送给哪个实例以及故障时如何改派；<strong>控制平面</strong>负责观察、部署并调整系统；<strong>运营与值守</strong>对安全、可用性、容量和对外沟通负责。这是五类责任，不是五个部门，更不是请求依次经过的五跳。</p>

@@ -65,3 +65,17 @@
 HolidayCapacity、HostFoundations、ProcessVisibility 分别整理第 6、7、8 章；主 Agent 对读底本、绘制排期瓶颈图、接入书架和顺读导航。第 03 批提交 `13df72f` 已在远端 `main`，无需补推。
 
 **下一关键词：`ReleaseIt-第05批`**。只做第 9–11 章：系统互连、控制平面、安全。
+
+## 第 05 批：一笔请求走到哪里，一次变更改到了谁
+
+| 阅读入口 | 印刷页 | 能据此判断什么 |
+| --- | --- | --- |
+| [系统互连](chapters/ch09.html) · [笔记](notes/ch09.md) | 171–191 | 名称解析返回的是候选地址，不是这笔请求的处理记录；VIP 换了持有者，也不等于旧连接和在途事务一起迁移。 |
+| [控制平面](chapters/ch10.html) · [笔记](notes/ch10.md) · [图源](diagrams/sources/config-change-evidence.svg) | 193–214 | 发布报价规则，要分别核对配置服务接受的版本、实例实际采用的版本、顾客这笔报价的结果。三份证据缺一项，就不能宣布全量生效。 |
+| [安全](chapters/ch11.html) · [笔记](notes/ch11.md) | 215–234 | 请求通过身份验证，不等于可以操作这条业务记录。原书讨论的是 2017 年清单修订期间的条目，不能当成 OWASP 的正式现行排名。 |
+
+**主审核对。** 页 174 的示意图将第二次 DNS 应答标为 `.143`，图上两台实例却是 `.141` 和 `.142`，不能据此认定具体收件方。页 195 的 S3 中断概述也不能当作所有 API 的恢复时间：[AWS 复盘](https://aws.amazon.com/message/41926/)区分部分读请求开始恢复和 PUT 恢复正常。页 228 的 Cookie 例把不同子域直接算作不同站点；依[浏览器对 site 的定义](https://developer.mozilla.org/en-US/docs/Glossary/Site)，同协议、同可注册域可同站但不同源，Cookie 能否发给目标主机还取决于它的作用域。[OWASP Top 10:2025](https://owasp.org/Top10/2025/) 用于对照版次，不用新排名改写本书。
+
+Interconnect、ControlPlane、SecurityPractice 分别整理三章；主 Agent 对读底本，绘制报价配置证据图，接入书架、目录与顺读导航。第 04 批提交 `4ca423f` 已在远端 `main`，无需补推。
+
+**下一关键词：`ReleaseIt-第06批`**。仅第 12–14 章：从发布值守案例进入部署和版本兼容，区分新旧应用、数据库和消费者并存时的发布顺序与回退边界。

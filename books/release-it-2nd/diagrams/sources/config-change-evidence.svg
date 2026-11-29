@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" role="img" aria-labelledby="title desc" viewBox="0 0 540 360">
+  <title id="title">分批更改报价规则：需要三份不同的证据</title>
+  <desc id="desc">配置记录说明计划发布哪版；实例报告说明哪台实际采用了它；报价请求说明这次业务用了哪版、算出了什么。箭头表示下一步去哪里核实，不表示变更自动成功。</desc>
+  <style>
+    :root {color-scheme:light dark;--text:#292824;--surface:#fcfbf8;--accent:#9a4d32;--line:#a39b8c}
+    @media (prefers-color-scheme:dark) {:root {--text:#e6e3dc;--surface:#252524;--accent:#dda083;--line:#918b81}}
+    text {fill:var(--text);font:21px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+    .label {font-weight:650}.num {fill:var(--accent);font-weight:650}.next {font-size:18px}
+    rect {fill:var(--surface);stroke:var(--line)} path {fill:none;stroke:var(--accent);stroke-width:2.5}
+  </style>
+  <rect x="12" y="8" width="516" height="82" rx="8"/>
+  <text x="28" y="40" class="num">01</text><text x="76" y="40" class="label">配置记录：打算改什么？</text>
+  <text x="76" y="70">目标实例组、报价规则版本</text>
+  <path d="M40 94v40m-6-7 6 7 6-7"/><text x="62" y="121" class="next">向目标实例核对，不只看发布回执</text>
+  <rect x="12" y="139" width="516" height="82" rx="8"/>
+  <text x="28" y="171" class="num">02</text><text x="76" y="171" class="label">实例报告：谁真正采用了它？</text>
+  <text x="76" y="201">实例标识、当前生效的规则版本</text>
+  <path d="M40 225v40m-6-7 6 7 6-7"/><text x="62" y="252" class="next">沿一笔报价核对，不只看实例就绪</text>
+  <rect x="12" y="270" width="516" height="82" rx="8"/>
+  <text x="28" y="302" class="num">03</text><text x="76" y="302" class="label">请求证据：顾客拿到什么报价？</text>
+  <text x="76" y="332">请求标识、处理实例、所用版本、金额</text>
+</svg>

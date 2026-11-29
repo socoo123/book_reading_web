@@ -30,6 +30,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li><a href="ch07.html">第 7 章 · 基础设施</a></li>
 <li aria-current="page">第 8 章 · 机器上的进程</li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
 <article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / PROCESSES ON MACHINES</p><h1>第 8 章｜机器上的进程</h1><p class="article-deck">三份相同的程序已经部署，为什么只有两个实例在接单？</p></header>
 <p><a href="../chapters/ch07.html">第 7 章</a>讲程序可以落在哪种机器与网络上。本章沿着一份制品继续往前走：谁造出了它，启动时读到哪份配置，此刻由谁接收请求？作者在章首说实例工作需要代码、配置和连接；本章写完代码和配置，第三部分讲的却是<strong>透明性</strong>：即使三台主机都在线，值班员怎样知道连接已建好、请求确实有人处理？</p>
@@ -54,6 +57,9 @@
 <li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
 <li><a href="ch07.html">第 7 章 · 基础设施</a></li>
 <li aria-current="page">第 8 章 · 机器上的进程</li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li><a href="ch11.html">第 11 章 · 安全</a></li>
 </ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
 <section id="instances"><h2><span class="section-number">01</span>先说清是哪一个「服务器」（印刷页 155–157）</h2>
 <p>原书用贷款申请服务区分两幅图。<strong>部署图</strong>里移动的是文件：构建产生可执行制品（解释型语言也可能包含源码），流水线给通过检查的同一份制品放行；部署是把它连同配置、目录和所需资源放到目标机器上，结果是一份安装。文件到齐时还没有任何证据表明有人能申请贷款。</p>
@@ -102,6 +108,6 @@
 <li>贷款申请部署图的含义、包升级残留、并行上架、缓存失效与误切数据库取自本章；黑色星期五的完成样本与线程观察取自第 6 章印刷页 133–135。制品核对、配置回退与报价值守练习是本站讲解，不是作者的事故处置记录。</li>
 <li>ConfigMap 更新、Secret 保护和探针动作据正文所链 Kubernetes 官方文档核对（2026-11-29），仅用于交代这些机制在该平台上的边界，不要求读者采用该平台。</li>
 </ul></details>
-<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch07.html"><span class="page-label">← 上一章</span><span class="page-title">基础设施</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍目录</span></a></nav></article></div></main>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch07.html"><span class="page-label">← 上一章</span><span class="page-title">基础设施</span></a><a class="page-link next" rel="next" href="ch09.html"><span class="page-label">下一章 →</span><span class="page-title">系统互连</span></a></nav></article></div></main>
 <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
 </body></html>

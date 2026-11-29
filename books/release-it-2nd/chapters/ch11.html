@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 章｜安全 · Release It!（第 2 版） · 架构提升读书笔记</title><meta name="description" content="客服已经登录，报表服务也有证书，为什么还不能交付这张发货单？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+<a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+<a class="reader-book-title" href="../index.html">Release It!（第 2 版）</a>
+<div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+</div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 11 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul>
+<li><a href="#owasp-top-10">OWASP 清单 · 三个版本</a></li>
+<li><a href="#input-boundaries">输入与会话 · 哪里解释数据</a></li>
+<li><a href="#service-boundaries">内部服务 · 逐对象授权</a></li>
+<li><a href="#fact-check">事实纠错 · 协议语义</a></li>
+<li><a href="#least-privilege">最小权限 · 分开运行身份</a></li>
+<li><a href="#configured-passwords">凭据 · 存储、轮换与撤销</a></li>
+<li><a href="#ongoing-process">持续维护 · 从公告到线上</a></li>
+<li><a href="#field-exercise">值守练习 · 放行还是暂停</a></li>
+<li><a href="#wrapping-up">章末 · 安全是整条路径的性质</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li aria-current="page">第 11 章 · 安全</li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / SECURITY</p><h1>第 11 章｜安全</h1><p class="article-deck">客服已经登录，报表服务也有证书，为什么还不能交付这张发货单？</p></header>
+<p><a href="../chapters/ch10.html">第 10 章</a>讲如何控制运行中的系统。本章先问另一个问题：谁有权让它做这件事？作者在印刷页 215 提醒，安全事故不仅会泄露资料，也可能让本来就很忙的医院无法接诊，或使一张假单据被当成真的。拿发货单来说，地址要对不该看的人保密，转运指令也必须来自有权更改它的人。这是两项不同的承诺。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul>
+<li><a href="#owasp-top-10">OWASP 清单 · 三个版本</a></li>
+<li><a href="#input-boundaries">输入与会话 · 哪里解释数据</a></li>
+<li><a href="#service-boundaries">内部服务 · 逐对象授权</a></li>
+<li><a href="#fact-check">事实纠错 · 协议语义</a></li>
+<li><a href="#least-privilege">最小权限 · 分开运行身份</a></li>
+<li><a href="#configured-passwords">凭据 · 存储、轮换与撤销</a></li>
+<li><a href="#ongoing-process">持续维护 · 从公告到线上</a></li>
+<li><a href="#field-exercise">值守练习 · 放行还是暂停</a></li>
+<li><a href="#wrapping-up">章末 · 安全是整条路径的性质</a></li>
+<li><a href="#sources">来源与边界</a></li>
+</ul>
+<h2>本书已收录</h2><ul>
+<li><a href="../preface.html">导读 · 前言</a></li>
+<li><a href="ch01.html">第 1 章 · 在生产环境中运行</a></li>
+<li><a href="ch02.html">第 2 章 · 一次异常为何让航司停摆</a></li>
+<li><a href="ch03.html">第 3 章 · 让系统保持稳定</a></li>
+<li><a href="ch04.html">第 4 章 · 稳定性反模式</a></li>
+<li><a href="ch05.html">第 5 章 · 稳定性模式</a></li>
+<li><a href="ch06.html">第 6 章 · 案例：本领非凡，空间却不够</a></li>
+<li><a href="ch07.html">第 7 章 · 基础设施</a></li>
+<li><a href="ch08.html">第 8 章 · 机器上的进程</a></li>
+<li><a href="ch09.html">第 9 章 · 系统互连</a></li>
+<li><a href="ch10.html">第 10 章 · 控制平面</a></li>
+<li aria-current="page">第 11 章 · 安全</li>
+</ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="owasp-top-10"><h2><span class="section-number">01</span>OWASP 十大风险：先认清是哪一版（The OWASP Top 10，印刷页 216–231）</h2>
+<p><strong>原书用的是候选稿，不是定稿。</strong> 印刷页 216 明说依据 2017 年的 Release Candidate 1（RC1）。一个识别办法是看第 7、8、10 项：<a href="https://github.com/OWASP/Top10/blob/e0964951fe87defce769720ab83138c37bebf60e/2017/OWASP%20Top%2010%20-%202017%20RC1-English.pdf">OWASP 留存的 RC1</a>分别列防护不足、跨站请求伪造（CSRF）、API 保护不足；<a href="https://owasp.org/www-project-top-ten/2017/">2017 正式版</a>的同一位置则是跨站脚本（XSS）、不安全的反序列化、日志与监控不足。书中把 XML 外部实体放在注入一节讲，正式版却把它单列为 A4。作者预告了可能改版，不宜把后来不同的编号算作作者写错，更不能把 RC1 当成今天的发布标准。</p>
+<p><strong>现在用的是哪份清单？</strong> 截至 2026-11-29，<a href="https://top10.owasp.org/2025/en/">OWASP Web 应用 Top 10 的现行正式版是 2025</a>，不是 2021。前五类依次是访问控制失效、安全配置错误、软件供应链失效、密码学失效、注入；后五类是不安全设计、身份认证失效、软件或数据完整性失效、安全日志与告警失效、异常情况处理不当。这里说的是 Web 应用清单，不是另一份专门面向 API 的榜单。</p>
+<p><strong>排名不是验收条件。</strong> 从书里的「有已知漏洞的组件」到 2025 年的 A03，问题已不只是某个库的版本号，还包括谁能改构建流程、哪一份制品真正上线。反过来，CSRF 不再占一项，也不意味着浏览器会替用户确认一次地址变更。下面按一张单据的处理过程重排书中各项防守措施；读者应当能指出每道检查在哪里生效。</p>
+</section>
+<section id="input-boundaries"><h2><span class="section-number">02</span>让收货备注始终是备注（印刷页 216–222、224、228–231）</h2>
+<p>查收货人时，查询的结构由程序确定，姓名作为参数绑定；客户姓氏中即使有撇号，也只是姓名的一部分。如果允许选择排序列，就把界面的选项映射到程序批准的列，而不是指望一个值占位符能代表列名。从旧数据库读出的备注仍可能是客户填的，不因进过数据库就变可信。对 XML 等有额外功能的解析器，关闭用不到的 DTD 和外部实体解析；上传文件的存储键由服务生成，原文件名只是展示用的文本。</p>
+<p>同一条备注到了客服屏幕，又进入了另一套规则。写进数据库时的参数绑定保护不了浏览器：展示为普通文字就用文本节点或按输出上下文自动编码的模板，不把文字当成 HTML。管理员的日志查看器也要这样做。反过来，输出编码不能判断一份运单属于谁。</p>
+<p>作者在页 218 讲过一封促销邮件：商品链接带上了营销人员的会话标识，许多顾客共用同一个会话，前端争夺会话归属直至服务中断。会话标识不放进链接，也不从查询参数接收；交给维护中的会话库生成不可预测的标识，登录后换新，通过受保护的 Cookie 传递。对于用 Cookie 认证的浏览器，能自动带上 Cookie 不代表用户同意改地址：有副作用的操作不用 GET，并核实服务端确实启用和校验了框架的防 CSRF 令牌等机制。</p>
+</section>
+<section id="service-boundaries"><h2><span class="section-number">03</span>谁在替谁读哪张单（印刷页 220–227、230–231、234）</h2>
+<p>入口核实了客服的身份，报表服务又用双向 TLS 验证了调用它的客服服务；两次检查的主体不同。双向 TLS 能识别对端工作负载、保护这一跳传输，却不证明坐在屏幕前的人可以看任意发货单。负责返回单据的服务要取得<strong>可验证的委托身份和租户范围</strong>，把主体、动作与该单实际归属一并核对；缺少委托依据就拒绝这次代客读取。网址、随机编号乃至上一页生成的下载按钮，都不是授权。后台批处理若为自身行事，也应有自己的身份、限定的任务和数据范围，不能冒充客服。</p>
+<p>作者反对只守入口、默认内网可信。管理端口单独绑定、关闭演示应用和不用的监听、移除默认凭据，都能减少无关服务接触它的机会；但来自内部 IP 不是身份证。网关可验证凭据、按主体限流或阻断已撤销的调用方；真正持有对象及业务规则的端点仍须逐请求、逐对象鉴权。内网的下一跳同样需要加密并验证对端：边缘已经用了 TLS，不等于到数据库的链路也用了。<a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207</a>给出的判断边界正是不因网络位置而隐含授信。</p>
+<p>敏感数据先问需不需要：能用支付机构的代号完成退款，就不必让报表保存卡号。确需留下的资料要同时保护存储、传输、备份和导出；磁盘加密挡不住已获解密权限的服务把明文交错人。审计可以留下时间、主体、对象的受限标识、动作、决定和请求号，勿采集单据全文、口令或会话令牌。管理员使用各自的账号，值班员才能分清是谁批准了导出。</p>
+</section>
+<section id="fact-check"><h2><span class="section-number">04</span>事实纠错：三处不能照字面实现的细节</h2>
+<p><strong>页 221，授权框架不是登录协议。</strong> 原书把 OAuth 与第三方认证系统并列。准确地说，OAuth 2.0 是授权框架；<a href="https://openid.net/developers/how-connect-works/">OpenID Connect</a>才在其上提供可验证的用户身份层。登录方不能把「拿到了访问令牌」直接解释为「此人已向我证明身份」，资源方也不能把身份证明直接当成本对象的读取许可。</p>
+<p><strong>页 224，403 不是要求认证的状态码。</strong> 据 <a href="https://httpwg.org/specs/rfc9110.html#status.403">HTTP 语义 RFC 9110</a>，401 表示缺少有效的认证凭据；403 表示服务器理解请求但拒绝执行。若连受限资源的存在都不应披露，服务端可以对外返回 404；内部仍要能区分查无记录和策略拒绝。对外状态码相同不能替代真正的权限判断。</p>
+<p><strong>页 228，同站并不等于同源。</strong> 按今天的 <a href="https://html.spec.whatwg.org/multipage/browsers.html#same-site">HTML 标准</a>，对于有可注册域名的网站，同站看方案（如 HTTPS）和可注册域名；同源还要求具体主机名和端口一致。因此书中 account.example.com 与 images.example.com 在都用 HTTPS 时是同站、不同源。<code>SameSite=Strict</code> 不会仅因换成这个兄弟子域就认定跨站；能否把 Cookie 送给目标主机另受<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#attributes">域范围等属性</a>约束：account 设置时省略 <code>Domain</code>，它就是 host-only，不会发给 images；若设为 <code>Domain=example.com</code>，这两个主机都在域范围内。限于单一主机并不等于能证明请求意图，仍要检查变更操作本身。</p>
+</section>
+<section id="least-privilege"><h2><span class="section-number">05</span>只给完成这项工作所需的权限（The Principle of Least Privilege，印刷页 231–232）</h2>
+<p>原书见过一款旧软件：为了让它运行，只能让一台机器长期保持管理员桌面登录。更稳妥的交付条件是让每项应用以独立的非管理账号运行。拿报表来说，读取已批准的发货视图，不需要修改运单、创建账号或读另一个服务的配置。应用只读可以限制误写，但如果它能读所有客户的行，业务层仍然欠着逐对象检查。</p>
+<p>容器提供隔离，不会自动替服务去掉高权限，更不会因为宿主机打过补丁就替换镜像里的库。部署时核对实际运行用户、挂载目录和数据库授权，不只看镜像名。<strong>时代局限：</strong> 页 232 对当时容器补丁工具的判断不是永久结论；仍有用的建议是，即使业务代码无人再改，也要定期从已修复的基础镜像重建、替换在线实例，查明旧摘要是否已退出。</p>
+</section>
+<section id="configured-passwords"><h2><span class="section-number">06</span>先分清要验证的口令和要使用的凭据（Configured Passwords，印刷页 232–233）</h2>
+<p>用户登录与应用连数据库不是同一个问题。验证用户口令不需要取回原文：用适合口令的慢哈希，例如 Argon2id，每份口令用独立随机盐，留下算法与成本参数，以后成功登录时可重新计算。找回流程重设口令而不是把旧口令寄回。不要把书中页 218 顺带提到的可逆加密当作口令哈希的等价选项；依据是 <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP 口令存储指南</a>。</p>
+<p>应用如果必须把凭据交给数据库，保存一个不可逆摘要解决不了问题。作者见过运维人员把整个安装目录打包送回开发团队排障，因此建议至少把生产凭据移出安装目录和普通配置，限制文件的读取者，同时保护可能带有秘密的内存转储。把文件加密只把问题移到「谁拿得到解密密钥」；若密钥也装在同一份支持包里，没有建立新边界。</p>
+<p><strong>时代局限：</strong> 页 232 从无人值守启动推到必须持久化口令文件，这不是今天的必要条件。平台支持时，可让工作负载以自身身份取得限范围、短寿命的数据库凭据，不把长期口令烤进镜像。若遗留系统只能接受静态凭据，交给受控的秘密管理服务，限制谁能取用、轮换和撤销。两条路都要考虑凭据服务暂时不可用时的新建连接和续期，不能悄悄回退到共享管理员账号。</p>
+<p><strong>轮换如何验收？</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP 秘密管理指南</a>把生成、轮换、撤销与到期分开。常规换代时，可在有截止时间的交替期内，让每类消费者用新版建立一次新连接，再从数据库一侧确认旧版不再接受新认证；还要按库的行为处理已存在的旧会话。连接池里一条老连接查询成功，对新版是否可用没有证明力。怀疑泄露时要尽快撤销并评估会话影响，不能为了维持交替期而继续信任旧值。这说的是机器凭据，不是要求用户按日历更换口令。</p>
+</section>
+<section id="ongoing-process"><h2><span class="section-number">07</span>补丁发布后，谁知道还有哪台没换（Security as an Ongoing Process，印刷页 233）</h2>
+<p>一次评审只能说明当时看过什么。作者在页 229–230 先要求构建时列清直接和传递依赖，连构建工具的插件也算在内；除了 CVE 通告，还要留意上游项目的安全公告。到页 233，要求才完整：要有能力及时重发。清单能把通告定位到受影响的制品，却不会让那份制品自动退出生产。</p>
+<p>实际交接可以只追一条公告：维护者先将受影响的版本和已部署制品对应起来，再决定是否阻断发布、临时收紧暴露面或安排替换；例外要有责任人和失效时间。用修复后的制品重发，逐个核对接单实例和待运行批任务，不要只看最新一次构建成功。让拒绝记录按主体聚合并有人接收告警；只有日志、无人处理，不等于能止损。</p>
+</section>
+<section id="field-exercise"><h2><span class="section-number">08</span>上线练习：两条好消息够不够</h2>
+<p><strong>本站自拟。</strong> 发货单导出要同时更换读取策略和数据库凭据。灰度前有两条好消息：北岸公司的 12 张测试单都能导出；秘密管理服务已把凭据版本 8 标为当前。评审还拿到一条网关的跨租户拒绝审计，以及一条报表任务「查询成功」的记录。现在能让不经过网关的夜间报表任务接手新版本吗？</p>
+<p><strong>先暂停扩大范围，但别宣告已经泄露。</strong> 12 张都是允许的读取，不能说明拒绝分支正确；网关的记录不属于报表端点。细看任务记录，查询借用的是昨天建立的连接，而版本 8 今天才签发。于是四项证据各有用处，却没有一项回答「该任务是否按单据归属拒绝」或「新凭据能否建立连接」。</p>
+<p><strong>补证后再决定。</strong> 在与候选版本相同的报表路径，用北岸和南湾两个虚构租户的固定验收样本核对策略：北岸授权读者读北岸单应交付一份，面对南湾单应拒绝且无导出文件；没有有效委托也应拒绝。用同一批请求号核对服务端的主体、对象和决定，而不是拿网关日志充数。再让候选任务用版本 8 建新连接完成一笔允许的读取；核定所有消费者已迁移，撤销旧版并确认不能再用它新建连接，按约定清退旧会话。若只能得到前一组证据，只能签「这组样本的授权符合预期」，不能签凭据切换完成；两组齐备，才批准下一批，而不是宣布所有客户资料从此安全。</p>
+</section>
+<section id="wrapping-up"><h2><span class="section-number">09</span>章末：内网也是边界（Wrapping Up，印刷页 233–234）</h2>
+<p>把一张发货单从入口跟到最终下载处：哪一跳验证了调用者，谁检查了这位用户和这张单的关系，发生误配时哪个身份有权止损，又能留下哪条不含秘密的证据？作者的结论是，单个部件都安全，不保证拼起来的系统也安全。这些问题若只在入口答得出来，就还没走完整条路径。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<ul>
+<li>底本：Michael T. Nygard，<em>Release It! Second Edition: Design and Deploy Production-Ready Software</em>，The Pragmatic Bookshelf，英文第二版 P1.0（2018 年 1 月）。第 11 章 <em>Security</em>，印刷页 215–234，对应 PDF 物理页 223–242。页 215–216 为引入；五个具名节的位置见各节标题。</li>
+<li>促销链接串用会话、旧软件长期以管理员登录、支持包夹带凭据的风险，以及不要只守网络外围，源于本章。发货单灰度、两租户样本、凭据换代的证据与放行标准是本站练习，不是作者披露的事故。</li>
+<li>版本差异以正文所链 OWASP 候选稿、2017 定稿和 2025 定稿为据；协议语义、用户口令、机器凭据及内部信任分别对照正文所链的规范和维护方资料，核查日期均为 2026-11-29。榜单是风险意识材料，不是完整的安全审计或合规证明。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch10.html"><span class="page-label">← 上一章</span><span class="page-title">控制平面</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
