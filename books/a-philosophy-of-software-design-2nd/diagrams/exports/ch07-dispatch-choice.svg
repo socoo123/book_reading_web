@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 368 262" width="368" height="262" role="img" aria-labelledby="title desc">
+  <title id="title">同一个 handle(req)，请求去哪里？</title>
+  <desc id="desc">对 GET 请求按路径精确匹配。命中 /cover 就读文件，返回 200 和 BLUE；否则看是否命中 /count，命中则统计书目，返回 200 和 2。均未命中返回 404，正文为空。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{fill:var(--ink);font:17px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;text-anchor:middle}.title,.action{font-weight:650}.condition{fill:var(--box);stroke:var(--line)}.result{fill:var(--mark);stroke:var(--accent)}.edge{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.label{fill:var(--line);font-size:15px}.output{font-size:16px}
+  </style>
+  <rect width="368" height="262" fill="var(--paper)"/>
+  <text class="title" x="184" y="24">handle(req) · 按路径精确匹配</text>
+  <rect class="condition" x="9" y="45" width="147" height="45" rx="7"/>
+  <text x="82.5" y="74">路径是 /cover？</text>
+  <path class="edge" d="M157 68h48m-6-5 6 5-6 5"/>
+  <text class="label" x="182" y="58">是</text>
+  <rect class="result" x="208" y="40" width="151" height="56" rx="7"/>
+  <text class="action" x="283.5" y="63">读文件</text><text class="output" x="283.5" y="85">200 · BLUE</text>
+  <path class="edge" d="M82 91v37m-5-6 5 6 5-6"/>
+  <text class="label" x="99" y="116">否</text>
+  <rect class="condition" x="9" y="131" width="147" height="45" rx="7"/>
+  <text x="82.5" y="160">路径是 /count？</text>
+  <path class="edge" d="M157 154h48m-6-5 6 5-6 5"/>
+  <text class="label" x="182" y="144">是</text>
+  <rect class="result" x="208" y="126" width="151" height="56" rx="7"/>
+  <text class="action" x="283.5" y="149">数书目</text><text class="output" x="283.5" y="171">200 · 2</text>
+  <path class="edge" d="M82 177v25m-5-6 5 6 5-6"/>
+  <text class="label" x="99" y="198">否</text>
+  <rect class="condition" x="9" y="205" width="147" height="51" rx="7"/>
+  <text class="action" x="82.5" y="226">未命中</text><text class="output" x="82.5" y="247">404 · 空正文</text>
+</svg>

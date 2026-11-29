@@ -1,0 +1,9 @@
+flowchart TB
+    accTitle: 相同的删除，谁来拼两段残行？
+    accDescr: 从 bed、and 两行删去区间 [2,5)。使用整行接口时 UI 拼接 be 和 nd 后按行写回；使用区间接口时 UI 只给端点，文本类负责拼接和更新行表。两条路径都得到 bend。
+    input["原文：bed ↵ and<br/>删去 d、换行、a"]
+    line["整行接口<br/>UI 读出两行<br/>UI 拼 be + nd<br/>UI 按整行写回"]
+    range["区间接口<br/>UI 给出 [2,5)<br/>文本类拼 be + nd<br/>文本类更新行表"]
+    result["结果相同：bend"]
+    input --> line --> result
+    input --> range --> result

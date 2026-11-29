@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 8 章中文导读：手算一次跨行删除，对照默认值、动态重传间隔与请求优先级，判断哪些决定该由模块承担。">
+  <title>第 8 章｜把复杂性往下放 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 8 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#editor">§8.1　两行变一行，谁负责拼接？</a></li>
+<li><a href="#configuration">§8.2　一个设置是真选择，还是一道推给别人的题？</a></li>
+<li><a href="#limits">§8.3　把退格键也塞进文本类，为什么不划算？</a></li>
+<li><a href="#conclusion">§8.4　让实现者多做的事，换来什么？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html" aria-current="page">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 8 章｜把复杂性往下放</h1><p class="article-deck"><span lang="en">Pull Complexity Downwards</span> · 把两行删成一行，为什么宁可让文本类多做一步？</p></header>
+<p>选中第一行末尾的几个字，一直拖到第二行开头，按下删除。编辑器要把两端剩下的文字接回去。文本类如果只提供整行读写，就完全不必实现这次拼接。事情变简单了吗？写文本类的人省下的那一步，写界面的人还得补上。</p>
+<p>Ousterhout 建议，遇到一件省不掉、又属于本模块职责的事，宁可让实现者做一次，也不要让每个调用方都学会怎么做。这里的“用户”也包括写调用代码的人，以及部署时被要求填写参数的管理员。判断的不是谁的代码短，而是<strong>哪些人从此不必再作同一个判断</strong>。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#editor">§8.1　两行变一行，谁负责拼接？</a></li>
+<li><a href="#configuration">§8.2　一个设置是真选择，还是一道推给别人的题？</a></li>
+<li><a href="#limits">§8.3　把退格键也塞进文本类，为什么不划算？</a></li>
+<li><a href="#conclusion">§8.4　让实现者多做的事，换来什么？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html" aria-current="page">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="editor">
+<h2>§8.1　两行变一行，谁负责拼接？</h2>
+<p>原书的文本类负责读入文件、查询和修改内存中的文本，再写回磁盘。许多学生给它设计了读、插、删整行的接口。实现者可以逐行处理，可键入的是一个字符，用户选中的也往往不是整行。只要操作的单位对不上，界面就要替文本类处理半行。</p>
+<p><strong>本站手算。</strong> 假设文件是 <code>bed\nand</code>，其中 <code>\n</code> 表示一个 LF 换行符，末尾没有换行。文本类内部存两行 <code>bed</code> 和 <code>and</code>；对外数的是逻辑字符之间的缝，从 0 开始。选择从第一行的 d 前到第二行的 a 后，即半开区间 <code>[2,5)</code>。依次越过 d、换行、a，正好是三个字符。</p>
+<ol>
+<li><strong>只给整行接口。</strong> UI 读出两行，保留第一行前缀 <code>be</code> 和第二行后缀 <code>nd</code>，拼成 <code>bend</code>；再通过整行操作删去原来的两行，插入拼好的一行。若另一个调用方要做相同的跨行修改，也得懂这套行操作，或另找地方封装它。</li>
+<li><strong>改给区间接口。</strong> UI 仍决定删哪一段，但只发出 <code>delete(2, 5)</code>。文本类把端点映射到两行，各取未删的一侧，合成一行 <code>bend</code>。行拆拼没有凭空消失；它回到了本来就要维护行表的地方。</li>
+</ol>
+<figure class="concept-figure"><a href="../diagrams/exports/ch08-cross-line.svg" target="_blank" rel="noopener" aria-label="放大查看：相同的删除，谁来拼两段残行？"><img src="../diagrams/exports/ch08-cross-line.svg" width="360" height="272" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="同删 d、换行和 a，结果都是 bend：整行接口让 UI 拼接 be 与 nd，区间接口让维护行表的文本类拼接。"></a><figcaption>图 8-1｜两种接口，同一个结果。沿左右两路各读一次：找出哪一侧要求 UI 知道删完后该写回几行，而不是只看最后的字符串。图为本站手算，不是原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch08-cross-line.mmd">可编辑图源</a></figcaption></figure>
+<p><a href="ch06.html#positions">第 6 章</a>用区间删除说明一个接口怎样容纳多种命令。本章换了一个问题：即使只剩这一种命令，谁应该知道底层按行存放？如果明天换了文本表示，区间接口下，UI 对 <code>[2,5)</code> 的请求和预期结果都不必随之改变。算例只用 ASCII 字母和单个 LF，不把字符位置等同于任意编码下的字节偏移。</p>
+</section>
+<section id="configuration">
+<h2>§8.2　一个设置是真选择，还是一道推给别人的题？</h2>
+<p>按行的接口把拼接问题推给 UI；参数过多的接口把定值问题推给管理员。书中举了缓存容量、放弃请求前的重试次数等例子。把数字做成可填项不难，但如果部署的人既看不到依据，也无法判断该不该改，填写框只是把设计者没答完的问题送到了下一站。</p>
+<p>沿用刚才的 <code>bend</code>：现在假设编辑器把修改保存到远端。下面是本站设定的情境，并非书中编辑器的功能。围绕同一条保存请求，可以拆出三种不同的决定：</p>
+<ol>
+<li><strong>有合理默认值：不填也能工作。</strong> 假设此服务约定未标记的请求按普通优先级调度。后台归档一份 <code>bend</code> 时，调用者可以省去优先级参数；这不是系统测出了“普通”，而是事先选定了常规行为。默认值免去通常情况下的填写，不会凭自己随网络变化。</li>
+<li><strong>能从运行状态得知：让实现动态决定。</strong> 原书的例子是：传输协议能观察成功请求的响应耗时，用它的某个倍数决定多久没收到响应才重传。为便于手算，假设取最近一次未重传即成功的耗时，乘以 2 作为下一次请求的等待间隔。已有样本 40 毫秒，所以下次等 80 毫秒；响应在 60 毫秒到达，新的间隔是 120 毫秒；再下一次响应花了 90 毫秒，仍没超时，间隔更新为 180 毫秒。若一直固定等 80 毫秒，最后一次会在响应到达前就重传。省掉的不是计时，而是让每个部署者随网络变化反复调整配置的工作。</li>
+<li><strong>业务才知道：让上层表达选择。</strong> 同样是保存 <code>bend</code>，一份要等确认才能让用户完成提交，另一份是可以晚些处理的后台归档。内容相同，传输层看到的响应耗时也可以相同；单凭这两项，推不出哪份更急。若产品确实要优先处理前者，就由了解流程的调用方标高优先级，后者可沿用普通默认值。上层说的是谁更急，不是要把等待间隔调成几毫秒。</li>
+</ol>
+<p><strong>边界。</strong> 原书用响应时间举例，说明谁更容易取得决策所需的证据；没有指定上述样本、倍数或完整算法。没收到响应也不等于已知请求没到达。若保存可能重复到达，服务还得另行约定如何处理重复写入。手算的 80 和 180 毫秒既不是性能测量，也不能证明这种估算适用于实际网络。</p>
+</section>
+<section id="limits">
+<h2>§8.3　把退格键也塞进文本类，为什么不划算？</h2>
+<p>回到两行文字。假如文本类不只接收两个端点，还提供“按了退格”这个入口，UI 似乎又少写了一步。这正是作者反对的下沉：文本类从此要了解键盘命令；维护 UI 的人想查退格究竟删什么，却要到文本类里找规则。界面并没有因此省去多少判断，两个模块反倒分享了本来只属于界面的知识。</p>
+<p>可以用刚才的选区分清两件事。<strong>删 <code>[2,5)</code> 得到 <code>bend</code></strong> 是给定输入便能确定的文本操作。<strong>按哪个键、有没有选区时应当给出哪两个端点</strong>，则是交互约定。即使快捷键改了，前一句也应继续成立。留在下层的是实现区间修改必需的拼接，不是触发修改的一切理由。</p>
+<p>作者给出三个检查条件：新工作同模块现有职责是否紧密相关？别处是否真的变简单？该模块的接口是否也更简单？把拼接收回文本类，UI 不再组装整行，一项区间操作就足够；把每个按键都做成文本方法，接口反而随命令增长。只看调用端少写了几行，连把整个应用塞进一个类也能被说成优化。</p>
+</section>
+<section id="conclusion">
+<h2>§8.4　让实现者多做的事，换来什么？</h2>
+<p>评审时可以请设计者补完一句话：“有了这个接口，谁不用再知道什么？”在这里，UI 不再需要用整行读写拼出一次跨行删除；管理员不再需要跟着响应时间调整重传间隔；但产品仍能表达哪份保存更急。前两项免掉了重复劳动，后一项保留了该由调用方决定的事。这才是作者所说的宁可让模块实现者多承担一点，而不是把所有决定一律收到最底层。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB。第 8 章正文在包内 <code>OEBPS/part0012.xhtml</code>。下列 <code>#</code> 标识属于该文件，不是本站页面链接；本章没有原书插图。</p>
+<ul>
+<li>§8.1 <em lang="en">Example: editor text class</em>（<code>#a28U</code>）：整行接口与按字符定位的区间接口；原书在此回指 §6.3。</li>
+<li>§8.2 <em lang="en">Example: configuration parameters</em>（<code>#a28V</code>）：请求优先级、按成功响应耗时估计重传间隔，以及为必要参数提供默认值。</li>
+<li>§8.3 <em lang="en">Taking it too far</em>（<code>#a28W</code>）用退格方法说明下沉的边界，并给出三个检查条件；§8.4 <em lang="en">Conclusion</em>（<code>#a28X</code>）收束本章。</li>
+<li><code>bed</code>、<code>and</code>、半开区间与图 8-1 是本站算例；远端保存的优先级情境、响应耗时序列及重复写入的区分是本站说明，不是原书实验或网络协议规范。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch07.html" rel="prev"><span class="page-label">← 上一页 · 第 7 章</span><span class="page-title">不同的层次，不同的抽象</span></a>
+  <a class="page-link next" href="ch09.html" rel="next"><span class="page-label">下一页 · 第 9 章 →</span><span class="page-title">放在一起还是分开？</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

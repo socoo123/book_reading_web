@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 360 272" width="360" height="272" role="img" aria-labelledby="title desc">
+  <title id="title">相同的删除，谁来拼两段残行？</title>
+  <desc id="desc">从 bed、and 两行删去 d、换行和 a。整行接口要 UI 读行、拼接和写回；区间接口只要 UI 给出 [2,5)，文本类拼接和更新行表。结果都为 bend。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;text-anchor:middle;fill:var(--ink)}.heading{font-weight:650}.small{font-size:15px}.box{fill:var(--box);stroke:var(--line)}.mark{fill:var(--mark);stroke:var(--accent)}.edge{fill:none;stroke:var(--line);stroke-width:1.8;stroke-linejoin:round}
+  </style>
+  <rect width="360" height="272" fill="var(--paper)"/>
+  <rect class="box" x="60" y="5" width="240" height="52" rx="7"/>
+  <text class="heading" x="180" y="26">原文：bed ↵ and</text><text class="small" x="180" y="48">删去 d、换行、a</text>
+  <path class="edge" d="M180 58v12H90v13m-4-5 4 5 4-5M180 70h90v13m-4-5 4 5 4-5"/>
+  <rect class="box" x="5" y="86" width="170" height="122" rx="7"/><rect class="mark" x="185" y="86" width="170" height="122" rx="7"/>
+  <text class="heading" x="90" y="112">整行接口</text><text class="heading" x="270" y="112">区间接口</text>
+  <text x="90" y="140">UI 读出两行</text><text x="270" y="140">UI 给出 [2,5)</text>
+  <text x="90" y="166">UI 拼 be + nd</text><text x="270" y="166">文本类拼 be + nd</text>
+  <text x="90" y="192">UI 按整行写回</text><text x="270" y="192">文本类更新行表</text>
+  <path class="edge" d="M90 209v12h180v-12m-90 12v10m-4-5 4 5 4-5"/>
+  <rect class="box" x="60" y="234" width="240" height="33" rx="7"/><text class="heading" x="180" y="256">结果相同：bend</text>
+</svg>
