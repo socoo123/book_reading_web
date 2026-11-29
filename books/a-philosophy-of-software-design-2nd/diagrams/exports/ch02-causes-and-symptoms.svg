@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" role="img" aria-labelledby="title desc" width="346" height="288" viewBox="0 0 346 288">
+  <title id="title">两种原因，三种症状</title>
+  <desc id="desc">依赖指向变更放大和认知负荷；晦涩性指向认知负荷和未知的未知。两条原因线在认知负荷相交。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#faf9f5;--ink:#24332d;--muted:#495c50;--cause:#deebe2;--symptom:#f2efe5;--line:#556e5e}
+    @media(prefers-color-scheme:dark){:root{--paper:#202722;--ink:#eff4ee;--muted:#c2cec4;--cause:#304436;--symptom:#353a31;--line:#b7cbbb}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.label{font-size:17px;fill:var(--muted)}.node{font-weight:650;font-size:19px}.gloss{font-size:17px;fill:var(--muted)}.edge{fill:none;stroke:var(--line);stroke-width:1.8;stroke-linecap:round;marker-end:url(#arrow)}.box{stroke:var(--line);stroke-width:1}
+  </style>
+  <defs><marker id="arrow" orient="auto" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"><path d="M0 0 8 4 0 8 2 4Z" fill="var(--line)"/></marker></defs>
+  <rect width="346" height="288" fill="var(--paper)"/>
+  <text x="14" y="28" class="label">原因：系统的结构</text>
+  <g class="box" fill="var(--cause)"><rect x="32" y="42" width="122" height="45" rx="8"/><rect x="192" y="42" width="122" height="45" rx="8"/></g>
+  <g text-anchor="middle" class="node"><text x="93" y="71">依赖</text><text x="253" y="71">晦涩性</text></g>
+  <g class="edge"><path d="M83 88 Q62 114 61 161"/><path d="M105 88 Q147 110 164 161"/><path d="M241 88 Q199 110 182 161"/><path d="M263 88 Q284 114 285 161"/></g>
+  <g class="box" fill="var(--symptom)"><rect x="9" y="165" width="104" height="73" rx="8"/><rect x="121" y="165" width="104" height="73" rx="8"/><rect x="233" y="165" width="104" height="73" rx="8"/></g>
+  <g text-anchor="middle"><g class="node"><text x="61" y="194">变更放大</text><text x="173" y="194">认知负荷</text><text x="285" y="194">未知的未知</text></g><g class="gloss"><text x="61" y="222">改动多处</text><text x="173" y="222">要记得多</text><text x="285" y="222">不知漏查</text></g></g>
+  <text x="14" y="269" class="label">症状：修改时的困难</text>
+</svg>

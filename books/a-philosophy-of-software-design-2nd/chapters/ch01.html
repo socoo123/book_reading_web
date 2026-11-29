@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从预约保留期由 3 天改为 5 天、旧约照常的例子，读懂 Ousterhout 如何区分消除与封装复杂性，以及怎样借增量设计和代码评审改进系统。">
+  <title>第 1 章｜引言：软件设计的核心是复杂性 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 1 章</li></ol></nav>
+    <div class="reading-layout">
+
+<aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#understanding">搜索能找到常量，找不到没有写下的承诺</a></li>
+<li><a href="#two-approaches">两种办法：让问题消失，或让不相关的人不必解它</a></li>
+<li><a href="#reservations">两张预约单，检验拆小究竟省了什么</a></li>
+<li><a href="#incremental">为什么要把设计分到每一轮，而不只分批交功能</a></li>
+<li><a href="#reading">§1.1 的读法：带着一次真实改动做评审</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html" aria-current="page">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li>
+</ul></nav></aside>
+<article class="article">
+<header class="article-header"><h1>第 1 章｜引言：软件设计的核心是复杂性</h1><p class="article-deck"><span lang="en">Introduction (It’s All About Complexity)</span> · 图书馆明天延长保留期，昨天发出的取书通知需要改吗？</p></header>
+<p>馆员说：“预约书从明天起多留两天，已经发出去的取书通知仍然算数。”在编辑器里把 <code>3</code> 改成 <code>5</code> 不难。难的是回答：如果读者明天刷新页面，会不会看到一个比通知晚两天的日期？如果两处不一致，到期任务又会相信谁？</p>
+<p>这是本站构造的预约业务。Ousterhout 在章首把设计的重点放在人的理解能力上。沿着这个例子，可以把他的主张化成一个具体问题：<strong>为了安全地改这一条规则，维护者必须同时知道哪些事？</strong></p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#understanding">搜索能找到常量，找不到没有写下的承诺</a></li>
+<li><a href="#two-approaches">两种办法：让问题消失，或让不相关的人不必解它</a></li>
+<li><a href="#reservations">两张预约单，检验拆小究竟省了什么</a></li>
+<li><a href="#incremental">为什么要把设计分到每一轮，而不只分批交功能</a></li>
+<li><a href="#reading">§1.1 的读法：带着一次真实改动做评审</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html" aria-current="page">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li>
+</ul></nav></details>
+<section id="understanding">
+<h2>搜索能找到常量，找不到没有写下的承诺</h2>
+<p>作者从编程的自由谈起：现实中造不出来的世界，也可以在程序里实现。但能表达一个想法，不等于日后仍能理解实现它的整个系统。功能增加时，原本互不相干的决定会发生联系；参与者一多，不是每个人都见过这些联系形成的过程。一次修改漏考虑一条联系，就可能引入缺陷；调查和修补又占去下一次开发的时间。这才是章首所说的限制，不是程序员打字不够快。</p>
+<p>假如通知和读者页面都调用同一个保留期函数，全局搜索确实能带你找到它们，类型检查也能拦住把字符串当时刻相加的错误。但“确认时生效的天数”和“查询时生效的天数”类型相同。倘若没人说明历史承诺不能重算，两个调用完全可以一起通过检查、一起给出错误日期。把这份承诺写进验收例，工具就能帮忙守住它；<strong>工具能检查已经表达出来的约束，却不能替团队决定这两个时刻哪一个有业务意义。</strong></p>
+<p>所以作者并不反对工具，也不许诺简单的设计能让复杂性永远不增长。他要争取的是：在有些细节必然随功能增加的前提下，同样一群人还能弄懂、还能安全修改一个更有用的系统。</p>
+</section>
+<section id="two-approaches">
+<h2>两种办法：让问题消失，或让不相关的人不必解它</h2>
+<p><strong>消除复杂性（eliminate complexity）</strong>是让一份本来不需要的工作消失。原书举的是去掉特殊情况、用一致的方式命名标识符。比如在本站案例里，如果三个地方用三个不同名字表示同一份“已承诺的截止时刻”，统一名称就少了一道翻译工序。反过来，把“预计可取时刻”和“承诺截止时刻”也一律改叫 <code>time</code>，抹去的是必要的区别，并没有变简单。</p>
+<p><strong>封装复杂性（encapsulate complexity）</strong>是保留有理由存在的细节，但限制谁必须了解它。作者把这种思路称为模块化设计：把系统分成相对独立的部分，改一部分时可以依赖其他部分的约定，而不用熟悉其内部做法。模块可以是一个类，也可以是一个子系统。这里的“相对”很重要：通知仍然得知道截止时刻是什么意思，只是不必知道保留期定过几次、每次是多少天。</p>
+</section>
+<section id="reservations">
+<h2>两张预约单，检验拆小究竟省了什么</h2>
+<p><strong>本站假设。</strong> 只考虑书已到馆、预约确认生效的情形；确认即开始保留。馆方在 6 月 1 日 09:00 切换规则：此前确认的保留 3 天，从这一刻起确认的保留 5 天。按固定时区、每一天 24 小时计算；到截止时刻即到期。两张预约均未取书，也没有续期。于是有两条独立于实现的预期：</p>
+<ul>
+<li>旧单在 5 月 31 日 09:00 确认，3 天后的截止时刻是 <strong>6 月 3 日 09:00</strong>。即使到 6 月 4 日才来查，仍应显示这个原截止时刻，并判为已到期。</li>
+<li>新单恰在 6 月 1 日 09:00 确认，截止时刻是 <strong>6 月 6 日 09:00</strong>。同在 6 月 4 日 09:00 查询，它还在保留期内。到 6 月 6 日 09:00 则不再保留。</li>
+</ul>
+<p><strong>方案甲：把计算拆成小函数。</strong> 提取 <code>计算截止(确认时刻, 天数)</code> 后，通知、页面和到期任务里都只剩一行调用。可是谁传“天数”？若由各处读取当前配置，旧单在 6 月 4 日会被算成 6 月 5 日 09:00 才到期。日期加法连一次都没算错，馆方却多答应了两天。即使每个调用者都正确地按确认时刻选政策，维护者也得逐个证明它们都选对。拆开的只是计算步骤，不是判断的责任。</p>
+<p><strong>方案乙：确认时记下承诺。</strong> 在确认预约时用当时有效的政策算出并保存截止时刻。通知和页面读这个值；到期任务也读它，按“当前时刻不早于截止时刻即到期”的约定判断。这样，后续读取没有“旧单还是新单”的分支要写，这部分工作被消除了；确认时如何选择并应用政策仍不可少，只是封装在办理预约的一侧。<strong>省下来的不是日期加法，而是每个使用方都要再答一次“你当时答应了什么”。</strong></p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch01-promised-deadline.svg" target="_blank" rel="noopener" aria-label="放大查看：谁还要知道是 3 天还是 5 天？（在新标签页打开）"><img src="../diagrams/exports/ch01-promised-deadline.svg" width="384" height="468" style="min-width:0;max-width:30rem;margin-inline:auto" loading="lazy" alt="拆小计算时，三个使用方都要选天数；改由预约确认时保存截止时刻后，通知、页面和到期任务只需读取该承诺。"></a><figcaption>图 1-1｜谁还要知道是 3 天还是 5 天？每格是作决定的一方；上半图箭头传入调用者选好的参数，下半图箭头交付已经确定的结果。两幅是同一需求的备选设计，不是一次办理的前后步骤。本站绘制，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch01-promised-deadline.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>保存一个字段并不自动解决历史问题。假如旧单没有截止时刻，只有在能证实其确认时刻和当时规则时，才可按旧约补齐；否则要核对原通知等依据，不能用今天的配置冒充历史。若馆方后来明确要求追溯延长，原承诺也不能默默失效：那是一次要重新通知读者的业务变更，不是改加法函数。这些都是本例的适用边界，不是作者指定的数据模型。</p>
+</section>
+<section id="incremental">
+<h2>为什么要把设计分到每一轮，而不只分批交功能</h2>
+<p>原书用极端的瀑布模型（waterfall model）对照：先把整个系统设计完并冻结，再由后续阶段落实。困难不仅在于需求会变。即使目标不变，在开始实现之前，人也很难预见一个大系统里所有决定的后果；等实现揭示矛盾，负责设计的人可能已经转走。若不允许修改原设计，剩下的选择就是在各处加例外，绕过同一个问题。</p>
+<p><strong>增量设计（incremental design）</strong>的要点是缩短“作出判断”与“发现它错了”之间的距离。先设计、实现并评估一小部分真实功能；趁系统还小修正暴露出来的问题，再让下一部分建立在修过的设计上。软件比正在施工的桥容易改，这是作者用桥塔数量说明的差别；并不是说软件随时重做都便宜。作者主张在整个生命周期中留一部分时间改善设计，本章没有规定比例。</p>
+<p>回到预约系统，第一轮可以只打通“办一张预约、发一张通知、再次查询”，让旧单跨过一次规则切换。若发现查询结果与通知不符，先改成读取那份已给出的承诺，再接上自动到期任务。这才让第一轮的经验改变了第二轮的设计。反过来，周一给页面补一个旧单特判，周五给任务补同一判断，虽然分两次上线，却把原来的设计问题原样留着。<strong>可以推迟为未知政策设计通用规则引擎，不能推迟兑现已经发出去的通知。</strong></p>
+</section>
+<section id="reading">
+<h2>§1.1 的读法：带着一次真实改动做评审</h2>
+<p>本书要帮人学会两件事：辨认不必要的复杂性，比较减轻它的办法。作者没给保证最优的配方。他推荐把书与代码评审放在一起读：能装进书页的小例子难以呈现真实系统的牵连；看别人写的代码，却容易注意到作者本人已习以为常的前提。所谓<strong>设计警讯（red flag）</strong>是值得停下来追问的迹象，不是看到某种写法就该判错。</p>
+<ol>
+<li><strong>先不让作者讲解。</strong> 请另一位维护者只看预约改动，回答：“6 月 4 日查那两张单，各到哪天？”把他为此不得不翻看的文件和无法从接口确定的前提记下来。如果得去读通知模板才能解释到期任务，评审就有了一个可以指给别人看的警讯。</li>
+<li><strong>用同一个承诺比较方案。</strong> 让两种设计都过一遍上述旧单、新单和恰到截止时刻的情况。只有先排除改坏行为的办法，才值得追问哪种办法让下一位通知维护者少知道一条政策。第一个办法没能去掉警讯，就再试一个，不以函数变短作为结案理由。</li>
+<li><strong>也问什么时候不该套用。</strong> 假如输出不是一张已确认的取书单，而是“如果现在预约，大约会保留几天”的预览，按当前政策计算恰恰是对的。两处语义不同，不能为了统一接口而删掉这种差别。原书称这类分寸问题为把好主意用过头；例子多用 Java 或 C++，但判断调用者必须知道什么，同样适用于 C 函数、子系统或网络服务。</li>
+</ol>
+<p>带着评审记下的那条线索读<a href="ch02.html">第 2 章《复杂性的本质》</a>：如果维护者连该检查哪些地方都不确定，那么问题比“要多改两行代码”更值得追查。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，英文第 2 版 EPUB（版权页记为 2021 年 7 月、v2.0）。从电子书目录选 <em lang="en">1 Introduction</em>，即 <code>OEBPS/part0005.xhtml</code>。本章只有一个编号小节：本文前三个问题及增量设计均解读无编号的章首论述；评审读法对应 §1.1。以下为 EPUB 包内定位，不依赖阅读器的分页。</p>
+<ul>
+<li><strong>章首标题 <em lang="en">Introduction (It’s All About Complexity)</em> 下的前三段</strong>：由编程的自由转向人的理解限制，接着说明开发工具为什么有用却不够。这些是作者的论证，不是关于某款工具的实验结论。</li>
+<li><strong>章首中段，<code>part0005.xhtml#page_2</code> 附近</strong>：从两种处理复杂性的方向读起，依次见特殊情况和标识符例子、相对独立的模块，以及冻结设计后为何容易在实现阶段打补丁。</li>
+<li><strong>章首后段，<code>part0005.xhtml#page_3</code> 所在段至 §1.1 之前</strong>：小批实现并评估、用已有经验改进后续设计、桥塔类比、持续再设计与全书的两个目标。<code>page_2</code>、<code>page_3</code> 是内嵌定位标记，不是另设的小节。</li>
+<li><strong>§1.1 <em lang="en">How to use this book</em>，<code>OEBPS/part0005.xhtml#a277</code></strong>：由书中例子的局限引出代码评审，再讨论识别设计警讯、尝试替代方案、节制使用原则，以及从类和方法迁移到其他语言或模块。</li>
+<li>预约、两个方案、3 天与 5 天的日期推演、评审练习及图 1-1 均为本站构造，不是书中的业务、实验数据或插图。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="../preface.html" rel="prev"><span class="page-label">← 上一页</span><span class="page-title">前言导读</span></a>
+  <a class="page-link next" href="ch02.html" rel="next"><span class="page-label">下一页 · 第 2 章 →</span><span class="page-title">复杂性的本质</span></a>
+  <a class="pagination-home" href="../index.html#chapters">书籍概览与目录</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

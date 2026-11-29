@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 380 270" width="380" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">这次变更更快，累计回本了吗？</title>
+  <desc id="desc">今天为保存承诺多花四小时，此后每次改政策省一点五小时。第一次以后仍差两点五小时，第三次以后净省零点五小时。假设算例，非实测。</desc>
+  <style>
+    :root{--paper:#fcfbf8;--ink:#292824;--line:#6c675e;--box:#efede7;--accent:#9a4d32;--mark:#f4ebdd;color-scheme:light dark}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#aaa69e;--box:#2c2b28;--accent:#dda083;--mark:#332c25}}
+    text{font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;fill:var(--ink);text-anchor:middle}.label{fill:var(--line);font-size:14px;text-anchor:start}.net{font-weight:650;fill:var(--accent)}.box{fill:var(--box);stroke:var(--line)}.edge{stroke:var(--line);stroke-width:2;fill:none}
+  </style>
+  <rect width="380" height="270" fill="var(--paper)"/>
+  <rect class="box" x="14" y="10" width="352" height="43" rx="7"/><text x="190" y="37">今天：多花 4 小时，记录已承诺的期限</text>
+  <path class="edge" d="M78 54v25m-5-6 5 6 5-6"/><text class="label" x="97" y="73">1 次同类变更</text>
+  <rect class="box" x="14" y="84" width="352" height="67" rx="7"/><text x="190" y="112">第 1 次再改：累计省 1.5 小时</text><text class="net" x="190" y="137">距回本还差 2.5 小时</text>
+  <path class="edge" d="M78 152v30m-5-6 5 6 5-6"/><text class="label" x="97" y="173">再有 2 次同类变更</text>
+  <rect x="14" y="187" width="352" height="70" rx="7" fill="var(--mark)" stroke="var(--accent)"/><text x="190" y="216">第 3 次再改：累计省 4.5 小时</text><text class="net" x="190" y="243">扣除投入，净省 0.5 小时</text>
+</svg>

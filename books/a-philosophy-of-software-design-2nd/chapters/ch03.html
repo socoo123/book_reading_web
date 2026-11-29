@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 3 章中文导读：比较预约保留期从三天改五天的两种方案，辨明战术与战略编程、设计投资比例及回本曲线的证据边界。">
+  <title>第 3 章｜仅有可运行的代码还不够 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 3 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#tactical">§3.1　战术编程：谁承担了省下的工作？</a></li>
+<li><a href="#strategy">§3.2　战略编程：把承诺留在预约里</a></li>
+<li><a href="#investment">§3.3　投入占比、开发速度与回本不是同一件事</a></li>
+<li><a href="#startups">§3.4　初创公司的时间压力能推翻这个判断吗？</a></li>
+<li><a href="#today">§3.5　把一次小投资放进今天的交付</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html" aria-current="page">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 3 章｜仅有可运行的代码还不够</h1><p class="article-deck"><span lang="en">Working Code Isn’t Enough (Strategic vs. Tactical Programming)</span> · 两种改法都能给新预约五天。下次再改，谁还得记得三天的旧承诺？</p></header>
+<p>同一周，两位读者收到取书通知，一封说保留三天，一封说五天。馆员问：“系统改成五天以后，我再打开第一笔预约，它还认那封旧通知吗？”如果我们只拿新预约做演示，两种完全不同的设计都能通过。</p>
+<p>这是本站的图书馆假设。Ousterhout 在本章问的是另一个同样容易漏掉的问题：<strong>即使两种设计今天都兑现了所有承诺，下一位开发者还要付出同样的代价，才能让程序继续正确吗？</strong> 作者没有要我们在功能正确和设计良好之间二选一；他质疑的是把前者当作完工的全部标准。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#tactical">§3.1　战术编程：谁承担了省下的工作？</a></li>
+<li><a href="#strategy">§3.2　战略编程：把承诺留在预约里</a></li>
+<li><a href="#investment">§3.3　投入占比、开发速度与回本不是同一件事</a></li>
+<li><a href="#startups">§3.4　初创公司的时间压力能推翻这个判断吗？</a></li>
+<li><a href="#today">§3.5　把一次小投资放进今天的交付</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html" aria-current="page">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="tactical">
+<h2>§3.1　战术编程：谁承担了省下的工作？</h2>
+<p><strong>战术编程（tactical programming）</strong>以尽快完成眼前的功能或修复为首要目标。一次妥协可能很理性：多加一个条件，比改动现有结构快，而且看得见的用例都过了。麻烦出在下一次：遇到旧条件挡路，绕过它又比弄清它便宜。等到重整真的需要几个月时，谁都排不出时间，而只整理其中一处又显不出好处。<a href="ch02.html">第 2 章</a>说复杂性由许多小事累积；本节补上了小事不断被选中的原因。</p>
+<p>作者用 <em lang="en">tactical tornado</em>（战术旋风）形容这种做法的极端情形：一个人交付新功能极快，后来的人替他弄懂、修复、清理留下的代码。从第一张工单到演示，他确实最快；若经理只数每个人关掉的工单，接手者反而像拖慢团队的人。<strong>这不是给写得快的人贴标签。</strong> 要辨认的是成本有没有转移：功能上线以后，谁为了让它与别的功能共存，又做了什么？</p>
+</section>
+<section id="strategy">
+<h2>§3.2　战略编程：把承诺留在预约里</h2>
+<p><strong>战略编程（strategic programming）</strong>同样要交付能工作的程序，但也把现有代码看成下一次扩展的起点。作者区分两种投入：主动投入是在写新代码时比较几个简单方案，想一想可能怎样改，写清调用者需要知道的约定；反应式投入是在维护中发现已有设计不合适，当场修掉根因，而不是再添一个绕路条件。前者不是预建所有功能，后者也不是等一次全盘重写。</p>
+<p><strong>本站假设：</strong>馆方确认预约时就承诺一个取书截止时刻。周四 12:00 起确认的预约保留五天，之前确认的仍保留三天；不是把所有未到期预约一律延长。为方便手算，本例一天取连续 24 小时，不跨时差变化，抵达截止时刻即到期；不涉及排队、闭馆日或人工延期。</p>
+<h3>两种都能正确交付的改法</h3>
+<p><strong>方案甲：把分界条件加到每个用到期限的地方。</strong> 通知、读者页面、到期释放任务分别读取预约的确认时刻；早于周四 12:00 就加三天，否则加五天。三处一字不差地执行，旧单不会失约，新单也会正确。这是一个可信的赶工选择：不用改存储结构，每一处都很短。但若有一天五天改为七天，每一处都得保留三天那一段、封住五天那一段、再加七天那一段。只把当下的默认常量从 3 改为 5 更快，却连本次需求都没完成：旧单会被悄悄延长。</p>
+<p><strong>方案乙：确认时算一次，把答复和预约一起保存。</strong> 预约确认逻辑以确认时刻选政策，写下本次承诺的 <code>expiresAt</code>；发通知、展示、释放都取这笔预约的值，不再知道当前默认天数。已有明确截止时刻的旧单原样保留。若只有确认时刻，且能证明这批旧单都适用三天、没有例外，才可在切换时按旧约补出截止时刻；若不能证明，就须找原通知或人工记录核对，不能让新默认值代填。新增字段、处理旧记录、改用同一事实，都是方案乙今天真实要付的成本。</p>
+<h3>用两笔跨界的预约复核</h3>
+<ol>
+<li>取一笔周四 11:00 确认的旧约，再取一笔恰好在周四 12:00 确认的新约。前者的截止时刻是周日 11:00，后者是下周二 12:00。把两个答案分别与通知、页面核对，不能只看都显示“五天”的新单。</li>
+<li>把释放任务的时钟拨到周日 11:00：旧约应释放，新约仍保留。到下周二 12:00 新约才释放。即使通知与页面碰巧一致，这一步还能发现后台漏改造成的提前放书。</li>
+<li>再假设下一次政策改为七天，生效时那笔五天预约尚未到期。先问它是否还在下周二 12:00 截止，再验一笔新七天预约。甲须逐处检查历史分段；乙只需在确认入口引入新规则，未改约的旧记录及三个读取方不随默认值重算。</li>
+</ol>
+<p>在这个案例中，比较两个方案是主动投入；如果原来三个入口已经各算各的，趁这次改动把它们收回到一个承诺上，就是反应式投入。不是多一列就更“战略”：假如馆方以后明确要求追溯延长旧约，那是主动变更已作的承诺，仍需定义如何改记录和通知读者，乙也不会自动解决。</p>
+</section>
+<section id="investment">
+<h2>§3.3　投入占比、开发速度与回本不是同一件事</h2>
+<p>作者建议把<strong>总开发时间的大约 10%–20%</strong>持续用于设计投入。分母是总开发时间：若本例总共有 40 个开发小时，按此建议留 4–8 小时比较方案、整理已暴露的问题等；不是先排满 40 小时，再强制额外加班。40 小时是本站的分母演示，不是这次预约改动的真实估时。作者反对在开头就把全系统一次设计完：小额、持续的投资能利用后来才出现的信息。</p>
+<p>原书 §3.3 的图 3.1 横轴是时间，纵轴是<strong>累计进展</strong>。虚线代表战术方案，起初在上方，随后变平：单位时间的新进展减少，不是已经交付的功能凭空消失。实线代表战略方案。它的<strong>斜率</strong>可以先超过虚线，而累计高度仍落后；到两条曲线<strong>相交</strong>，早先少做的部分才算补回来。某次维护已经更快，并不等于整个项目已经回本。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch03-investment-payback.svg" target="_blank" rel="noopener" aria-label="放大查看：这次变更更快，累计回本了吗？"><img src="../diagrams/exports/ch03-investment-payback.svg" width="380" height="270" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="初始多花四小时；第一次变更省下一点五小时，累计仍多花两点五小时；第三次累计节省四点五小时，才抵过初始投入。"></a><figcaption>图 3-1｜一次变更已经更快，累计投入可能还没收回。本站假设确认时保存截止时刻多花 4 小时，以后每次同类变更省 1.5 小时，且两种实现兑现同样的承诺。从上到下读两笔账：在第一次后还差 2.5 小时，第三次后才净省 0.5 小时。若此后不再改政策，这项时间收益不会出现。这是解释斜率与交点的算例，不是原书图 3.1 的数据。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch03-investment-payback.mmd">可编辑图源</a></figcaption></figure>
+<p>书中还谈到早期项目可能慢约 10%–20%、几个月内开始受益，随后开发速度可能领先至少 10%–20%；这些是作者说明投资如何偿付的估计，不是按前面的时间比例即可推出的结果。对于累计进展何时追平，他给出<strong>6–18 个月的个人判断</strong>：几个月后，开发者往往已经忘记当初写这段代码的思路，若设计难懂，就会花更多时间重新弄清它。他明确说没有数据支撑这个时间范围；图注也声明曲线的精确形状没有他所知的实测依据。不要拿曲线拟合本团队工期。</p>
+<p><strong>对读一处容易误解的原文。</strong> §3.3 最后一段把被后续额外成本抵消的早期收益写成了 “<span lang="en">initial gains from strategic programming</span>”。照字面读，早期领先的是战略方案；但同节图 3.1 的图注恰恰说战术方案早期更快，正文讲技术债时也说把时间从未来借到了现在。两处合起来，本站将这句话理解为“复杂代码以后的额外成本抵消了<strong>战术</strong>捷径起初省下的时间”。这是依据上下文辨析的一处疑似用词笔误，不是作者发布的勘误。</p>
+<p>“技术债”（technical debt）的比喻在这里有一个具体的付款人：每一次改期限，维护者都要重新找齐那三处判断；若一直不合并，就一直为同一个决定花时间。想知道本团队的投入是否有效，可以记下这次处理旧数据花了多少工时，再观察下次政策变更实际要改几个入口、返工多久、旧约是否被误改。没有可比改动时，不急着给出回本日期。</p>
+</section>
+<section id="startups">
+<h2>§3.4　初创公司的时间压力能推翻这个判断吗？</h2>
+<p>早期公司面对的是很实在的选择：没有首版，可能争取不到客户，也就没有下一笔开发预算。“先上线，成功后招人还债”的论点并不荒唐。Ousterhout 的反问是：如果混乱在首发之前就开始妨碍集成呢？以后有钱，能买到更多工时，却买不回早已忘记的设计理由。他还提醒，工程师会打听代码是否好维护，团队的设计文化可能影响它能吸引谁。这是作者对风险的判断，不是说投入设计就能解决招人或现金流问题。</p>
+<p>原书以 Facebook 早年的做法说明两面性：新人很快就有机会把改动送到生产环境，工程师有自主权；作者同时描述了难读、不稳定、缺注释和测试的代价，以及公司后来把“快”的口号改为强调稳固基础设施。书里也承认 Facebook 商业上非常成功，并未断言它的代码比其他初创公司特别差。Google 与 VMware 则是作者举出的另一类成功公司：重视代码质量与设计，也做出了可靠的复杂产品。</p>
+<p><strong>这三家公司不是一组对照实验。</strong> 它们没有做同一个产品、面对同一批客户，只改变“设计投入”一项。案例可反驳“初创要成功就只能战术编程”，不能证明哪种方法导致了哪家公司的成败、缩短了几个月工期，更不是这些公司今天代码质量的评估。对图书馆团队更有用的问题是：为了验明读者是否真的需要五天，能否先缩小试行范围，却不缩减对已经发出通知的读者的承诺？</p>
+</section>
+<section id="today">
+<h2>§3.5　把一次小投资放进今天的交付</h2>
+<p>“忙过这一阵再整理”之所以容易落空，不是大家忘记排期，而是下一阵往往同样忙，待整理的东西却比上次更多。作者的结论是让每个工程师都在日常改动里持续做小投资，不把设计当少数人的专项，也不把它挪到每个周期的末尾。</p>
+<p>拿着这笔改动做评审时，可以把两个问题分开问：<strong>现在，旧通知上的截止时刻还能兑现吗？下次改默认天数，有哪些地方不必再理解这个决定？</strong> 第一个问题要求可核对的行为；第二个问题要求说清下一任维护者少承担哪一件事。能具体回答后者，才说得出今天花的时间究竟买到了什么。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，英文第 2 版（2021 年 7 月，v2.0），指定 EPUB。第 3 章正文在包内 <code>OEBPS/part0007.xhtml</code>；下列 <code>#</code> 标识属于该文件，不是本站页面链接。电子书可重排，用小节、图号及包内锚点定位。</p>
+<ul>
+<li>§3.1 <em lang="en">Tactical programming</em>（<code>#a27F</code>）：补丁如何累积，以及末段所说的战术旋风与接手者的成本。</li>
+<li>§3.2 <em lang="en">Strategic programming</em>（<code>#a27G</code>）：为后续扩展做设计，以及主动与反应式投入的区分。</li>
+<li>§3.3 <em lang="en">How much to invest?</em>（<code>#a27H</code>）：首段谈 10%–20%，图 3.1（图注 <code>#a2C8</code>，原图 <code>OEBPS/image_rsrc2H8.jpg</code>）说明曲线是定性示意；随后讨论技术债，末段给出无实测支持的 6–18 个月判断，亦包含上文辨析的用词。</li>
+<li>§3.4 <em lang="en">Startups and investment</em>（<code>#a27J</code>）：公司与招聘的描述均为书中当时的叙述，不是独立的因果证据。§3.5 <em lang="en">Conclusion</em>（<code>#a27K</code>）：不把每个人日常可以做的小投入推到下一次赶工之后。</li>
+<li>图书馆业务、分界时刻、两种实现、复核用例、图 3-1 与 40 小时算例均为本站构造，不是原书案例、图表或测量。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch02.html" rel="prev"><span class="page-label">← 上一页 · 第 2 章</span><span class="page-title">复杂性的本质</span></a>
+  <a class="page-link next" href="../index.html#chapters" rel="next"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍概览与目录</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

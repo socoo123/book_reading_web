@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="384" height="468" viewBox="0 0 384 468" role="img" aria-labelledby="title desc">
+  <title id="title">谁还要知道是 3 天还是 5 天？</title>
+  <desc id="desc">两种备选设计。甲：通知、页面和到期任务各自决定天数，把它和确认时刻交给一个小函数。乙：预约确认时选当时的政策并保存截止时刻；通知、页面和任务接收这份结果，不必再选天数。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#27372f;--line:#637268;--muted:#46574c;--box:#f0eee5;--promise:#e4eee6}
+    @media(prefers-color-scheme:dark){:root{--paper:#202623;--ink:#f2f3e9;--line:#a6b8aa;--muted:#c1cec3;--box:#353a32;--promise:#2d443a}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}.heading{font-size:19px;font-weight:650}.node{stroke:var(--line);stroke-width:1.3}.label{font-size:18px;font-weight:600;text-anchor:middle}.detail{font-size:16px;text-anchor:middle}.flow{fill:none;stroke:var(--line);stroke-width:1.8;marker-end:url(#tip)}.edge{font-size:15px;fill:var(--muted)}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="384" height="468" fill="var(--paper)"/>
+  <text class="heading" x="22" y="31">甲｜拆小计算，使用方选天数</text>
+  <rect class="node" x="22" y="45" width="340" height="63" rx="8" fill="var(--box)"/>
+  <text class="label" x="192" y="71">通知、页面、到期任务</text>
+  <text class="detail" x="192" y="95">各自判断该用 3 天还是 5 天</text>
+  <path class="flow" d="M77 109v44"/><text class="edge" x="91" y="138">传入确认时刻和天数</text>
+  <rect class="node" x="22" y="156" width="340" height="63" rx="8" fill="var(--box)"/>
+  <text class="label" x="192" y="182">计算函数</text>
+  <text class="detail" x="192" y="206">按传入的天数求截止时刻</text>
+  <path d="M22 234h340" stroke="var(--line)" stroke-dasharray="3 5"/>
+  <text class="heading" x="22" y="262">乙｜在确认时记下承诺</text>
+  <rect class="node" x="22" y="276" width="340" height="63" rx="8" fill="var(--promise)"/>
+  <text class="label" x="192" y="302">预约确认</text>
+  <text class="detail" x="192" y="326">选当时的政策，保存截止时刻</text>
+  <path class="flow" d="M77 340v44"/><text class="edge" x="91" y="369">交付已确定的截止时刻</text>
+  <rect class="node" x="22" y="387" width="340" height="63" rx="8" fill="var(--promise)"/>
+  <text class="label" x="192" y="413">通知、页面、到期任务</text>
+  <text class="detail" x="192" y="437">读取承诺，不再选择天数</text>
+</svg>

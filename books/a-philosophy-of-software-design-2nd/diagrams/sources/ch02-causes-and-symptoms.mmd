@@ -1,0 +1,16 @@
+flowchart TB
+  accTitle: 两种原因，三种症状
+  accDescr: 依赖引起变更放大和认知负荷；晦涩性使关键信息难以发现，导致认知负荷和未知的未知。
+  subgraph causes[原因：系统的结构]
+    D["依赖"]
+    O["晦涩性"]
+  end
+  subgraph symptoms[症状：修改时的困难]
+    A["变更放大<br/>改动多处"]
+    C["认知负荷<br/>要记得多"]
+    U["未知的未知<br/>不知漏查"]
+  end
+  D --> A
+  D --> C
+  O --> C
+  O --> U

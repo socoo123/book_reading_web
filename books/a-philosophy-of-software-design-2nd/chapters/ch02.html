@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 2 章中文导读：用网页横幅和图书馆预约区分三种复杂性症状与两种原因，演算开发时间权重，核对新旧预约的截止边界。">
+  <title>第 2 章｜复杂性的本质 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 2 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#definition">§2.1　谁在改什么，才决定复杂不复杂</a></li>
+<li><a href="#symptoms">§2.2　三种症状：改几处、要懂多少、会漏什么</a></li>
+<li><a href="#causes">§2.3　两种原因：依赖与晦涩性</a></li>
+<li><a href="#increments">§2.4　复杂性怎样一笔笔积累</a></li>
+<li><a href="#review">§2.5　用一张旧单和一张新单复核</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html" aria-current="page">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+<header class="article-header"><h1>第 2 章｜复杂性的本质</h1><p class="article-deck"><span lang="en">The Nature of Complexity</span> · 改一个期限之前，怎样知道要动几处、要懂什么，以及有没有被漏掉的地方？</p></header>
+<p>图书馆把预约书的保留期从 3 天延到 5 天，先前已经成立的预约仍按 3 天。上线后，一位读者按通知上的日期来取书，书却已经转给了下一位。假如通知没错，错的代码该去哪里找？</p>
+<p>在这个本站假设里，减法和加法都不难。难的是发现：除了给读者算截止时间，还有一个夜间任务在决定什么时候释放图书。Ousterhout 在本章给了一种读设计的次序：先看一次具体修改让人卡在哪儿，再追问是什么结构造成了这种困难。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#definition">§2.1　谁在改什么，才决定复杂不复杂</a></li>
+<li><a href="#symptoms">§2.2　三种症状：改几处、要懂多少、会漏什么</a></li>
+<li><a href="#causes">§2.3　两种原因：依赖与晦涩性</a></li>
+<li><a href="#increments">§2.4　复杂性怎样一笔笔积累</a></li>
+<li><a href="#review">§2.5　用一张旧单和一张新单复核</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html" aria-current="page">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="definition">
+<h2>§2.1　谁在改什么，才决定复杂不复杂</h2>
+<p>本书所说的<strong>复杂性</strong>，是软件系统的结构给理解和修改造成的困难。它是开发者在某一时刻、为完成某个目标所遇到的，不是功能数或代码行数。一个藏着复杂检索算法的大系统，如果改保留期的人不需要学检索，算法不会给这次修改增加多少负担；相反，一个只含两个脚本的小系统，只要没人说得清它们何时必须同改，也可能很复杂。</p>
+<p>§2.1 在讨论哪些活动最常发生之后，用一个粗略的式子概括这个想法。电子书在这里嵌入的是公式图，求和下标是部件 <var>p</var>：</p>
+<p><span role="math" aria-label="系统整体复杂性 C，等于对各个部分 p 的局部复杂性 c 下标 p 与开发时间占比 t 下标 p 的乘积求和。"><var>C</var> = ∑<sub>p</sub> <var>c</var><sub>p</sub> <var>t</var><sub>p</sub></span></p>
+<p>把系统的各个部分记作 <em>p</em>；每一部分的难度是 <em>cₚ</em>，开发者花在那里的工作时间占比是 <em>tₚ</em>。每项难度乘自己的时间占比，再加总，就是整体复杂性 <em>C</em> 的一种近似表达。权重不是该部分的代码占比，更不是线上程序的运行时长。若把同一段开发时间不重不漏地分给各部分，权重之和就是 1。</p>
+<p><strong>本站演算。</strong> 假设本轮维护共 10 人时，8 人时花在预约日常流程，2 人时花在旧档转换；在同一个假想尺度上，给这两部分的难度分别记 3 和 8。则 C = 3 × (8/10) + 8 × (2/10) = 2.4 + 1.6 = 4。在权重不变的前提下，把日常流程的难度从 3 降到 2，结果变成 3.2；只把旧档从 8 降到 7，结果是 3.8。同样少一分，少在常碰的地方更有用。</p>
+<p>这里的难度分是为演算自定的，4 不是工时，作者也没给复杂性定一套评分量表。若下月全员要迁旧档，原权重就失效；罕见但会丢失预约的事故，也不能用小权重豁免。作者强调的是把困难隔离在日常修改不必碰的地方，而不是给最难的文件排座次。一个有用的判断人选是<strong>没写这段代码的同事</strong>：作者觉得一目了然、同事却翻了半天，不妨先听同事说究竟缺了哪条线索。</p>
+</section>
+<section id="symptoms">
+<h2>§2.2　三种症状：改几处、要懂多少、会漏什么</h2>
+<ol>
+<li><strong>变更放大（change amplification）：一个决定，要改几处？</strong> 若柜台、邮件模板和到期任务都各算一次“保留 3 天”，即使把这三处完整列在清单上，把新规改对仍得逐处动手。困难在必须同步修改，不在程序一共分成几个模块。</li>
+<li><strong>认知负荷（cognitive load）：动手前要同时知道什么？</strong> 即使只改一行，也可能必须先弄清哪类预约用旧约、从何时起算、截止时刻能不能取。书中的例子是 C 函数分配内存、返回指针，却由调用者负责释放；写对调用语句还不够，忘记后半份约定就会泄漏。若分配模块能一并承担释放责任，调用者少背一条规则，纵使实现多几行，使用起来也可能更简单。</li>
+<li><strong>未知的未知（unknown unknowns）：我知道自己还应该查什么吗？</strong> 改通知的人甚至不知道夜间任务另算期限，就不会把它列进清单。“知道有个夜间任务但还没读懂”是已知的学习负担；“以为查完了，压根没想到有个任务要查”才是这里的未知。作者认为这一种最危险：前两种的范围若已明确，付出额外工作仍可能改对；第三种连有没有缺口都难判断。</li>
+</ol>
+<h3>原书的网页横幅：一次集中定义，解决了哪一种困难？</h3>
+<p>原书 §2.2 的图 2.1 画的不是三套配色，而是同一条视觉规则的三种写法。<strong>(a)</strong> 各页把横幅背景写死为 <code>bg = "red"</code>，换色就要逐页修改。<strong>(b)</strong> 各页写 <code>bg = bannerBg</code>，红色只在共享变量里定义；改一处就能换掉所有横幅的底色，各页对这个名字的依赖是明摆着的。</p>
+<p><strong>(c)</strong> 各页的背景仍然引用 <code>bannerBg</code>，但少数页又直接写了 <code>emph = "darkred"</code>。要求是强调色比背景深；只换全站背景不会带着这些字面值一起换。即使搜得出 <code>bannerBg</code> 的所有引用，也不能从这个引用列表分辨谁另写了强调色。只有知道“还得查强调色”的人，才会想去逐页确认。这就是“知道要改很多处”和“不知道还有地方要改”的区别。</p>
+</section>
+<section id="causes">
+<h2>§2.3　两种原因：依赖与晦涩性</h2>
+<p><strong>依赖（dependency）</strong>意味着不能孤立地理解或修改某段代码，必须考虑另一处，必要时还要跟着改。两段没有互相调用的代码也可以有依赖：所有页面的背景必须一致，所有告知期限的地方必须兑现同一笔预约的承诺。反过来，有依赖并非设计失败。图 2.1(b) 用页面对一个取色接口的明确依赖，替换了页面彼此保持一致的隐含约束。目标是让留下来的联系少一些、简单些、找得到，不是消灭接口。</p>
+<p><strong>晦涩性（obscurity）</strong>是重要信息不明显。一个字段叫 <code>time</code>，既没说它是起点还是终点，也没说单位；一个到期任务的输入只有预约创建时间，接口却没交代它还假定“所有预约都是 3 天”。前者甚至不用跨模块就让人困惑；后者是依赖和晦涩性同时出现。补一句单位说明能解决前者，但要求每个调用者读一份长文、记住所有历史版本，不如让调用者直接拿到这笔预约已承诺的截止时刻。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch02-causes-and-symptoms.svg" target="_blank" rel="noopener" aria-label="放大查看：两种原因，三种症状（在新标签页打开）"><img src="../diagrams/exports/ch02-causes-and-symptoms.svg" width="346" height="288" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="依赖指向变更放大和认知负荷；晦涩性指向认知负荷和未知的未知。两条原因线在认知负荷相交。"></a><figcaption>图 2-1｜两种原因，三种症状。顺着箭头读是作者在 §2.3 给出的解释；逆着箭头查，则是本站的诊断用法：发现认知负荷高，既要找跨部件的约束，也要找没说清的信息。此图为本站整理，并非原书图 2.1。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch02-causes-and-symptoms.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p>分清原因会改变修法。给三份独立的计算各写一句醒目的注释，可能让人不再漏查，却仍然要同步改三份；把三个入口并为一个函数，若参数仍叫 <code>time</code>，人还是不知道应传哪一个时刻。判断改进是否有效，要分别问：下一次是否还得多处同步？该知道的事是否从接口就看得出来？</p>
+</section>
+<section id="increments">
+<h2>§2.4　复杂性怎样一笔笔积累</h2>
+<p>设想预约功能的来历。最初只有柜台，开发者在那里计算截止时间。后来上线提醒邮件，为了让邮件能独立生成，模板里又写一次“保留 3 天”。再后来馆员不愿每天手动整理书架，夜间任务也按预约年龄满 3 天释放。每次需求都能单独演示成功，每个人只加了一条小规则；直到期限要分新旧，三处才同时成了约束，事后却很难指出是哪一次提交“弄坏了设计”。</p>
+<p>§2.4 的要点不是复杂性在数学上每次等量递增，而是一个依赖或一处不清楚通常不至于造成显眼的后果；同类让步叠起来，后来几乎每个改动都会撞上几个。事后清掉其中一处，剩下的仍使人觉得难改，团队便更难为清理争取时间。作者因此主张对新增复杂性采取“零容忍”的态度。这里不能理解成系统不得有依赖：§2.3 刚说明接口本就会制造依赖。落在这个案例上，是在第二处开始抄期限时就追问：它真需要重新计算，还是只要读结果？</p>
+</section>
+<section id="review">
+<h2>§2.5　用一张旧单和一张新单复核</h2>
+<p>网页背景可以读“今天的颜色”，预约却不能次次读“今天的保留天数”。颜色一改，旧页面本来就应该一起变；新规一改，旧预约的承诺恰恰不该变。<strong>集中的是作决定的责任，不是把所有年代的决定换成同一个现值。</strong> 本站的一种做法：在预约成立并开始保留时，用当时的规则确定并保留截止时刻；柜台显示、邮件通知、夜间释放都读这一笔的截止时刻。若历史记录没存这个事实，应先找当时有效的规则或通知凭据，不能拿现行配置冒充旧约。</p>
+<p><strong>本站复核。</strong> 设切换时刻为 T，恰在 T 成立的预约适用新规。本例只看成立即开始保留的预约，1 天取连续 24 小时；到达截止时刻即不可取，不涉及闭馆顺延。下面两个输入足以拆穿两种看似合理的错误改法：</p>
+<ul>
+<li><strong>旧单：T 前 24 小时成立。</strong> 原截止为 T − 24 小时 + 72 小时 = T + 48 小时。切换规则后再查看柜台、重发邮件，它们都应仍显示 T + 48 小时；在该时刻运行到期任务，它应释放这本书。若统一用今天的 5 天重算，就会得到 T + 96 小时，擅自延长了旧约。</li>
+<li><strong>新单：恰在 T 成立。</strong> 截止为 T + 120 小时，柜台和邮件都应如此。在 T + 72 小时运行到期任务，它不应释放；到 T + 120 小时才应释放。如果只改通知，遗留任务仍按 3 天工作，读者会拿着尚未到期的通知扑空。</li>
+</ul>
+<p>复核时不要只调用计算函数两次。沿每一笔预约实际经过的柜台查询、邮件重发、到期任务对同一记录核对，才能检查是否有人还在背后重算。这两个例子不能证明系统没有遗漏的消费者，但比“搜一遍数字 3”更贴近真正要守住的承诺。§2.5 的结论也落在这里：复杂性让既有代码更难改，也让修改更容易出错。下一章再问，既然当下交付没有暴露这些问题，为什么还要主动付出设计成本？</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em lang="en">A Philosophy of Software Design</em>，英文第二版 EPUB（版权页记为 2021 年 7 月，v2.0）。在电子书目录打开第 2 章 <em lang="en">The Nature of Complexity</em>；下列 <code>#</code> 标识均位于包内同一章文件 <code>OEBPS/part0006.xhtml</code>，不依赖阅读器的分页方式。</p>
+<ul>
+<li>§2.1 <em lang="en">Complexity defined</em>（<code>#a279</code>）：从开发者的具体任务定义复杂性，继而按工作时间加权，最后对照代码读者与作者的体验。公式位于本节的 <code>OEBPS/image_rsrc2H6.jpg</code>；图下的段落解释每个符号。</li>
+<li>§2.2 <em lang="en">Symptoms of complexity</em>（<code>#a27A</code>）：按变更放大、认知负荷与未知的未知展开，包括 C 函数的释放责任。网页配色图 2.1 的图注锚点是 <code>#a2CU</code>，原图为 <code>OEBPS/image_rsrc2H7.jpg</code>；(c) 中只有部分页面显式指定强调色。</li>
+<li>§2.3 <em lang="en">Causes of complexity</em>（<code>#a27B</code>）：从依赖的定义回看取色接口，再讨论晦涩性。本站关系图的四条箭头依据本节末段，不是从网页示意图推断出来的。</li>
+<li>§2.4 <em lang="en">Complexity is incremental</em>（<code>#a27C</code>）：解释许多小依赖、小疑点如何积累，以及为何事后去掉一个也很难见效。§2.5 <em lang="en">Conclusion</em>（<code>#a27D</code>）收束到既有代码的修改成本与风险。</li>
+<li>时间权重示例的分数和工时、图书馆预约情境、切换时刻与验收例、本文关系图均为本站构造，不是原书实验、馆务政策或作者指定的实现。网页配色、C 函数例和两组术语的关系来自原书。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch01.html" rel="prev"><span class="page-label">← 上一页 · 第 1 章</span><span class="page-title">引言：软件设计的核心是复杂性</span></a>
+  <a class="page-link next" href="ch03.html" rel="next"><span class="page-label">下一页 · 第 3 章 →</span><span class="page-title">仅有可运行的代码还不够</span></a>
+  <a class="pagination-home" href="../index.html#chapters">书籍概览与目录</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

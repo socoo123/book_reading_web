@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书籍概览 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title><meta name="description" content="John Ousterhout 的软件设计笔记：用两张取书单理解复杂性、问题分解与设计投入。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>架构提升读书笔记</a>
+    <span class="header-caption" lang="en">A PERSONAL LIBRARY</span>
+    <div class="theme-control" role="group" aria-label="外观" hidden>
+      <button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button>
+      <button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button>
+      <button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button>
+    </div>
+  </div></header>
+<main id="main" class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">书架</a></li><li aria-current="page">书籍概览</li></ol></nav>
+<div class="book-overview"><div class="overview-cover"><div class="book-cover"><img src="../../assets/covers/a-philosophy-of-software-design-2nd.jpg" width="816" height="1019" alt="A Philosophy of Software Design 英文第二版封面"></div><p class="cover-caption">英文第二版封面 · Yaknyam Press</p></div>
+<section class="book-frontmatter" aria-labelledby="book-title"><p class="eyebrow">BOOK 007 / 软件设计</p><h1 id="book-title">软件设计的哲学（第 2 版）</h1><p class="book-subtitle" lang="en">A Philosophy of Software Design</p>
+<p class="book-description">图书馆把新预约的保留期从三天延长到五天。通知还没到期，书却已经被后台释放。看上去只需改个数字，为什么柜台、通知和后台的维护者都得重新弄懂一遍馆规？这是一道贯穿前三章的本站练习，也是读这本书的入口：设计做得好，下一位改程序的人可以少知道哪些事？</p>
+<p class="book-description">John Ousterhout 从自己的工程实践与斯坦福 CS 190 课程出发，把设计当作一件可以通过评审和改写来练习的事。适合已经会写代码、开始维护别人作品的开发者，也适合带着一次实际改动组织评审的团队。书里的建议用来比较方案，不用来给类的大小、注释的数量或设计工时划及格线。</p>
+<p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览目录</a></p><dl class="metadata"><dt>作者</dt><dd lang="en">John Ousterhout</dd><dt>底本</dt><dd>Yaknyam Press，2021 年 7 月，英文第二版 v2.0（EPUB）</dd><dt>版权页 ISBN</dt><dd>978-1-7321022-1-7</dd><dt>已收录</dt><dd>前言与第 1–3 章 · 共 22 章</dd></dl>
+<p class="source-note">底本版权页与<a href="https://web.stanford.edu/~ouster/cgi-bin/book.php">作者的版本说明</a>确认版次。第二版重写了第 6 章，新增第 21 章，还在方法长度和注释问题上与《代码整洁之道》对读。本站按 EPUB 的章、小节和图号定位，不引用阅读器随字号变化的页数。</p></section>
+<section class="book-directory" id="chapters" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>前言 · 二十二章</span></div><p class="directory-note">按原书章号顺读。先用前言的两张样单约定什么叫“改对了”，再从结构、诊断、投资三个角度重看同一次改动。</p>
+<a class="chapter-entry" href="preface.html"><span class="entry-number">序</span><span><strong>怎样练习设计判断</strong><small lang="en">Preface</small><small>为什么要把同一份程序再写一稿？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch01.html"><span class="entry-number">01</span><span><strong>引言：软件设计的核心是复杂性</strong><small lang="en">Introduction (It’s All About Complexity)</small><small>两段代码都通过类型检查，为什么还是一起算错了旧单的期限？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch02.html"><span class="entry-number">02</span><span><strong>复杂性的本质</strong><small lang="en">The Nature of Complexity</small><small>哪些地方要改、得记住什么、还有哪里没想到？原书用网页配色把三者区分开。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch03.html"><span class="entry-number">03</span><span><strong>仅有可运行的代码还不够</strong><small lang="en">Working Code Isn’t Enough (Strategic vs. Tactical Programming)</small><small>两种方案今天都能工作。下一次改成七天，今天省下的工作由谁承担？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<h3>后续章节 <small>／ 尚未收录</small></h3><p class="book-description">以下按后续批次分组，组名为本站导读，不是原书分篇。</p>
+<h4>模块的深度与边界</h4><ol start="4"><li>模块应该有深度</li><li>信息隐藏与信息泄漏</li><li>通用模块更有深度</li></ol>
+<h4>分层与分解</h4><ol start="7"><li>不同的层次，不同的抽象</li><li>把复杂性往下放</li><li>放在一起还是分开？</li></ol>
+<h4>比较接口与方案</h4><ol start="10"><li>通过定义消除错误</li><li>设计两次</li></ol>
+<h4>写给代码读者</h4><ol start="12"><li>为什么要写注释？四种借口</li><li>注释应该说明从代码中看不出的事</li><li>选择名称</li><li>先写注释</li></ol>
+<h4>维护与可读性</h4><ol start="16"><li>修改已有代码</li><li>一致性</li><li>代码应当显而易见</li></ol>
+<h4>检验设计选择</h4><ol start="19"><li>软件开发趋势</li><li>面向性能做设计</li><li>决定什么重要</li><li>结语</li></ol>
+<p class="directory-note">书末另有设计原则汇总与设计警讯汇总，随最后一批整合。</p></section></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
