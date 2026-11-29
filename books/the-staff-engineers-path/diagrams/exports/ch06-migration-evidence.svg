@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="542" height="318" viewBox="0 0 542 318" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同样没迁移，缺的是什么？</title>
+  <desc id="desc">迁移的三条独立线索：有改动清单却没空，发起方可代改并请对方审；新版缺必要功能，先补缺口；新项目仍从旧模板开始，先改默认入口。 每行独立，不是处理顺序。</desc>
+  <style>:root{--paper:#fcfbf8;--ink:#292824;--muted:#605b51;--line:#746d5e;--soft:#efede7;--accent:#814229;--wash:#f4ebdd}@media (prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--muted:#c0bcb3;--line:#aca596;--soft:#2d2c29;--accent:#e1a78b;--wash:#383027}}</style>
+  <rect width="542" height="318" fill="var(--paper)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="16" y="39.00" font-size="27" fill="var(--ink)">同样没迁移，缺的是什么？</text>
+    <text x="28" y="77.00" font-size="20" fill="var(--muted)">查到的事实</text>
+    <text x="308" y="77.00" font-size="20" fill="var(--accent)">可尝试的干预</text>
+    <path d="M24 92 Q129 91.3 234 92.2 Q244 92.5 244 102 L243.7 138 Q243.6 148 234 148 Q129 148.7 24 147.7 Q14 148 14 138 L14.3 102 Q14 92 24 92 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="1.7"/>
+    <path d="M304 92 Q411 91.3 518 92.2 Q528 92.5 528 102 L527.7 138 Q527.6 148 518 148 Q411 148.7 304 147.7 Q294 148 294 138 L294.3 102 Q294 92 304 92 Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.7"/>
+    <path d="M249 120 Q269 119.2 287 120 M279 115 L287 120 L279 125" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="28" y="127.00" font-size="22" fill="var(--ink)">改法清楚，没有人手</text>
+    <text x="308" y="127.00" font-size="22" fill="var(--ink)">发起方代改，对方审</text>
+    <path d="M24 168 Q129 167.3 234 168.2 Q244 168.5 244 178 L243.7 214 Q243.6 224 234 224 Q129 224.7 24 223.7 Q14 224 14 214 L14.3 178 Q14 168 24 168 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="1.7"/>
+    <path d="M304 168 Q411 167.3 518 168.2 Q528 168.5 528 178 L527.7 214 Q527.6 224 518 224 Q411 224.7 304 223.7 Q294 224 294 214 L294.3 178 Q294 168 304 168 Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.7"/>
+    <path d="M249 196 Q269 195.2 287 196 M279 191 L287 196 L279 201" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="28" y="203.00" font-size="22" fill="var(--ink)">新端点缺必要功能</text>
+    <text x="308" y="203.00" font-size="22" fill="var(--ink)">补齐功能，再约切换</text>
+    <path d="M24 244 Q129 243.3 234 244.2 Q244 244.5 244 254 L243.7 290 Q243.6 300 234 300 Q129 300.7 24 299.7 Q14 300 14 290 L14.3 254 Q14 244 24 244 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="1.7"/>
+    <path d="M304 244 Q411 243.3 518 244.2 Q528 244.5 528 254 L527.7 290 Q527.6 300 518 300 Q411 300.7 304 299.7 Q294 300 294 290 L294.3 254 Q294 244 304 244 Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.7"/>
+    <path d="M249 272 Q269 271.2 287 272 M279 267 L287 272 L279 277" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="28" y="279.00" font-size="22" fill="var(--ink)">新项目仍用旧模板</text>
+    <text x="308" y="279.00" font-size="22" fill="var(--ink)">把新版设为默认</text>
+  </g>
+</svg>

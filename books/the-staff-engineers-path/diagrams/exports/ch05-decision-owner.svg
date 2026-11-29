@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="482" viewBox="0 0 460 482" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">缺了退款明细，谁拍板？</title>
+  <desc id="desc">联调缺少跨月退款明细：若换数据来源仍能按承诺交付，由工具组负责人决定；若须缩小试点，则由有权改范围的支持者决定。两种结果都要让试点人员知情。实线表示将决定交给相应负责人，虚线表示通知。</desc>
+  <style>:root{--paper:#fcfbf8;--ink:#292824;--muted:#605b51;--line:#746d5e;--soft:#efede7;--accent:#87452f;--wash:#f4ebdd} @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--muted:#c0bcb3;--line:#aca596;--soft:#2d2c29;--accent:#e1a78b;--wash:#383027}}</style>
+  <rect width="460" height="482" fill="var(--paper)"/>
+  <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M52 85 Q230 84 408 85 Q420 85 420 97 L420 145 Q420 157 408 157 Q211 158 52 157 Q40 157 40 145 L40 97 Q40 85 52 85 Z" fill="var(--wash)" stroke="var(--accent)"/>
+  <path d="M22 208 Q115 209 208 208 Q220 208 220 220 L220 314 Q220 326 208 326 Q104.5 325 22 326 Q10 326 10 314 L10 220 Q10 208 22 208 Z" fill="var(--soft)" stroke="var(--line)"/>
+  <path d="M252 208 Q345 207 438 208 Q450 208 450 220 L450 314 Q450 326 438 326 Q334.5 327 252 326 Q240 326 240 314 L240 220 Q240 208 252 208 Z" fill="var(--soft)" stroke="var(--line)"/>
+  <path d="M42 386 Q230 387 418 386 Q430 386 430 398 L430 448 Q430 460 418 460 Q210 459 42 460 Q30 460 30 448 L30 398 Q30 386 42 386 Z" fill="var(--paper)" stroke="var(--line)"/>
+  <g stroke="var(--accent)"><path d="M166 161 Q142.5 181.5 115 204"/><path d="M126.4 200.4 L115 204 120.4 193.4"/></g>
+  <g stroke="var(--accent)"><path d="M294 161 Q321.5 181.5 345 204"/><path d="M339.6 193.4 L345 204 333.6 200.4"/></g>
+  <g stroke="var(--line)"><path d="M115 330 Q142.5 355 166 382" stroke-dasharray="6 5"/><path d="M161.6 370.9 L166 382 155.0 377.4"/></g>
+  <g stroke="var(--line)"><path d="M345 330 Q321.5 355 294 382" stroke-dasharray="6 5"/><path d="M305.0 377.4 L294 382 298.4 370.9"/></g>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <text x="20" y="37" font-size="27" fill="var(--ink)">缺了退款明细，谁拍板？</text>
+  <text x="20" y="65" font-size="18" fill="var(--muted)">笔记假设 · 对账单试点</text>
+  <text x="67" y="117" font-size="23" fill="var(--ink)">新接口取不到跨月退款明细</text>
+  <text x="67" y="146" font-size="18" fill="var(--accent)">先向财务核实影响</text>
+  <text x="28" y="241" font-size="18" fill="var(--muted)">仍可如约交付</text>
+  <text x="28" y="275" font-size="23" fill="var(--ink)">换数据来源</text>
+  <text x="28" y="311" font-size="19" fill="var(--ink)">工具组负责人定</text>
+  <text x="258" y="241" font-size="18" fill="var(--muted)">需要改变承诺</text>
+  <text x="258" y="275" font-size="23" fill="var(--ink)">缩小试点范围</text>
+  <text x="258" y="311" font-size="19" fill="var(--ink)">发起支持者定</text>
+  <text x="54" y="419" font-size="23" fill="var(--ink)">知会财务及试点人员</text>
+  <text x="54" y="450" font-size="19" fill="var(--muted)">谁能试用，谁须继续走人工流程</text>
+  </g>
+</svg>

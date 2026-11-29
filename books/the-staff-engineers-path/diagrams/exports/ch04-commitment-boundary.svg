@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 350" width="464" height="350" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">周三评审后，谁负责下一步？</title>
+  <desc id="desc">同一场上线评审，接下全部待办时团队继续等你排演练；若约定只做一次评审，后续演练由项目负责人安排。</desc>
+  <style>
+    :root{--paper:#fcfbf8;--ink:#292824;--muted:#605b51;--edge:#746d5e;--accent:#82442f;--wash:#f4ebdd;--soft:#efede7}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--muted:#c0bcb3;--edge:#aca596;--accent:#e1a78b;--wash:#383027;--soft:#2d2c29}}
+    text{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;text-anchor:middle}
+  </style>
+  <rect width="464" height="350" fill="var(--paper)"/>
+  <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 16 Q232 15.3 397 16.4 Q406.3 16 406 26 L405.8 74 Q406 84 396 84 Q232 84.7 68 83.8 Q58 84 58.1 74 L58 26 Q58 16.1 68 16 Z" fill="var(--paper)" stroke="var(--edge)"/>
+    <path d="M22 133 Q117 132.3 213 133.4 Q222.3 133 222 143 L221.8 197 Q222 207 212 207 Q117 207.7 22 206.8 Q12 207 12.1 197 L12 143 Q12 133.1 22 133 Z" fill="var(--soft)" stroke="var(--edge)"/>
+    <path d="M252 133 Q347 132.3 443 133.4 Q452.3 133 452 143 L451.8 197 Q452 207 442 207 Q347 207.7 252 206.8 Q242 207 242.1 197 L242 143 Q242 133.1 252 133 Z" fill="var(--wash)" stroke="var(--accent)" stroke-dasharray="7 5"/>
+    <path d="M22 260 Q117 259.3 213 260.4 Q222.3 260 222 270 L221.8 324 Q222 334 212 334 Q117 334.7 22 333.8 Q12 334 12.1 324 L12 270 Q12 260.1 22 260 Z" fill="var(--soft)" stroke="var(--edge)"/>
+    <path d="M252 260 Q347 259.3 443 260.4 Q452.3 260 452 270 L451.8 324 Q452 334 442 334 Q347 334.7 252 333.8 Q242 334 242.1 324 L242 270 Q242 260.1 252 260 Z" fill="var(--wash)" stroke="var(--accent)" stroke-dasharray="7 5"/>
+    <g fill="none" stroke="var(--edge)"><path d="M161 88 Q139.6 107.5 117 127"/><path d="M121.1 118.0 L117 127 126.4 124.0"/></g>
+    <g fill="none" stroke="var(--accent)"><path d="M303 88 Q325.6 107.5 347 127" stroke-dasharray="7 5"/><path d="M337.6 124.0 L347 127 342.9 118.0"/></g>
+    <g fill="none" stroke="var(--edge)"><path d="M117 211 Q117.6 232.5 117 254"/><path d="M113.0 245.0 L117 254 121.0 245.0"/></g>
+    <g fill="none" stroke="var(--accent)"><path d="M347 211 Q347.6 232.5 347 254" stroke-dasharray="7 5"/><path d="M343.0 245.0 L347 254 351.0 245.0"/></g>
+  </g>
+  <text x="232" y="46" font-size="21" fill="var(--ink)">周三 · 同一场上线评审</text>
+  <text x="232" y="73" font-size="18" fill="var(--muted)">行程上都是一小时</text>
+  <text x="117" y="163" font-size="21" fill="var(--edge)">未约定退出</text>
+  <text x="117" y="190" font-size="18" fill="var(--ink)">你接下全部待办</text>
+  <text x="347" y="163" font-size="21" fill="var(--accent)">只评审一次</text>
+  <text x="347" y="190" font-size="18" fill="var(--ink)">你列出待演练的风险</text>
+  <text x="117" y="290" font-size="21" fill="var(--edge)">上线前</text>
+  <text x="117" y="317" font-size="18" fill="var(--ink)">团队等你安排演练</text>
+  <text x="347" y="290" font-size="21" fill="var(--accent)">上线前</text>
+  <text x="347" y="317" font-size="18" fill="var(--ink)">项目负责人安排演练</text>
+</svg>

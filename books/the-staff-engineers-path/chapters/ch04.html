@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 章｜分配有限时间 · The Staff Engineer’s Path · 中文读书笔记</title>
+  <meta name="description" content="一场临时评审会会占掉哪项原有承诺？从精力、生活质量、可信度、社会资本和技能，看 Staff 工程师如何接手、交接或拒绝项目。">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html" lang="en">The Staff Engineer’s Path</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 4 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页目录"><h2>本页目录</h2><ul>
+<li><a href="#calendar">没开会的半天，原本要交付什么？</a></li>
+<li><a href="#energy">人有空，不等于还能做判断</a></li>
+<li><a href="#trust">别人相信你会做，和愿意帮你做，是两回事</a></li>
+<li><a href="#selection">邀请到来时，先分清为什么是你</a></li>
+<li><a href="#shape">这“一小时”在上线前会长成什么？</a></li>
+<li><a href="#answer">如果不能照原样答应，还有哪些选择？</a></li>
+<li><a href="#examples">同样是好机会，为什么不做同一个选择？</a></li>
+      </ul><p class="toc-note"><a href="../index.html">← 书籍概览</a></p></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 4 章｜分配有限时间</h1><p class="article-deck"><span lang="en">Finite Time</span> · 答应周三来帮一小时，你把周五的什么也答应出去了？</p></header>
+<p><strong>笔记假设。</strong> 周五，两个团队等着用你写的回退方案演练账单迁移；周四，你还要做例行的值班交接。周一，另一支团队请你周三去评审报表服务的上线方案：“我们只占你一个小时。”你对这项服务很熟，日历上那天上午也确实没有会。你怎么回？</p>
+<p>在<a href="ch03.html">第 3 章「形成技术方向」</a>里，工程师选择的是组织应该往哪里去。这一章换了个尺度：即使三个团队做的事都值得做，为什么其中一件要占用<strong>你</strong>的这个上午？Reilly 刚入行时，一度把前辈不肯马上解决问题理解成他们不在乎。等到她自己看得见一长串真问题，才发现“这个问题存在”并不能推出“由我现在接下它”。</p>
+        <details class="mobile-toc"><summary>本页目录 · 7 个小节</summary><nav aria-label="移动端本页目录"><ul>
+<li><a href="#calendar">没开会的半天，原本要交付什么？</a></li>
+<li><a href="#energy">人有空，不等于还能做判断</a></li>
+<li><a href="#trust">别人相信你会做，和愿意帮你做，是两回事</a></li>
+<li><a href="#selection">邀请到来时，先分清为什么是你</a></li>
+<li><a href="#shape">这“一小时”在上线前会长成什么？</a></li>
+<li><a href="#answer">如果不能照原样答应，还有哪些选择？</a></li>
+<li><a href="#examples">同样是好机会，为什么不做同一个选择？</a></li>
+        </ul></nav></details>
+        <section id="calendar">
+<h2><span class="section-number">01</span>没开会的半天，原本要交付什么？</h2>
+<p>只把会议写在日历上，你很容易把空白误认成可供别人预订的时间。其实周三上午是账单迁移两次会议之间唯一够长的空档：你原本要在这里查清旧账单能否重算，写出什么情况下必须回退。把这件具体的事也填进去。下次收到邀请，移动的不再是一块叫“专注”的灰框，而是一项有人等着用的交付。<strong>机会成本（opportunity cost）是为了做这一件而放下的另一件，不是日历上多了几个字。</strong></p>
+<p>把视线拉到一月或一季，先扣掉已经承诺的日常责任：值班、绩效反馈、维护、团队例会。剩下的时间才由项目、学习、带人和随时出现的求助共同使用。也不必每分钟都预留给最要紧的事：发生故障时，若日程上件件都不能动，就只能违约或把工作挤进私人生活。Reilly 建议分清自己通常想工作多久、偶尔能扛到什么程度、再往上哪里会撑不住；<strong>留多少余地取决于来活有多突然，以及手上什么真能往后移。没有适用于所有 Staff 岗位的工时配比。</strong></p>
+<p>若同一项计划连续几周都被挪开，这本身就是线索。是你在逃避一个难开头的决定，还是它的价值已经小到没人愿意为它让路？前者要留出一段能认真想的时间；后者该跟等结果的人讲清楚，撤下承诺。单独增加一个循环提醒，并不会让它比别的事更值得做。</p>
+        </section>
+        <section id="energy">
+<h2><span class="section-number">02</span>人有空，不等于还能做判断</h2>
+<p>Reilly 把时间以外的限制比作一块仪表盘：精力、生活质量、可信度、社会资本和技能。它们不是五项考核分，也没有可以相加的总分。先问工作对组织是否有用、时机是否合适、能否完成，再问“以我的现状接手，哪一项可能先见底”。有些条件是门槛，不是别处的收益可以抵消的扣分。</p>
+<p><strong>精力（energy）</strong>指能在此刻集中注意、形成判断的余力。作者描述自己连开会议后仍有时间读文档，眼睛能看完，脑子却留不住关键细节。对另一个人，恰恰可能是结对讨论让他恢复精神。在假设场景里，不能把回退判断从周三上午平移到周四交接之后，就默认两段时间等价；要看你到时是否还能发现遗漏的失败条件。家里有人需要夜间照顾时，同一个人的答案也会变。</p>
+<p><strong>生活质量（quality of life）</strong>问的是另一件事：就算扛得住，你希望这样的工作怎样占据你的生活？与谁合作、是否认同项目目的、夜里会不会被叫醒、报酬能否支持家人的需要，都可能改变答案。短期为了过一次难关愿意辛苦，不等于乐意把它变成常态。</p>
+<p>精力低的时候，人很容易找看得见结果的小事做。书里借用 Des Traynor 所说的 <em>snacking</em>：顺手修的小问题既真实又有用，甚至有人立刻道谢，于是那些难开头、却会改变团队处境的事一推再推。不是所有小事都该拒绝——花几分钟介绍两位彼此需要的同事，很可能让他们继续往前走。要辨认的是：这件小事到底替谁解除了阻碍，还是只替你暂时免去了面对难题的不适？如果只是累了，休息比再认领一件差事更有用。</p>
+        </section>
+        <section id="trust">
+<h2><span class="section-number">03</span>别人相信你会做，和愿意帮你做，是两回事</h2>
+<p><strong>可信度（credibility）</strong>是别人相信你具备怎样的判断和能力。能把混乱的故障解释清楚、在证据不够时说明不知道什么，和亲手解决技术难题一样，都可以使判断变得可信。总把同一种技术当答案，或长久脱离实现却继续替一线拍板，会伤害这种信任。反过来，只顾局部实现、不问它挡住了哪个业务目标，也可能让负责人不再信赖你。声望本身更不是能力证明；作者在注释里提醒，对能力的判断会受偏见影响。</p>
+<p><strong>社会资本（social capital）</strong>是具体的人愿不愿意为这件事帮你一把，尤其在帮忙对他们并不方便的时候。有人相信你能改好一个系统，却未必愿意把两名工程师借给你。按约交付、在对方受阻时出手、让合作过的人不后悔，会使下一次协作更容易。它不是给人情计分的工具，重点在于：你今天请人承担的代价，会影响他们下次是否还肯听你的建议。</p>
+<p><strong>原书亲历。</strong> Reilly 团队来了一位履历出色的新同事，初期也确实解决了大问题。他发现一个少有改动的系统不符合最佳实践；团队认同系统有毛病，却不觉得值得专门修。凭此前积累的信任，他带两名刚毕业的工程师转做修整。几周后，团队发现这项工作得做几个季度，成本将是原先预估的十倍。他仍坚持，又过了几个月才放弃。代价不止是三个人离开原任务的时间：同事不再像刚开始那样愿意信任他的判断。问题不在于能否指出技术缺陷，而在于请别人为此放下手上的工作后，你愿不愿意根据新证据改主意。</p>
+<p><strong>技能（skills）</strong>关注的是项目结束后，你会比现在多做什么。总接自己做得最稳的那一类项目，团队短期很放心，但你练的仍是原来的本领；旧技能的用处还可能随着工具和环境变化而下降。可以专门学习，也可以在项目里实际运用，或与擅长某事的人并肩工作。先说出希望将来能讲清的一段经历，例如“我带另一个团队独立完成了首次迁移”，再看这次邀请给的究竟是练习机会，还是又一次代他们做完。</p>
+        </section>
+        <section id="selection">
+<h2><span class="section-number">04</span>邀请到来时，先分清为什么是你</h2>
+<p>把所有项目按重要性排序、让每个工程师依次领取，看似公平，却假设人可以互换。一个已经有好负责人的关键项目，不会因为再加一名 Staff 工程师就自动做得更好。相反，排位不高的五分钟引荐也不必等到大项目结束。一个有用的问法是：<strong>如果我不来，具体哪一步会停？如果我来了，哪一步会变得别人也能做？</strong></p>
+<p>被点名让人高兴，但邀请者往往只看得见你已经做出过成绩的那一面。书里还列了其他来路：想练的事可以主动争取，不必等人猜到；自己发起的事则得把争取支持、解释用途、找到人手算进工作，而不只是想象写代码的乐趣。未经邀请介入别人的项目，尤其别提完一个足以让人返工的建议就消失，让团队单独承受后果。</p>
+<p>临时求助要看不回应的后果。事故真的需要你掌握的背景，就该帮忙，并通知原来等你的人；每次只要有事故便冲进去，却会让长期工作反复断线，重回上下文也要花时间。无人认领的琐事要公平分担，有时资深者应主动挡下特别难缠的协调工作。但一个没有决策权、没有退出条件的跨团队工作组，不会因为多了一名资深成员就有能力改变流程。别把“有人来问了”当成对方已经替你做了优先级判断。</p>
+        </section>
+        <section id="shape">
+<h2><span class="section-number">05</span>这“一小时”在上线前会长成什么？</h2>
+<p>项目现在花多少时间，和它在将来要求什么，是两个问题。有的工作获批后才开始吃掉整周，有的只需在开头厘清方向，就适合交接。一场固定会议除了会前准备、会后待办，还可能把唯一完整的半天切成两小段；就算每周都花得起，这个“每周”要持续到什么时候？在接受邀请前问清：<strong>我来产出什么？下一个动作归谁？发生什么就不再需要我？</strong></p>
+<p>回到报表服务的假设。主讲人希望你指出上线风险，你却以为负责人不在，顺手把待办全接走；下周谁来排演练，团队自然又看向你。另一个约定是：你只参加首次评审，列出需要演练的风险；项目负责人据此安排演练、跟进收尾并决定是否上线。两者在周三日历上看起来一模一样，到上线前却成了不同的工作。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch04-commitment-boundary.svg" aria-label="放大图 4-1：同一邀请的两种后续责任"><img src="../diagrams/exports/ch04-commitment-boundary.svg" alt="同一场上线评审，接下全部待办时团队继续等你排演练；若约定只做一次评审，后续演练由项目负责人安排。" width="464" height="350" loading="lazy" style="min-width:0;max-width:34rem;margin-inline:auto"></a><figcaption>图 4-1 · 同一邀请的两种后续责任（笔记假设）。从顶部分别沿两条线往下读：分岔处是评审时的约定，最下方是上线前团队实际找谁。它比较责任的延续，不比较哪种选择更好。 <a href="../diagrams/exports/ch04-commitment-boundary.svg">查看大图</a> · <a href="https://github.com/socoo123/book_reading_web/blob/main/books/the-staff-engineers-path/diagrams/sources/ch04-commitment-boundary.excalidraw">可编辑图源</a></figcaption></figure>
+<p>限次不一定比持续负责更好。如果对方确实缺的是一位贯穿上线的负责人，不能把一次咨询说成已经解决缺口；应该重新谈排期和职责。对于价值或工作量都还不确定的尝试，可以约定先做到哪一步、届时用什么证据继续或停止。若需要交接，接手的人要知道结果由谁负责，也要有时间与权力接下去。退出条件不是你自己日历上的结束日期。</p>
+        </section>
+        <section id="answer">
+<h2><span class="section-number">06</span>如果不能照原样答应，还有哪些选择？</h2>
+<p>先分清两个容易混淆的问题：“这事重要吗？”和“必须由我按这种方式做吗？”后者的答案是否定，并不抹去前者。业务真遇到难关时，可以明知短期会累仍选择顶上去，但要讲明替掉哪项工作、何时退出。如果整个计划只能靠你长期牺牲晚上的时间才能成立，那已经是排人方式有问题，而不是个人不够努力。</p>
+<p>也可以<strong>腾位置或换一种参与方式</strong>。和经理确认哪些仍有人在用，哪些只是你舍不得丢下的旧改进；必要的正式交接，不必要的明确停止，而不是一面答应新项目一面把旧清单留在心里。缺的是练手或乐趣而非时间时，可以用另一项小工作补足；已经没有精力时，额外找个令人振奋的副项目通常只是再加一份负担。</p>
+<p>还可以<strong>让别人领，自己只提供约定的支持</strong>。对你是重复劳动的工作，对同事可能是第一次独立拿结果的机会。先问意愿，约定哪里可以求助，对外说明谁是负责人；不要把台前的展示和决定全留下，只把准备工作交出去。对方第一次未必做得像你一样熟练，这不等于交接失败。若没人接、也没有不可接受的后果，可以明确不做，让这个不理想之处暂时存在，而不是承诺一个不会到来的“等我有空”。</p>
+<p>在笔记的假设里，可以这样答复：“周五两个团队要用回退方案演练，周三上午得留给这件事。评审如果能挪到周三下午，我可以用一小时帮你们列风险；会后由你排演练。如果一定得在上午评审，或者需要我负责到上线，我们就得先和那两个团队谈，哪项承诺可以改。”这样，对方可以改时间、另找负责人，也可以说明为什么报表上线更急。<strong>原本要等到周五才会被发现的冲突，现在就能由受影响的人一起决定。</strong></p>
+        </section>
+        <section id="examples">
+<h2><span class="section-number">07</span>同样是好机会，为什么不做同一个选择？</h2>
+<p>下面四个都是<strong>原书供读者权衡的假设场景</strong>，不是经验证明的最佳做法。Reilly 给出的判断会随当事人的处境而变。</p>
+<p><strong>休假前收到副总裁的全员会邀请。</strong> 一个历时十八个月的项目刚刚成功交付。全员会在休假回来以后，看起来不冲突，可准备演讲会吃掉本来用来恢复的假期。第一次面对这么多听众，可能值得争取；若你已经常做这种演讲，可以推荐真正有贡献、愿意准备但还少被看见的同事。推荐是拿自己的判断为对方背书，不是把来不及做的幻灯片甩给别人。也可以合讲、缩短或推到下次，届时还多一些使用数据。</p>
+<p><strong>加入重大故障指挥轮值。</strong> 指挥跨团队响应能练习在压力下沟通，也能很快看见自己帮了什么；但一周内实际被呼叫的时间少，不等于打断一次夜间睡眠的代价也小。若此时生活里经不起额外的中断，不加入并不说明你缺乏抱负；若想学且扛得住，可以参加一段有期限的轮值再复看。作者举的半年是例子，不是规定。</p>
+<p><strong>终于碰到想做的新项目，却一直是旧流程的联系人。</strong> 你很想学新技术，也愿意为新项目负责；大家却还习惯就测试、入职、上线准备等细节来找你。作者倾向于争取新项目，条件是和经理核实哪些旧流程还需要改、必要工作能交给谁，再把新项目所需的完整时段先排进去。名义上换了项目，人人却仍照旧找你，两边都可能交付不了。</p>
+<p><strong>条件样样好，唯独不想再做。</strong> 经理邀你带业务关键项目，搭档和曝光机会都很好，但新项目日复一日需要做的，正是你已很擅长、却厌倦的工作。可以先问自己愿不愿意辅导另一位负责人，或只帮忙启动；若仍然不想做，就把希望转向的工作告诉经理。这与前一例恰好相反：别为了旧承诺错过想做的事，也别因为别人看好一个机会就误以为自己有义务接受。</p>
+<p>作者在章末讲到，她也曾怕打扰一位过去共事的工程副总裁，连请教都不敢开口。朋友提醒她，可以把问题交给有能力决定如何用时间的人。对于发邀请的人，留给对方真实的拒绝空间；对于收到邀请的人，把答应的范围讲到双方能复述。若这一次选择的是领下整个项目，<a href="ch05.html">第 5 章「带跨团队项目」</a>接着讨论怎样兑现这个承诺。</p>
+        </section>
+        <details class="source-note" id="sources"><summary>来源与原书对应</summary><ul>
+<li>Tanya Reilly，<em>The Staff Engineer’s Path: A Guide for Individual Contributors Navigating Growth and Change</em>，O’Reilly 英文第一版（2022），第 4 章 <em>Finite Time</em>，PDF 191–243。下列数字均为指定 PDF 从 1 起算的页序，不是纸书页码；中文章名、术语及小标题为本站译写。</li>
+<li>章首与 <em>Doing All the Things</em>、<em>Time</em>、<em>Finite Time</em>（191–196），<em>How Busy Do You Like to Be?</em> 与 <em>projectqueue.pop()?</em>（196–199）：机会成本、把非会议工作排进日历、波动与余量，以及为什么不按单一队列给人派活。</li>
+<li><em>Resource Constraints</em>、<em>Your Dashboard</em>（199–207），<em>E + 2S + ...?</em> 与 <em>Bin packing</em>（207–210）：时间之外的五项资源、参与门槛、没有通用权重。仪表盘不是穷尽列表，见 241 注 5；可信度与偏见见 242 注 8。</li>
+<li><em>Choosing Projects</em> 下的 <em>Evaluating a Project</em>（210–217）：邀约、自荐、自发提案、救火、主动修补与无人认领的工作；<em>What are you signing on for?</em>（216–217）讨论投入随时间变化及退出条件。</li>
+<li><em>Questions to Ask Yourself About Projects</em>（217–227）：识别负担与拖延，权衡生活、可信度、社会资本及技能。其中 <em>snacking</em> 来自本章转述（219–220）；新同事动用声望带两名新人修系统是作者亲历（224–225）。</li>
+<li><em>What If It’s the Wrong Project?</em>（227–231）：例外情况下仍然承接、补偿、交接、改变参与范围、拒绝。章首账单迁移、报表上线评审、给同事的答复和图 4-1 均为笔记假设，不是书中人物或插图。</li>
+<li><em>Examples</em>（231–239）：全员会演讲（231–234）、故障指挥轮值（234–236）、想做的新项目（236–237）、条件好却不想做的项目（238–239），均为作者给读者的取舍练习。<em>Defend Your Time</em>（240）是作者回忆；<em>To Recap</em> 与章末注释（240–243）。</li>
+        </ul></details>
+        <nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" href="ch03.html" rel="prev"><span class="page-label">← 上一章 · 第 3 章</span><span class="page-title">形成技术方向</span></a><a class="page-link next" href="ch05.html" rel="next"><span class="page-label">下一章 · 第 5 章 →</span><span class="page-title">带跨团队项目</span></a><a class="pagination-home" href="../index.html">返回书籍概览</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

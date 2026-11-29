@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 6 章｜诊断停滞 · The Staff Engineer’s Path · 中文读书笔记</title>
+  <meta name="description" content="项目为什么停了？从依赖、审批、无人维护和半途迁移找证据，区分迷失方向、过早完工与值得停止的项目，读懂取消后对系统和人的交接。">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html" lang="en">The Staff Engineer’s Path</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 6 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页目录"><h2>本页目录</h2><ul>
+<li><a href="#team-dependency">等另一个团队：误会、意外，还是优先级不同？</a></li>
+<li><a href="#decision-or-approval">缺一个决定，还是只差一次批准？</a></li>
+<li><a href="#person-or-owner">有人接下却没动，还是根本没人接？</a></li>
+<li><a href="#migration">迁移停在半路：剩下的人为什么没动？</a></li>
+<li><a href="#lost">分清三种迷路：去哪、怎么去、还去不去</a></li>
+<li><a href="#unfinished">三种「做完了」，为什么用户还没得到结果？</a></li>
+<li><a href="#choose-to-stop">够用了、走不通、真正抵达：三种不同的好结局</a></li>
+<li><a href="#cancellation">项目被取消：把消息、系统和人的贡献分别交接</a></li>
+      </ul><p class="toc-note"><a href="../index.html">← 书籍概览</a></p></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 6 章｜诊断停滞</h1><p class="article-deck"><span lang="en">Why Have We Stopped?</span> · 下一步该帮人清除障碍，还是承认这件事不该再做？</p></header>
+<p>同事说新功能已经做完了。那今天从哪里开始用？一问才发现，代码可能还在等评审，或者只跑在测试环境。Reilly 也见过相反的事：好几个团队等着用的新存储系统被开发者自己叫停，这次判断反而值得庆祝。进度表上的「完成」与「取消」，都不能单独说明项目带得好不好。</p>
+<p><a href="ch05.html">第 5 章「带跨团队项目」</a>讨论怎样开始；这一章要先辨认停下来意味着什么。有人知道下一步，却暂时走不了；有人一直忙，但没人能说出要到哪里；还有人宣布完工，用户遇到的问题却原封未动。<strong>值得问的不是「怎样让进度条再动一下」，而是「哪个结果还值得争取，现在缺什么证据？」</strong> 你也可以帮别人的项目解围，但要像<a href="ch04.html">第 4 章「分配有限时间」</a>所说，选自己能起作用的一处，约好何时退出，不把每个卡点都接成自己的长期职责。</p>
+        <details class="mobile-toc"><summary>本页目录 · 8 个小节</summary><nav aria-label="移动端本页目录"><ul>
+<li><a href="#team-dependency">等另一个团队：误会、意外，还是优先级不同？</a></li>
+<li><a href="#decision-or-approval">缺一个决定，还是只差一次批准？</a></li>
+<li><a href="#person-or-owner">有人接下却没动，还是根本没人接？</a></li>
+<li><a href="#migration">迁移停在半路：剩下的人为什么没动？</a></li>
+<li><a href="#lost">分清三种迷路：去哪、怎么去、还去不去</a></li>
+<li><a href="#unfinished">三种「做完了」，为什么用户还没得到结果？</a></li>
+<li><a href="#choose-to-stop">够用了、走不通、真正抵达：三种不同的好结局</a></li>
+<li><a href="#cancellation">项目被取消：把消息、系统和人的贡献分别交接</a></li>
+        </ul></nav></details>
+        <section id="team-dependency">
+<h2><span class="section-number">01</span>等另一个团队：误会、意外，还是优先级不同？</h2>
+<p>依赖团队没有按期交付，首先说明的是你还没拿到所需的东西，并不说明他们不在乎。请对方说出他们以为要交什么、什么时候用、眼下挡住他们的是什么。邮件里一直对不上，就直接谈一次。<strong>如果双方记的是不同日期，补的是约定；如果对方有人休假或也在等别人，补发同一封催办信不会多出一名工程师。</strong></p>
+<p>对确实缺人手的团队，可以把本期请求缩到不可缺的那一部分，或帮他们解除上游依赖。想替对方写代码，先问这样是否真省事：让维护者从头指导陌生人，再审核改动，可能比自己实现更费时。重点是减少对方要付出的工作，不是展示自己多么积极。</p>
+<p>如果两队都在按各自最重要的承诺工作，就需要知道哪件事对整个组织更重要。把需要的交付、日期、受影响的人和推迟任一方的后果讲给项目的<strong>发起支持者（sponsor）</strong>或共同负责人。这里的<strong>升级（escalation）</strong>是请有权取舍的人解决冲突，不是越级投诉。若对方的事确实优先，就让他们专心做；跟自己的利益相关方改范围、换路径或重约日期。这些办法各解一个问题，并不是要逐级试完才能改计划。</p>
+        </section>
+        <section id="decision-or-approval">
+<h2><span class="section-number">02</span>缺一个决定，还是只差一次批准？</h2>
+<p><strong>决定还没形成。</strong> 工程师问「要 X 还是 Y」，得到的却是「都很好」。对方可能听不出技术差异，也可能还在等客户信息或上一级授权。换成对方关心的具体后果：哪一类用户能完成什么，哪个承诺现在做了就很难改；给需要向上沟通的人一份可以带走的简短说明。遇到真正的利益分歧，帮各方把争点讲清楚，而不是把沉默算作同意。</p>
+<p>并非每个决定都要等。保留两条路会增加设计成本；按一个假设往前走则可能返工。选后者，就记下取舍，告诉本该作决定的人自己在按什么假设行动、猜错会怎样，并设法限制损失。如果这个关键决定一次次绕不过去，或绕过这次下次还会撞上，和支持者确认暂缓，可能比再造一层可配置的系统诚实。</p>
+<p><strong>决定已经有规则，工作在排队。</strong> Reilly 回忆，她的团队给负载均衡器加后端，实际操作约半小时，却要求提前一周申请。数百个团队共用这套服务，团队还要维护其他关键服务；按批次改配置可以少重启、也能安排整周的工作。半小时是操作耗时，不是承诺的响应时间。作者事后也承认，上线方要协调许多环节，常见申请本可做成自助。这个例子不是替所有繁琐流程辩护。</p>
+<p>先看自己是否走了约定入口、资料是否齐全。时间允许就排队；若确有硬期限，解释影响、承认请求晚了，带齐必要信息，礼貌询问能否破例，并感谢为此改计划的人。如果只是安全或对外沟通的一个勾选框，也别把审批人的责任当成鼠标操作。不能插队就通知相关方延迟，不能把跳过审查当成解决了风险。</p>
+        </section>
+        <section id="person-or-owner">
+<h2><span class="section-number">03</span>有人接下却没动，还是根本没人接？</h2>
+<p><strong>一个人答应了，几周没有产出。</strong> 原书里，一位从运维转来的同事要写两个短 Python 脚本。故障和其他打断当然存在，但真正让他难以开始的是对写代码没把握。作者和他结对跨过最难开头的一段，他就能独立继续。这不是说再遇到延期就可以替人诊断心理问题。问「第一步具体卡在哪里？还能在什么时间告诉我来不及？」比索要下一次保证更有用。</p>
+<p>把一个明确动作从长文档里摘出来、拆小第一步或约一次结对，都是帮对方重新取得主动。别因为自己熟就把键盘抢走。对方也可能一直在按经理的要求优先处理别的事；必要时约一个早于最终期限的改道时点，或让经理解决排期与人员问题。技术负责人既不是同事的上司，也不必追问私生活才能安排备选方案。</p>
+<p><strong>一群人都同意，却没有负责团队。</strong> 谁会把实现排进计划？上线后谁接故障、维护组件？如果每个相邻团队都愿意来评审，没有一个愿意承担这两件事，缺的是组织归属，不是设计精度。作者引入事实汇总（rollup）的做法：把分散的说法和由此得到的结论分开写，让当事人纠正。可以明确写「已有三队参与评审，尚无团队承诺维护」，而不是写「大家正在协作」；这是笔记举例，不是书中的团队数。</p>
+<p>此时最有用的工作，是帮支持者讲清楚为什么值得为它拨人，找到能长期接手的团队。你可以承诺提供指导，而不必默认成为维护者。已经明确从哪里调人，就给调整时间；若答案每次都是「下季度」却从未有人员来源，应该把项目移出当前计划，而不是再开一轮技术评审。</p>
+        </section>
+        <section id="migration">
+<h2><span class="section-number">04</span>迁移停在半路：剩下的人为什么没动？</h2>
+<p>迁移或弃用旧系统依赖许多使用方。只看完成率，很容易把所有未迁移者归成「不配合」。对一队来说，新系统少了离不开的功能；另一队可能已经为别人的迁移付出了半个季度，终于需要做自己的事。发起方也可能在执行无法回避的合规要求，而不是想尝试新技术。把双方的理由都讲出来：只迁一半并不免费，有人要同时维护两套系统，新用户还得猜该选哪套。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch06-migration-evidence.svg" aria-label="放大图 6-1：迁移的证据与可选干预"><img src="../diagrams/exports/ch06-migration-evidence.svg" alt="迁移的三条独立线索：有改动清单却没空，发起方可代改并请对方审；新版缺必要功能，先补缺口；新项目仍从旧模板开始，先改默认入口。" width="542" height="318" style="min-width:0" loading="lazy"></a><figcaption>图 6-1 · 假设几个团队仍在用旧端点，每行从能查到的事实读向一项可选干预，三行之间没有先后顺序。只看到「还没迁」不能决定该催谁。 <a href="../diagrams/exports/ch06-migration-evidence.svg">查看大图</a> · <a href="https://github.com/socoo123/book_reading_web/blob/main/books/the-staff-engineers-path/diagrams/sources/ch06-migration-evidence.excalidraw">可编辑图源</a></figcaption></figure>
+<p>尽量让发起方承担可以集中完成的工作：改默认模板和入门文档，自动化重复修改，具体到告诉每队哪些文件需要动；遇到自动化覆盖不到的情况，再一起改。Reilly 曾请数百个团队把配置换到另一个端点，并展示已完成和剩余数量，确实有人更愿意帮忙让余数下降。她在章末也提醒：只有图上已经看得到进展，这个信号才可能鼓舞人；一条没人动的曲线反倒在告诉大家「别人也没做」。</p>
+<p>要众多团队一起让路，先确认迁移值得排进组织目标。不要一边催旧的，一边启动更多迁移。到最后，若确有授权，可以限制新的旧版使用者；也可以和坚持使用旧系统的团队商定，由他们接下运行与维护责任。这些是有条件的选择，不是发起团队单方面停服的权力。<strong>不能为了让图表归零而伤害客户。</strong></p>
+        </section>
+        <section id="lost">
+<h2><span class="section-number">05</span>分清三种迷路：去哪、怎么去、还去不去</h2>
+<p><strong>不知道去哪。</strong> 书中设想四十个团队共用老架构，大家都支持「现代化」：有人想拆服务，有人想先保数据一致，有人要能快速回滚。争论持续几个月，未必是缺技术知识；同一个口号下面根本不是同一个项目。先约定谁听取意见、谁作最后决定，取得支持者背书，再找小组界定最值得解的问题。参见<a href="ch03.html">第 3 章「形成技术方向」</a>。如果等不及完整策略，先帮一位具体使用方完整解决一个真实问题，比如让一队把自己的数据迁出去。这个纵向切片有自己的受益人和终点，不是假装已替全公司选好了路线。</p>
+<p><strong>知道去哪，想不出怎么去。</strong> 这时再开愿景会没有帮助。把「必须采用某个设计」改写成不带解法的问题：现在发生了什么，本应发生什么，什么条件真的不能变？留出不被打断的时间，把约束讲给同事听；找内部或其他领域的先例，问遇到过类似问题的人。若事情大到无从下手，就先试一个很小、甚至不漂亮的局部方案，看它排除了哪个未知。这个试验不等于把粗糙原型直接交给用户长期依赖。</p>
+<p><strong>不知道组织是否还要你去。</strong> 全员会没提项目、支持者不再追问、同事开始用「如果上线」代替「等到上线」，都值得查证，却不是取消通知。既可能方向已经换了、决定没有传过来，也可能项目进展平稳，领导正忙着处理别处的故障。带着观察直接问经理或支持者：这件事还继续吗，谁正式带队，需要什么权限和人手？若确认继续，就把角色公开说清楚，必要时以新阶段、目标和时间表重启。若授权已撤回，鼓舞士气不能代替重新决定项目的去留。</p>
+        </section>
+        <section id="unfinished">
+<h2><span class="section-number">06</span>三种「做完了」，为什么用户还没得到结果？</h2>
+<p><strong>代码就绪，用户却用不上。</strong> 「已合并」和「用户能在生产环境完成任务」之间，可能还隔着部署、审批、监控、文档。项目开始时就与使用方约定完成标准（definition of done），请预期用户用真实任务验收；内部工具也有用户。能亲自用一遍就用一遍，但开发者熟悉所有入口，不能代替目标用户的体验。对迁移来说，更有意义的里程碑常是旧系统能关掉，而不是新系统已经启动。</p>
+<p><strong>东西可用，却没人找到它。</strong> 先问一个还按老方法做事的人：他会在哪儿搜、输入什么词、有没有听说新方式、试用时为何放弃？如果团队只发布了一个自以为好记的代号，就到用户原本查问题的地方留下入口，用他们的词建索引；给首批用户带着真实任务演示，听他们担心什么，再请真正受益的人传播。发过一次公告不是采用的证据。如果缺的是关键功能，宣传也不能替代补功能。</p>
+<p><strong>用户能用了，支撑它的办法却撑不久。</strong> 为验证是否真有市场而先交便宜的版本，可以是合理取舍。危险在于把临时方案的寿命想得比实际短：项目散了，没人再回来清债。把用户操作不稳定、下一项功能受阻或故障复盘指出的问题，写成有具体影响的修整工作，排进交付范围；用评审模板持续问测试和监控，或同经理协商固定的修整时间和轮值。不是每个原型都要一开始按终局规模建设，但不能在停止投入时把已知的成本留给一个不存在的维护者。</p>
+        </section>
+        <section id="choose-to-stop">
+<h2><span class="section-number">07</span>够用了、走不通、真正抵达：三种不同的好结局</h2>
+<p><strong>够用了。</strong> 团队还列得出一串改进，不表示这些改进值得优先做。看下一份人力投在这里和别处各能带来什么，再回头检查用户是否被搁下、是否只交了代码、是否还留着两套系统让别人养。如果用户的实际需要已满足，剩余打磨比不上别处的机会，那就明确调整终点。它和半途宣布胜利的区别，是有人核实了承担后果的一方不再需要这段路。</p>
+<p><strong>走不通。</strong> 作者见过一队资深工程师花几个月开发新存储系统。别的团队正等它，探索却表明它在所需规模下行不通。他们叫停项目，写下详细复盘，没有因为投入已经很大就替成品硬找用途。过去花掉的时间是沉没成本（sunk cost）；它换回的证据有价值，却不构成继续投资的理由。把这条约束告诉等待方和以后可能重试的人，比交付一个已知吃不消的系统更负责。</p>
+<p><strong>真正抵达。</strong> 再看一次可衡量目标、用户能否完成任务、基础是否可靠。证据齐了就让成功被看见，包括那些帮别队扫清障碍、传递消息、让迁移干净结束的人。复盘不只属于失败项目：说清哪次协作使结果可重复，比只表扬最后上线的人对下一支团队更有用。</p>
+        </section>
+        <section id="cancellation">
+<h2><span class="section-number">08</span>项目被取消：把消息、系统和人的贡献分别交接</h2>
+<p>组织叫停项目不等于团队自己判断技术不可行。新方向、市场变化、别处更急的投入，都可能让公司作出不同于项目组的决定。即使同意取消，几个月的里程碑突然消失仍然会令人沮丧。先和经理或信任的同事消化自己的反应，了解决定的理由；如果本应参与决策的技术负责人总是被排除在外，可以单独讨论这个机制，而不是拿团队的情绪去争一场已结束的评审。</p>
+<p><strong>先让成员从负责人那里听到原因。</strong> 不要让他们靠传闻或全员邮件拼凑自己的去向。能解释决定优化了什么，就直接说；给失望或生气的人说话的时间，不急着把取消包装成庆祝。<strong>再关闭项目本身。</strong> 能安全停止的进程就停止，能删除的代码就删除。真有重启可能，才把当时要解决的问题、已知限制和关键决定留给接手者；有可复用的教训就做复盘，不让所有实验无限期占用维护时间。</p>
+<p><strong>最后别让贡献跟项目名一起消失。</strong> 主动把每个人已经做到的事、承担过的责任和相应证据告诉新经理，愿意在绩效回顾时作证或写同事评价。尤其有人已接近晋升，不要让换组抹掉既有记录。肯定团队的合作，不等于声称产品已经成功。一个负责任的终点，是使用方知道接下来依赖什么，系统没有被无主地留下，做事的人也不必从零证明自己。</p>
+        </section>
+        <details class="source-note" id="sources"><summary>来源与原书对应</summary><ul>
+<li>Tanya Reilly，<em>The Staff Engineer’s Path: A Guide for Individual Contributors Navigating Growth and Change</em>，O’Reilly 英文第一版（2022），第 6 章 <em>Why Have We Stopped?</em>，PDF 300–351。以下均为指定 PDF 从 1 起算的页序，非纸书页码；中文章名、术语和分节为本站译写。</li>
+<li><em>The Project Isn’t Moving—Should It Be?</em>、<em>You’re Stuck in Traffic</em>（PDF 300–303）；<em>Blocked by Another Team</em>（303–308）：帮助其他项目时的时间边界、依赖未交付的三种解释与可选应对。</li>
+<li><em>Blocked by a Decision</em>（PDF 308–311）；<em>Blocked by a Single $%@$% Button Click</em>（311–315）。负载均衡排队是作者经历；对自助化的反思见 PDF 350 注 2。</li>
+<li><em>Blocked by a Single Person</em>（PDF 315–318）；<em>Blocked by Unassigned Work</em>（318–323）。结对写 Python 脚本是作者经历；事实汇总取自 PDF 322 对 Denise Yu 的引介。「三队评审却没人维护」为笔记示例。</li>
+<li><em>Blocked by a Huge Crowd of People</em>（PDF 323–327）：迁移摩擦、切换默认入口、剩余使用者及其维护责任。端点配置是作者经历，进度图的限制见 PDF 351 注 5；图 6-1 是笔记假设，不是原书插图。</li>
+<li><em>You’re Lost</em> 下的 <em>You Don’t Know Where You’re All Going</em>（PDF 327–330）、<em>You Don’t Know How to Get There</em>（330–333）、<em>You Don’t Know Where You Stand</em>（333–335）。四十个团队为原书设想情境。</li>
+<li><em>You Have Arrived…Somewhere?</em>、<em>But It’s Code Complete!</em>（PDF 336–340），<em>It’s Done but Nobody Is Using It</em>（340–342），<em>It’s Built on a Shaky Foundation</em>（342–345）：核实用户结果、可发现性和技术基础。</li>
+<li><em>The Project Just Stops Here</em> 下的 <em>This is a better place to stop</em>（PDF 345）、<em>It’s not the right journey to take</em>（346）、<em>The project has been canceled</em>（347–348）、<em>This is the destination!</em>（348–349）。存储系统和团队复盘是作者见闻；<em>To Recap</em> 与章末注释在 PDF 349–351。</li>
+        </ul></details>
+        <nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" href="ch05.html" rel="prev"><span class="page-label">← 上一章 · 第 5 章</span><span class="page-title">带跨团队项目</span></a><a class="page-link next" href="../index.html"><span class="page-label">返回目录 →</span><span class="page-title">书籍概览</span></a><a class="pagination-home" href="../introduction.html">引言导读</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
