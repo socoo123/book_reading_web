@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 25 章｜绕开构造与覆写调用（技法 5–8） · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="是要避开创建对象，还是只想截住对象里的一次调用？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 25 章 · 技法 5–8</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#expose-static-method">05 · 暴露静态方法</a></li><li><a href="#extract-and-override-call">06 · 提取并覆写调用</a></li><li><a href="#extract-and-override-factory-method">07 · 提取并覆写工厂方法</a></li><li><a href="#extract-and-override-getter">08 · 提取并覆写取值方法</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li aria-current="page">技法 5–8 · 绕开构造与覆写调用</li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DEPENDENCY-BREAKING TECHNIQUES</p><h1>第 25 章｜绕开构造与覆写调用（技法 5–8）</h1><p class="article-deck">是要避开创建对象，还是只想截住对象里的一次调用？</p></header>
+<p>要测一条校验规则，真的需要造出整个工作流吗？要阻止一次外部调用，真的需要替换整个工作流吗？这两问指向不同的改法：<strong>暴露静态方法，是让测试直接执行真实规则；提取并覆写，是让真实流程继续走，只替换其中一步。</strong> 如果要换的是构造器里创建的协作者，还要问一句：原来什么时候创建它，这个时刻能不能改？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#expose-static-method">05 · 暴露静态方法</a></li><li><a href="#extract-and-override-call">06 · 提取并覆写调用</a></li><li><a href="#extract-and-override-factory-method">07 · 提取并覆写工厂方法</a></li><li><a href="#extract-and-override-getter">08 · 提取并覆写取值方法</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li aria-current="page">技法 5–8 · 绕开构造与覆写调用</li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="expose-static-method"><h2><span class="section-number">05</span>暴露静态方法（Expose Static Method，pp. 345–347）</h2>
+<p>Java 类 <code>RSCWorkflow</code> 很难放进夹具，但需求只是给 <code>validate(Packet)</code> 增加一条校验条件。p. 345 所示的原判断检查三个拒收理由：发起方的字符串内容等于 <code>MIA</code>、长度超过 <code>MAX_LENGTH</code>、校验和无效。它调用的是<strong>传入的包</strong>的方法，不需要当前工作流的实例。看起来校验更该属于 <code>Packet</code>，但现在就搬家，会在没有测试时同时变更接收者和调用方式。<a href="ch10.html">第 10 章的症状</a>正是：想单测的方法并不需要宿主，可测试偏偏卡在造宿主这一步。</p>
+<p>先写一条直接调用 <code>RSCWorkflow.validatePacket(packet)</code> 的测试。把原方法体原样提到这个新静态入口，保留形参、返回约定和 <code>InvalidFlowException</code>；旧实例方法 <code>validate(packet)</code> 仍在原位，只负责委派。编译时若发现新方法还得用 <code>this</code>，就重新检查这项状态究竟属于谁，别把每个工作流私有的数据改成全局共享的数据。能单独调用之后，先锁住原行为：其余条件正常时，长度<strong>等于</strong>上限不应触发这条长度检查，超过才触发；再为新规则写用例。</p>
+<p>首印 p. 346 的提取后清单并非等价改写：字符串内容比较变成了 <code>==</code>，长度条件变成 <code>&lt;=</code>，校验和条件也丢了取反。读这两页应保留 p. 345 的判断，而不是把这三处差异算作“新增条件”。静态入口解决的是<strong>可调用</strong>，并不保证没有全局读写，更不能由 Java 测试子类覆写；即使用实例表达式去调一个静态方法，也不会因此按实例分派。只需同包测试能访问时，不必扩大成公共 API。</p>
+</section>
+<section id="extract-and-override-call"><h2><span class="section-number">06</span>提取并覆写调用（Extract and Override Call，pp. 348–349）</h2>
+<p><code>PageLayout.rebindStyles()</code> 把 <code>StyleMaster.formStyles(template, id)</code> 的返回值写进自己的 <code>styles</code>。这次要保留的是 <code>rebindStyles()</code> 的其他工作，不想执行的是其中这<strong>一次</strong>静态调用。与<a href="ch22.html">第 22 章商品面板要筛选、但不想操作真实列表框</a>一样，不要把待测的整个方法都覆写掉。</p>
+<p>在 <code>PageLayout</code> 上提取一个可覆写的 <code>protected</code> <strong>实例</strong>方法 <code>formStyles(template, id)</code>，沿用参数类型、次序和返回类型。它的生产实现只做一件事：带着这两个实参转调 <code>StyleMaster.formStyles</code> 并原样返回结果。让原赋值改为 <code>styles = formStyles(template, id)</code>。现在测试照常运行 <code>rebindStyles()</code>，但对象是 <code>TestingPageLayout</code>，这个新调用会分派到子类。书中的覆写返回空列表，因为眼下那条路径用不到任何样式；如果目的改成观察参数，覆写可以记下收到的模板和 ID，再由测试核对。</p>
+<p><strong>换掉的是自己类上的实例方法，不是 <code>StyleMaster</code> 上的静态方法。</strong> 若要验证的恰是 <code>StyleMaster</code> 怎样生成样式，返回空列表就绕过了被测行为；若同一对象上有许多次不同调用都要替换，逐个造这种转发方法也不合算，应考虑一次换掉接收这些调用的对象。</p>
+</section>
+<section id="extract-and-override-factory-method"><h2><span class="section-number">07</span>提取并覆写工厂方法（Extract and Override Factory Method，pp. 350–351）</h2>
+<p><code>WorkflowEngine</code> 的 Java 构造器读配置，创建 <code>ModelReader</code> 和 <code>XMLStore</code>，再把它们交给 <code>TransactionManager</code>，保存为 <code>tm</code>。要换的是事务管理器，可是等 <code>new WorkflowEngine()</code> 返回再改字段，配置已经读过，两件真部件也已经造过。<a href="ch09.html">第 9 章的水彩面板</a>还有一层类似的困难：部件的装配需要构造器刚创建的其他对象，不适合让每个调用方都学会整套装配。</p>
+<p>把<strong>整段创建工作</strong>移入可覆写的 <code>makeTransactionManager()</code>，原构造器在原位置做 <code>this.tm = makeTransactionManager()</code>。不要把读配置、建 reader 或 store 留在调用之前。生产实例仍在构造时得到原管理器；<code>TestWorkflowEngine</code> 的覆写直接返回 <code>new FakeTransactionManager()</code>。检验接线要走引擎原有的入口，看使用管理器的工作是否落到替身上；单独调用工厂、断言它会返回替身，不能证明构造器保存并使用了这一个。</p>
+<p><strong>保留创建时刻，不等于构造期间什么都能做。</strong> Java 基类构造器调用可覆写方法时可以进入测试子类的实现，这时子类自己的字段初始化器和构造器主体还没执行。书中覆写当场创建替身；若改成返回子类字段里“预先”备好的替身，读到的可能还是 <code>null</code>。C++ 则不同：在基类构造器里对正在构造的这个对象作虚调用，不会分派到更派生的测试类；仅仅加上 <code>virtual</code>，拦不住此时发生的真实创建。若必须在构造期间使用协作者，要在用它之前就提供可控对象，不能指望事后补换。</p>
+</section>
+<section id="extract-and-override-getter"><h2><span class="section-number">08</span>提取并覆写取值方法（Extract and Override Getter，pp. 352–355）</h2>
+<p>作者换用 C++ 重看 <code>WorkflowEngine</code>，关键前提是：构造器原本<strong>只创建并保存</strong>管理器，不立刻拿它做别的工作。让每个构造器把 <code>tm</code> 初始化为空，把创建 reader、store、管理器的整段工作挪进一个可覆写的 getter。生产 getter 第一次看到空值才创建并缓存，随后都返回同一对象。除了 getter／资源管理代码，其余使用管理器的地方都要由直接读 <code>tm</code> 改成调用 getter。若漏掉一处，那一路既可能读到空指针，也不会经过测试覆写。</p>
+<p><code>TestWorkflowEngine</code> 的 getter 返回自己持有的 <code>FakeTransactionManager</code>。测试让引擎执行 <code>run()</code>，再从那一份替身读取事务计数；书中这个用例期望 <code>0</code>，不是在验证真实存储。整个引擎已经构造完，<code>run()</code> 中的虚调用这时能找到派生实现。对比<a href="ch09.html">第 9 章的邮件分发器</a>：它在构造期间就要连接、登记自身。如果要求对象一造好就完成登记，把登记也拖到第一次发信才做，不是保持行为的提取。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch25-creation-time.svg" title="打开原尺寸图示"><img src="../diagrams/exports/ch25-creation-time.svg" alt="事务管理器的创建时刻：工厂在构造时创建，惰性 getter 在首次使用时创建" width="392" height="252" style="min-width:0;max-width:392px;margin-inline:auto"></a><figcaption>本站图 25-1｜沿每一列向下读，有框处才创建事务管理器。</figcaption></figure>
+<p>从未用到管理器的引擎，工厂版仍付出创建成本，惰性版可以一次都不创建。如果初始化会因配置错误抛异常，前者在构造引擎时就失败，后者可能等第一次业务调用才失败；若配置在这期间会变，连读到的值也可能不同。</p>
+<p>首印的 C++ 片段不能原样当成可覆写实现：p. 353 声明叫 <code>getTransaction() const</code>，没有标 <code>virtual</code>；类外定义却叫 <code>getTransactionManager() const</code>，缺 <code>WorkflowEngine::</code>，且试图给非 <code>mutable</code> 的指针成员赋值；p. 354 子类的方法又没有 <code>const</code>。一种一致的写法是基类声明非 <code>const</code> 的 <code>virtual TransactionManager* getTransactionManager()</code>，类外定义加 <code>WorkflowEngine::</code>，子类同签名并标 <code>override</code>。另外，生产缓存若拥有堆上的对象，就由其所有者释放；测试 getter 返回的是派生对象内部成员的地址，不能套用删除堆对象的做法。简单的“判空再创建”也不是线程同步：若同一引擎会被多线程首次访问，必须另行保证初始化和发布安全。</p>
+<h3>本站练习：票价是在售票台开门时定，还是卖第一张票时定？</h3>
+<p>以下是本站原创的单线程 Java 示例。<code>posted</code> 代替可变的挂牌单价，便于精确安排一次改价；没有票务服务或打印机依赖。用 JDK 11 或以上把代码保存为 <code>FareDemo.java</code>，运行 <code>java -ea FareDemo.java</code>（<code>-ea</code> 开启断言）。</p>
+<pre><code class="language-java">class FareDemo {
+    static int posted = 3;
+    static class Tariff {
+        final int unit;
+        Tariff(int unit) { this.unit = unit; }
+        int fee(int zones) { return feeFor(zones, unit); }
+        static int feeFor(int zones, int unit) { return zones * unit; }
+    }
+
+    static class Desk {
+        final Tariff tariff;
+        Desk() { tariff = makeTariff(); }
+        Tariff makeTariff() { return new Tariff(posted); }
+        void sell(int zones) { printTicket(tariff.fee(zones)); }
+        void printTicket(int amount) { System.out.println(amount); }
+    }
+
+    static class LazyDesk {
+        private Tariff cached;
+        Tariff tariff() {
+            if (cached == null) cached = new Tariff(posted);
+            return cached;
+        }
+        int quote(int zones) { return tariff().fee(zones); }
+    }
+
+    public static void main(String[] args) {
+        assert Tariff.feeFor(2, 3) == 6;
+        var desk = new Desk();
+        var lazy = new LazyDesk();
+        var probe = new Desk() {
+            int printed;
+            @Override Tariff makeTariff() { return new Tariff(11); }
+            @Override void printTicket(int amount) { printed = amount; }
+        };
+        var fixed = new LazyDesk() {
+            final Tariff known = new Tariff(1);
+            @Override Tariff tariff() { return known; }
+        };
+        posted = 5;
+        desk.sell(2);                    // 输出 6：开门时已取单价 3
+        probe.sell(2);
+        assert probe.printed == 22;      // 真正的 sell，用测试票价，只记录不打印
+        assert lazy.quote(2) == 10;      // 首次使用取到新单价 5
+        posted = 7;
+        assert lazy.quote(2) == 10;      // 复用首次取到的票价
+        assert fixed.quote(2) == 2;      // 所有业务访问都经过 getter
+    }
+}
+</code></pre>
+<p>预期只有正式 <code>desk.sell(2)</code> 打印一行 <code>6</code>。静态测试不建售票台；<code>probe</code> 则必须建一个实例，<code>sell</code> 的真实计算才能把 <code>22</code> 交给被覆写的打印调用。若让惰性 getter 每次都按挂牌价重建，第二次 <code>lazy.quote(2)</code> 就会得到 <code>14</code> 而不是 <code>10</code>。这条断言区分的是“首次使用时取一次”和“每次都取”，不是泛泛地证明两种实现都能卖票。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 25 章 <em>Dependency-Breaking Techniques</em>，印刷 pp. 345–355（PDF 第 368–378 页）；p. 356 起已是下一项。本页的包校验、页面样式和两种工作流引擎来自书中；首印清单差异按所列页逐处说明。创建时刻对照图、故障与改价的推演、售票台程序均为本站讲解，并非作者的测试结果。构造时分派可对照<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.5">《Java 语言规范》§12.5，例 12.5-2</a>和 <a href="https://timsong-cpp.github.io/cppwp/n4950/class.cdtor#4">C++ 工作草案 N4950，[class.cdtor]/4</a>；Java 练习不模拟 C++ 的构造期分派或指针所有权。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch25a.html"><span class="page-label">← 上一页</span><span class="page-title">参数、长方法与全局引用（技法 1–4）</span></a><a class="page-link next" rel="next" href="ch25c.html"><span class="page-label">下一页 →</span><span class="page-title">接口与静态依赖（技法 9–12）</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

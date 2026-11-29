@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="252" viewBox="0 0 392 252" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">事务管理器什么时候创建？</title>
+  <desc id="desc">沿两列从上往下读。生产工厂在构造引擎时创建管理器，以后直接使用。惰性 getter 在构造时留下空槽，首次取用时才创建并缓存，之后返回同一对象。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#26352e;--line:#617469;--box:#dfebe3}
+    @media(prefers-color-scheme:dark){:root{--paper:#202623;--ink:#f3f4ec;--line:#a5b9aa;--box:#2b4436}}
+    text{fill:var(--ink);font:15px system-ui,"PingFang SC",sans-serif}.head{font-weight:650}.step{font-size:14px}.new{fill:var(--box);stroke:var(--line);stroke-width:1.4}.flow{fill:none;stroke:var(--line);stroke-width:1.5;marker-end:url(#tip)}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line)"/></marker></defs>
+  <rect width="392" height="252" fill="var(--paper)"/>
+  <text class="head" x="14" y="24">生产路径：有框处才创建事务管理器</text>
+  <g text-anchor="middle">
+    <text class="head" x="150" y="60">工厂方法</text><text class="head" x="302" y="60">惰性 getter</text>
+    <rect class="new" x="88" y="76" width="124" height="38" rx="6"/>
+    <text x="150" y="101">创建并保存</text><text x="302" y="101">槽位留空</text>
+    <path class="flow" d="M150 115v22"/><path class="flow" d="M302 115v22"/>
+    <text x="150" y="167">使用已有对象</text>
+    <rect class="new" x="236" y="143" width="132" height="38" rx="6"/><text x="302" y="167">创建并缓存</text>
+    <path class="flow" d="M150 182v22"/><path class="flow" d="M302 182v22"/>
+    <text x="150" y="232">使用同一对象</text><text x="302" y="232">使用同一对象</text>
+  </g>
+  <text class="step" x="12" y="101">构造引擎</text><text class="step" x="12" y="167">首次取用</text><text class="step" x="12" y="232">再次取用</text>
+</svg>

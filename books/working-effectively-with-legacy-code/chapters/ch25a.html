@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 25 章｜参数、长方法与全局引用（技法 1–4） · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="测一个方法，为什么要先造一整个请求、一个画图控件，甚至链接进另一套系统？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 25 章 · 技法 1–4</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#adapt-parameter">01 · 适配参数</a></li><li><a href="#break-out-method-object">02 · 分离出方法对象</a></li><li><a href="#definition-completion">03 · 补全定义</a></li><li><a href="#encapsulate-global-references">04 · 封装全局引用</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li aria-current="page">技法 1–4 · 参数、长方法与全局引用</li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DEPENDENCY-BREAKING TECHNIQUES</p><h1>第 25 章｜参数、长方法与全局引用（技法 1–4）</h1><p class="article-deck">测一个方法，为什么要先造一整个请求、一个画图控件，甚至链接进另一套系统？</p></header>
+<p>想验证一条分派规则，却得先造出一整个 Web 请求；想知道一个点画在哪里，却得启动整个绘图环境。第 25 章的导言（p. 325）给这些困境划了一条界线：眼下要做的是<strong>保持生产行为，改出足够放进第一条测试的余地</strong>。这不是完整的技法目录，也不是说按步骤改就绝不会错。作者请读者先回看<a href="ch23.html">第 23 章的保签名、借助编译器与结对检查</a>。有些技法改写自 Fowler 的重构，步骤特意调整为没有测试时也能小步操作。暂时暴露一个方法，未必算设计进步；能对它的调用作出断言，才有条件做下一轮整理。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#adapt-parameter">01 · 适配参数</a></li><li><a href="#break-out-method-object">02 · 分离出方法对象</a></li><li><a href="#definition-completion">03 · 补全定义</a></li><li><a href="#encapsulate-global-references">04 · 封装全局引用</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li aria-current="page">技法 1–4 · 参数、长方法与全局引用</li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li><a href="ch25c.html">技法 9–12 · 接口与静态依赖</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="adapt-parameter"><h2><span class="section-number">01</span>适配参数（Adapt Parameter，pp. 326–329）</h2>
+<p><code>ARMDispatcher.populate</code> 收到 Java 的 <code>HttpServletRequest</code>，实际需要的只是按 <code>pageStateName</code> 找到一组值，并在数组非空时，把首项写入以页状态名和日期戳组成的键。麻烦出在参数比职责宽得多：按作者当时查到的文档，光 <code>HttpServletRequest</code> 自己就声明了约 23 个方法，还没算继承来的那些。它已经是接口，但标准接口不能由应用修改，让它再继承应用自己的小接口。<a href="ch10.html">第 10 章造不出上传文件、却只想测文件筛选的例子</a>，遇到的正是“参数由框架控制，规则由自己负责”。</p>
+<p>作者让 <code>populate</code> 改收一个 <code>ParameterSource</code>。在拿到真实请求的调用处，用 <code>ServletParameterSource</code> 包住它；测试则交一个能按约定返回给定值的替身。两者都只回答“这个名字的首个值是什么”，业务方法不再遍历框架 API。先写好窄接口、生产包装与替身，再写下传入替身的测试，按新签名改方法和调用点。最后要查的是：<strong>给定参数来源和可预期的日期戳，该写的键值有没有写进去？</strong> 仅仅能构造替身还不是这条反馈。</p>
+<p><strong>读清单时，分清“没有首项”和“首项是空值”。</strong> pp. 327–328 的接口方法和局部变量有前后不一致的拼写；即使统一了名字，两个版本的条件也值得并排核对：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>getParameterValues</code> 的结果</th>
+<th>原方法</th>
+<th>书中改为返回单个 <code>String</code>，再判断 <code>value != null</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>null</code> 或长度为零的数组</td>
+<td>不写</td>
+<td>包装器返回 <code>null</code>，不写</td>
+</tr>
+<tr>
+<td>首项为 <code>""</code>，或为 <code>"west"</code> 且后面还有值</td>
+<td>写空串，或只写 <code>"west"</code></td>
+<td>也是写首项；空串不是 <code>null</code></td>
+</tr>
+<tr>
+<td>非空数组的首项本身为 <code>null</code></td>
+<td>进入写入分支，尝试 <code>put</code> 空值</td>
+<td>不进入写入分支</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一行是对清单的边界推演，不是说真实容器一定会交出这种数组。若实参契约排除了它，可以采用单值接口；若旧系统里确实可能出现，就保留原来的数组契约，或把“有无首项”与“首项的值”分别表示。请求对象本身是 <code>null</code> 又是另一件事，旧代码并没有把它当作缺少某个参数。这个技法<strong>会改签名</strong>：若原类型是自家的，且可以直接提取一个足够窄的接口，后者往往更稳；若现成的请求替身已经够用，也不必只为写一条测试去重新解释整份 API。</p>
+</section>
+<section id="break-out-method-object"><h2><span class="section-number">02</span>分离出方法对象（Break Out Method Object，pp. 330–336）</h2>
+<p>C++ 的 <code>GDIBrush::draw</code> 很长，直接构造画刷来测试又很困难。它并非一段随处可搬的纯计算：除了绘制根节点、颜色和选择区这些参数，走到画点时还要调用画刷私有的 <code>drawPoint</code>。这对应<a href="ch22.html">第 22 章想拆巨型方法、又不愿把一次调用的临时量变成原类长期字段的困境</a>。</p>
+<ol>
+<li>新建 <code>Renderer</code>。把原方法形参的类型、顺序、引用关系照搬到构造器；因为本例还需要原画刷，再传入画刷指针。给这些参数对应的成员逐一做正确初始化。把原方法体搬进 <code>Renderer::draw()</code>，先不要同时重排绘制顺序。</li>
+<li>此时编译器会指出，搬出来的方法不能再直接调用 <code>drawPoint</code>。先让它能经原画刷调用这个成员。新方法编译通过后，才把旧 <code>GDIBrush::draw</code> 缩成两件事：用 <code>this</code> 和原参数构造一个<strong>栈上的局部</strong> <code>Renderer</code>，立刻委托它 <code>draw()</code>。这一步只是搬走了方法体，测试仍可能造不出它所需的画刷。</li>
+<li>作者再把它真正需要的画刷能力缩成 <code>PointRenderer</code> 接口。生产的 <code>GDIBrush</code> 实现它；测试的记录器也可以实现它，只接收画点的坐标和颜色。这样可直接给 <code>Renderer</code> 输入一组已知绘制数据，检查它发出的画点调用及次序，而不是拿一次“屏幕上有东西”当作正确。原来的 <code>drawPoint</code> 暂时公开了，这是为了取得观测点付出的代价。</li>
+</ol>
+<p><strong>一个方法对象代表一次执行。</strong> 局部变量可以按需成为这个对象的字段，不必都提升，更不能把整个 <code>Renderer</code> 缓存在画刷上反复用。原例借用参数和接收者，没有取得它们的所有权；若留待下一次或异步执行，既可能沿用上次的中间状态，在 C++ 中还可能留下悬空引用。反过来，若方法根本不读实例，就不必传原对象；若只读几项数据，可以只传那些数据。方法很短、没有实例依赖时，为它再造一套类和接口通常不是最小的一步。</p>
+<h3>本站练习：第二次读标签，不该带出第一次的字段</h3>
+<p>把下面保存为 <code>labels.py</code>，用 <code>python3 labels.py</code> 运行。这里用字典模拟多值表单，<code>first</code> 是读者真正需要的窄操作；用专门的 <code>MISSING</code> 区分缺项和<strong>存在、值为 <code>None</code></strong>。<code>ReadLabels</code> 实例只持有这一次的结果。这是为看清两处边界而缩小的例子，不是说这样短的循环在生产中也需要方法对象。</p>
+<pre><code class="language-python">MISSING = object()
+
+
+class FormFields:
+    def __init__(self, fields):
+        self.fields = fields
+
+    def first(self, name):
+        values = self.fields.get(name)
+        return values[0] if values else MISSING
+
+
+class ReadLabels:
+    def __init__(self, first):
+        self.first = first
+        self.labels = {}
+
+    def run(self, names):
+        for name in names:
+            value = self.first(name)
+            if value is not MISSING:
+                self.labels[name] = value
+        return self.labels
+
+
+def read_labels(first, names):
+    return ReadLabels(first).run(names)
+
+
+first = FormFields({&quot;tag&quot;: [&quot;&quot;, &quot;later&quot;], &quot;note&quot;: [None], &quot;size&quot;: []}).first
+a = read_labels(first, [&quot;missing&quot;, &quot;size&quot;, &quot;tag&quot;, &quot;note&quot;])
+b = read_labels(first, [&quot;note&quot;])
+assert a == {&quot;tag&quot;: &quot;&quot;, &quot;note&quot;: None}
+assert b == {&quot;note&quot;: None}
+assert read_labels(lambda name: &quot;manual&quot;, [&quot;tag&quot;]) == {&quot;tag&quot;: &quot;manual&quot;}
+print(&quot;两次结果独立；缺项、空串、空值可区分&quot;)
+</code></pre>
+<p>若把 <code>value is not MISSING</code> 改成判断真假，空串和 <code>None</code> 都会被误丢，第一条断言就能指出差异。若把结果容器改为跨调用共享，第二次会携带 <code>tag</code>。最后一条断言只传一个函数就能提供测试输入，不必伪造表单。这个练习没有验证任何 Servlet 容器的实际输入契约。</p>
+</section>
+<section id="definition-completion"><h2><span class="section-number">03</span>补全定义（Definition Completion，pp. 337–338）</h2>
+<p>有时测试连可执行程序都还没得到：<a href="ch09.html">第 9 章的显示器方法已经有声明，链接时却仍需要一份定义</a>。原书本节想测的是 <code>CBOMTreeCtrl</code>，并非它使用的 C++ 绑定驱动 <code>CLateBindingDispatchDriver</code>。驱动的头文件声明了构造、析构、<code>GetROOTID</code>、<code>BindName</code> 等成员；测试仍使用<strong>同一份类声明</strong>，不要求生产类先有虚接口或测试专用子类。</p>
+<p>单独建立测试可执行目标，让真正的 <code>CBOMTreeCtrl</code> 参与构建，<strong>不要链接提供真实驱动成员定义的实现文件或目标文件</strong>。在测试源里包含驱动头文件，尝试构建；链接器报告还缺哪个定义，就给那个已声明的成员写一份签名匹配的测试定义。注意类名限定和末尾的 <code>const</code>：头文件里的 <code>GetROOTID(int) const</code> 要以 <code>CLateBindingDispatchDriver::GetROOTID(int) const</code> 的成员身份定义，不能另写一个同名自由函数。书中用固定的 <code>ROOTID(-1)</code> 应答查询，<code>BindName</code> 不做事；随后把驱动交给树控件，加入默认订单，再断言 <code>OrderCount()</code> 为 1。通过说明树控件在这些驱动应答下计入了一张订单，不说明名字真的绑定成功。</p>
+<p>它和<a href="ch04.html">第 4 章给绘图调用换测试库的链接接缝</a>借用<strong>同一个选择时机</strong>，但工作不一样：换库是在测试目标选择另一个符号提供者；这里突出的是沿用现有类头文件、排除原实现，<strong>在测试源码里逐个补足所需成员的定义</strong>。不是在运行时按对象挑版本，也不是让两份强定义同进一个目标再指望测试版胜出。若实现在头文件里内联、或无法把原定义从测试目标排除，就不满足这个做法的前提。两套定义还会带来维护和调试负担；作者把它留给依赖实在拆不开的时候，目标是尽快给真类补上测试、去掉这份平行实现。</p>
+</section>
+<section id="encapsulate-global-references"><h2><span class="section-number">04</span>封装全局引用（Encapsulate Global References，pp. 339–344）</h2>
+<p><code>AGGController::suspend_frame()</code> 直接操作两块全局布尔数组：先把活动帧复制到挂起帧，再清理活动帧，随后调用 <code>flush_frame_buffers()</code>；所示的刷新循环还会清两块数组。别因为方法叫“挂起”就擅自删掉最后一步。别的类也用这两块数据，不能简单移成控制器的私有副本；只给入口加两个形参，也未解决下层方法仍读全局的问题。<a href="ch23.html">第 23 章把两个全局汇率搬入 <code>Exchange</code> 的例子</a>演示了寻找这些直接引用的办法。</p>
+<p>作者先问这两块数据是否经常一起使用、将来可以一起承担什么操作，再让 <code>Frame</code> 收下它们。第一步故意保留原字段名和原来的初始化语义，声明一个全局 <code>Frame frameForAGG230</code>，撤掉原数组声明；顺着编译错误，把原引用改成经<strong>同一个实例</strong>访问对应字段。此时仍然是全局访问，只是从两个名字缩成了一个入口。下一步才是把 <code>Frame</code> 经构造器交给控制器：生产调用者仍递入原先共享的帧，测试交一份自己初始化的帧，调用后检查它的缓冲区。编译器能找漏改的名字，却看不出两个同类型缓冲区是否被接反；清空、复制等操作该不该移到 <code>Frame</code>，留给有测试时决定。</p>
+<p>同一节还处理<strong>全局自由函数</strong>。<code>ColumnModel::update</code> 先对齐行，再读 <code>::GetOption("ResizeWidth")</code>，按结果选择 <code>resize()</code> 或 <code>resizeToDefault()</code>。若这种选项读写散布在多类多方法中，可把取、设两种调用收进 <code>OptionSource</code>：生产实现只委托原全局函数，取值方法要<strong>返回</strong> <code>::GetOption(...)</code> 的结果；测试实现可以拿一张表应答。让模型接收这个来源，给出真、假两个选项值，就能分别观察是否走了相应的调整动作，而不必改整进程的配置。<a href="ch19.html">第 19 章从全局通知器过渡到按对象传入通知器</a>也区分了“包了一层”和“调用者已有选择权”。只有一个使用点时，局部传参可能更省事；毫无关系的全局量也不应只因都叫“全局”就装进同一个类。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 25 章 <em>Dependency-Breaking Techniques</em>，印刷 p. 325 与 pp. 326–344。p. 345 已开始下一项，不计入本页。分派器、画刷、绑定驱动和订单树、帧缓冲区及列宽选项均来自原章；书中的代码多为节选，不是可拼接编译的程序。例如 p. 333 的 <code>Renderer</code> 构造器形参名与成员初始化用名不一致，实际应以传入的画点接收者初始化成员；pp. 341–343 的帧字段拼写、取选项转发的返回值也要对照原声明和原调用核对。空值对照、借用引用的寿命分析和 Python 标签练习是本站对这些边界的说明，不是作者另行报告的故障或测试结果。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch24.html"><span class="page-label">← 上一页</span><span class="page-title">面对旧系统，团队觉得无从下手</span></a><a class="page-link next" rel="next" href="ch25b.html"><span class="page-label">下一页 →</span><span class="page-title">绕开构造与覆写调用（技法 5–8）</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

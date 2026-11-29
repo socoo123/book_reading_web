@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 25 章｜接口与静态依赖（技法 9–12） · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="谁需要换名字、谁能选择替身、这次替换还会影响哪个调用者？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 25 章 · 技法 9–12</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#extract-implementer">09 · 提取实现类</a></li><li><a href="#extract-interface">10 · 提取接口</a></li><li><a href="#introduce-instance-delegator">11 · 引入实例委托方法</a></li><li><a href="#introduce-static-setter">12 · 引入静态设置方法</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li aria-current="page">技法 9–12 · 接口与静态依赖</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DEPENDENCY-BREAKING TECHNIQUES</p><h1>第 25 章｜接口与静态依赖（技法 9–12）</h1><p class="article-deck">谁需要换名字、谁能选择替身、这次替换还会影响哪个调用者？</p></header>
+<p>假设测试已经准备好一个假对象，生产代码会用它吗？如果障碍是参数只接受具体类，可以提取类型：<strong>提取实现类把旧名字留给接口，提取接口把旧名字留给实现。</strong> 如果障碍是调用点根本不接收对象，就要找另一处选择的机会：把一个对象传给这次调用，或者改掉所有调用者共同查询的那个实例。后一种办法改的行数可能更少，影响的调用者反而更多。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#extract-implementer">09 · 提取实现类</a></li><li><a href="#extract-interface">10 · 提取接口</a></li><li><a href="#introduce-instance-delegator">11 · 引入实例委托方法</a></li><li><a href="#introduce-static-setter">12 · 引入静态设置方法</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li><li><a href="ch18.html">第 18 章 · 测试代码碍事了</a></li><li><a href="ch19.html">第 19 章 · 非面向对象的项目怎样安全修改？</a></li><li><a href="ch20.html">第 20 章 · 这个类太大了，不能让它继续长大</a></li><li><a href="ch21.html">第 21 章 · 到处都在做相同的修改</a></li><li><a href="ch22.html">第 22 章 · 要改一个庞大的方法，却写不出测试</a></li><li><a href="ch23.html">第 23 章 · 怎样知道没有改坏别处？</a></li><li><a href="ch24.html">第 24 章 · 面对旧系统，团队觉得无从下手</a></li><li><a href="ch25a.html">技法 1–4 · 参数、长方法与全局引用</a></li><li><a href="ch25b.html">技法 5–8 · 绕开构造与覆写调用</a></li><li aria-current="page">技法 9–12 · 接口与静态依赖</li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="extract-implementer"><h2><span class="section-number">09</span>提取实现类（Extract Implementer，印刷 pp. 356–361）</h2>
+<p><a href="ch07.html">第 7 章的表单处理器</a>只想向 <code>ConsultantSchedulerDB</code> 索取数据，不想为测试连接真库；许多客户却已把这个恰当的角色名写进了类型声明。若让旧名表示契约，这些客户不必跟着换名。要改的是<strong>谁来实现它、谁在创建它</strong>。</p>
+<p>Feathers 在这里用 C++ 的 <code>ModelNode</code> 演示。先把类声明复制到 <code>ProductionModelNode</code>：内部、外部节点列表、权重和私有辅助方法都随具体实现走。原来的 <code>ModelNode</code> 只留公开操作，把 <code>addExteriorNode</code>、<code>colorize</code> 等声明改为纯虚函数；原例还给纯虚析构函数提供了定义。现在让 <code>ProductionModelNode</code> 公开继承 <code>ModelNode</code>，由它提供原有行为。持有 <code>ModelNode*</code> 的客户仍可对节点发出原来的请求，测试则可提供另一种节点。</p>
+<p>分两次看编译反馈：先编具体实现，找出未对齐的签名；再编其他代码，原先直接创建 <code>ModelNode</code> 的地方不能创建抽象类了，应改为创建 <code>ProductionModelNode</code>。顺手检查旧头文件里哪些包含只为实现所需。<strong>创建点仍依赖具体类型</strong>；若它们散落各处，仅仅换掉 <code>new</code> 后面的名字并没有集中这种依赖。</p>
+<p>名字值得保留，不等于总值得这么搬。书中另画了 Java 的 <code>Node → ModelNode → LinkageNode</code>：中间类要用父类的受保护实现，子类又要用中间类的实现。要把旧名都留下，就得从 <code>Node</code> 开始分出生产类，并把依赖原实现的子类接回正确的生产类。若目的只是给一个客户换个节点，另给接口取名通常比重排这棵继承树直接。</p>
+</section>
+<section id="extract-interface"><h2><span class="section-number">10</span>提取接口（Extract Interface，印刷 pp. 362–368）</h2>
+<p>这一次不用移动具体行为。<code>PaydayTransaction</code> 的测试要运行发薪交易，核对测试数据库里编号 12 的支票；它不想附带创建真实的 <code>TransactionLog</code>。与<a href="ch09.html">第 9 章审核器只需从连接取得报告</a>一样，先问客户到底用了哪项服务，而不是问原类总共有多少个公开方法。</p>
+<p>原书先建一个空接口 <code>TransactionRecorder</code>，让原类 <code>TransactionLog</code> 和测试类 <code>FakeTransactionLog</code> 都实现它。<strong>旧名 <code>TransactionLog</code> 仍是原来的具体类</strong>；只把要接受替身的参数、引用改为 <code>TransactionRecorder</code>。重新编译，<code>log.saveTransaction(this)</code> 会报错：空接口还没声明这个操作。这才把 <code>saveTransaction</code> 的签名加入接口，并让假日志接住这次调用。此处测试断言的是支票，不是日志内容，假日志不必真的保存交易。<code>recordError</code> 虽属于真日志，却不是这条路径的需要，不必为它扩大接口。重构工具也可以按所选方法提取；逐项根据编译错误补声明的好处，是能看清每一项是谁需要的。</p>
+<p><strong>编译成功不保证分派没变。</strong> 书中 C++ 的 <code>BondRegistry*</code> 实际可以指向 <code>PremiumRegistry</code>。若两类各有同名同签名的非虚 <code>newFixedYield</code>，原调用按指针的声明类型选基类版本；为抽接口而将它变成虚函数，旧调用可能悄悄改走派生类版本。遇到这种层次，可另取名字增加虚方法，由它转发给原操作，并分别核对各派生类该执行哪份行为。Java 的静态方法也不会因为接口上写了同类操作，就成为可覆盖的实例方法。</p>
+<p><strong>首印清单的边界。</strong> p. 368 说 Java 的实例方法都是虚方法，这句话不能用来判断测试子类一定能接住调用：<code>private</code> 方法不参与覆写，<code>final</code> 方法禁止覆写。第 22 章的<a href="ch22.html">商品面板显示方法</a>就是反例。另一个容易照抄错的地方在 p. 366：<code>FakeTransactionLog</code> 实现接口的 <code>saveTransaction</code> 少印了 <code>public</code>，不能把接口的公开操作收窄成包内可见。</p>
+</section>
+<section id="introduce-instance-delegator"><h2><span class="section-number">11</span>引入实例委托方法（Introduce Instance Delegator，印刷 pp. 369–371）</h2>
+<p><code>SomeClass</code> 直接调用 <code>BankingServices.updateAccountBalance(id, sum)</code>。想测的是“是否为这个账户更新这笔金额”，原调用却可能真的更新余额。即使测试创建了假服务，这行代码也没有接收对象的位置。<a href="ch14.html">第 14 章所说的覆写受限</a>有同样的症状；这里的有利条件是银行服务类归自己改，不必改第三方库。</p>
+<p>作者<strong>先保留静态方法及其方法体</strong>。在 <code>BankingServices</code> 上另设一个可覆盖的实例方法 <code>updateBalance</code>，接受相同的账户和金额，原样转发给 <code>updateAccountBalance</code>。再让被测方法接收外部传入的 <code>BankingServices services</code>，只把需要隔离的那一处改为 <code>services.updateBalance(id, sum)</code>。生产传普通对象，仍然更新余额；测试可以传记录参数的对象，检查账户和金额，而不触发静态操作。若在被测方法里固定 <code>new BankingServices()</code>，虽然调用形式变了，测试仍选不到记录器。</p>
+<p>旧的静态调用者不会自动经过委托，也无需为了一个测试一并迁移。等所有调用都已通过实例方法，才考虑将方法体移入实例方法并删除静态入口。若静态操作只是快速、确定的纯计算，并未挡住测试，不必为它制造替身。</p>
+</section>
+<section id="introduce-static-setter"><h2><span class="section-number">12</span>引入静态设置方法（Introduce Static Setter，印刷 pp. 372–376）</h2>
+<p><a href="ch09.html">第 9 章的 <code>Facility</code> 构造器</a>会自行查询全局许可证仓库；测试手里有自己的仓库，并不意味着构造器会用它。这里的 C++ 原例里，<code>MessageRouter::route</code> 同样不接收路由器：它通过 <code>ExternalRouter::instance()-&gt;getDispatcher()</code> 取得派发器，非空才发送消息。要替换的是<strong>那条查询将返回谁</strong>，不是把 <code>instance()</code> 这个静态方法覆写掉。</p>
+<p><code>ExternalRouter</code> 原先在第一次查询时才创建实例。作者增加 <code>setTestingInstance</code> 来改写持有实例的静态指针；若构造器原是私有的，就放宽为 <code>protected</code>，让测试能创建 <code>TestingExternalRouter</code>。它覆写实例方法 <code>getDispatcher()</code>，交出假派发器。测试要在业务代码查询之前安装替身；同一静态槽位的后续查询都会得到它。另一例 <code>RouterFactory</code> 则每次创建新路由器：要保持“每次给新对象”的约定，就让静态工厂委托给可替换的 <code>RouterServer</code>，不是缓存一只假路由器反复返回。</p>
+<p><strong>p. 375 的 Java 工厂不能原样编译。</strong> 清单把 <code>RouterFactory</code> 写成 <code>implements RouterServer</code>，却用静态 <code>makeRouter</code> 充当接口实例方法。修正时要保留两个角色：工厂类只提供静态入口，不实现该接口；它保存的 <code>RouterServer</code> 实例才实现 <code>public Router makeRouter()</code>，返回路由器而不是提供者。设置方法应为 <code>static void setServer(RouterServer replacement)</code>，给静态字段赋值，不用 <code>this</code>；测试调用 <code>RouterFactory.setServer(...)</code>，而不是向接口调用 setter。这样改后，换掉的是负责创建的对象，生产入口仍能每次创建一只新路由器。</p>
+<p>代价在还原。作者指出 setter 改的是所有测试都看得到的状态；若残留状态会左右下一条用例的结果，可在 <code>setUp</code> 和 <code>tearDown</code> 都恢复已知初态（书中将 <code>Node.count</code> 归零）。<strong>恢复初态不一定是装回同一对象</strong>：原例的 C++ setter 先 <code>delete _instance</code> 再接收新指针，不能保存被删掉的旧指针，结束时又装回去；还得确认没有使用者继续解引用它。放宽构造权限也减弱了类强制唯一性的能力。若只有一两个调用者，直接传参往往比让所有测试承担清理义务合适。即使暂用 setter，也可以逐步减少全局查询。</p>
+<h3>本站小实验：午后还能接单吗？</h3>
+<p>下面把两种<strong>不同作用域</strong>的选择放在一起对照：一条入口收参数；另一条代表仍去查询共享设置的旧客户。<code>Cutoff</code> 的生产实例把查询转发给原静态配置方法。把代码存为 <code>CutoffDemo.java</code>，用 JDK 11 或以上运行 <code>java -ea -Ddispatch.cutoff=17 CutoffDemo.java</code>（<code>-ea</code> 打开断言）。</p>
+<pre><code class="language-java">class CutoffDemo {
+    static class Cutoff {
+        static int configuredHour() { return Integer.getInteger(&quot;dispatch.cutoff&quot;, 17); }
+        int hour() { return configuredHour(); }
+
+        private static Cutoff current = new Cutoff();
+        protected Cutoff() {}
+        static Cutoff current() { return current; }
+        static void setForTest(Cutoff replacement) { current = replacement; }
+    }
+
+    static boolean accepts(int hour, Cutoff cutoff) { return hour &lt; cutoff.hour(); }
+    static boolean legacyAccepts(int hour) { return accepts(hour, Cutoff.current()); }
+
+    public static void main(String[] args) {
+        Cutoff noon = new Cutoff() { @Override int hour() { return 12; } };
+        Cutoff original = Cutoff.current();
+        assert !accepts(13, noon);     // 只给这一次调用换了截止时间
+        assert legacyAccepts(13);      // 旧客户仍取 17 点
+        try {
+            Cutoff.setForTest(noon);
+            assert !legacyAccepts(13); // 重新查询共享入口，得到 12 点
+            assert accepts(13, original); // 已经拿到的引用没有变
+        } finally {
+            Cutoff.setForTest(original);
+        }
+        assert legacyAccepts(13);
+        System.out.println(&quot;13 点：局部拒单，共享设置还原后接单&quot;);
+    }
+}
+</code></pre>
+<p>这里能装回 <code>original</code>，是因为示例只改 Java 引用，没有销毁旧对象，也没有修改其内部状态。<code>finally</code> 可以在断言失败时还原，却不能防止两个并发用例在执行中覆盖同一设置；若两者必须同时运行，应给各自的调用传依赖，或给用例独立的进程。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，第 25 章 <em>Dependency-Breaking Techniques</em>，印刷 pp. 356–376（PDF 页序 379–399）。<code>ModelNode</code> 的两种层次、发薪交易与债券注册表、静态银行服务、路由单例及全局工厂均来自各节；这些案例互相独立，并非一次改造的四个步骤。接单实验、对缓存引用与并发清理的说明是本站推演。印刷 p. 377 已进入 <em>Link Substitution</em>，不在本页范围内。</p>
+<p>语言规则核对（2026-11-29）：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8">《Java 语言规范》§8.4.8，方法的继承、覆写与隐藏</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.3.3">§8.4.3.3，final 方法</a>。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch25b.html"><span class="page-label">← 上一页</span><span class="page-title">绕开构造与覆写调用（技法 5–8）</span></a><a class="page-link next" href="../index.html#chapters"><span class="page-label">本批读完 →</span><span class="page-title">回到全书目录</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
