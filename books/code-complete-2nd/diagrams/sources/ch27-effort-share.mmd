@@ -1,0 +1,13 @@
+flowchart TB
+    T["两次完整交付<br/>总投入包含构建"]
+    A["单馆版<br/>总投入 200 人时<br/>构建 120 人时<br/>120 / 200 = 60%"]
+    B["多馆版<br/>总投入 1,000 人时<br/>构建 400 人时<br/>400 / 1,000 = 40%"]
+    C["构建多用 280 人时<br/>构建占比少 20 个百分点"]
+    T --> A
+    T --> B
+    A --> C
+    B --> C
+    classDef ledger fill:#e9f3f1,stroke:#648880,color:#193b34;
+    classDef result fill:#eef1fa,stroke:#7687b8,color:#283656;
+    class A,B ledger;
+    class C result;

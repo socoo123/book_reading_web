@@ -1,0 +1,10 @@
+flowchart TB
+    entry["观众输入展签号：042"]
+    entry --> text["文本适配：保留字符，绑定 042"]
+    entry --> number["数字适配：转整数再转文本，绑定 42"]
+    text --> row042["同一张展签表：042 → 雨声"]
+    number --> row42["同一张展签表：42 → 钟声"]
+    row042 --> correct["正确屏显：音轨：雨声"]
+    row42 --> wrong["错误屏显：音轨：钟声"]
+    correct -.- smoke["若只测 42，两版都显示音轨：钟声，冒烟看不出差别"]
+    wrong -.- smoke

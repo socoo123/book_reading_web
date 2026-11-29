@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>书籍概览 · 代码大全（第 2 版） · 架构提升读书笔记</title>
-  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：前言及第 1–26 章，已收录前五篇，从软件构建读到重构、性能测量与代码调优。">
+  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：前言及第 1–30 章。前六篇已收录，从软件构建基础读到规模、管理、集成与工具。">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/styles.css">
@@ -27,7 +27,7 @@
 <p class="book-description">两段结算代码都通过了测试。一个月后门槛变更，网页报价更新了，账单却仍按老规则计算。当初少测了一个数，还是没有弄清两处究竟应不应该共用一条规则？《代码大全》把这种写程序时绕不开的判断称为软件构建的一部分。结算是本站的假设案例，在<a href="preface.html#practice">前言导读</a>中展开。</p>
 <p class="book-description">Steve McConnell 关注的是从问题和设计走到可工作的代码，中间那些不会由语法替你作出的决定。全书从准备工作讲到类、变量与控制流，再讲怎样一起发现缺陷、改善代码，以及项目规模和个人习惯如何改变实践。适合已经会编程、想改善日常写法的读者，也适合用具体代码带新人的技术负责人。</p>
 <p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览七篇目录</a></p>
-<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–26 章 · 26 / 35 章</dd></dl>
+<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–30 章 · 30 / 35 章</dd></dl>
 <p class="source-note">原书封面与前言确认版次；<a href="https://www.microsoftpressstore.com/store/code-complete-9780735619678">出版社书目</a>列英文第二版出版日期为 2004-06-09。指定电子底本题名页（PDF 23）另标 © 2009，不把它当作第二版首发年份。本站按英文原文章节整理，不依赖中译本；文中的 PDF 页序从 1 起算，不是纸书页码。</p></section>
 <section id="chapters" class="book-directory" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>七篇 · 三十五章</span></div>
 <p class="directory-note">初读可从<a href="preface.html">前言</a>顺读，也可直接从第二篇的<a href="chapters/ch05.html">构建中的设计</a>开始。未完成章只列章名。</p>
@@ -63,8 +63,11 @@
 <a class="chapter-entry" href="chapters/ch24.html"><span class="entry-number">24</span><span><strong>重构</strong><small lang="en">Refactoring</small><small>把电话试算和柜台收箱的扣费规则合成一份。六点整还箱的人，收据上的金额能不能变？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch25.html"><span class="entry-number">25</span><span><strong>代码调优策略</strong><small lang="en">Code-Tuning Strategies</small><small>六行拣货单的架位查询从六次减到两次。为什么查询快了三倍，不等于整张单快了三倍？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch26.html"><span class="entry-number">26</span><span><strong>代码调优技术</strong><small lang="en">Code-Tuning Techniques</small><small>把要找的色版号放进托盘的备用格，扫描总会停。怎样区分找到了最后一张校样，还是一张也没找到？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
-<h3>第六篇 · 系统层面 <small lang="en">/ System Considerations</small></h3><details><summary>第 27–30 章 · 待整理</summary>
-<ol start="27"><li>程序规模如何影响构建</li><li>管理构建</li><li>集成</li><li>编程工具</li></ol></details>
+<h3 id="systems">第六篇 · 系统层面 <small lang="en">/ System Considerations</small></h3>
+<a class="chapter-entry" href="chapters/ch27.html"><span class="entry-number">27</span><span><strong>程序规模如何影响构建</strong><small lang="en">How Program Size Affects Construction</small><small>多馆交接比单馆多花了 280 人时做构建，为什么构建占比反而下降了 20 个百分点？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch28.html"><span class="entry-number">28</span><span><strong>管理构建</strong><small lang="en">Managing Construction</small><small>两人还有六个半天的工作量，为什么加一道标题线框，班次单就从周五延到周一交印？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch29.html"><span class="entry-number">29</span><span><strong>集成</strong><small lang="en">Integration</small><small>展签 42 的冒烟测试一直通过，输入 042 却看到另一件展品的曲名。先接哪两个部件才能看出分歧？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch30.html"><span class="entry-number">30</span><span><strong>编程工具</strong><small lang="en">Programming Tools</small><small>补印阈值从 2 张改到 3 张，旧目录与空目录竟然生成不同清单。构建规则漏掉了哪个输入？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <h3>第七篇 · 软件工艺 <small lang="en">/ Software Craftsmanship</small></h3><details><summary>第 31–35 章 · 待整理</summary>
 <ol start="31"><li>布局与风格</li><li>自说明代码</li><li>个人品格</li><li>软件工艺的主题</li><li>从哪里获取更多信息</li></ol></details>
 </section></div></main>

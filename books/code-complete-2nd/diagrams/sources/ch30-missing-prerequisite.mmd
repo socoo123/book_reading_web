@@ -1,0 +1,7 @@
+flowchart TB
+    input["库存 A 1、B 2、C 3；阈值由 2 调为 3，规则漏报阈值依赖"]
+    input --> old["已有旧目标：沿用清单 A，漏了 B"]
+    input --> fresh["空目录：没有目标，读新阈值生成 A、B"]
+    old --> repair["补上阈值依赖：旧目标过期，重建为 A、B"]
+    repair --> compare["与干净构建及手算核对：A、B 均不足 3，C 等于 3 不补"]
+    fresh --> compare

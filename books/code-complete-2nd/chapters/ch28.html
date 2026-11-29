@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 28 章中文导读：用一张跨日渡船班次单推演范围、版本、实际可用工期和向上管理的决定。">
+  <title>第 28 章｜管理构建 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 28 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#practices">§28.1 鼓励好代码：让接手的人也读得懂</a></li>
+<li><a href="#configuration">§28.2 配置管理：哪一套东西一起获准交印？</a></li>
+<li><a href="#schedule">§28.3 估算构建进度：人半天不能直接换成交付日</a></li>
+<li><a href="#measurement">§28.4 度量：这三个样本究竟回答什么问题？</a></li>
+<li><a href="#people">§28.5 把程序员当作人：哪些时间不能拿来排任务？</a></li>
+<li><a href="#manage-up">§28.6 向上管理：请负责人在可以行动时作选择</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html" aria-current="page">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 28 章｜管理构建</h1><p class="article-deck"><span lang="en">Managing Construction</span> · 周五够不够交印，不取决于办公室里还有几个人。</p></header>
+<p>周四中午，渡船站准备印周末班次单。运营员发现，单子上先印本日的 <code>23:55</code>，接着印次日的 <code>00:00</code> 和 <code>00:10</code>，乘客却看不出后两班是哪一天。美编正好也想给标题加线框。离交印还有三个半天，两个人就有六个人半天，把两件事都答应下来行不行？</p>
+<p>这是本站的假设案例。原书这一章不讲怎样当一名全能项目经理，而问几个与实现直接有关的问题：谁定代码标准、怎样管住一次改动、用什么证据改计划，以及怎样让有权决定范围的人及时作选择。沿着同一张班次单，可以看到这些决定如何彼此制约。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#practices">§28.1 鼓励好代码：让接手的人也读得懂</a></li>
+<li><a href="#configuration">§28.2 配置管理：哪一套东西一起获准交印？</a></li>
+<li><a href="#schedule">§28.3 估算构建进度：人半天不能直接换成交付日</a></li>
+<li><a href="#measurement">§28.4 度量：这三个样本究竟回答什么问题？</a></li>
+<li><a href="#people">§28.5 把程序员当作人：哪些时间不能拿来排任务？</a></li>
+<li><a href="#manage-up">§28.6 向上管理：请负责人在可以行动时作选择</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="ch08.html">第 8 章｜防御式编程</a></li>
+<li><a href="ch09.html">第 9 章｜伪代码编程过程</a></li>
+<li><a href="ch10.html">第 10 章｜使用变量的一般问题</a></li>
+<li><a href="ch11.html">第 11 章｜变量名的力量</a></li>
+<li><a href="ch12.html">第 12 章｜基本数据类型</a></li>
+<li><a href="ch13.html">第 13 章｜不常用的数据类型</a></li>
+<li><a href="ch14.html">第 14 章｜组织顺序执行的代码</a></li>
+<li><a href="ch15.html">第 15 章｜使用条件语句</a></li>
+<li><a href="ch16.html">第 16 章｜控制循环</a></li>
+<li><a href="ch17.html">第 17 章｜不常用的控制结构</a></li>
+<li><a href="ch18.html">第 18 章｜表驱动方法</a></li>
+<li><a href="ch19.html">第 19 章｜一般控制问题</a></li>
+<li><a href="ch20.html">第 20 章｜软件质量全景</a></li>
+<li><a href="ch21.html">第 21 章｜协同构建</a></li>
+<li><a href="ch22.html">第 22 章｜开发者测试</a></li>
+<li><a href="ch23.html">第 23 章｜调试</a></li>
+<li><a href="ch24.html">第 24 章｜重构</a></li>
+<li><a href="ch25.html">第 25 章｜代码调优策略</a></li>
+<li><a href="ch26.html">第 26 章｜代码调优技术</a></li>
+<li><a href="ch27.html">第 27 章｜程序规模如何影响构建</a></li>
+<li><a href="ch28.html" aria-current="page">第 28 章｜管理构建</a></li>
+<li><a href="ch29.html">第 29 章｜集成</a></li>
+<li><a href="ch30.html">第 30 章｜编程工具</a></li>
+</ul></nav></details>
+<section id="practices">
+<h2>§28.1 鼓励好代码：让接手的人也读得懂</h2>
+<p>经理可以要求代码可维护，却不必逐条规定怎样写。作者区分两种影响力：职务可以推行规则，熟悉一线工作的技术负责人却更能说明规则解决了什么问题。团队已经被任意差异拖累时，约定是减负；还没有共识时，可以先用建议、带理由的好例子，而不是把整本书当强制规范。</p>
+<p>以班次单为例，“变量名至少几个字”不能阻止有人写出“钟点小就算次日”。团队不如先保存一组好例子：每行有明确的发船日期，把旧版和带日期标记的样张并排，让没写这段代码的人解释为什么午夜那一行有标记。解释不通就改代码或改说明。共同维护指项目中需要它的人能读、能接手，不是把乘客资料或内部文件向所有人公开。</p>
+<p>原书列出的做法不是一套必走的关卡。可以结对或师徒搭档，让每处代码不只一个人熟悉；也可用<a href="ch21.html">逐行同行审查</a>发现误解，或由技术人员签字承担放行判断。分享优秀实现、让同行认可真正有价值的工作，比奖励写得多更能传达期待。<strong>签字能追溯是谁看过哪个版本，不能证明那个版本没有错。</strong></p>
+</section>
+<section id="configuration">
+<h2>§28.2 配置管理：哪一套东西一起获准交印？</h2>
+<p><strong>软件配置管理（SCM）</strong>要识别组成产品的东西，并有秩序地改变它们。<strong>基线</strong>是团队认可、此后可以指名比较的一组版本。版本控制能找回某份源文件；它不会替你决定哪个需求已经批准，也不能证明刚刚改过的模板就是昨天验收的那一份。</p>
+<ol>
+<li><strong>先管请求。</strong> 把夜班标记记为 R7、标题线框记为 R8，同轮比较。R7 影响读者判断日期，R8 只影响外观；两项都要算上设计、改码、复核、重新印样和说明，不是只算添几个字的工夫。运营负责人可以批准、拒绝或推迟，并留下理由；小组不必非有一个委员会。若请求源源不断地推翻同一处设计，退回去查需求或结构，不要只加快批单速度。成组处理是为避免先到先得；遇到必须立即止发的错单，也不能等例会才拦下。</li>
+<li><strong>再管候选版。</strong> 把已交印的 B0 留住；做 R7 时，以候选编号 C1 串起已批准的日期规则、代码、模板、测试输入与预期、实际样张和乘客说明。原书比较了锁定文件与允许多人编辑后合并两种方式；无论选哪种，都要能查出谁为何改了什么。若复核后又把 R8 放进去，所得是新候选，不可沿用 C1 的整单签字。可以复用旧测试用例，但要在应交印的那套文件上重新取得结果。</li>
+<li><strong>还要能恢复。</strong> 同一模板换套字库，字样可能挤到纸外。把排版程序、字库、构建指令及相关环境版本列进发行清单，保留可取回的副本，别依赖“开发机上最新版”。原书用统一工作机镜像减少环境差异；镜像能复制环境，不等于保存了项目的历史。定期做异地备份，含需求、素材、样张、说明以及代码；在一台干净机器上从归档恢复，拿同一输入重建并比对已验样张。只见“备份成功”而没试还原，不知道缺不缺字库。</li>
+</ol>
+<p>手续要与损失相称。个人试排可以先用一个清单和一份可恢复备份；受多方依赖的发行版要能从印出的单子追到版本和决定。把每次草稿改字都升格为发版审批，和根本不记录已经同意的变更一样，都会拖慢真正的交付。</p>
+</section>
+<section id="schedule">
+<h2>§28.3 估算构建进度：人半天不能直接换成交付日</h2>
+<p>先说估什么：只算实现，还是连详细设计、调试、测试乃至培训、休假等日历占用都算？需求未定时先花时间弄清范围。作者主张把工作拆给了解任务的人估，用历史相似项目、估算走查、模型等不同方法交叉比较；差距大就找遗漏，不取一个讨喜的数。作者起初目测第一版书约 250–300 页，换两种细估法分别得 873、828 页，改变的是写作计划，不是把 850 页当作已经写好的事实。若每一项都漏估复核，小项再多也不会让同方向的偏差相互抵消。</p>
+<p><strong>本站排程的输入：</strong> 截止周五下班，尚有周四下午、周五上午、周五下午三个连续的工作半天，周末无人值班。甲会改模板，也负责归档交印；乙独立复核最终候选。甲改 R7 和改 R8 各占一个完整半天，不能同时做；乙复核一次候选占半天；通过后甲在干净环境重建、比对并交印占半天。两项合做时也只计一次最终复核和一次交印，已是有利假设。这里算的是从批准到交印的剩余时间，不是整个项目的工期。</p>
+<ul>
+<li><strong>只做 R7：</strong> 甲改 → 乙验 → 甲交印，三个半天首尾相接，最早周五下午交印，没有返工余量。</li>
+<li><strong>R7、R8 都做：</strong> 甲改日标 → 甲改线框 → 乙验最终候选 → 甲交印。共四个人半天，小于两人名义上可用的六个人半天，却要四个先后相接的时段，最早周一上午交印。让乙趁甲改线框时先验旧版，不能消掉最终候选的复核。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch28-print-schedule.svg" target="_blank" rel="noopener" aria-label="放大查看：两种班次单交印排程（在新标签页打开）"><img src="../diagrams/exports/ch28-print-schedule.svg" width="400" height="358" style="min-width:0" alt="只做日期标记按周四下午修改、周五上午复核、周五下午交印。再加线框会多占甲一个半天，复核移到周五下午，最早周一上午交印。" loading="lazy"></a><figcaption>图 28-1｜从上往下各读一列，每行过半个工作日。周五截线以下才轮到右列交印。本站原创。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch28-print-schedule.mmd">可编辑图源（Mermaid）</a></figcaption></figure>
+<p><strong>估算不是控制。</strong> 估算给出“这些前提下何时可交”；控制则是把 R8 延后、谈新日期，或改变任务分工再估。落后时光盼着补回来没有新依据。加人也不是绝对无效：若另有熟手能在周四下午独立做线框，能在当天下午结束前合并成候选，乙仍能用一个半天完成复核，则两项可能赶上周五。有培训、合并冲突、验收失败，或还得过一道审批，就得重排。到周五中午拿实际验样结果更新预测，不能因当初给过日期而隐瞒变化。</p>
+<p><strong>读历史数值要分清量纲。</strong> 表 28-1 引自 2000 年的 COCOMO II，列的是多种因素对项目<strong>工作量</strong>的潜在影响，不是直接给交付日期加减的百分比。PDF 1159 说大型项目平均迟一年、预算超出 100%；PDF 1169 又以工期超出约 100% 引入落后对策。本站核读：预算超支率的分母是计划费用，工期超期率的分母是计划时长。同样迟一年，原计划若是两年，工期超出就是 50%。仅凭前一处的数据，推不出后一处的工期百分比。这不是出版社勘误，也不是今天团队的估算系数。</p>
+</section>
+<section id="measurement">
+<h2>§28.4 度量：这三个样本究竟回答什么问题？</h2>
+<p>原书的顺序是目标 → 问题 → 度量。若目标是避免次日班次看起来像本日，先问“候选样张在日期切换处有没有把字样放对行”，不先数代码行、提交数或抓到的错误数。表 28-2 提供规模、缺陷跟踪、生产率、总体质量和可维护性的不同观察角度；一次收齐并不能让它们更有解释力。先选团队能持续收集的少数指标，统一定义，再随问题调整。</p>
+<p><strong>把检查口径钉在具体版次上。</strong> 本单的基准日是 11 月 30 日，只收当天和次日的班次；输入的每一行都带当地日历日期，不靠行序推断。分母是下面固定的三条班次，分子是日期字样与独立预期完全一致的行数；没有标记也算一种要核对的输出。</p>
+<ul>
+<li><code>11 月 30 日 23:55</code> → 不标。B0 不标，正确；C1 不标，正确。</li>
+<li><code>12 月 1 日 00:00</code> → 标“次日”。B0 不标，错误；C1 标“次日”，正确。</li>
+<li><code>12 月 1 日 00:10</code> → 标“次日”。B0 不标，错误；C1 标“次日”，正确。</li>
+</ul>
+<p>在这组假设样张上，B0 是 <strong>1/3</strong>，C1 是 <strong>3/3</strong>。把三行逆序，仍应是同样两条带标记，不应在看到钟点回绕后才开始标。换成 <code>12 月 2 日 00:10</code> 就超出了两日输入域，不应硬塞到分母里当“次日”；若运营要印第三天，先改需求和预期。这三个样本支持复核这条规则，不证明零缺陷，也没测到乘客是否真正看懂。后一个问题要另看使用者读单的结果。</p>
+<p>度量本身会改变行为。按个人关单数量奖励，拆成三张小单就可能得三份功，却没有多解决一个问题。按复杂度找出值得复读的例外有用，把相差一两个决策点的子程序排优劣则缺乏依据。这里应保留版次、样本、失败行和处理决定，而不是拿乙找到几处错来评价乙。</p>
+</section>
+<section id="people">
+<h2>§28.5 把程序员当作人：哪些时间不能拿来排任务？</h2>
+<p>表 28-3 转述 1964 年贝尔实验室对 70 名程序员的工时观察，与源代码有关的活动合计 35%，并非 35% 的时间都在敲键盘。读代码、思考、请教、培训与开会是不同的活动；旧样本记录的分布既不是今天的工时定额，也不意味着应该消灭所有非编码时间。原书还区分了个人与团队的差异：1968 年研究中的最好与最差初次编码用时约差 20 倍，调试用时逾 25 倍。这是特定任务上两端的比值，不是给甲贴个“快二十倍”标签，就可把乙的复核并到甲那半天。</p>
+<p>为什么要问乙周五上午是否真的可用？复核要连续看整份印样。若乙那半天已排培训且无人能替，按本例完整时段的约定，只做 R7 也得改成周四下午改、周五下午验、周一上午交印。先听本人说明、移交日常答疑或另谈期限，比默算加班可靠。原书引述的办公环境比较中，表现居前的一组较常报告安静和少打断；这是相关性，不能许诺换办公室就按固定倍数提速。既给人留连续工作的时间，也给需要协作的人留找到同事的渠道。</p>
+<p>语言、缩进、编辑器、命名等容易变成身份与品味之争。让团队决定可自动统一的排版，经理把力气放到有共同后果的问题：若两人对“次日”有不同解释，必须一起把规则说清；若两款编辑器能交出同样可读、可重建的产物，没必要为此牺牲信任。</p>
+</section>
+<section id="manage-up">
+<h2>§28.6 向上管理：请负责人在可以行动时作选择</h2>
+<p>在本章语境里，向上管理不是接管上司的职位，而是开发者帮助不掌握实现细节的负责人作判断。作者列出提前种下想法、持续向上司解释技术、只讲对方关心的后果，也列出拒绝不当指令乃至离开等选项；他更看好长期沟通。原文关于“让上司以为是自己的主意”的口吻出自当时的管理叙述；本站建议公开依据和分歧，既不让人没面子，也不把隐瞒风险当作沟通技巧。</p>
+<p><strong>周四中午，甲可以这样请示：</strong> “旧单的三条样例里，两个次日班次都没标。若今天下午先改日期，明早由乙验样，周五下午可以按通过的样张交印；时间里没有返工余量。若您同时要标题线框，按现有人手和同一复核要求，最早是周一上午。建议周五先交日期修正版，线框下版再评；请在今天下午开工前决定范围。周五中午我回报样张和剩余风险；若标错，就不拿旧签字放行。”</p>
+<p>这里留下了四件可查的东西：需保护的目标、各选项的代价、谁何时决定、何时用结果更新。负责人无须了解排版引擎的每一步，却必须知道所谓“周五两项都交”的承诺依赖什么。若同意延后线框，就把决定写回 R8、更新发行清单，不让它下次再以“不是早就答应了吗”的形式回来。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em>Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 28 章 <em>Managing Construction</em>。以下为指定 PDF 从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>1138–1139 为章首与范围；§28.1 <em>Encouraging Good Coding</em>，1140–1145：标准、示例、共同阅读和激励。</li>
+<li>§28.2 <em>Configuration Management</em>，1146–1158：变更请求、源码和工具版本、机器配置、备份与恢复；1156–1157 的清单和 1158 的书目仍在本节。</li>
+<li>§28.3 <em>Estimating a Construction Schedule</em>，1159–1171：多法估算与复估、表 28-1 的工作量因素、预测与控制、延期后的选择。§28.4 <em>Measurement</em>，1172–1177：度量的动机、副作用、表 28-2 与选取口径。</li>
+<li>§28.5 <em>Treating Programmers as People</em>，1178–1189：时间分配、个体与团队差异、风格争议和工作环境；§28.6 <em>Managing Your Manager</em> 正文在 1190。1191–1192 是全章延伸阅读与标准，1193 为要点，1194 已是第 29 章。</li>
+<li><a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=6">出版社第二版首印勘误</a>未列本章条目。关于工期与预算的量纲、历史研究不能作个人配额的说明均为本站解读。班次单、R7/R8、版本标识、样张、图 28-1 与排程都是本站假设，不是原书项目或实测生产数据。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch27.html" rel="prev"><span class="page-label">← 上一页 · 第 27 章</span><span class="page-title">程序规模如何影响构建</span></a>
+  <a class="page-link next" href="ch29.html" rel="next"><span class="page-label">下一页 · 第 29 章 →</span><span class="page-title">集成</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

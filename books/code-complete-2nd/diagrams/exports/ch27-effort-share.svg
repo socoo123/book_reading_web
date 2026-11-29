@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="344" viewBox="0 0 396 344" role="img" aria-labelledby="title desc">
+  <title id="title">两本工时账：构建人时与构建占比</title>
+  <desc id="desc">单馆版的构建是 120 人时，占 200 人时的 60%；多馆版的构建是 400 人时，占 1,000 人时的 40%。做构建多用 280 人时，其占比反降 20 个百分点。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0 0L8 4 0 8z"/></marker>
+    <style>
+      .bg{fill:#fafbf8}.box{fill:#f5f4ee;stroke:#969589}.ledger{fill:#e9f3f1;stroke:#648880}.result{fill:#eef1fa;stroke:#7687b8}.line{fill:none;stroke:#64756f;stroke-width:2;marker-end:url(#arrow)}.tip{fill:#64756f}text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#233730;text-anchor:middle}.label{font-size:19px;font-weight:650}.value{font-weight:650;fill:#1d5850}.bottom{fill:#283656}
+      @media(prefers-color-scheme:dark){.bg{fill:#1a2524}.box{fill:#303c38;stroke:#87958c}.ledger{fill:#243f3a;stroke:#75a69b}.result{fill:#2b354e;stroke:#919fc9}.line{stroke:#adc3ba}.tip{fill:#adc3ba}text{fill:#edf2ee}.value{fill:#a9e1d4}.bottom{fill:#e5eafe}}
+    </style>
+  </defs>
+  <rect class="bg" width="396" height="344" rx="13"/>
+  <g stroke-width="1.4">
+    <rect class="box" x="82" y="12" width="232" height="61" rx="9"/>
+    <rect class="ledger" x="9" y="101" width="184" height="124" rx="9"/>
+    <rect class="ledger" x="203" y="101" width="184" height="124" rx="9"/>
+    <rect class="result" x="58" y="259" width="280" height="70" rx="9"/>
+  </g>
+  <g class="line"><path d="M151 73v12h-50v13"/><path d="M245 73v12h50v13"/><path d="M101 225v16h50v15"/><path d="M295 225v16h-50v15"/></g>
+  <text x="198" y="37" class="label">两次完整交付</text><text x="198" y="59">总投入包含构建</text>
+  <text x="101" y="128" class="label">单馆版</text><text x="101" y="155">总投入 200 人时</text><text x="101" y="179">构建 120 人时</text><text x="101" y="208" class="value">120 / 200 = 60%</text>
+  <text x="295" y="128" class="label">多馆版</text><text x="295" y="155">总投入 1,000 人时</text><text x="295" y="179">构建 400 人时</text><text x="295" y="208" class="value">400 / 1,000 = 40%</text>
+  <text x="198" y="286" class="label bottom">构建多用 280 人时</text><text x="198" y="313" class="bottom">构建占比少 20 个百分点</text>
+</svg>

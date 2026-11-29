@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="384" height="432" viewBox="0 0 384 432" role="img" aria-labelledby="title desc">
+  <title id="title">输入 042，最后查了哪张展签？</title>
+  <desc id="desc">同一输入 042 进入两个版本。文本适配原样查询 042，显示音轨：雨声；数字适配先转为整数，实际查询 42，误显示音轨：钟声。只输入 42 时，两版冒烟都会通过。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fbfaf5;--ink:#24352b;--muted:#48594c;--edge:#64766b;--neutral:#f1f2eb;--ok:#e1eee5;--bad:#f5e6da;--accent:#2b5840;--warn:#7f422a}
+    @media(prefers-color-scheme:dark){:root{--paper:#202722;--ink:#edf3ec;--muted:#c3d0c6;--edge:#afc1b4;--neutral:#303931;--ok:#2b4436;--bad:#48382f;--accent:#bde6cb;--warn:#f4c5a8}}
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:var(--ink)}
+    .title{font-size:21px;font-weight:700}.label{font-size:17px;font-weight:650}.hint{font-size:15px;fill:var(--muted)}.answer{font-size:20px;font-weight:700}.card{stroke:var(--edge);stroke-width:1.2}.flow,.compare{fill:none;stroke:var(--edge);stroke-width:1.8}.flow{marker-end:url(#tip)}.compare{stroke-dasharray:4 4}
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5.5" markerHeight="5.5" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--edge)"/></marker></defs>
+  <rect width="384" height="432" rx="12" fill="var(--paper)"/>
+  <text x="192" y="32" class="title">输入 042，最后查了哪张展签？</text>
+  <rect x="90" y="47" width="204" height="40" rx="8" fill="var(--neutral)" class="card"/>
+  <text x="192" y="73" class="label">观众输入：042</text>
+  <path d="M192 87v14H99v14" class="flow"/><path d="M192 101h93v14" class="flow"/>
+  <rect x="13" y="119" width="172" height="70" rx="8" fill="var(--ok)" class="card"/>
+  <rect x="199" y="119" width="172" height="70" rx="8" fill="var(--bad)" class="card"/>
+  <g class="label"><text x="99" y="146">文本适配</text><text x="285" y="146">数字适配</text></g>
+  <g class="hint"><text x="99" y="173">原样绑定 042</text><text x="285" y="173">转数再转回：42</text></g>
+  <path d="M99 189v22" class="flow"/><path d="M285 189v22" class="flow"/>
+  <rect x="13" y="215" width="358" height="64" rx="8" fill="var(--neutral)" class="card"/>
+  <text x="192" y="237" class="hint">同一张展签表 · 两个文本键</text>
+  <g class="label"><text x="99" y="264">042 → 雨声</text><text x="285" y="264">42 → 钟声</text></g>
+  <path d="M99 279v20" class="flow"/><path d="M285 279v20" class="flow"/>
+  <rect x="13" y="303" width="172" height="62" rx="8" fill="var(--ok)" class="card"/>
+  <rect x="199" y="303" width="172" height="62" rx="8" fill="var(--bad)" class="card"/>
+  <g class="hint"><text x="99" y="325">正确屏显</text><text x="285" y="325">错误屏显</text></g>
+  <g class="answer"><text x="99" y="351" style="fill:var(--accent)">音轨：雨声</text><text x="285" y="351" style="fill:var(--warn)">音轨：钟声</text></g>
+  <path d="M99 366v12h186v-12M192 378v9" class="compare"/>
+  <text x="192" y="405" class="label">若只测 42，两版都显示「音轨：钟声」</text>
+</svg>
