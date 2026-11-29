@@ -1,0 +1,55 @@
+# D2: d2 ch05-gap-order.d2 ch05-gap-order.svg
+vars: {
+  d2-config: {
+    pad: 14
+    theme-id: 0
+    dark-theme-id: 200
+    theme-overrides: {
+      N1: "#292824"
+      N2: "#6c675e"
+      N7: "#fcfbf8"
+      B1: "#9a4d32"
+      B2: "#9a4d32"
+      B4: "#e2ded5"
+      B5: "#efede7"
+      B6: "#f4ebdd"
+    }
+    dark-theme-overrides: {
+      N1: "#e6e3dc"
+      N2: "#aaa69e"
+      N7: "#252524"
+      B1: "#dda083"
+      B2: "#dda083"
+      B4: "#56544e"
+      B5: "#2c2b28"
+      B6: "#332c25"
+    }
+  }
+}
+direction: down
+classes: {
+  card: {
+    label.near: center-center
+    style.font-size: 22
+    style.border-radius: 10
+    style.stroke-width: 2
+  }
+}
+pair: "先登记 10:15–11:00\n再补录 09:00–10:06" {
+  class: card
+  width: 272
+  height: 96
+}
+append: "只延长已登记场次\n10:15–11:10\n与早场仍不重叠\n误判：可用" {
+  class: card
+  width: 210
+  height: 154
+  style.stroke-dash: 4
+}
+gap: "按开会先后算空档\n10:15 − 10:06\n只隔 9 分钟\n应判：冲突" {
+  class: card
+  width: 210
+  height: 154
+}
+pair -> append
+pair -> gap

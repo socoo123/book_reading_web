@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="358" viewBox="0 0 480 358" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">第二次叫号，屏幕会显示谁？</title>
+<desc id="desc">先登记 A，重扫 A，再登记 B。继承队列时重扫能直接追加，三次叫号为 A、A、B；包含队列时重扫被拒绝，三次叫号为 A、B、空名单。</desc>
+<style>:root{--ink:#262923;--sub:#555c53;--accent:#356968;--border:#a9b8ad;--wash:#edf3ed;--paper:#fcfbf7}@media(prefers-color-scheme:dark){:root{--ink:#f1efe9;--sub:#c9cec5;--accent:#9cd3c9;--border:#637a70;--wash:#2a3730;--paper:#222623}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="480" height="358" fill="var(--paper)"/>
+<text x="18" y="37" fill="var(--ink)" font-size="26">第二次叫号，屏幕会显示谁？</text>
+<text x="18" y="73" fill="var(--sub)" font-size="20">登记次序：A → A（重扫）→ B</text>
+<text x="20" y="120" fill="var(--ink)" font-size="21">继承队列：重扫调用 append</text>
+<rect x="20" y="134" width="138" height="72" rx="8" stroke="var(--border)" fill="var(--paper)" stroke-width="1"/>
+<text x="33" y="157" fill="var(--sub)" font-size="18">第一次</text>
+<text x="33" y="192" fill="var(--ink)" font-size="26">A</text>
+<rect x="171" y="134" width="138" height="72" rx="8" stroke="var(--accent)" fill="var(--wash)" stroke-width="2"/>
+<text x="184" y="157" fill="var(--sub)" font-size="18">第二次</text>
+<text x="184" y="192" fill="var(--accent)" font-size="26">A</text>
+<rect x="322" y="134" width="138" height="72" rx="8" stroke="var(--border)" fill="var(--paper)" stroke-width="1"/>
+<text x="335" y="157" fill="var(--sub)" font-size="18">第三次</text>
+<text x="335" y="192" fill="var(--ink)" font-size="26">B</text>
+<text x="20" y="255" fill="var(--ink)" font-size="21">包含队列：重扫调用 join</text>
+<rect x="20" y="269" width="138" height="72" rx="8" stroke="var(--border)" fill="var(--paper)" stroke-width="1"/>
+<text x="33" y="292" fill="var(--sub)" font-size="18">第一次</text>
+<text x="33" y="327" fill="var(--ink)" font-size="26">A</text>
+<rect x="171" y="269" width="138" height="72" rx="8" stroke="var(--accent)" fill="var(--wash)" stroke-width="2"/>
+<text x="184" y="292" fill="var(--sub)" font-size="18">第二次</text>
+<text x="184" y="327" fill="var(--accent)" font-size="26">B</text>
+<rect x="322" y="269" width="138" height="72" rx="8" stroke="var(--border)" fill="var(--paper)" stroke-width="1"/>
+<text x="335" y="292" fill="var(--sub)" font-size="18">第三次</text>
+<text x="335" y="327" fill="var(--ink)" font-size="26">空名单</text>
+</svg>

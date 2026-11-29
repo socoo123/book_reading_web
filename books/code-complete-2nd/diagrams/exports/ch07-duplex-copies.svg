@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="350" viewBox="0 0 470 350" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">每份从新纸开始</title><desc id="desc">甲文件印两份，每份第一页和第二页共用一张，第三页独占一张；乙文件印一份，一页独占一张。五张纸有三个空白背面。</desc>
+<style>:root{--paper:#fcfbf7;--ink:#262923;--muted:#555c53;--line:#356968;--wash:#edf3ed;--hair:#a9b8ad}@media(prefers-color-scheme:dark){:root{--paper:#222623;--ink:#f1efe9;--muted:#c9cec5;--line:#9cd3c9;--wash:#2a3730;--hair:#637a70}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="470" height="350" fill="var(--paper)"/>
+<text x="18" y="40" font-size="28" fill="var(--ink)">每份从新纸开始</text>
+<text x="18" y="76" font-size="20" fill="var(--muted)">每个框是一张纸：左为正面，右为背面。</text>
+<text x="18" y="123" font-size="20" fill="var(--muted)">印哪一份</text>
+<text x="150" y="123" font-size="20" fill="var(--muted)">每面印第几页</text>
+<text x="378" y="123" font-size="20" fill="var(--muted)">用纸</text>
+<text x="18" y="170" font-size="21" fill="var(--ink)">甲 · 第 1 份</text>
+<rect x="150" y="145" width="86" height="38" fill="var(--wash)" stroke="var(--line)"/>
+<path d="M193 145l0 38" fill="none" stroke="var(--line)"/>
+<text x="165" y="171" font-size="21" fill="var(--ink)">1</text>
+<text x="208" y="171" font-size="21" fill="var(--ink)">2</text>
+<rect x="250" y="145" width="86" height="38" fill="var(--wash)" stroke="var(--line)"/>
+<path d="M293 145l0 38" fill="none" stroke="var(--line)"/>
+<text x="265" y="171" font-size="21" fill="var(--ink)">3</text>
+<text x="305" y="171" font-size="21" fill="var(--muted)">空</text>
+<text x="378" y="170" font-size="21" fill="var(--line)">2 张</text>
+<text x="18" y="220" font-size="21" fill="var(--ink)">甲 · 第 2 份</text>
+<rect x="150" y="195" width="86" height="38" fill="var(--wash)" stroke="var(--line)"/>
+<path d="M193 195l0 38" fill="none" stroke="var(--line)"/>
+<text x="165" y="221" font-size="21" fill="var(--ink)">1</text>
+<text x="208" y="221" font-size="21" fill="var(--ink)">2</text>
+<rect x="250" y="195" width="86" height="38" fill="var(--wash)" stroke="var(--line)"/>
+<path d="M293 195l0 38" fill="none" stroke="var(--line)"/>
+<text x="265" y="221" font-size="21" fill="var(--ink)">3</text>
+<text x="305" y="221" font-size="21" fill="var(--muted)">空</text>
+<text x="378" y="220" font-size="21" fill="var(--line)">2 张</text>
+<text x="18" y="270" font-size="21" fill="var(--ink)">乙 · 第 1 份</text>
+<rect x="150" y="245" width="86" height="38" fill="var(--wash)" stroke="var(--line)"/>
+<path d="M193 245l0 38" fill="none" stroke="var(--line)"/>
+<text x="165" y="271" font-size="21" fill="var(--ink)">1</text>
+<text x="205" y="271" font-size="21" fill="var(--muted)">空</text>
+<text x="378" y="270" font-size="21" fill="var(--line)">1 张</text>
+<path d="M18 299l433 0" fill="none" stroke="var(--hair)"/>
+<text x="18" y="330" font-size="20" fill="var(--ink)">7 个有字的面，3 个空面，一共 5 张纸。</text>
+</svg>

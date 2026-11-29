@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>书籍概览 · 代码大全（第 2 版） · 架构提升读书笔记</title>
-  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：按原书七篇三十五章组织，现可阅读前言和第一篇四章。">
+  <meta name="description" content="Steve McConnell《代码大全（第 2 版）》中文读书笔记：现可阅读前言与第 1–7 章，从软件构建的准备工作，到设计、类和子程序。">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/styles.css">
@@ -27,18 +27,21 @@
 <p class="book-description">两段结算代码都通过了测试。一个月后门槛变更，网页报价更新了，账单却仍按老规则计算。当初少测了一个数，还是没有弄清两处究竟应不应该共用一条规则？《代码大全》把这种写程序时绕不开的判断称为软件构建的一部分。结算是本站的假设案例，在<a href="preface.html#practice">前言导读</a>中展开。</p>
 <p class="book-description">Steve McConnell 关注的是从问题和设计走到可工作的代码，中间那些不会由语法替你作出的决定。全书从准备工作讲到类、变量与控制流，再讲怎样一起发现缺陷、改善代码，以及项目规模和个人习惯如何改变实践。适合已经会编程、想改善日常写法的读者，也适合用具体代码带新人的技术负责人。</p>
 <p class="button-row"><a class="button primary" href="preface.html">从前言开始 →</a><a class="button" href="#chapters">浏览七篇目录</a></p>
-<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第一篇 · 4 / 35 章</dd></dl>
+<dl class="metadata"><dt>作者</dt><dd>Steve McConnell</dd><dt>版本</dt><dd>Microsoft Press，英文第二版，2004</dd><dt>纸书 ISBN</dt><dd>978-0-7356-1967-8</dd><dt>已收录</dt><dd>前言与第 1–7 章 · 7 / 35 章</dd></dl>
 <p class="source-note">原书封面与前言确认版次；<a href="https://www.microsoftpressstore.com/store/code-complete-9780735619678">出版社书目</a>列英文第二版出版日期为 2004-06-09。指定电子底本题名页（PDF 23）另标 © 2009，不把它当作第二版首发年份。本站按英文原文章节整理，不依赖中译本；文中的 PDF 页序从 1 起算，不是纸书页码。</p></section>
 <section id="chapters" class="book-directory" aria-labelledby="directory-title"><div class="section-heading"><h2 id="directory-title">阅读目录</h2><span>七篇 · 三十五章</span></div>
-<p class="directory-note">初读可从<a href="preface.html">前言</a>顺读。后续六篇保留原书章序，未完成章不设空链接。</p>
+<p class="directory-note">初读可从<a href="preface.html">前言</a>顺读，也可直接从第二篇的<a href="chapters/ch05.html">构建中的设计</a>开始。未完成章只列章名。</p>
 <h3>第一篇 · 打好基础 <small lang="en">/ Laying the Foundation</small></h3>
 <a class="chapter-entry" href="chapters/ch01.html"><span class="entry-number">01</span><span><strong>认识软件构建</strong><small lang="en">Welcome to Software Construction</small><small>区分开发活动：同一位工程师做的事，并不都是构建。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch02.html"><span class="entry-number">02</span><span><strong>用隐喻理解软件开发</strong><small lang="en">Metaphors for a Richer Understanding of Software Development</small><small>换一种比喻，会看见什么原来没问过的问题？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch03.html"><span class="entry-number">03</span><span><strong>动手之前，准备到什么程度</strong><small lang="en">Measure Twice, Cut Once: Upstream Prerequisites</small><small>在继续写代码和回头问需求之间，辨认哪一步能减少返工。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="chapter-entry" href="chapters/ch04.html"><span class="entry-number">04</span><span><strong>关键构建决策</strong><small lang="en">Key Construction Decisions</small><small>怎样让语言、约定与工具承载团队真正需要的抽象？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <p class="book-description"><strong>按问题选读：</strong>测试全绿，读者却被判逾期？从<a href="chapters/ch01.html#book-drop">第 1 章的还书回执</a>查传错的是哪一个日期。两个窗口争最后一个名额？<a href="chapters/ch02.html#construction">第 2 章</a>用交错次序构造反例；<a href="chapters/ch03.html#architecture">第 3 章</a>再问谁能发出有效确认。两场预约恰好在 10:00 交接，则是<a href="chapters/ch04.html#into">第 4 章的区间判定</a>：算出时间不重叠，不等于已经订到了房间。</p>
-<h3>第二篇 · 创建高质量代码 <small lang="en">/ Creating High-Quality Code</small></h3><details><summary>第 5–9 章 · 待整理</summary>
-<ol start="5"><li>构建中的设计</li><li>设计能工作的类</li><li>高质量子程序</li><li>防御式编程</li><li>伪代码编程过程</li></ol></details>
+<h3>第二篇 · 创建高质量代码 <small lang="en">/ Creating High-Quality Code</small></h3>
+<a class="chapter-entry" href="chapters/ch05.html"><span class="entry-number">05</span><span><strong>构建中的设计</strong><small lang="en">Design in Construction</small><small>会议之间要留十分钟清场。为什么该改预约判定，却不该改日历上的散会时间？</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch06.html"><span class="entry-number">06</span><span><strong>设计能工作的类</strong><small lang="en">Working Classes</small><small>候补名单明明会查重，为什么还能连叫两次 A？从公开接口找出绕过规则的入口。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="chapter-entry" href="chapters/ch07.html"><span class="entry-number">07</span><span><strong>高质量子程序</strong><small lang="en">High-Quality Routines</small><small>七页内容双面印，为什么得用五张纸？用取整的位置判断子程序该在哪里拆。</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<details><summary>第 8–9 章 · 待整理</summary><ol start="8"><li>防御式编程</li><li>伪代码编程过程</li></ol></details>
 <h3>第三篇 · 变量 <small lang="en">/ Variables</small></h3><details><summary>第 10–13 章 · 待整理</summary>
 <ol start="10"><li>使用变量的一般问题</li><li>变量名的力量</li><li>基本数据类型</li><li>不常用的数据类型</li></ol></details>
 <h3>第四篇 · 语句 <small lang="en">/ Statements</small></h3><details><summary>第 14–19 章 · 待整理</summary>

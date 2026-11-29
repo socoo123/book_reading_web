@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 6 章中文导读：从候补名单的重号反例理解抽象数据类型、类不变式、包含与继承，附可运行的 Python 对照与版本勘误。">
+  <title>第 6 章｜设计能工作的类 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M18.8 12H21M3 12h2.2M12 18.8V21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 6 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#adt">先说清候补是什么意思，再选容器</a></li>
+<li><a href="#interface">接口该隐藏什么：同一层含义，不只是私有字段</a></li>
+<li><a href="#invariant">类不变式：所有公开入口都守得住吗？</a></li>
+<li><a href="#inheritance">继承还是包含：第二个空位给了谁？</a></li>
+<li><a href="#scope">哪些变化值得一个类，哪些只需一个函数？</a></li>
+<li><a href="#language-packages">语言与包：类没有自动守住的边界</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html" aria-current="page">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="../index.html#chapters">章节总目录</a></li>
+</ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 6 章｜设计能工作的类</h1><p class="article-deck"><span lang="en">Working Classes</span> · 同一张票叫了两次，哪个公开方法本不该存在？</p></header>
+<p>工作坊只空出两个座位。柜台先扫了 A 的候补票，误把同一张票又扫一遍，然后扫了 B。叫号屏应该依次显示 A、B，实际却把第二个座位也叫给了 A。程序里明明有“重复登记则拒绝”的判断。先别急着改这句判断：有没有一种合法调用，根本不经过它？</p>
+<p><a href="ch05.html">上一章</a>讨论怎样把复杂的设计问题分开。本章把镜头移到一个类的边界：不读它的源码，调用者能知道哪些事一定会发生，哪些事一定不会发生吗？工作坊是<strong>本站假设</strong>：一张票对应一人；一次只处理一个请求；票被叫走后可以重新排到末尾。不涉及并发、断电恢复或跨场次查重。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul>
+<li><a href="#adt">先说清候补是什么意思，再选容器</a></li>
+<li><a href="#interface">接口该隐藏什么：同一层含义，不只是私有字段</a></li>
+<li><a href="#invariant">类不变式：所有公开入口都守得住吗？</a></li>
+<li><a href="#inheritance">继承还是包含：第二个空位给了谁？</a></li>
+<li><a href="#scope">哪些变化值得一个类，哪些只需一个函数？</a></li>
+<li><a href="#language-packages">语言与包：类没有自动守住的边界</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li>
+</ul>
+<h2>本书目录</h2>
+<ul>
+<li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li>
+<li><a href="ch05.html">第 5 章｜构建中的设计</a></li>
+<li><a href="ch06.html" aria-current="page">第 6 章｜设计能工作的类</a></li>
+<li><a href="ch07.html">第 7 章｜高质量子程序</a></li>
+<li><a href="../index.html#chapters">章节总目录</a></li>
+</ul></nav></details>
+<section id="adt">
+<h2>先说清候补是什么意思，再选容器</h2>
+<p><strong>抽象数据类型（abstract data type，ADT）</strong>用数据和允许作用于它的操作描述一种概念；客户代码通过这些操作理解它，不必知道数据的表示。§6.1 以字体为例：调用者要做的是“以点为单位设字号”或“设为粗体”，不是在多处重复点到像素的换算，或记住该把标志位的哪一位设成 1。把数字换成有名字的常量只能解释那一位，不能免去每个调用者都得会改那一位的责任。换一种存储格式时，只有原先承诺的是字体操作，调用方才有理由保持不变。</p>
+<p>回到工作坊。这里要表示的不是“一串字符串”，而是<strong>本场仍在等候的票号，按成功登记的先后排列</strong>。先不用 <code>list</code>、<code>deque</code> 或 <code>class</code> 这些词，给柜台写一份可判断对错的约定：</p>
+<ul>
+<li><code>join(ticket)</code> 登记一张普通的非空字符串票号。若它不在名单上，排在末尾，返回 <code>True</code>；若已在等候，返回 <code>False</code>，原有顺序不变。空串或非字符串不是票号，抛出 <code>ValueError</code>，不修改名单。</li>
+<li><code>call_next()</code> 叫走最早还没被叫走的票，返回它的票号；名单为空则返回 <code>None</code>。叫走不是查看：下次不能又叫到同一笔登记。</li>
+</ul>
+<p>这份约定是<strong>接口</strong>；队列、索引及它们如何维护是<strong>实现</strong>。Python 类是一种承载方式，不是 ADT 成立的条件。原书甚至讨论了不用面向对象语言怎样同时管理多份字体（PDF 262–264）：每次显式传实例标识，就不必把“当前字体是哪一个”留给整个程序记忆。对候补名单同理：不同场次各持有自己的名单，比让每个调用者先切换全局的“当前场次”少一条隐含的调用顺序。</p>
+</section>
+<section id="interface">
+<h2>接口该隐藏什么：同一层含义，不只是私有字段</h2>
+<p>§6.2 区分<strong>抽象</strong>与<strong>封装</strong>：前者让人能用一个较简单的概念理解操作，后者使调用者不必、也不应依赖概念之下的细节。作者回忆需要的是可给单元格着色的网格，底层采用功能更多的电子表格控件。把约 150 个底层操作逐一转发，并没有得到网格接口；团队需要的是原来的 15 个网格操作，加上着色这一项。多公开的每一项，都可能成为换掉底层控件时不得不保留的行为（PDF 270–271）。</p>
+<p>对候补名单，<code>join</code> 和 <code>call_next</code> 都说的是柜台的事；再给一个 <code>get_queue()</code>，返回可以原地改动的真实队列，立刻就多了一套接口。哪怕字段声明为私有，持有返回值的人仍能插队、清空名单。反过来，别为了“接口最小”漏掉柜台确实需要的行为：如果允许弃号，应定义“撤回某张仍在等候的票，其他票次序不变”，而不是让柜台取出队列自己删除。<strong>需要的是完备的业务操作，不是完备的容器操作。</strong></p>
+<p><strong>版本勘误｜私有成员不可直接访问，不等于表示不可见。</strong> 原表述：本底本 PDF 276 称客户用 <code>Address</code> 类型处理地址，而头文件泄露地址存成 <code>String</code>。问题是例 6-7（PDF 275）的公开地址参数和取值结果本来就是 <code>String</code>，这不是例中所说的类型差异。<a href="https://www.microsoftpressstore.com/content/images/9780735619678/errata/9780735619678_errata_06192015.pdf#page=1">Microsoft Press 第二版首印勘误，第 1 页</a>在<strong>纸书第 140 页</strong>条目中校正了这句话（2014-12-12）：应看职位类别，公开参数是 <code>JobClassification</code>，私有字段 <code>m_jobClass</code> 却写作 <code>int</code>。客户不能直接改这个字段，但读头文件就能看见内部表示。修正的是解释对象，不是要求把地址改存成整数。本站按原句与例号核对，非按纸书页码加固定偏移换算。</p>
+</section>
+<section id="invariant">
+<h2>类不变式：所有公开入口都守得住吗？</h2>
+<p>§6.2 提醒读者，方法签名表达不了所有语义；§6.3 建议构造时尽可能把成员初始化完整。<strong>本站用类不变式（class invariant）把这两点连起来</strong>：它是对象构造成功后、以及每次公开操作结束而把控制交还给调用者时，都必须为真的状态条件。这里的条件是“所有在等待的票号有效且互不重复”。它不同于一次操作的结果：只保证不重复，偷偷把 A、B 对调也能满足；“先登记者先被叫走”还要由登记和叫号的顺序约定保证。</p>
+<p>从空名单出发就能逐步检查。新建时没有票，条件成立；登记先验证票号、再查是否已在名单上，只有有效且不重复时才在尾部追加；叫号只移除队首，或在空名单上什么也不做。因此，<strong>只要上述操作是全部受支持的修改入口</strong>，一次合法调用就能把一个符合条件的状态带到下一个。遇到无效或重复请求时，连原顺序也不动，这比仅保证“不重复”更强。单独加一个要调用者记得执行的 <code>initialize()</code> 或“去重”步骤，只是把保证变成了对每个柜员的期望。</p>
+</section>
+<section id="inheritance">
+<h2>继承还是包含：第二个空位给了谁？</h2>
+<p>§6.3 的分界不在于两段代码有多像，而在于<strong>谁有权规定公开接口</strong>。公开继承表达“是一种”（is a）：按基类契约写的客户程序，换入派生类，不该因为新加的限制或被削弱的结果而失效。这是里氏替换原则（Liskov substitution principle）。包含表达“有一个”（has a）：名单内部可以用队列，却不必答应普通双端队列能做的一切。仅为了借用追加和取首两个操作，不值得把其余队列操作一并交给柜台。</p>
+<p>反例的难处在于<strong>两种承诺互相冲突</strong>。普通的无界双端队列允许连续追加两次 A，然后取出两个 A。若候补名单继承它并接受两次追加，就守不住票号唯一；若改写 <code>append</code>，悄悄忽略第二次追加或抛错，就不再满足那个普通队列客户的预期。漏掉的不是第三个 <code>if</code>。改为包含后，登记只走 <code>join</code>，队列仍按原来的语义工作；客户根本不用知道它存在。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch06-waitlist-contract.svg" target="_blank" rel="noopener" aria-label="放大查看：第二次叫号，屏幕会显示谁？（在新标签页打开）"><img src="../diagrams/exports/ch06-waitlist-contract.svg" width="480" height="358" loading="lazy" style="min-width:0;max-width:34rem;margin-inline:auto" alt="先登记 A，重扫 A，再登记 B。继承队列时重扫能直接追加，三次叫号为 A、A、B；包含队列时重扫被拒绝，三次叫号为 A、B、空名单。"></a><figcaption>图 6-1｜同样三次登记，第二个空位给了谁？上下两行分别读两种设计，从左到右是三次叫号；比较第二格就能发现差异，不必查看名单内部。本站按假设案例绘制，非原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch06-waitlist-contract.excalidraw">可编辑图源（Excalidraw）</a></figcaption></figure>
+<p><strong>本站可运行例子（Python 3）。</strong> 两种设计故意共用同一个登记函数，排除“查重算法不同”这个解释。反例的批量录入代码用了继承来的公开 <code>append</code>；改进后它必须和柜台一样使用登记接口。屏幕只调用 <code>call_next()</code>，不查看任何字段。</p>
+<pre><code class="language-python">from collections import deque
+
+
+def _join(queue, ticket):
+    if not isinstance(ticket, str) or not ticket:
+        raise ValueError("票号必须是非空字符串")
+    if ticket in queue:
+        return False
+    queue.append(ticket)
+    return True
+
+
+class ExposedWaitlist(deque):
+    def join(self, ticket):
+        return _join(self, ticket)
+
+    def call_next(self):
+        return self.popleft() if self else None
+
+
+class Waitlist:
+    def __init__(self):
+        self._queue = deque()
+
+    def join(self, ticket):
+        return _join(self._queue, ticket)
+
+    def call_next(self):
+        return self._queue.popleft() if self._queue else None
+
+
+def three_calls(line):
+    return tuple(line.call_next() for _ in range(3))
+
+
+bad, good = ExposedWaitlist(), Waitlist()
+assert bad.join("A") and good.join("A")
+bad.append("A")                 # 继承来的公开入口，不经过 _join
+assert good.join("A") is False
+assert bad.join("B") and good.join("B")
+assert three_calls(bad) == ("A", "A", "B")
+assert three_calls(good) == ("A", "B", None)
+
+assert good.join("A")           # 已叫走的票可以重新排队
+try:
+    good.join("")
+except ValueError:
+    pass
+else:
+    raise AssertionError("空票号应被拒绝")
+assert good.call_next() == "A"
+assert good.call_next() is None</code></pre>
+<p>保存为 <code>waitlist.py</code>，运行 <code>python3 waitlist.py</code>（不加 <code>-O</code>）；预期所有断言通过、无输出。手算也一样：反例在叫号前是 A、A、B，第二次仍叫 A，第三次才轮到 B；改进后是 A、B，第三次已无人可叫。<code>None</code> 只代表没人，不会与合法票号混淆。这里查重会扫描当前名单，没有声称它适合长队；以后若加一份成员索引，接口可以不变，但每次登记和叫号都要同步维护两份表示。串行的“先查再写”也不是多终端并发保证。</p>
+<p>什么情况下反而适合共用一个类型？如果调用方真的只想对“候补名单”编程，那么扫描查重的名单与用索引查重的名单都可以实现同一份候补契约。两者须同样处理重复、无效票和空名单，而不只是都有一个叫 <code>join</code> 的方法。是否再建显式基类，取决于有没有这项替换需求；原书建议，要么有意为继承设计并记录哪些操作可改写，要么别把继承当成默认扩展口。</p>
+<p><strong>对读原书例 6-5。</strong> PDF 269 的“改进”声明保留了 <code>: public ListContainer</code>，同时又增加了私有容器成员；PDF 270 的解释却说容器已隐藏。按 <a href="https://eel.is/c++draft/class.access.base#1">C++ 工作草案的公开基类访问规则</a>，增加一个私有成员不会同时撤销公开继承。若目标确是只对外提供员工名册操作，应该去掉公开继承，让名册透过自己的接口使用成员容器。这是本站对本底本代码与解释不一致的核读，<strong>不是</strong>上文出版社纸书第 140 页那条勘误。</p>
+</section>
+<section id="scope">
+<h2>哪些变化值得一个类，哪些只需一个函数？</h2>
+<p>§6.4 的首要标准是能否降低复杂度，而不是能否在需求文档里圈出一个名词。候补名单值得有自己的边界：多个调用方共享随时间变化的顺序，而且改错一个入口，就会让另一个调用者叫错人。把这份状态和所有合法修改放在一处，才省下跨入口推理。相反，把“把票号印成大字”包装成只有一个 <code>run()</code> 的对象，并不多隐藏什么；如果它只根据票号和字号产生字符串，没有独立状态，一个格式化函数就够了。</p>
+<p>原书还提醒留意无关的纯数据类和无所不管的类，不是禁止值类型或要求每个类都塞进一份可变状态。一张只用来传输票号和场次的记录可以保持为记录，不必为了显得“面向对象”配一套设值方法；几项无状态但内聚的格式化操作也可以组成模块。另一端若出现一个总控类，从名单取出内部队列、自己查重、再命令界面更新，就应把查重交还名单，而不是再加一个总控类的子类。判断的依据始终是：<strong>调用者到底可以少知道哪件事？</strong></p>
+</section>
+<section id="language-packages">
+<h2>语言与包：类没有自动守住的边界</h2>
+<p><strong>语言（§6.5）。</strong> 哪些方法可以覆盖，构造或销毁在异常时如何表现，对象传递后是不是同一份状态，这些不能从一门语言外推到另一门。Python 中 <code>_queue</code> 的前导下划线按<a href="https://docs.python.org/3/tutorial/classes.html#private-variables">官方教程</a>表示非公开约定，并不是权限锁。这里保证的是通过受支持的接口使用时不会重号，没有声称能阻止故意改 <code>_queue</code> 的代码。两个变量若指向同一份名单，一个叫号，另一个自然看见队首改变；想为演练另开一场，应新建名单，不要把另取一个变量名当成复制。</p>
+<p><strong>包（§6.6）。</strong> 类管理一份名单；包管理“整组代码中哪些名字是给外人用的”。本站若把登记和叫号放进 <code>waiting</code> 包，柜台与批量录入都可以依赖 <code>waiting.Waitlist</code>，不依赖它用的队列或查重函数；<code>waiting</code> 也不反过来导入柜台界面。明天改用索引时，收件人仍只有名单的维护者，而不是每一种录入工具。语言没有强制访问控制时，原书建议用公开／内部命名、目录归属与允许的依赖方向补上约定。包的价值不是又多了一层目录，而是包外的人也知道哪条界线不能跨过。</p>
+<p>带回评审桌上的问题是：<strong>能否只用公开操作写一个反例？</strong> 本例不用翻字段，只要重扫一次并叫两次号就能区分两个设计。如果客户端不得不查看内部容器才知道如何做一件正常的事，修的是接口及其说明，而不是让下一位维护者也记住那个秘密。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em lang="en">Code Complete: A Practical Handbook of Software Construction</em>，Microsoft Press，英文第 2 版（2004），第 6 章 <em lang="en">Working Classes</em>。以下 PDF 页序从 1 起算，非纸书页码。</p>
+<ul>
+<li>章首 PDF 250–251；§6.1 <em lang="en">Class Foundations: Abstract Data Types (ADTs)</em>，PDF 252–264：字体、操作的抽象层次、非面向对象环境中的多实例。PDF 256 引述 Woodfield、Dunsmore 与 Shen（1981）：研究生及高年级本科生对两种各含八个子程序的程序回答问题，按 ADT 组织的一组得分高出 30% 以上。衡量的是该任务中的答题得分，不是开发速度或缺陷率；本站未复现这项研究。</li>
+<li>§6.2 <em lang="en">Good Class Interfaces</em>，PDF 265–279：抽象层次与接口侵蚀、程序可检查的约束与语义约定、私有表示的泄露。首印勘误按纸书 140 页对到底本 PDF 276；例 6-5 的代码问题另见上文，二者勿混。</li>
+<li>§6.3 <em lang="en">Design and Implementation Issues</em>，PDF 280–293：包含、继承与可替换性、成员之间的依赖、构造与复制。本文用不变式推导接口的做法、工作坊规则、图 6-1 和 Python 程序都是本站补充，不是原书案例；队列的追加与取首行为见 <a href="https://docs.python.org/3/library/collections.html#collections.deque">Python 标准库 <code>collections.deque</code></a>。</li>
+<li>§6.4 <em lang="en">Reasons to Create a Class</em>，PDF 294–300：隔离复杂性、限制变更影响、集中控制，以及应避免的类。§6.5 <em lang="en">Language-Specific Issues</em>，PDF 301；§6.6 <em lang="en">Beyond Classes: Packages</em>，PDF 302。章末质量自查在 PDF 303–304，延伸阅读在 305–309，章末要点在 310。出版社勘误及语言资料核对日期：2026-11-29。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch05.html" rel="prev"><span class="page-label">← 上一页 · 第 5 章</span><span class="page-title">构建中的设计</span></a>
+  <a class="page-link next" href="ch07.html" rel="next"><span class="page-label">下一页 · 第 7 章 →</span><span class="page-title">高质量子程序</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
