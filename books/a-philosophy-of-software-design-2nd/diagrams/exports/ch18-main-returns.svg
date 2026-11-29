@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="360" height="300" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+  <title id="title">main 返回后，还会继续运行吗？</title>
+  <desc id="desc">main 返回后，若还有存活的非守护线程，程序仍运行；最后一个非守护线程结束才开始正常关闭。若此时已无非守护线程，即可开始正常关闭；两条路径都在已启动的关闭钩子全部结束后退出。图中忽略显式退出或外部终止。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink);text-anchor:middle}.head{font-weight:650}.note{font-size:14px;fill:var(--line)}.hot{font-weight:650;fill:var(--accent)}.rule{stroke:var(--line);fill:none;stroke-width:1.5;stroke-linejoin:round}.card{stroke:var(--line);fill:var(--box)}
+  </style>
+  <rect width="360" height="300" rx="7" fill="var(--paper)"/>
+  <text x="180" y="26" class="head">main 返回后，还会继续运行吗？</text>
+  <rect class="card" x="12" y="39" width="336" height="53" rx="4"/>
+  <text x="180" y="60" class="note">main 返回，主线程结束</text>
+  <text x="180" y="82" class="head">还有存活的非守护线程吗？</text>
+  <path class="rule" d="M180 92v12M92 119v-15h176v15M87 113l5 6 5-6M263 113l5 6 5-6"/>
+  <rect class="card" x="12" y="123" width="160" height="80" rx="4"/>
+  <text x="92" y="146" class="head">有</text>
+  <text x="92" y="170">程序仍在运行</text>
+  <text x="92" y="191" class="note">直到最后一个结束</text>
+  <rect class="card" x="188" y="123" width="160" height="80" rx="4"/>
+  <text x="268" y="146" class="head">没有</text>
+  <text x="268" y="170">无需等待守护线程</text>
+  <text x="268" y="191" class="note">即使它仍在工作</text>
+  <path class="rule" d="M92 203v14h176v-14M180 217v12M175 223l5 6 5-6"/>
+  <rect x="12" y="233" width="336" height="55" rx="4" fill="var(--mark)" stroke="var(--line)"/>
+  <text x="180" y="255" class="hot">开始正常关闭</text>
+  <text x="180" y="277">关闭钩子（若有）全部结束后退出</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="360" height="366" viewBox="0 0 360 366" role="img" aria-labelledby="title desc">
+  <title id="title">同一组行记录，末尾写不写换行？</title>
+  <desc id="desc">A 是 8 字节的 bed、CRLF、and，B 在此基础上末尾多一个 CRLF。两者都存成 bed 加 LF、and 加 LF 两条记录。删去逻辑区间从 2 到 5（不含 5），都剩一条 bend 加 LF 的记录。A 的逻辑末尾无换行，保存为 4 字节的 bend；B 的逻辑末尾有换行，保存为 6 字节的 bend 加 CRLF。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink);text-anchor:middle}.label{font-weight:650}.note{font-size:15px;fill:var(--line)}.code{font:17px ui-monospace,'SFMono-Regular',Consolas,monospace}.accent{fill:var(--accent)}.rule{fill:none;stroke:var(--line);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.card{stroke:var(--line);fill:var(--box)}.common{fill:var(--mark);stroke:var(--accent)}
+  </style>
+  <rect width="360" height="366" rx="7" fill="var(--paper)"/>
+  <text class="label" x="180" y="25">同一组行记录，末尾写不写换行？</text>
+  <rect class="card" x="10" y="39" width="164" height="79" rx="5"/>
+  <rect class="card" x="186" y="39" width="164" height="79" rx="5"/>
+  <text class="label" x="92" y="60">文件 A · 8 字节</text>
+  <text class="code" x="92" y="85">bed\r\nand</text>
+  <text class="note" x="92" y="106">末尾无换行</text>
+  <text class="label" x="268" y="60">文件 B · 10 字节</text>
+  <text class="code" x="268" y="85">bed\r\nand\r\n</text>
+  <text class="note" x="268" y="106">末尾有换行</text>
+  <path class="rule" d="M92 119v10h176v-10M180 129v11m-4-4 4 4 4-4"/>
+  <rect class="common" x="10" y="145" width="340" height="97" rx="5"/>
+  <text class="label" x="180" y="168">两份文件的行记录相同</text>
+  <text class="code" x="180" y="190">["bed\n", "and\n"]</text>
+  <path class="rule" d="M33 201h294"/>
+  <text x="180" y="225">删逻辑区间 <tspan class="code">[2,5)</tspan> 后：<tspan class="code accent">["bend\n"]</tspan></text>
+  <path class="rule" d="M180 243v10M92 265v-12h176v12M88 261l4 4 4-4M264 261l4 4 4-4"/>
+  <rect class="card" x="10" y="271" width="164" height="82" rx="5"/>
+  <rect class="card" x="186" y="271" width="164" height="82" rx="5"/>
+  <text class="label" x="92" y="293">保存 A · 4 字节</text>
+  <text class="code accent" x="92" y="318">bend</text>
+  <text class="note" x="92" y="340">不写末尾换行</text>
+  <text class="label" x="268" y="293">保存 B · 6 字节</text>
+  <text class="code accent" x="268" y="318">bend\r\n</text>
+  <text class="note" x="268" y="340">写回末尾 CRLF</text>
+</svg>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 18 章中文导读：用第一次预测核对回调、返回值和进程生命周期，并分清 Java 接口、实现与正常退出的条件。">
+  <title>第 18 章｜代码应当显而易见 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 18 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#prediction">谁的第一反应算数？</a></li>
+<li><a href="#layout">用空白标出两项参数、四段步骤和一个条件</a></li>
+<li><a href="#callback">谁在什么线程上调用 failed()？</a></li>
+<li><a href="#pair">getValue() 取出的 false 否定了什么？</a></li>
+<li><a href="#types">只见 List 声明，哪些事可以断定？</a></li>
+<li><a href="#lifetime">回到 main：主线程结束以后呢？</a></li>
+<li><a href="#strategies">优先让读者少知道一件事</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html" aria-current="page">第 18 章｜代码应当显而易见</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 18 章｜代码应当显而易见</h1><p class="article-deck"><span lang="en">Code Should be Obvious</span> · main 的最后一行创建了一个客户端，接着就返回了。此刻关掉的是主线程，还是整个程序？</p></header>
+<p>书里的 Java 程序在 <code>main</code> 的最后执行 <code>new RaftClient(myAddress, serverAddresses);</code>。没有把对象存起来，也没有接着调用它。假设你在评审这段代码，先写下你的判断：命令会就此退出吗？如果你觉得光凭这一行答不出来，再写下你想查的那一件事。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#prediction">谁的第一反应算数？</a></li>
+<li><a href="#layout">用空白标出两项参数、四段步骤和一个条件</a></li>
+<li><a href="#callback">谁在什么线程上调用 failed()？</a></li>
+<li><a href="#pair">getValue() 取出的 false 否定了什么？</a></li>
+<li><a href="#types">只见 List 声明，哪些事可以断定？</a></li>
+<li><a href="#lifetime">回到 main：主线程结束以后呢？</a></li>
+<li><a href="#strategies">优先让读者少知道一件事</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html" aria-current="page">第 18 章｜代码应当显而易见</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="prediction">
+<h2>谁的第一反应算数？</h2>
+<p>作者在章首把“显而易见”交给读者判断：快速读过，不用做多少推理，第一次对含义或行为的猜测就是对的。不是作者重读时一切眼熟，也不是读者顺着六个文件终于证明程序没错。如果新同事猜错，作者能当场解释，恰恰说明解释里有一条读者原先拿不到的信息。这是<a href="ch02.html#causes">第 2 章说的晦涩性</a>。</p>
+<p><strong>警讯：不显而易见的代码（Nonobvious Code）。</strong> 快读仍不能说出这段代码的意义和行为，就值得停下来找缺什么。这不等于实现有缺陷，也不等于读者需要补课。评审时，先请没写这段代码的人说出“遇到这个输入，接下来会发生什么”，再对照实际路径；把他是在哪一行猜错的记下来。修订后换一个没听过解释的人再读，比让原作者确认“这下清楚了”更有用。</p>
+</section>
+<section id="layout">
+<h2>用空白标出两项参数、四段步骤和一个条件</h2>
+<p>§18.1 先说两种已有的帮手：用<a href="ch14.html#precision">精确的名字</a>排除错误解释，靠<a href="ch17.html">一致的惯例</a>复用读者已经学过的解释。有时词已经对了，只是挤在一起看不见结构。书里 <code>MessageManager</code> 的参数说明一长串折行；要找“收到消息时交给谁”，眼睛得先扫过线程数的整段说明。把参数名各放在行首，把续行缩进去，读者只需找第二个标签。下面是书例的缩写，只演示排版，不是完整接口文档：</p>
+<pre><code class="language-java">/**
+ * @param numThreads
+ *        管理现有连接所用的线程数。
+ * @param handler
+ *        处理连接上收到的消息的回调。
+ */
+</code></pre>
+<p>方法体里的空行也可以回答“哪一段是我该读的”。书中的 <code>Buffer::allocAux</code> 分四段：先把字节数向上对齐到 8，再试当前可用空间，不够才试最后一块末尾的余量，两处都不够才申请新空间。段间留空、段首一句说明，找“什么时候发生分配”的人就能直接看到最后一段和它的两个前提，而不必先读懂地址算式。</p>
+<p>语句内的空格则帮助认出条件。把书中的 <code>pass&gt;=0&amp;&amp;!empty</code> 写成 <code>pass &gt;= 0 &amp;&amp; !empty</code>，两项都得满足才进入这一轮。空格没有改变优先级，更不会告诉读者是谁让 <code>empty</code> 变真。<strong>已有的结构被挤没了，用排版；事实根本不在这一行里，单靠排版无济于事。</strong></p>
+</section>
+<section id="callback">
+<h2>谁在什么线程上调用 failed()？</h2>
+<p>§18.2 的事件处理器不是按源码上下两行顺次调用的。先有某个模块注册处理器，后来事件发生，分发模块才通过函数指针或接口调用当时注册的对象。只读注册点，看不到将来是哪一次事件；只读分发点，又看不出运行时选中了哪个处理器。不能因为没找到直接调用 <code>failed()</code> 的业务代码就判断它不会执行。</p>
+<p>看书中的 <code>Transport::RpcNotifier::failed()</code>。名字只说明“失败了”，接口注释补了三个事实：<strong>当传输层错误导致一次 RPC 无法完成时，由传输层在分发线程上调用这个方法。</strong> 因而排查“连线断开，RPC 没能完成”时，应沿传输层的失败通知找；如果 RPC 已正常送达并返回“业务请求被拒绝”，单凭这次拒绝不能推断它触发了这个传输层回调。这是从书中触发条件推出来的对照，不是禁止使用事件驱动。把这句话留给写或改处理器的人，比在函数体上方写“处理失败”多回答了两个问题：哪里来的失败，以及现在运行在哪个线程上。 这与<a href="ch13.html#interface">第 13 章的接口注释</a>是同一条界线：是否在分发线程上运行会影响处理器能做什么，分发器内部如何保存注册表则不必交代。</p>
+</section>
+<section id="pair">
+<h2>getValue() 取出的 false 否定了什么？</h2>
+<p>书例返回 <code>new Pair&lt;Integer, Boolean&gt;(currentTerm, false)</code>。站在调用端，<code>result.getKey()</code> 取到的是当前任期号，<code>result.getValue()</code> 取到的是 <code>false</code>；但方法名只告诉你“键”和“值”。就算知道第一项是 <code>7</code>，也不能从 <code>false</code> 推出被否定的是哪个命题。<strong>原例没有交代这个布尔值的业务含义。</strong> 给返回语句加一行解释也帮不了正在别处读 <code>getValue()</code> 的人。</p>
+<p>本站另设一个有明确契约的场景：对一次投票请求的答复，需要给出答复方的当前任期，以及它是否投了赞成票。可以用 Java 的专用结果类型：</p>
+<pre><code class="language-java">record VoteReply(int currentTerm, boolean voteGranted) {}
+</code></pre>
+<p>对 <code>new VoteReply(7, false)</code>，读者在使用处看到 <code>reply.currentTerm()</code> 就能预言取回 <code>7</code>；<code>reply.voteGranted()</code> 为假意味着<strong>这一个答复方没投赞成票</strong>，并不能断定整场选举失败。作者建议为这种结果定义专用类或结构：实现者多写一次名字，后来每个读者就不必各猜一次位置。并非说真正表示键和值时也必须改名。</p>
+<p><strong>来源辨别：</strong> 原书只写 <code>Pair</code>，没有给包名。比如 <a href="https://openjfx.io/javadoc/21/javafx.base/javafx/util/Pair.html">OpenJFX 的 <code>javafx.util.Pair</code></a> 确实有这两个访问器，但它属于 JavaFX 的 <code>javafx.base</code> 模块，不是 Java SE 的 <code>java.util.Pair</code>。仅凭方法名不能反推出原例的依赖。</p>
+</section>
+<section id="types">
+<h2>只见 List 声明，哪些事可以断定？</h2>
+<p>书例把私有字段 <code>incomingMessageList</code> 声明为 <code>List&lt;Message&gt;</code>，在另一处给它赋 <code>new ArrayList&lt;Message&gt;()</code>。只看字段就可以知道元素有次序、可按位置读取；却不能知道按下标取值是否为常数时间，也不能据此判断多个线程怎么安全地访问它。作者因而倾向于在这类代码里让声明和实际分配的类型相同，以免把维护者需要的实现性质藏在远处。</p>
+<p><strong>校订：</strong> 原书把 <code>List</code> 称作 <code>ArrayList</code> 的 <em>superclass</em>。据 Java SE 21 的 <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html"><code>List</code></a> 和 <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html"><code>ArrayList</code></a> 声明，<code>List</code> 是<strong>接口</strong>，<code>ArrayList</code> <strong>实现</strong>它，直接父类是 <code>AbstractList</code>。把 <code>ArrayList&lt;Message&gt;</code> 对象赋给 <code>List&lt;Message&gt;</code> 引用完全合法；这是接口类型与实现类型之别，不是声明与对象矛盾。</p>
+<p><strong>本站取舍：看是谁需要知道，而不是见到接口就改成具体类。</strong> 公开方法若只按顺序显示传入的消息，用接口接收、用迭代器遍历，调用者就不必特意构造 <code>ArrayList</code>；这正是 <a href="https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html">Oracle 集合教程所说的接口与表示分离</a>。反过来，若模块内部的热路径反复调用 <code>get(i)</code>，并以每次读取为常数时间来估算成本，把私有字段声明为 <code>ArrayList&lt;Message&gt;</code> 就能表明它为何不能随意换成 <code>LinkedList</code>；也可以改成不依赖快速下标访问的算法。<code>ArrayList</code> 本身不同步，多线程访问且至少一方增删元素时仍须外部同步，把类型名写全不是加锁。</p>
+</section>
+<section id="lifetime">
+<h2>回到 main：主线程结束以后呢？</h2>
+<p>现在核对开头的预测。按书中描述，<code>RaftClient</code> 的构造器会启动其他线程，主线程结束后，客户端仍在这些线程上工作。不是没保存新对象就会退出，也不是 <code>main</code> 会等在构造那一行。读者在程序入口需要的事实，是<strong>谁接手了后续工作</strong>；在这个例子里，不展示构造器副作用，入口就像一个建完对象就结束的程序。</p>
+<p><strong>规范补充：</strong> “创建了线程”本身还不足以推出 JVM 会一直运行。据 <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.8">JLS §12.8，Program Exit</a>，在没有显式退出、外部终止等因素时，最后一个存活的<strong>非守护线程</strong>结束才触发正常关闭；随后启动的关闭钩子（若有）全部结束，程序才退出。如果 <code>main</code> 返回时只剩守护线程，它们不能靠自己让 JVM 继续等。原书没有给出构造器源码或线程的守护标志，不能从类名断定线程类别；这是对书中现象成立条件的说明。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch18-main-returns.svg" target="_blank" rel="noopener" aria-label="放大查看：main 返回后，还会继续运行吗？"><img src="../diagrams/exports/ch18-main-returns.svg" width="360" height="300" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="main 返回后，若还有存活的非守护线程，程序仍运行；最后一个非守护线程结束才开始正常关闭。若此时已无非守护线程，即可开始正常关闭；两条路径都在已启动的关闭钩子全部结束后退出。"></a><figcaption>本站示意｜只比较自然退出，不考虑显式退出或外部终止。分岔取决于线程的状态和类别，不取决于 <code>main</code> 有没有保存客户端引用。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch18-main-returns.mmd">可编辑图源</a></figcaption></figure>
+<p>作者建议在两处照顾不同读者。<strong>构造器接口</strong>是完整契约的归处：创建实例还会启动哪些工作，这些工作会不会在 <code>main</code> 返回后保持进程存活。<strong><code>main</code> 的末尾</strong>只给沿入口读控制流的人一个路标，例如本站拟的短注：“主线程在此结束，客户端线程仍会工作；启动约定见 <code>RaftClient</code> 构造器。”两处都有字，不等于两处都规定线程策略。按<a href="ch16.html#one-place">第 16 章 §16.4「同一个决定，留几份说明？」</a>，线程的具体契约只维护一份，容易猜错的地方提示并指向它。</p>
+</section>
+<section id="strategies">
+<h2>优先让读者少知道一件事</h2>
+<p>§18.3 把上述误判归到同一个问题：读者要做出正确判断，还差哪条信息？作者给了三种处理方式，<strong>首选是减少所需信息</strong>，而不是首先加一段文档。</p>
+<ol>
+<li><strong>让那条信息不再是前提。</strong> 用抽象隐藏细节，或消除特殊情况。<a href="ch15.html#contract">第 15 章本站的选区例</a>用相同端点表示插入，调用者再也不用判断“选区开关和两个端点冲突时该信谁”。不是把优先级注释删了，而是接口不再有这个问题。</li>
+<li><strong>借用读者已经学会的解释。</strong> 同一项目的同类行为遵循同一约定。如果读者已学会“创建只做初始化，显式启动才开始工作”，新组件也照做，他就能在启动调用处找到控制流的转折。这是对照 <code>RaftClient</code> 的设计设想，不是原书展示的 API。</li>
+<li><strong>把仍需知道的事实放到判断处。</strong> <code>voteGranted()</code> 在取值处点明命题；回调的接口注释写明触发条件与执行线程；反常的入口留下工作将继续的短提示。它们不是为显眼的语法配解说，而是补齐看见语法也推不出的事实。</li>
+</ol>
+<p>下一次评审可以拿两段代码检验改动：请同事读投票答复说出“谁拒绝了什么”，再只读入口说出“返回后程序还在不在、凭什么”。如果他仍要你口头透露布尔值的含义或后台线程的类别，就记下这条缺失事实，按上面三种方式重新决定该把它消掉、借用惯例，还是写出来。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB，<code>OEBPS/part0022.xhtml</code>（<em>Code Should be Obvious</em>）。</p>
+<ul>
+<li>章首定义“第一次猜对”，并建议用代码评审听取读者判断。§18.1 <code>#a2B1</code>：命名、一致性、空白和针对性注释；原例含参数排版、<code>Buffer::allocAux</code> 与循环头。</li>
+<li>§18.2 <code>#a2B2</code>：事件驱动、通用容器、声明与分配类型不同、违反读者预期的入口。警讯 <em>Nonobvious Code</em> 在 <code>#a2D5</code>；为便于阅读而非便于书写的原则在 <code>#a2E6</code>。§18.3 <code>#a2B3</code>：减少所需信息、复用已有知识、就地提供信息。<code>#page_148</code> 至 <code>#page_152</code> 是页界。</li>
+<li>文中的投票结果类型、任期 7、业务拒绝的反例及线程分流图均为本站推演，不是原书程序输出或插图。Java 类型关系、集合性质、JVM 正常退出条件与 JavaFX 同名类按正文所链一手资料核对（2026-11-29）；不据此补写原例未给出的实现。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch17.html" rel="prev"><span class="page-label">← 上一页 · 第 17 章</span><span class="page-title">一致性</span></a>
+  <a class="page-link next" href="../index.html#chapters" rel="next"><span class="page-label">本批读毕 →</span><span class="page-title">返回书籍概览与目录</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

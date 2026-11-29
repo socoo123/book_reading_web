@@ -1,0 +1,8 @@
+flowchart TD
+    accTitle: main 返回后，还会继续运行吗？
+    accDescr: 只看自然退出。main 返回后，如仍有非守护线程存活，程序继续运行，直到最后一个非守护线程结束；否则立即进入正常关闭。已启动的关闭钩子全部结束后退出。
+    main["main 返回，主线程结束"] --> live{"还有存活的非守护线程吗？"}
+    live -->|有| working["程序仍在运行"]
+    working -->|最后一个非守护线程结束| shutdown["开始正常关闭"]
+    live -->|没有；守护线程不阻止关闭| shutdown
+    shutdown --> exitVm["运行已登记的关闭钩子（若有）<br/>全部结束后退出"]

@@ -1,0 +1,14 @@
+flowchart TD
+    accTitle: 同一组行记录，末尾写不写换行？
+    accDescr: 两份 UTF-8 文件都使用 CRLF。A 的末尾没有换行，B 的末尾有换行。内存中两者都存为 bed 加 LF、and 加 LF 两条记录。删去逻辑区间从 2 到 5（不含 5）后，两者都剩 bend 加 LF 这条记录。保留两份文本各自的末尾状态，A 保存为 bend，B 保存为 bend 加 CRLF。
+    a["文件 A · 8 字节<br/>bed#92;r#92;nand<br/>末尾无换行"]
+    b["文件 B · 10 字节<br/>bed#92;r#92;nand#92;r#92;n<br/>末尾有换行"]
+    rows["两份文件的行记录相同<br/>bed#92;n ｜ and#92;n"]
+    edited["删逻辑区间 [2,5) 后<br/>只剩一条：bend#92;n"]
+    savedA["保存 A · 4 字节<br/>bend<br/>不写末尾换行"]
+    savedB["保存 B · 6 字节<br/>bend#92;r#92;n<br/>写回末尾 CRLF"]
+    a --> rows
+    b --> rows
+    rows --> edited
+    edited -->|A：末尾无换行| savedA
+    edited -->|B：末尾有换行| savedB

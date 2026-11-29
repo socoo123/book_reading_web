@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 17 章中文导读：从提交中的换行噪音到编辑器的行记录，辨明何时可沿用旧推断，以及团队何时值得更换约定。">
+  <title>第 17 章｜一致性 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 17 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#five-forms">五处可以借用旧知识的地方</a></li>
+<li><a href="#repository-diff">书例：改了一个词，为什么三行都要审？</a></li>
+<li><a href="#line-records">本站算例：内存里的末行有 LF，保存时要写吗？</a></li>
+<li><a href="#keep-conventions">记录、执行、入乡随俗：规则分别该放在哪里？</a></li>
+<li><a href="#migration">什么样的理由够得上更换约定？</a></li>
+<li><a href="#limits">过度一致：哪里反而应该做得不一样？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html" aria-current="page">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 17 章｜一致性</h1><p class="article-deck"><span lang="en">Consistency</span> · 都叫“行尾”，读到内存里有一个 LF，就能断定用户的文件以换行结尾吗？</p></header>
+<p>在代码评审里，你看到 <code>erase(start, end)</code>，就按邻近方法的约定把 <code>end</code> 当作不包含在范围内的端点。如果这个方法悄悄采用闭区间，你越熟悉项目，反而越容易多删一个字符。作者看重一致性，正是因为它决定了这种从旧代码带来的推断能不能信：同类事物做法相近，真正不同的事物也要能分辨。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#five-forms">五处可以借用旧知识的地方</a></li>
+<li><a href="#repository-diff">书例：改了一个词，为什么三行都要审？</a></li>
+<li><a href="#line-records">本站算例：内存里的末行有 LF，保存时要写吗？</a></li>
+<li><a href="#keep-conventions">记录、执行、入乡随俗：规则分别该放在哪里？</a></li>
+<li><a href="#migration">什么样的理由够得上更换约定？</a></li>
+<li><a href="#limits">过度一致：哪里反而应该做得不一样？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html" aria-current="page">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="five-forms">
+<h2>五处可以借用旧知识的地方</h2>
+<p>§17.1 列的是五类例子，不是五条一律照办的格式规定。每一类都可以问：见到什么，我就不必再猜什么？</p>
+<ol>
+<li><strong>名称。</strong> 见到 <code>srcFileBlock</code> 和 <code>dstFileBlock</code>，可以沿用“这是文件内的块号，还不是盘上的块号”这个判断；不能因为两个变量都装整数就都叫 <code>block</code>。这是<a href="ch14.html#consistency">第 14 章同一词根的例子</a>。</li>
+<li><strong>编码风格。</strong> 若同一类里的公开方法总放在私有方法之前，找调用入口时就知道先看哪儿。缩进、大括号位置、声明顺序、注释乃至禁用某些容易误用的语言特性，都可以有超出编译器要求的约定。重点不在选定某一种括号位置，而在读者不用逐个文件重新学。</li>
+<li><strong>接口。</strong> 若两种文本缓冲区都实现同一份 <code>erase(start, end)</code> 契约，换了实现，也可以按同一个半开区间交出选区。可以借用的是操作含义，不能据此推断两种存法的耗时相同；见<a href="ch11.html#storage">第 11 章的实现比较</a>。</li>
+<li><strong>设计模式。</strong> 作者举的是界面的模型—视图—控制器（MVC）。在适合它的问题上，读者认出结构，就知道查显示逻辑先去找视图；开发者也不必重做已有的职责划分。认得三个类名并不足以证明问题适合这种划分。</li>
+<li><strong>不变量。</strong> 原书举的是一种行数据结构：每条存储记录总以换行符结束。若维护者能依赖这一点，处理一行时就不必先分“这一条有没有终止符”。这是结构保证的性质，不是从某个样本观察到的习惯，更不是对所有输入文件的要求。</li>
+</ol>
+</section>
+<section id="repository-diff">
+<h2>书例：改了一个词，为什么三行都要审？</h2>
+<p>§17.2 说的是作者项目里真实发生的协作问题。有人在 Unix 上编辑，有人在 Windows 上编辑；编辑器有时会把原文件的所有行尾改成本机惯用的格式。LF 是换行符（<code>\n</code>）；CRLF 是回车符再接换行符（<code>\r\n</code>）。两种文件打开时看上去都分了行，提交的内容却不同。</p>
+<p>缩成本站的三行例子：原文件是 <code>red\nblue\ngreen\n</code>，只想把 <code>blue</code> 改成 <code>black</code>，保存后却得到 <code>red\r\nblack\r\ngreen\r\n</code>。按行比较且不忽略 CR 时，第一行和第三行的正文虽然没动，行尾也各多了一个 CR。评审者面对三条旧行、三条新行，得从中挑出那一处词义变化。这是那种编辑器行为造成的结果，不是说每个 diff 工具都一定显示成这样。</p>
+<p>团队先定下仓库文件只用 LF 的约定；新人还在配置自己的工具时，问题总会再来。后来，他们让一个脚本在提交前检查<strong>本次改动的文件</strong>，遇到 CR 就中止提交；另有手动运行的修复方式，把 CRLF 换回 LF。检查负责拒绝，修复才会改内容。三行例子经修复成为 <code>red\nblack\ngreen\n</code>，再审时才只剩想改的那个词。这是一个项目的源码约定，不是命令文本编辑器擅自转换用户打开的每份文件。</p>
+</section>
+<section id="line-records">
+<h2>本站算例：内存里的末行有 LF，保存时要写吗？</h2>
+<p>换到另一个任务：做一款需要保留用户文件行尾的编辑器。用<a href="ch15.html#contract">第 15 章的跨行选区</a>，这次明确哪一步处理磁盘表示。以下两个文件都用 UTF-8、无 BOM，字母都是 ASCII，只用 CRLF 换行。<strong>字符编码</strong>说明这些字符怎样变成字节；<strong>行尾格式</strong>说明哪些字符构成一次换行。知道前者，推不出后者，也推不出文件是否以换行结尾。</p>
+<ul>
+<li>A 是 <code>bed\r\nand</code>，8 字节，最后一个字节是 <code>d</code>。B 是 <code>bed\r\nand\r\n</code>，10 字节，文件末尾也有 CRLF。这里的转义写法指实际控制字符，不是反斜杠和字母。</li>
+<li>读入后，两者的行记录都做成 <code>["bed\n", "and\n"]</code>。每条记录恰以一个 LF 收尾，不含其他行分隔符。为了还原文件，编辑器另记行尾格式 <code>CRLF</code>，并区分<strong>逻辑文本末尾有没有换行</strong>：A 为否，B 为是。A 的最后一个内部 LF 只是记录终止符；它不是可供用户选中的字符。</li>
+<li>现在用逻辑文本位置，从 0 起按 Unicode 码点数间隙，一个真实换行在这个接口里算一个 LF。两份文本的前七个码点都是 <code>bed\nand</code>。删 <code>[2,5)</code>，删掉的是 <code>d\na</code>，内部都剩 <code>["bend\n"]</code>。这次没有碰到文件末尾，A 的末尾状态仍为否，B 仍为是。</li>
+<li>保存 A，只写 <code>bend</code>，4 字节；保存 B，写 <code>bend\r\n</code>，6 字节。若把所有记录末尾的 LF 一律转成 CRLF 写出，B 碰巧正确，A 凭空多出两个字节。反过来一律去掉最后一个 LF，损坏的就会是 B。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch17-line-records.svg" target="_blank" rel="noopener" aria-label="放大查看：末行记录和文件结尾"><img src="../diagrams/exports/ch17-line-records.svg" width="360" height="366" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="A、B 都用 CRLF，区别只在原文件末尾是否换行。从逻辑位置 2 删到位置 5（不含 5）后，两者的内存行记录都是 bend 加 LF；按各自的末尾状态保存，A 输出 bend，B 输出 bend 加 CRLF。"></a><figcaption>本站示意｜中间一格是编辑算法可以共用的不变量；左右两列保留的信息，决定了为什么同样的行记录不能不加区分地写回。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch17-line-records.mmd">可编辑图源</a></figcaption></figure>
+<p>A 的例子还能检验位置单位：磁盘上的 <code>[2,5)</code> 按字节数是 <code>d\r\n</code>，不是逻辑文本的 <code>d\na</code>。前者删完会得到 <code>beand</code>，后者才是 <code>bend</code>。不要都叫 <code>offset</code> 再靠调用者猜。这里的末尾状态描述<strong>当前文本</strong>，不是永不更新的导入标志；用户若在 A 的文末按回车，保存时就该有 CRLF。本例只讨论整份文件使用一种行尾的情形；若要求逐处保留混用的 LF 和 CRLF，单记一种格式并不够。</p>
+</section>
+<section id="keep-conventions">
+<h2>记录、执行、入乡随俗：规则分别该放在哪里？</h2>
+<p>§17.2 的建议针对三个不同的失效点。规则存在于老成员的记忆里，新人就找不到；写进文档但修改时忘了，仍会产生不合约定的代码；能通过格式检查的代码，也可能用了项目里没人用的另一套设计。</p>
+<ul>
+<li><strong>记录。</strong> 把少数全局约定放在大家找得到的入口，例如项目 Wiki 的风格指南，新人入组时阅读，老成员也定期回看；已有公开指南可作为起点。局部规则则应靠近它约束的代码：本例中，“每条记录以 LF 终止”写在行存储结构旁，“末尾状态决定是否输出最后一个换行”写在相应字段或契约处，不必让整个项目背下来。</li>
+<li><strong>执行。</strong> 能机械判定的低层规则交给工具，让违反规则的改动不能进入仓库；代码评审则可以发现工具不认识的偏差，也解释规则的用处。本例可直接用 A、B 的预期输出审查保存逻辑：两者都应通过，而不是把 B 当作唯一的正常样本。</li>
+<li><strong>入乡随俗。</strong> 动手前先找本文件和同项目的近例：公开声明在哪里、变量用哪种命名法、同一种操作已有怎样的接口。若相邻方法的 <code>end</code> 都不包含在范围内，新方法就应沿用；如果手里实际上是字节位置而不是文本位置，就不是同一种操作，不能只模仿拼法。</li>
+</ul>
+</section>
+<section id="migration">
+<h2>什么样的理由够得上更换约定？</h2>
+<p>作者不是让项目永远不变，而是提醒：一种单独看稍好的写法，得与全体读者以后要辨认两套写法的成本相比。§17.2 要求先回答两问：<strong>制定旧约定时还不知道的、足以支持改动的重要信息是什么？新方案是否好到值得更新全部旧用法？</strong> 两问都能肯定作答，并且团队同意，才做整体迁移；完成后不应再有旧约定的残留。即便改干净，后来的人若还不知道，旧写法仍会回来。</p>
+<p>例如，把 <code>end</code> 在新模块里单独改成“包含最后一个字符”，理由只是少写一次减一，就过不了门槛。反之，假设某个文件工具原先只需导出统一格式的副本，如今明确要求不改内容时逐字节保存原件，A、B 就构成旧输出规则无法满足新需求的证据。这只是过了第一问。还要盘清所有读入、保存、编辑与校验路径，把“哪些输出要保真”说清，并决定收益是否值得改完、更新规则和教会维护者；不能只修碰巧读到 A 的那个入口。</p>
+</section>
+<section id="limits">
+<h2>过度一致：哪里反而应该做得不一样？</h2>
+<p>§17.3 指出两个典型误用：让不同的东西共用同一个名字，把不合适的任务硬塞进现成模式。本章两个“换行”规则就不能合并成一个：提交检查器管的是<strong>团队自己的源码</strong>，可以拒收 CR；编辑器管的是<strong>用户的数据</strong>，却有理由保留 CRLF。若让保存按钮照抄提交检查器，无论实现多么统一，用户的 B 都会被改坏。</p>
+<p>§17.4 把建立一致性归到投资式开发：今天得花时间定规则、写检查器、寻找先例、在评审中说明原因；回报是下一个人可以根据一处经验，在别处更快、更准确地判断行为。评审时不妨请对方说出一句具体的推断，比如“只看行记录就能知道每条记录的终止符，却不能知道文件的最后两个字节”。能说清<strong>可以推到哪里、到哪里就必须停</strong>，才算保住了一致性的价值。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB，<code>OEBPS/part0021.xhtml</code>（<em>Consistency</em>）。</p>
+<ul>
+<li>章首说明一致性如何让既有知识在别处仍然可靠。§17.1 <code>#a2AW</code> 涵盖名称、编码风格、接口、设计模式、不变量五类，MVC 和行记录终止符是书例；作者没有指定编辑器文件必须使用哪种行尾。</li>
+<li>§17.2 <code>#a2AX</code> 包含记录、执行、入乡随俗和改变约定的两问；Unix／Windows 编辑器、提交前遇 CR 即拒绝、手动修复 CRLF 均出自这一节。<code>#page_144</code>、<code>#page_145</code>、<code>#page_146</code> 是页界标记，不是小节。</li>
+<li>§17.3 <code>#a2AY</code> 谈不同事物不应套用同一名称或模式；§17.4 <code>#a2AZ</code> 谈维护一致性的投入与回报。本章无原书插图。三行 diff、A／B 文件、行记录与末尾状态的实现选择、选区计算及图均为本站示例，不是作者项目的文件或实测结果。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch16.html" rel="prev"><span class="page-label">← 上一页 · 第 16 章</span><span class="page-title">修改已有代码</span></a>
+  <a class="page-link next" href="ch18.html" rel="next"><span class="page-label">下一页 · 第 18 章 →</span><span class="page-title">代码应当显而易见</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

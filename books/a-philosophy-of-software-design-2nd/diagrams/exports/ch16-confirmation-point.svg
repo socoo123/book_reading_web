@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="360" height="292" viewBox="0 0 360 292" role="img" aria-labelledby="title desc">
+  <title id="title">6 月 4 日 09:00，这本展书还能取吗？</title>
+  <desc id="desc">展本 B 在 6 月 2 日 09:00 确认。只改通知会写出 6 月 4 日 09:00，但记录仍到 6 月 7 日，柜台仍准取。改在确认时保存 6 月 4 日 09:00，通知和柜台才一致：截止瞬间已不可取。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}.label{font-weight:650}.detail{font-size:15px;fill:var(--line)}.result{fill:var(--accent);font-weight:650}.card{stroke:var(--line);fill:var(--box)}
+  </style>
+  <rect width="360" height="292" rx="7" fill="var(--paper)"/>
+  <text class="label" x="14" y="25">展本 B：6 月 2 日 09:00 确认</text>
+  <text class="detail" x="14" y="49">查询时刻：6 月 4 日 09:00</text>
+  <rect class="card" x="12" y="62" width="336" height="106" rx="5"/>
+  <text x="24" y="86" class="label">只在通知里改日期</text>
+  <text x="24" y="110" class="detail">通知：6 月 4 日 09:00 截止</text>
+  <text x="24" y="132" class="detail">记录：6 月 7 日 09:00 截止</text>
+  <text x="24" y="155" class="result">柜台：仍可取（违背通知）</text>
+  <rect class="card" x="12" y="178" width="336" height="106" rx="5"/>
+  <text x="24" y="202" class="label">在确认时改日期并保存</text>
+  <text x="24" y="226" class="detail">通知：6 月 4 日 09:00 截止</text>
+  <text x="24" y="248" class="detail">记录：6 月 4 日 09:00 截止</text>
+  <text x="24" y="271" class="result">柜台：已到期（兑现通知）</text>
+</svg>

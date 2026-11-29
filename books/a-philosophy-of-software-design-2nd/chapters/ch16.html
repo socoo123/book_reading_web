@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 16 章中文导读：以展本预约的保留期为例，比较最小补丁与确认时保存承诺，定位接口和实现注释，审查改动与旧约定。">
+  <title>第 16 章｜修改已有代码 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 16 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#strategy">§16.1　在哪一刻决定期限？</a></li>
+<li><a href="#near-code">§16.2　注释要离哪一段代码近？</a></li>
+<li><a href="#commit-log">§16.3　提交说明不能替哪一句注释？</a></li>
+<li><a href="#one-place">§16.4　同一个决定，留几份说明？</a></li>
+<li><a href="#diff">§16.5　审 diff 时，先找哪一句没改？</a></li>
+<li><a href="#abstraction">§16.6　什么说明换了实现也不用改？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html" aria-current="page">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 16 章｜修改已有代码</h1><p class="article-deck"><span lang="en">Modifying Existing Code</span> · 改一行，通知上的日期就对了。到了那天，柜台会按通知办吗？</p></header>
+<p>沿用<a href="ch03.html#strategy">第 3 章的图书馆预约</a>：书已到馆，确认预约就是给出承诺的时刻。通知、读者页面、到期任务都读这张单上保存的 <code>pickup_deadline</code>。馆方现在只改一条规则：6 月 2 日 09:00 起确认的展本只留 48 小时，普通本仍按现行的 5 天，已经确认的单子不受影响。例中用同一固定时区，1 天是连续 24 小时，不考虑取走、取消或续期。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#strategy">§16.1　在哪一刻决定期限？</a></li>
+<li><a href="#near-code">§16.2　注释要离哪一段代码近？</a></li>
+<li><a href="#commit-log">§16.3　提交说明不能替哪一句注释？</a></li>
+<li><a href="#one-place">§16.4　同一个决定，留几份说明？</a></li>
+<li><a href="#diff">§16.5　审 diff 时，先找哪一句没改？</a></li>
+<li><a href="#abstraction">§16.6　什么说明换了实现也不用改？</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html" aria-current="page">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="strategy">
+<h2>§16.1　在哪一刻决定期限？</h2>
+<p>展本 B 恰在 6 月 2 日 09:00 确认。若只在通知模板里添一行“遇到新规下的展本就显示确认后 48 小时”，读者会收到正确的日期：6 月 4 日 09:00。可是记录里仍是 6 月 7 日 09:00。6 月 4 日一到，柜台仍显示可取，到期任务也不会释放。再给页面和任务各补一次判断，可以救回这张单，但以后每个新入口都得知道，展本的截止日期有时不能相信记录。</p>
+<p>作者给的判断题是：<strong>假如第一天就知道这项新需求，会把决定放在哪里？</strong> 在这个系统里，读者刷新页面并不是馆方重新做承诺。合理的改动是让确认流程按确认时刻与该册是否属于展本确定期限，把结果随预约保存；补丁不该留在模板里。记录已经有截止字段，不必为了显得“战略”而换表或重写整套预约。这里选的是决定的归属，不是代码行数。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch16-confirmation-point.svg" target="_blank" rel="noopener" aria-label="放大查看：6 月 4 日 09:00，这本展书还能取吗？"><img src="../diagrams/exports/ch16-confirmation-point.svg" width="360" height="292" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="展本 B 在 6 月 2 日 09:00 确认。只改通知会写出 6 月 4 日 09:00，但记录仍到 6 月 7 日，柜台仍准取。改在确认时保存 6 月 4 日 09:00，通知和柜台才一致：截止瞬间已不可取。"></a><figcaption>本站示意｜两条路径处理同一笔新单。把查询时刻钉在应当到期的那一秒，才能看见通知上的承诺有没有被执行。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch16-confirmation-point.mmd">可编辑图源</a></figcaption></figure>
+<p><strong>时间紧，能不能少做一点？</strong> 原书举的是假设：完整重构要三个月，急修只要两小时；跨团队的不兼容也可能让重构在当下不可行。作者先问有没有几天就能做、设计又接近理想的第三条路。若确实要留下欠账，应争取在截止期后有明确的清理时间，团队也要为这类工作保留一小部分投入。这几个时长不是对预约项目的估时。</p>
+<p>本站例中，假设展览明早就开，统一改馆藏接口来不及，但馆员已经给齐本次参展的册号，展期内名单不变。可以只在预约确认处查这份名单并写入截止时刻，不要求柜台、邮件或旧客户端新增参数。等馆藏接口能直接给出展本标记，预约维护者只替换这里的名单来源；已发出的日期不用重算。这个折中省的是跨团队同步发布，不是省掉识别展本的责任。若连准确的名单也没有，就不能声称这条捷径仍能兑现新规。</p>
+<p>这也解释了本章与<a href="ch17.html#migration">第 17 章「一致性」</a>看起来相反的两条建议。展本的新规给了我们修改设计的新事实，却没有推翻「查询者读已保存的承诺」这条旧约定。只在确认处做一次不同的判断，恰好让所有查询者继续用原来的办法。如果每次改需求都让一个入口例外，几年后的真实设计就是这些例外之和，而不是最初那张结构图。</p>
+</section>
+<section id="near-code">
+<h2>§16.2　注释要离哪一段代码近？</h2>
+<p>离得近，是为了让改动的人<strong>当场看见需要复核的约定</strong>。一两条过时的说明不只害了眼前的读者，还会让他不再相信别处的说明。不同的读者需要在不同位置看到不同的信息：</p>
+<ul>
+<li><strong>接口注释，放在方法的文档入口。</strong> 给查询者的 <code>within_pickup_window</code> 说明的是：对尚在保留的书，到已承诺的截止瞬间就不可取。它不需要交代如何识别展本；读者可以只凭这个约定检查<a href="ch12.html#self-documenting">第 12 章的边界用例</a>。</li>
+<li><strong>字段说明，贴着声明。</strong> <code>pickup_deadline</code> 表示本单确认时承诺的截止时刻，不是按今天政策算出的预计值。后来的维护者遇到这个值，应该先在字段的定义处找到它的含义，而不是去猜邮件的日期来自哪里。</li>
+<li><strong>实现注释，贴着它解释的那一步。</strong> 例如在按册号查展览名单处说明：同一书名有的册参展，有的照常外借，因此不能按书名匹配。书中另举了一个分三步的方法：入口可概括“找出可行候选、评分、选出并移走最佳者”；评分的细节放在评分段首，而不是把三个阶段的细节全堆在入口。离实现越远，越该谈整体。</li>
+</ul>
+<p><strong>C/C++ 的取舍。</strong> 当声明在 <code>.h</code>、定义在源文件时，作者偏好把方法的接口注释放在定义旁，改方法体的人不必另找一份文件；调用者则可看生成的 API 文档或 IDE 提示。另一边，若团队交付的是公开头文件，而用户主要从声明了解接口，把契约放在头文件也有明确的读者。这是作者在维护成本与发现成本之间的选择，不是 C/C++ 语言规则。<a href="https://www.doxygen.nl/manual/docblocks.html#cppblock">Doxygen 官方手册</a>也说明文档可写在定义前，并举了声明旁放摘要、定义旁放细节的做法；这不要求两边抄一遍完整契约。</p>
+</section>
+<section id="commit-log">
+<h2>§16.3　提交说明不能替哪一句注释？</h2>
+<p>“为六月展览启用短保留期”能说明这次提交为何发生，适合留在提交记录。可是“名单按册号而非书名匹配”若只写在提交里，下一位改匹配方法的人可能永远不会看到。他为了省一次查询，改为按书名匹配，普通副本就会被提前收回。把这个长期成立的理由写在查名单的代码旁；提交说明仍可提它，但不能是唯一出处。</p>
+<p>区分两者不靠字数：<strong>明年若有人想删掉这行，他需要知道什么才不会重新引入缺陷？</strong> 那部分应在他动手处找得到。当时是哪次上线、由哪批工作引入，则不必堆到每笔预约都要经过的方法里。</p>
+</section>
+<section id="one-place">
+<h2>§16.4　同一个决定，留几份说明？</h2>
+<p>期限字段的含义有了归处，通知里就不必再写一遍“展本 48 小时、普通本 5 天”。模板负责把保存的时刻展示给读者，并不拥有分配天数的决定；有必要提醒维护者时，写“见 <code>pickup_deadline</code> 的字段说明”即可。引用失效会让人发现目标不见了；两段各自通顺却日期不同的文字，反而不像错误。</p>
+<p>如果一个决定横跨多个模块，又没有大家自然会去找的声明，作者建议把理由放到一个明确的位置，例如<a href="ch13.html#shared-decisions">第 13 章的 <code>designNotes</code> 具名小节</a>，各处只指路。同理，别在调用前复述被调方法的实现；协议已有权威说明、命令已有用户手册，就链接对应条目。原书举 HTTP 和命令手册为例。这不免除写<strong>本地决定</strong>的责任：协议说明不会告诉你为什么这家图书馆必须按册号匹配。</p>
+</section>
+<section id="diff">
+<h2>§16.5　审 diff 时，先找哪一句没改？</h2>
+<p>假设评审看到下面这一小段差异。减号是原来的一行，加号是替换后的一行；最上面的注释作为上下文出现，并没有改动：</p>
+<pre><code class="language-diff"> # 所有已确认的书都按普通本期限保留。
+-days = ordinary_hold_days(confirmed_at)
++days = hold_days_at_confirmation(copy_id, confirmed_at)
+ pickup_deadline = confirmed_at + timedelta(days=days)
+</code></pre>
+<p>新计算可能完全正确，留下的“所有”却已经错了。删掉那句概括；若维护者确实需要知道选择期限的依据，让说明跟着作决定的函数，而不是在加天数的地方再造一份规则表。§16.5 建议提交前逐段扫过<strong>整份差异</strong>，对每项行为变化找相应说明，顺手留意临时调试输出或尚未处理的待办。没改到的字段说明或手册不会自动出现在 diff 里，需要顺着变化去读；仍然正确就不必硬改。</p>
+<p><strong>拿三张单走一遍。</strong> A 是 6 月 1 日 09:00 确认的展本，仍到 6 月 6 日 09:00；B 是切换瞬间确认的展本，到 6 月 4 日 09:00；C 是与 B 同时确认的普通本，到 6 月 7 日 09:00。6 月 4 日 08:59:59 三本都还可取；一秒后柜台应只拒绝 B，到期任务也应只将 B 判为到期，重发通知应各自报出原先的截止时刻。只验 B 会漏掉误改旧承诺，或把普通本一并缩短的问题。</p>
+</section>
+<section id="abstraction">
+<h2>§16.6　什么说明换了实现也不用改？</h2>
+<p>如果展本名单从本地集合换成馆藏查询，“在集合中查找册号”就过时了；“同一书名下的各册可有不同保留期”仍能解释为什么要分册。更高一层的“通知展示这笔预约已经承诺的截止时刻”甚至不依赖是否有展览。这样的说明比代码多说了意图，又比代码少承诺实现步骤。</p>
+<p>高层不是含糊。“及时到期”不会过时，却也不能判定 09:00 整该不该给书。<strong>凡是会改变调用结果的界线就写准，凡是换个同等实现就会失效的步骤就别当作契约。</strong> 若馆方真改口说截止瞬间也能取，就该一起改接口说明、判断和边界用例，而不是因为注释看起来抽象就留下它。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB，<code>OEBPS/part0020.xhtml</code>（<em>Modifying Existing Code</em>）。</p>
+<ul>
+<li>§16.1 <code>#a2AN</code>：修改也要从理想结构倒推，兼顾交付与兼容成本；三个月、两小时、几天是作者的假设对比。</li>
+<li>§16.2 <code>#a2AP</code>：接口注释与实现注释的位置、头文件取舍及候选项三阶段示例。§16.3 <code>#a2AR</code>：长久有用的理由不能只留在提交日志。</li>
+<li>§16.4 <code>#a2AS</code>：变量声明、集中说明、交叉引用与外部手册。§16.5 <code>#a2AT</code>：提交前检查差异。§16.6 <code>#a2AU</code>：高层注释较不易受实现细改影响，不等于放弃精度。</li>
+<li>展本、三张预约单、名单折中、示意图与 diff 都是本站延续第 1、3、12 章的例子，不是原书业务或项目记录。公开头文件的交付情境是本站补充；Doxygen 放置注释的方式已据上引官方手册核对（2026-11-29）。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch15.html" rel="prev"><span class="page-label">← 上一页 · 第 15 章</span><span class="page-title">先写注释</span></a>
+  <a class="page-link next" href="ch17.html" rel="next"><span class="page-label">下一页 · 第 17 章 →</span><span class="page-title">一致性</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
