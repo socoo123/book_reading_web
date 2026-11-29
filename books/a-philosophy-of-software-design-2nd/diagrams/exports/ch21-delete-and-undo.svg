@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="380" height="326" viewBox="0 0 380 326" role="img" aria-labelledby="title desc">
+  <title id="title">同一文本删除，为何需要不同的撤销状态？</title>
+  <desc id="desc">从 CART 正拖 1 到 3 或反拖 3 到 1，文本层都删除区间 [1,3)，得到 CT。撤销都应先在位置 1 补回 AR；UI 用各自留存的旧光标恢复选区，正拖光标回到 3，反拖回到 1。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink);text-anchor:middle}.head{font-weight:650}.note{font-size:14px;fill:var(--line)}.hot{font-weight:650;fill:var(--accent)}.join,.save{stroke:var(--line);fill:none;stroke-width:1.5;stroke-linejoin:round}.save{stroke:var(--accent);stroke-dasharray:4 4}.tip{stroke:var(--accent);stroke-width:1.5;fill:none}.box{stroke:var(--line);fill:var(--box)}.key{stroke:var(--accent);fill:var(--mark)}
+  </style>
+  <rect width="380" height="326" rx="7" fill="var(--paper)"/>
+  <text x="190" y="25" class="head">同一段文字，两条撤销记录</text>
+  <rect class="box" x="12" y="39" width="168" height="51" rx="4"/>
+  <text x="96" y="60" class="head">正拖 1 → 3</text>
+  <text x="96" y="80" class="note">旧光标在 3</text>
+  <rect class="box" x="200" y="39" width="168" height="51" rx="4"/>
+  <text x="284" y="60" class="head">反拖 3 → 1</text>
+  <text x="284" y="80" class="note">旧光标在 1</text>
+  <path class="join" d="M96 90v12h188V90M190 102v10m-4-5 4 5 4-5"/>
+  <rect class="box" x="56" y="115" width="268" height="45" rx="4"/>
+  <text x="190" y="135">文本层：两次都删 [1,3)</text>
+  <text x="190" y="153" class="note">CART → CT</text>
+  <path class="join" d="M190 160v12m-4-5 4 5 4-5"/>
+  <rect class="box" x="56" y="175" width="268" height="45" rx="4"/>
+  <text x="190" y="195">撤销：在位置 1 补回 AR</text>
+  <text x="190" y="213" class="note">CT → CART</text>
+  <path class="join" d="M190 220v10M96 239v-9h188v9m-4-5 4 5 4-5M92 234l4 5 4-5"/>
+  <path class="save" d="M26 90v149M354 90v149"/>
+  <path class="tip" d="m22 234 4 5 4-5m320 0 4 5 4-5"/>
+  <rect class="key" x="12" y="242" width="168" height="51" rx="4"/>
+  <text x="96" y="263">UI 恢复选区 AR</text>
+  <text x="96" y="284" class="hot">光标回到 3</text>
+  <rect class="key" x="200" y="242" width="168" height="51" rx="4"/>
+  <text x="284" y="263">UI 恢复选区 AR</text>
+  <text x="284" y="284" class="hot">光标回到 1</text>
+  <text x="190" y="315" class="note">两侧虚线：UI 留存的旧光标，并非从文本推算</text>
+</svg>

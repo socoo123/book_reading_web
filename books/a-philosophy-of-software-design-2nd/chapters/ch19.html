@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 19 章中文导读：用跨块读行的评审练习比较继承与组合，并区分用测试保护重构和按测试次序设计接口。">
+  <title>第 19 章｜软件开发趋势 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 19 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#inheritance">复用读写约定，还是复用父类实现？</a></li>
+<li><a href="#agile">一次迭代交付功能，设计时围绕什么工作？</a></li>
+<li><a href="#tests">测试怎样让人敢于换掉一个解释器？</a></li>
+<li><a href="#tdd">为重构写测试，不等于按测试次序设计类</a></li>
+<li><a href="#patterns">读行器需要迭代器，还是需要观察者？</a></li>
+<li><a href="#accessors">缓冲区设成 private，就没有泄漏了吗？</a></li>
+<li><a href="#exercise">评审练习：同一串字节，两种分块，两种设计</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html" aria-current="page">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html">设计原则索引</a></li>
+<li><a href="red-flags.html">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 19 章｜软件开发趋势</h1><p class="article-deck"><span lang="en">Software Trends</span> · 测试能揭穿把半行当成整行的错误。它也能告诉你，读行器该用继承还是组合吗？</p></header>
+<p>设想一次代码评审：旧的文件导入器能逐行读取，现在要让网络连接也交付一行行文本。有人建议给两者提取父类，有人想先写一个失败测试，还有人打算直接套用迭代器。奥斯特豪特给这类提议的评价标准是：采用它以后，下一位修改程序的人，究竟少需要知道什么？下面把原书的判断放到这次本站虚构的评审中试一试。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#inheritance">复用读写约定，还是复用父类实现？</a></li>
+<li><a href="#agile">一次迭代交付功能，设计时围绕什么工作？</a></li>
+<li><a href="#tests">测试怎样让人敢于换掉一个解释器？</a></li>
+<li><a href="#tdd">为重构写测试，不等于按测试次序设计类</a></li>
+<li><a href="#patterns">读行器需要迭代器，还是需要观察者？</a></li>
+<li><a href="#accessors">缓冲区设成 private，就没有泄漏了吗？</a></li>
+<li><a href="#exercise">评审练习：同一串字节，两种分块，两种设计</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html" aria-current="page">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html">设计原则索引</a></li>
+<li><a href="red-flags.html">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="inheritance">
+<h2>复用读写约定，还是复用父类实现？</h2>
+<p>§19.1 用磁盘文件和网络套接字举例讲<strong>接口继承</strong>：共同的接口规定能怎样读写，各实现自己决定怎样完成。学会按这个约定读文件的人，换到套接字也能用上已有的知识。真正有用的不是“有两个子类”这个数字，而是调用者学一次接口，就能做原本需要分别学习的事。例如，读行逻辑只需要依次取得数据、认出流结束，就不该要求每种来源都支持按文件偏移回退。前者是二者的共同点，后者不是。后一层推演是本站例。</p>
+<p><strong>实现继承</strong>复用的是另一种东西：父类给出默认实现，子类沿用或覆盖。假如两个读行器各抄一遍拼行逻辑，修正末行处理就可能要改两遍；提到父类能消除这份重复。代价取决于子类还要知道什么：若父类负责拼行，子类却能清空父类的半行缓冲，改缓冲表示前就得查遍所有子类；覆盖方法的人也得读父类代码，才知道能否跳过原实现。少改了两份相同代码，却不一定少查了文件。这个区别可对照<a href="ch02.html">第 2 章的变更放大与认知负荷</a>。</p>
+<p>作者建议先比较<strong>组合</strong>：让各读行器持有一个负责拼行的对象，只交给它数据，不接手它的缓冲。若确实需要实现继承，也可让父类独自管理它的状态，子类只通过约定的方法使用它，必要时只读，不直接改写。类、私有变量和私有方法提供的是划界的手段；若仍把每个内部决定交给外界，写成类也谈不上<a href="ch05.html">信息隐藏</a>。</p>
+</section>
+<section id="agile">
+<h2>一次迭代交付功能，设计时围绕什么工作？</h2>
+<p>§19.2 说敏捷主要是开发过程，不是决定模块怎样划分的算法。作者赞同短迭代：先做一小部分，得到用户反馈、测试结果和具体使用经验，再改旧设计。项目刚开始时就试图想清整个系统，丢掉的恰是后来这些有用的信息。他担心的是把“这轮能交什么”也用作设计唯一的尺度：今天只让文件导入通过，下一轮又给网络收包添一个特例，两处都完成了任务，行的边界却没人统一负责。</p>
+<p>他的建议是<strong>按功能决定何时动手，按抽象决定这次该一起想清哪些事</strong>。尚无任何需求读取行时，不必搭建流处理框架；一旦要逐行导入，就值得同时想清分隔符和流结束的语义，而不必等某个用户遇到半行才决定。把必要的核心操作设计得能配合，不等于为未知协议预装一套插件系统。这接续了<a href="ch06.html">第 6 章的适度通用</a>。风险也不是敏捷的定义：<a href="https://agilemanifesto.org/principles.html">《敏捷宣言》的原则</a>明确把持续关注技术卓越和良好设计列为提升敏捷性的做法。</p>
+</section>
+<section id="tests">
+<h2>测试怎样让人敢于换掉一个解释器？</h2>
+<p>§19.3 支持开发者为自己的代码写并维护测试。按本章用法，单元测试用较小的输入和可隔离的代码检查局部行为，不必先部署整个系统；系统测试把各部分连起来，在近似生产的条件下看能否配合。前者可以直接送入一个跨块的行，后者能发现真实连接关闭时，适配器有没有把结束信号送给拼行器。知道拼行器收到结束信号后做对了事，不能证明调用者真的送了信号。</p>
+<p>两者之所以影响设计，在于它们改变<strong>改写旧结构的风险</strong>。没有能重跑的检查，改动内部结构也许暗中破坏了旧功能；为了不担这个险，开发者容易在原代码旁不断叠补丁。有了能约束外部行为的测试，就有机会保留契约、换掉实现。作者尤其看重单元测试对细小路径的覆盖。覆盖率能指出哪些代码根本没走到；走到了，却没检查正确的结果，仍发现不了错。</p>
+<p><strong>书中实例：</strong> 为提高 Tcl 的性能，团队从解释器转向字节码编译方案，改动触及核心引擎的几乎全部部分。他们用原有的单元测试检查新引擎；据作者回忆，字节码编译器的 alpha 版发布后只发现了一个缺陷。这个数字是那次换引擎的经历，不是对测试覆盖率、其他项目的漏错数或“已经没有潜伏缺陷”的保证。</p>
+</section>
+<section id="tdd">
+<h2>为重构写测试，不等于按测试次序设计类</h2>
+<p>§19.4 描述的 TDD（测试驱动开发）从预期行为写测试，再逐个补代码让它们通过。作者担心的是<strong>拿下一条测试当成下一项设计决定</strong>：一个文件样例变绿了，再给一个网络样例补分支，直到用例全过；其间没人比较过“分块是谁的知识”“结束信号由谁发出”。他宁愿在认出抽象时先为它设计一组成体系的核心操作，再用测试检查承诺。不必一次设计整套应用，也不必把测试推到项目最后。</p>
+<p>这是对设计工作方式的取舍，不是某种顺序必然产生坏设计的定理。作为对读，<a href="https://martinfowler.com/bliki/TestDrivenDevelopment.html">Martin Fowler 对 TDD 的说明</a>把通过测试之后重构新旧代码列为循环的第三步，并指出先写测试能让人从使用者一侧考虑接口。因此不能把书中的批评改写成“TDD 不许重构”。即使重构了，两种能通过同一组测试的接口仍值得比较；即使没有采用 TDD，也一样需要回归测试。</p>
+<p><strong>作者明确支持先写测试的一种情形是修复缺陷。</strong> 手上已有被违反的承诺时，先让新测试在旧实现上因这个错误而失败，再修代码看同一测试通过。如果修完才写、第一次就通过，也可能只是测试从来没碰到故障。例如用一个没有分块的字符串去测“跨块丢半行”，即便断言了正确的最终文本，也可能在修复前后都绿。</p>
+</section>
+<section id="patterns">
+<h2>读行器需要迭代器，还是需要观察者？</h2>
+<p>§19.5 提到迭代器和观察者等常用模式：遇到它本来就解决的问题，不必从零发明另一套做法。反过来，能给类图标上模式名，并不能说明问题适配了这种结构。书里追问的是有没有减少复杂性，而不是架构里用上了几种模式。</p>
+<p>回到本站例：批量导入是调用者准备好了才要下一行，迭代器正好表达“再取一项，直到结束”。若只有这一条顺序处理路径，硬改成“订阅行事件”，读者还要查谁注册、何时通知，有没有漏订；这些问题在直接遍历时都不存在。反过来，若需求确实是有多个可独立增减的订阅者，产生数据的一方又不应知道他们是谁，观察者才解决了眼前的问题。底层是套接字这件事，本身不能替上层选模式。</p>
+</section>
+<section id="accessors">
+<h2>缓冲区设成 private，就没有泄漏了吗？</h2>
+<p>§19.6 承认 getter/setter 比公开字段多一层余地：可以在写入时校验、维护相关值或通知监听者，日后加这些操作也不一定要改方法签名。但要先问，为什么调用者需要知道这个字段？给每个私有变量自动配一对取值、设值方法，字段虽不再能被直接赋值，调用者对于内部表示的依赖却可能原封不动；这是<a href="ch04.html">浅模块</a>的问题，不是方法太短的语法问题。</p>
+<p>例如让网络接收器调用 <code>getPending()</code>，拼上新块，再用 <code>setPending()</code> 存回，接收器就必须知道剩下多少字节才算完整一行，换成分段缓冲还可能影响它。把契约改为“送入数据，取得完整行；流结束时交付最后的非空残段”，调用者便不用碰半行。但若监控确实需要显示尚未成行的字节数，提供只读的 <code>pendingByteCount()</code> 有独立用途，不必连带提供能任意改写缓冲的 setter。作者反对的是惯例替人决定公开什么，不是看到一个读取方法就判错。</p>
+</section>
+<section id="exercise">
+<h2>评审练习：同一串字节，两种分块，两种设计</h2>
+<p><strong>本站题设。</strong> 输入只含 ASCII，以 LF（<code>\n</code>）为行界，不把 LF 交给使用者。两个 LF 相邻表示中间有一行是空串。流结束（EOF）是独立信号：若还留有非空的末行就交付它，否则不凭空添行。文件和网络都要履行这份对外契约。不讨论字符解码、网络异常或操作系统的读取 API。</p>
+<p>先写出两次读取交付的行序列：甲依次收到 <code>"AB\nC\nD"</code>、EOF；乙依次收到 <code>"A"</code>、<code>"B\nC"</code>、<code>"\nD"</code>、EOF。一个有缺陷的实现把每个数据块都当成一份完整的小文件，处理完该块就交付剩下的非空片段。只检查最终行序列，哪一例能在旧实现上暴露错误？再比较两种都能修好它的结构：</p>
+<ol>
+<li><strong>A · 实现继承。</strong> 父类的 <code>nextLine()</code> 负责拼行，私有地保存多读的数据和未完的行；文件及网络子类只实现“取下一块或报告 EOF”，不能改父类的缓冲。</li>
+<li><strong>B · 组合。</strong> 文件循环和网络接收器各持有自己的 <code>LineFramer</code> 实例；每次 <code>feed(chunk)</code> 交付零到多条完整行，收到 EOF 才 <code>finish()</code>。来源仍负责识别 EOF，拼行器独自负责判断末行。同一个拼行器类可以复用，但两条流不能共用同一份累积状态。</li>
+</ol>
+<p><strong>核对输出。</strong> 甲乙都应交付 <code>["AB", "C", "D"]</code>。错的实现也能通过甲；乙却会得到 <code>["A", "B", "C", "", "D"]</code>：第一块的 <code>A</code> 提前成了行，第三块开头的 LF 又被误判成一行空串。修复跨块处理后，乙才由失败变为通过。这里断言的是用户得到的行，不是某个类必须有一个叫 <code>pending</code> 的字段。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch19-chunk-boundaries.svg" target="_blank" rel="noopener" aria-label="放大查看：块结束不等于行结束"><img src="../diagrams/exports/ch19-chunk-boundaries.svg" width="360" height="282" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="分块收到 A、B 加 LF 加 C、LF 加 D 时，依次不交付行、交付 AB、交付 C；收到 EOF 后才交付末行 D。"></a><figcaption>本站示意｜中间一列是这一刻新交付的行，右列是仍须保留的半行。只换分块位置，不应换掉行序列。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch19-chunk-boundaries.mmd">可编辑图源</a></figcaption></figure>
+<p><strong>核对方案，而不只核对输出。</strong> 如果两个来源都支持同步按需读取，已有稳定的“取下一块”扩展点，子类也不用碰父类状态，A 完全可以辩护：使用者只学 <code>nextLine()</code>。如果网络数据由现有框架主动回调，不能在 <code>nextLine()</code> 中阻塞等待，B 让回调直接送块，文件循环也能复用同一套拼行规则；代价是各适配器必须在正确的时刻传入 EOF。可以再用真实连接发送一个不带 LF 的 <code>D</code> 后正常关闭，检查接收端最终是否交付 <code>D</code>，补上单测不能独自回答的交接问题。§19.7 的判断落在这里：测试能淘汰错解；在都答对的方案之间，要看哪个更符合交付方式、让更少的人操心同一件事。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB，<code>OEBPS/part0023.xhtml</code>（<em>Software Trends</em>）。</p>
+<ul>
+<li>§19.1 <code>#a2B5</code>：磁盘文件与网络套接字共用 I/O 接口，区分接口继承、实现继承及组合。§19.2 <code>#a2B6</code>：敏捷的迭代与战术化风险；以抽象为增量的段落另有锚点 <code>#a2CK</code>。</li>
+<li>§19.3 <code>#a2B7</code>：单元测试、系统测试及 Tcl 换引擎。§19.4 <code>#a2B8</code>：作者对 TDD 的异议及修缺陷时先写测试的例外。</li>
+<li>§19.5 <code>#a2B9</code>：模式何时合用及过度使用的风险。§19.6 <code>#a2BA</code>：访问器的用处和暴露字段的成本。§19.7 <code>#a2BB</code>：用大型系统的复杂性检验新的开发主张。</li>
+<li>本章无原书插图。读行器的契约、两种分块、方案 A/B、监控查询和图均为本站推演，并非 Tcl 实现或原书程序。《敏捷宣言》原则与 Fowler 的 TDD 说明是补充对读，不是作者所引论据（核查于 2026-11-29）。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch18.html" rel="prev"><span class="page-label">← 上一页 · 第 18 章</span><span class="page-title">代码应当显而易见</span></a>
+  <a class="page-link next" href="ch20.html" rel="next"><span class="page-label">下一页 · 第 20 章 →</span><span class="page-title">面向性能做设计</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

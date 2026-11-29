@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="360" height="282" viewBox="0 0 360 282" role="img" aria-labelledby="title desc">
+  <title id="title">块结束不等于行结束</title>
+  <desc id="desc">分块收到 A、B 加 LF 加 C、LF 加 D 时，依次不交付行、交付 AB、交付 C。依次保留的半行是 A、C、D。收到 EOF 后才交付末行 D，此时没有残余。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{font:16px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink);text-anchor:middle}.head{font-weight:650}.tag{font-size:14px;fill:var(--line)}.value{font:600 16px ui-monospace,Menlo,monospace}.muted{fill:var(--line)}.last{fill:var(--accent)}
+  </style>
+  <rect width="360" height="282" rx="7" fill="var(--paper)"/>
+  <text class="head" x="180" y="28">块结束不等于行结束</text>
+  <rect x="12" y="44" width="336" height="36" rx="4" fill="var(--box)"/>
+  <g class="tag"><text class="tag" x="77" y="67">收到的输入</text><text class="tag" x="185" y="67">新交付的行</text><text class="tag" x="286" y="67">尚未成行</text></g>
+  <path d="M12 118h336m-336 38h336m-336 38h336" fill="none" stroke="var(--line)" opacity=".4"/>
+  <text class="value" x="77" y="105">A</text><text class="muted" x="185" y="105">无</text><text class="value" x="286" y="105">A</text>
+  <text class="value" x="77" y="143">B↵C</text><text class="value" x="185" y="143">AB</text><text class="value" x="286" y="143">C</text>
+  <text class="value" x="77" y="181">↵D</text><text class="value" x="185" y="181">C</text><text class="value" x="286" y="181">D</text>
+  <rect x="12" y="199" width="336" height="39" rx="4" fill="var(--mark)"/>
+  <text class="value last" x="77" y="224">EOF</text><text class="value last" x="185" y="224">D</text><text class="muted" x="286" y="224">无</text>
+  <text class="tag" x="180" y="261">↵ 表示一个 LF；EOF 是独立的流结束信号。</text>
+</svg>

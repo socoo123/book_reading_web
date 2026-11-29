@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="评审时先说出观察到的现象，再决定是否要改。">
+  <title>书末｜设计警讯索引 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">设计警讯索引</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#boundaries">边界是否真的替人藏起了知识？</a></li><li><a href="#joint">一起变化的，到底是什么？</a></li><li><a href="#reader">为什么第一遍没读懂？</a></li><li><a href="#practice">两条相似的警讯，怎样区分？</a></li><li><a href="#sources">原书定位与使用说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html">设计原则索引</a></li>
+<li><a href="red-flags.html" aria-current="page">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>书末｜设计警讯索引</h1><p class="article-deck"><span lang="en">Summary of Red Flags</span> · 评审时先说出观察到的现象，再决定是否要改。</p></header>
+<p>原书汇总了 14 项警讯，不是 14 条禁令。下面保留原书顺序和英文检索名，按症状分组。每项的例子和排查问题来自本站笔记：先找到现象，再用具体的调用或改动验证怀疑。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#boundaries">边界是否真的替人藏起了知识？</a></li><li><a href="#joint">一起变化的，到底是什么？</a></li><li><a href="#reader">为什么第一遍没读懂？</a></li><li><a href="#practice">两条相似的警讯，怎样区分？</a></li><li><a href="#sources">原书定位与使用说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html">设计原则索引</a></li>
+<li><a href="red-flags.html" aria-current="page">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="boundaries"><h2>边界是否真的替人藏起了知识？</h2>
+<p id="f01"><strong>01 · 浅模块（Shallow Module）。</strong> 学完参数、顺序和异常之后，调用者仍要自己拼出几乎全部操作。先用一次完整任务比较“直接做”和“调接口”各需知道什么，不凭类短就判它浅。<a href="ch04.html#shallow">第 4 章：浅在哪里</a>；<a href="ch13.html#interface">第 13 章：接口应交代什么</a></p>
+<p id="f02"><strong>02 · 信息泄漏（Information Leakage）。</strong> 改一条决定，却要在互不隶属的模块里同步改同一知识。列出谁分别认识 HTTP 的消息边界；别把两个模块合法地依赖同一份公开契约，也误报成各自藏了一份格式规则。<a href="ch05.html#framing">第 5 章：为什么读取方也得懂格式</a></p>
+<p id="f03"><strong>03 · 按时间顺序分解（Temporal Decomposition）。</strong> “先读、再解析”确实是执行顺序，但两个类若都要辨认消息头，就不是独立的设计职责。试把定界与解析交给同一协议模块，下层仍可单独提供不懂协议的字节流。<a href="ch05.html#framing">第 5 章：HTTP 请求</a>；<a href="ch09.html#shared">第 9 章：谁知道请求读完了</a></p>
+<p id="f04"><strong>04 · 过度暴露（Overexposure）。</strong> 普通用法也得翻过一串只在少数情况下有意义的选择。找一个最常见的调用，让人只给业务必需的输入试一次；若总得重复某个技术选项，考虑默认值而不是删掉高级入口。<a href="ch05.html#defaults">第 5 章：部分隐藏</a></p>
+<p id="f05"><strong>05 · 转发方法（Pass-Through Method）。</strong> 方法收到什么，几乎原样传给相似签名的下一层。把两层各自在做的决定写出来：纯转手值得质疑，按请求选择处理器则有独立职责，即使签名看起来相同。<a href="ch07.html#forward">第 7 章：转发</a>与<a href="ch07.html#dispatch">分派</a></p>
+</section>
+<section id="joint"><h2>一起变化的，到底是什么？</h2>
+<p id="f06"><strong>06 · 重复（Repetition）。</strong> 三种短包都要报告同一组诊断信息；修改告警格式竟要在三个分支动手，就有了会漂移的规则。合并的是诊断规则，不是运行时的告警次数；长得像却因不同理由变化的代码不宜硬并。<a href="ch09.html#duplicate">第 9 章：短包的公共出口</a></p>
+<p id="f07"><strong>07 · 专用与通用混杂（Special-General Mixture）。</strong> 本该只管文本的类开始判断哪枚按键触发了删除；下次只改交互也得改文本层。把按键映射移回 UI，再看文本层是否仍能独立说明自己对区间做了什么。<a href="ch09.html#cursor">第 9 章：通用文本与专用交互</a></p>
+<p id="f08"><strong>08 · 连体方法（Conjoined Methods）。</strong> 读一个方法时，非得同时展开另一个方法的内部步骤，才能知道这边收到的状态是什么意思。先试着只凭契约调用；若契约本身不得不复述另一半的实现，考虑重划边界或合回去。普通的方法调用本身不是警讯。<a href="ch09.html#methods">第 9 章：拆出浅方法</a></p>
+</section>
+<section id="reader"><h2>为什么第一遍没读懂？</h2>
+<p id="f09"><strong>09 · 注释复述代码（Comment Repeats Code）。</strong> 遮住注释，读者仍能从下一行逐字推回同一句话。别急着换同义词：让读者先回答单位、左右端点或这几步合起来的目的，看他缺的究竟是哪条信息。<a href="ch13.html#conventions">第 13 章：留白常量</a></p>
+<p id="f10"><strong>10 · 实现说明挤进接口（Implementation Documentation Contaminates Interface）。</strong> 调用者还没弄明白一次范围查询怎样结束，却被要求先读内部 RPC 的安排。问“换种实现后，调用者还需要知道这件事吗？”比较语义必须保留，私有调参项则移回实现说明。<a href="ch13.html#lookup">第 13 章：范围查询</a></p>
+<p id="f11"><strong>11 · 名称含糊（Vague Name）。</strong> 同样叫 <code>block</code> 的整数，传递途中可能从“文件里的第几块”被误读为“盘上的第几块”。让名称标出坐标系；只有当一个词确能排除错误解释时，给名字加词才值得。<a href="ch14.html#blocks">第 14 章：Sprite 写错块</a></p>
+<p id="f12"><strong>12 · 难以命名（Hard to Pick Name）。</strong> 已经试了几个词，却没有一个能准确概括这个对象的所有用途。先找两个使用点，分别说它们需要什么；如果答案指向不相干的职责，继续找更宽泛的词只会掩盖分界问题。<a href="ch14.html#precision">第 14 章：精确到哪里</a></p>
+<p id="f13"><strong>13 · 难以描述（Hard to Describe）。</strong> 解释一次替换，本来应只说改哪段文本，却得列出“开关与端点冲突时谁算数”。先去掉可互相矛盾的状态，再写契约。警讯不在于注释字数本身，而在于为什么需要这么多例外才能说对。<a href="ch15.html#conflict">第 15 章：把冲突写出来</a></p>
+<p id="f14"><strong>14 · 不显而易见的代码（Nonobvious Code）。</strong> 请第一次读入口的人预测 <code>main</code> 返回后程序是否结束。若正确答案只能靠同事口头补充构造器启动了哪些线程，先把这条知识放回读者判断得到的地方；不能仅凭“还有线程”断言 JVM 不退出。<a href="ch18.html#lifetime">第 18 章：谁在维持程序寿命</a></p>
+</section>
+<section id="practice"><h2>两条相似的警讯，怎样区分？</h2>
+<p>HTTP 模块先读取、再解析：若两个模块都认识报文边界，观察到的是第 2 项「信息泄漏」；问为什么会出现两个知情者，才追到第 3 项「按时间顺序分解」。若底层只给字节，协议层独自判断何时读完，程序仍分先后，却不再有这次泄漏。由此可以提出一个可检验的修改：下次报文定界规则变了，哪一层需要改？准备比较候选设计时，回到<a href="principles.html#boundary">设计原则索引</a>。</p></section>
+<details class="source-note" id="sources"><summary>原书定位与使用说明</summary>
+<p>英文第二版 v2.0 书末 <code>OEBPS/part0029.xhtml</code>（Summary of Red Flags）。第一项的两个原书回指分别是 <code>part0008.xhtml#a27T</code>、<code>part0017.xhtml#a2D9</code>。末项回指 <code>part0022.xhtml#a2D5</code>。书末只收部分快速提示；第 22 章还提到不必要的错误条件，不因此给这份 14 项清单增列第 15 项。</p></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="principles.html" rel="prev"><span class="page-label">← 上一页</span><span class="page-title">设计原则索引</span></a>
+  <a class="page-link next" href="../index.html#chapters" rel="next"><span class="page-label">全书读毕 →</span><span class="page-title">书籍概览与目录</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

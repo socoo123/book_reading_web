@@ -1,0 +1,10 @@
+flowchart TD
+    accTitle: 同一文本删除，为何需要不同的撤销状态？
+    accDescr: 两次独立操作都从 CART 删去 AR，变成 CT；撤销时先补回 AR，再由 UI 恢复选区和旧光标。正拖恢复光标 3，反拖恢复光标 1，不能从有序端点推回活动端。
+    forward["正拖 1 → 3<br/>旧光标在 3"] --> erase["文本层：两次都删 [1,3)<br/>CART → CT"]
+    backward["反拖 3 → 1<br/>旧光标在 1"] --> erase
+    erase --> restore["撤销：在位置 1 补回 AR<br/>CT → CART"]
+    restore --> right["UI 恢复选区 AR<br/>光标回到 3"]
+    restore --> left["UI 恢复选区 AR<br/>光标回到 1"]
+    forward -.->|"UI 留存的旧光标"| right
+    backward -.->|"UI 留存的旧光标"| left

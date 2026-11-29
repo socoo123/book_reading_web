@@ -1,0 +1,6 @@
+flowchart TD
+    accTitle: 块结束不等于行结束
+    accDescr: 三个块的交付结果是无、AB、C。EOF 才使末行 D 被交付。LF 是行界，块界不是行界。
+    first["收到 A<br/>交付：无；留下：A"] --> second["收到 B、LF、C<br/>交付：AB；留下：C"]
+    second --> third["收到 LF、D<br/>交付：C；留下：D"]
+    third --> done["收到 EOF<br/>交付：D；留下：无"]

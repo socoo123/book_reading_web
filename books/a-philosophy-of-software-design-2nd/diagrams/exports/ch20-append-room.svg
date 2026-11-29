@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="360" height="332" viewBox="0 0 360 332" role="img" aria-labelledby="title desc">
+  <title id="title">旧分配区还有空间，为什么不能延长末块？</title>
+  <desc id="desc">内部末块长 4 B、可追加 6 B，总长 14 B。原地追加 4 B 后末块长 8 B、可追加 2 B，总长 18 B。再接入 3 B 外部块，总长 21 B。即使旧区仍空 2 B，也不能用来原地延长外部末块，可追加的内部空间为 0 B。</desc>
+  <style>
+    :root{color-scheme:light dark;--paper:#fcfbf8;--ink:#292824;--line:#625e55;--box:#efede7;--accent:#874529;--mark:#f4ebdd}
+    @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--line:#bab5a9;--box:#2c2b28;--accent:#edb397;--mark:#332c25}}
+    text{fill:var(--ink);font:15px system-ui,'PingFang SC','Microsoft YaHei',sans-serif}.head{font-size:17px;font-weight:650}.right{text-anchor:end;fill:var(--line);font-size:14px}.tag{text-anchor:middle}.rule{stroke:var(--line);fill:none}.used{fill:var(--box);stroke:var(--line)}.free{fill:var(--paper);stroke:var(--line);stroke-dasharray:3 2}.hot{font-weight:650;fill:var(--accent)}
+  </style>
+  <rect width="360" height="332" rx="7" fill="var(--paper)"/>
+  <text class="head" x="16" y="28">可追加余量只认当前末块</text>
+  <path class="rule" d="M16 40H344"/>
+  <text x="16" y="65">起点：末块是内部块</text><text class="right" x="344" y="65">总长 14 B</text>
+  <rect class="used" x="16" y="77" width="128" height="32"/><rect class="free" x="144" y="77" width="192" height="32"/>
+  <text class="tag" x="80" y="99">已用 4 B</text><text class="tag" x="240" y="99">可追加 6 B</text>
+  <text x="16" y="143">追加 4 B：延长原块</text><text class="right" x="344" y="143">总长 18 B</text>
+  <rect class="used" x="16" y="155" width="256" height="32"/><rect class="free" x="272" y="155" width="64" height="32"/>
+  <text class="tag" x="144" y="177">已用 8 B</text><text class="tag" x="304" y="177">余 2 B</text>
+  <text x="16" y="221">再接入 3 B 外部块</text><text class="right" x="344" y="221">总长 21 B</text>
+  <rect class="free" x="16" y="233" width="152" height="32"/><text class="tag" x="92" y="255">旧区仍空 2 B</text>
+  <rect class="used" x="184" y="233" width="152" height="32"/><text class="tag" x="260" y="255">外部末块 3 B</text>
+  <rect x="16" y="281" width="320" height="36" rx="4" fill="var(--mark)"/>
+  <text class="tag hot" x="176" y="304">可直接延长末块的内部空间：0 B</text>
+</svg>

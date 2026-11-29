@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="准备改设计时，先找一条能帮你比较两个方案的原则。">
+  <title>书末｜设计原则索引 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">设计原则索引</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#invest">改动能运行了，还要检查什么？</a></li><li><a href="#boundary">调用者少做了哪项工作？</a></li><li><a href="#review">哪个区别该留下，怎样让读者看见？</a></li><li><a href="#practice">从一处改动开始</a></li><li><a href="#sources">原书定位与使用说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html" aria-current="page">设计原则索引</a></li>
+<li><a href="red-flags.html">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>书末｜设计原则索引</h1><p class="article-deck"><span lang="en">Summary of Design Principles</span> · 准备改设计时，先找一条能帮你比较两个方案的原则。</p></header>
+<p>原书列了 16 条原则。下面保留原顺序，按评审时要回答的问题分三组。粗体是原则的中文意译，后面的案例、判断题和分组是本站导读，不是作者开列的合格条件。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#invest">改动能运行了，还要检查什么？</a></li><li><a href="#boundary">调用者少做了哪项工作？</a></li><li><a href="#review">哪个区别该留下，怎样让读者看见？</a></li><li><a href="#practice">从一处改动开始</a></li><li><a href="#sources">原书定位与使用说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html" aria-current="page">设计原则索引</a></li>
+<li><a href="red-flags.html">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="invest"><h2>改动能运行了，还要检查什么？</h2>
+<p id="p01"><strong>01 · 复杂性由小处累积。</strong> 一次把保留天数写进邮件模板似乎无伤大雅；等柜台和后台也写各自的一份，改馆规就得逐个找齐。评审当前改动时，指出它让谁第一次也需要懂这条规则，而不是等系统难以修改才清账。<a href="ch02.html#increments">第 2 章：逐次累积</a></p>
+<p id="p02"><strong>02 · 能运行，还不足以交付一个好设计。</strong> 新预约在今天的测试里都算对，只证明眼前的行为。再问一次：明天若改为七天，维护者能否不打开通知模板就完成变更？这道问题检验的是结构，不是让测试重新断言今天的值。<a href="ch03.html#tactical">第 3 章：战术式编程</a></p>
+<p id="p03"><strong>03 · 持续做小额设计投入。</strong> 眼前就有三个调用者重算期限，先让确认预约的模块保存一次承诺，再让调用者读取它。这是一项能说明受益人的投资；为想象中的几十种未来馆规先造一个规则引擎，则没有同样的根据。<a href="ch03.html#investment">第 3 章：投资什么</a></p>
+</section>
+<section id="boundary"><h2>调用者少做了哪项工作？</h2>
+<p id="p04"><strong>04 · 让模块有深度。</strong> “读齐八字节文件头”可以藏起多次短读与拼接，调用者只处理完整头或提前结束。量的是接口替人承担多少工作，不是实现有多少行。<a href="ch04.html#depth">第 4 章：接口与深度</a></p>
+<p id="p05"><strong>05 · 把最常见的用法做简单。</strong> 如果大多数读文件的人都希望缓冲，就比较“每人手动包一层”和“默认缓冲、少数人另选”。目标不是不许改默认，而是不用为了普通读取先学明白罕见选项。<a href="ch04.html#defaults">第 4 章：常用路径</a></p>
+<p id="p06"><strong>06 · 简单的接口比简单的实现更要紧。</strong> 内部按行存储的文本类若提供区间删除，实现得自己处理断行；若只提供整行操作，每个调用者都要学会拆行和拼行。应比较所有使用处多做的工作，而不只是类作者少写了什么。<a href="ch08.html#editor">第 8 章：跨行删除</a>；<a href="ch09.html#methods">第 9 章：拆方法的代价</a></p>
+<p id="p07"><strong>07 · 适度通用带来深度。</strong> 一个区间能表示退格、向前删除和删选区，使用者不必为三个手势各学一套文本机制。试着用眼前的几个真实需求调用同一接口；若为了“通用”反而要装配一串选项，方向就错了。<a href="ch06.html#questions">第 6 章：用现有任务试接口</a></p>
+<p id="p08"><strong>08 · 把通用机制和专用政策分开。</strong> 历史记录可以按顺序重做、反序撤销，却不该猜连续键入几个字算一次操作。撤销分组交给了解交互含义的一层，遍历算法才能复用于别的交互。<a href="ch06.html#history">第 6 章：撤销分组</a>；<a href="ch09.html#cursor">第 9 章：别把编辑政策装进文本层</a></p>
+<p id="p09"><strong>09 · 不同层要有不同的抽象。</strong> 两个方法都叫 <code>handle(req)</code> 不足以判断是否多了一层。若外层按路径选择处理器，就回答了内层不回答的问题；若只是把同一请求交给唯一的内层，就追问这次转交给谁省了事。<a href="ch07.html#dispatch">第 7 章：分派对照转发</a></p>
+<p id="p10"><strong>10 · 把复杂性放到有能力处理它的下层。</strong> 协议看得到响应耗时，可据此估计等待间隔，免得每个调用者都猜一个数。协议却不知道两笔订单哪笔更急，不能把业务优先级也“下沉”成一个拍脑袋的默认值。<a href="ch08.html#limits">第 8 章：下沉的边界</a></p>
+</section>
+<section id="review"><h2>哪个区别该留下，怎样让读者看见？</h2>
+<p id="p11"><strong>11 · 用契约消除本来不需要的错误。</strong> 若清理承诺的是“临时项已不在”，原本不存在也能兑现，根本不必给上层制造一次异常。若无权删除而临时项仍在，承诺没有兑现；吞掉错误不是在定义上消除错误。<a href="ch10.html#cleanup">第 10 章：两次清理</a></p>
+<p id="p12"><strong>12 · 为同一个问题设计至少两次。</strong> 把按行、按字符、按区间三个接口都用于同一次跨行删除。结果相同，才能看出分别是谁负责拼行、重复删除或解释端点；不是把一份实现写两遍。<a href="ch11.html#line-or-character">第 11 章：在相同输入上比较</a></p>
+<p id="p13"><strong>13 · 注释写代码没说出的事实。</strong> 一个留白常量的值是 4，声明不会告诉读者是两边各 4 像素还是合计 4 像素。注释只要排除那个合理的错误解释，就比逐词复述变量名有用。<a href="ch13.html#conventions">第 13 章：常量的反例</a></p>
+<p id="p14"><strong>14 · 先考虑读的人，而非写的人。</strong> 返回一个整数和一个布尔值，对实现者很省事；读到 <code>getValue()</code> 的人却不知道 <code>false</code> 否定了什么。写出 <code>voteGranted()</code>，读者在使用处就能判断是这个答复方没有投赞成票。<a href="ch18.html#pair">第 18 章：通用容器里的布尔值</a></p>
+<p id="p15"><strong>15 · 让开发增量围绕抽象，而不只围绕功能。</strong> 退格键可能是第一个需求，并不要求预建整座编辑器。但既然此时已需要删除操作，就为文本层立一个可复用的契约，而不是把按键名写成它的接口。功能决定何时动手，抽象决定留下什么。<a href="ch19.html#agile">第 19 章：敏捷迭代与设计</a>；<a href="ch06.html#positions">第 6 章：位置和范围</a></p>
+<p id="p16"><strong>16 · 分出什么重要，并让它显眼。</strong> 调用者若必须遵守某个边界，就在接口里明说；若缓冲策略通常无须选择，就别让每个读取者传一遍。重要性要对着具体读者和任务判断：对实现者重要，不等于该暴露给所有人。<a href="ch21.html#emphasis">第 21 章：决定什么重要</a></p>
+</section>
+<section id="practice"><h2>从一处改动开始</h2>
+<p>假设库里出现三份保留天数。先用第 1 条找出新增的依赖，用第 6 条比较由预约模块算一次和由三个入口各算一次。最后再问一个反例：旧单已经承诺的截止时刻，要不要跟着新规变？如果两种方案都算错旧单，评审还没结束，哪怕其中一种代码更短。想从症状倒查，可转到<a href="red-flags.html#boundaries">设计警讯索引</a>。</p></section>
+<details class="source-note" id="sources"><summary>原书定位与使用说明</summary>
+<p>英文第二版 v2.0 书末 <code>OEBPS/part0028.xhtml</code>（Summary of Design Principles），位于纸本词条索引之后。原条目 6 同时回指第 8、9 章，条目 8 回指第 6、9 章；条目 15 回指 §19.2 的 <code>part0023.xhtml#a2CK</code>。本站链接定位中文讲解，不将书末所列纸页当作 EPUB 页码。</p></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch22.html" rel="prev"><span class="page-label">← 上一页</span><span class="page-title">第 22 章｜结语</span></a>
+  <a class="page-link next" href="red-flags.html" rel="next"><span class="page-label">下一页 →</span><span class="page-title">设计警讯索引</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

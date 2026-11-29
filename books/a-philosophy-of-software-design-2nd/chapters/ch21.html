@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《软件设计的哲学（第 2 版）》第 21 章中文导读：从文本删除和撤销光标分清事实与设计取舍，用反例判断哪一层需要哪些信息。">
+  <title>第 21 章｜决定什么重要 · 软件设计的哲学（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">软件设计的哲学（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 21 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#judgment">把事实、约束和设计判断分开</a></li>
+<li><a href="#leverage">§21.1　比较两种选法：哪一个决定能多解决几个问题？</a></li>
+<li><a href="#minimize">§21.2　减少必须作的决定，再缩小每个决定的影响范围</a></li>
+<li><a href="#emphasis">§21.3　让关键概念出现在判断发生的地方</a></li>
+<li><a href="#mistakes">§21.4　错把小事当大事，或错把大事藏起来</a></li>
+<li><a href="#revise">什么时候改主意？让两次相同的删除接受不同的验收</a></li>
+<li><a href="#beyond">§21.5　把同一种判断用在写作里</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html" aria-current="page">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html">设计原则索引</a></li>
+<li><a href="red-flags.html">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 21 章｜决定什么重要</h1><p class="article-deck"><span lang="en">Decide What Matters</span> · 两次操作都把 CART 删成 CT。按下撤销，光标该回到位置 1，还是位置 3？</p></header>
+<p>沿用<a href="ch09.html#cursor">第 9 章的拖选</a>：在四个字母 <code>CART</code> 中，从左向右选中 <code>AR</code>，光标停在 R 后；从右向左选中同样两个字母，光标停在 A 前。如果要设计删除接口，要不要传入拖动方向？先别急着答“要”或“不要”：执行文本删除的人和负责恢复屏幕状态的人，缺了这条信息，会不会做错同一件事？</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#judgment">把事实、约束和设计判断分开</a></li>
+<li><a href="#leverage">§21.1　比较两种选法：哪一个决定能多解决几个问题？</a></li>
+<li><a href="#minimize">§21.2　减少必须作的决定，再缩小每个决定的影响范围</a></li>
+<li><a href="#emphasis">§21.3　让关键概念出现在判断发生的地方</a></li>
+<li><a href="#mistakes">§21.4　错把小事当大事，或错把大事藏起来</a></li>
+<li><a href="#revise">什么时候改主意？让两次相同的删除接受不同的验收</a></li>
+<li><a href="#beyond">§21.5　把同一种判断用在写作里</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html">第 1 章｜引言：软件设计的核心是复杂性</a></li>
+<li><a href="ch02.html">第 2 章｜复杂性的本质</a></li>
+<li><a href="ch03.html">第 3 章｜仅有可运行的代码还不够</a></li>
+<li><a href="ch04.html">第 4 章｜模块应该有深度</a></li>
+<li><a href="ch05.html">第 5 章｜信息隐藏与信息泄漏</a></li>
+<li><a href="ch06.html">第 6 章｜通用模块更有深度</a></li>
+<li><a href="ch07.html">第 7 章｜不同的层次，不同的抽象</a></li>
+<li><a href="ch08.html">第 8 章｜把复杂性往下放</a></li>
+<li><a href="ch09.html">第 9 章｜放在一起还是分开？</a></li>
+<li><a href="ch10.html">第 10 章｜通过定义消除错误</a></li>
+<li><a href="ch11.html">第 11 章｜设计两次</a></li>
+<li><a href="ch12.html">第 12 章｜为什么要写注释？四种借口</a></li>
+<li><a href="ch13.html">第 13 章｜注释应该说明从代码中看不出的事</a></li>
+<li><a href="ch14.html">第 14 章｜选择名称</a></li>
+<li><a href="ch15.html">第 15 章｜先写注释</a></li>
+<li><a href="ch16.html">第 16 章｜修改已有代码</a></li>
+<li><a href="ch17.html">第 17 章｜一致性</a></li>
+<li><a href="ch18.html">第 18 章｜代码应当显而易见</a></li>
+<li><a href="ch19.html">第 19 章｜软件开发趋势</a></li>
+<li><a href="ch20.html">第 20 章｜面向性能做设计</a></li>
+<li><a href="ch21.html" aria-current="page">第 21 章｜决定什么重要</a></li>
+<li><a href="ch22.html">第 22 章｜结语</a></li>
+<li><a href="principles.html">设计原则索引</a></li>
+<li><a href="red-flags.html">设计警讯索引</a></li>
+<li><a href="../index.html#chapters">书籍概览与目录</a></li></ul></nav></details>
+<section id="judgment">
+<h2>把事实、约束和设计判断分开</h2>
+<p>这是第二版新增的一章。作者把先前谈过的抽象、命名和性能放在同一个问题下：系统应该围绕什么组织，哪些细节只须少数人知道？这里的“重要”是相对于<strong>谁要完成什么任务</strong>而言的。拖动确实发生过，这是事实；承诺撤销后恢复原光标，是本例的要求；决定由 UI 的撤销动作记录光标，而不把它加进文本删除接口，才是有待论证的设计选择。</p>
+<p><a href="ch20.html#append">第 20 章 §20.4 的 RAMCloud Buffer</a>可以看清这层区别。为小块数据追加内部空间是常见操作，读取缓冲区总长度也很常见。即使速度是外部给定的目标，它也不会替设计者指定数据结构。团队选择让常见追加路径只做一次判断，同时在追加时更新总长度；若为了让追加少做一步而把求和全部推迟到查询时，多块缓冲区的读长度操作就要逐块累计。作者用这次取舍说明性能如何组织一个模块，并非要求读者把每个方法都改成调用次数最少的样子。</p>
+</section>
+<section id="leverage">
+<h2>§21.1　比较两种选法：哪一个决定能多解决几个问题？</h2>
+<p>作者寻找的是 <strong>leverage（一个决定能解决多少别的问题）</strong>。它有两种用法：一个操作可以服务多个需求；知道一个性质，可以推断多种情形。它不等于“出现频率最高”。例如一个只需说明一次的不变量，也可能省去许多读者原本各自要做的判断。</p>
+<p><strong>操作的比较。</strong> 在原书 §6.2 的编辑器里，若文本类提供“退格”，它就必须知道按这个键要删光标哪一边；增加向右删除、删除选区，还得分别约定。换成按位置插入、按区间删除，UI 定端点，文本类只负责修改字符。用<a href="ch06.html#positions">第 6 章的本站算例</a>：每次从 <code>CART</code>、光标在位置 2 开始，退格用 <code>[1,2)</code>，留下 <code>CRT</code>；向右删除用 <code>[2,3)</code>，留下 <code>CAT</code>。若选中 <code>AR</code>，则用 <code>[1,3)</code>，留下 <code>CT</code>。三个结果都能由同一份删除契约推出；它没有规定键盘行为，也不需要为了将来的假想用途做插件框架。</p>
+<p><strong>知识的比较。</strong> <a href="ch17.html#line-records">第 17 章的行记录</a>有一条不变量：每条内部记录以 LF 结束。处理任何一条记录都能依赖它，而不必挨个检查“这条有没有终止符”。但从它推不出原文件末尾有换行；要保真保存，那是读写模块另须掌握的事实。命名也可照此比较备选词，而不是拿第一个想到的词交差：<a href="ch14.html#blocks">Sprite 的 <code>block</code></a> 只说这是一个块号，<code>fileBlock</code> 和 <code>diskBlock</code> 则能让维护者看出“这份文件的第几块”还得经过映射，才能用于“盘上的第几块”。名称要保住能排除误用的区别，不是把变量的每个属性都塞进去。</p>
+</section>
+<section id="minimize">
+<h2>§21.2　减少必须作的决定，再缩小每个决定的影响范围</h2>
+<p>先问“这件事非由调用者决定吗？”例如，构造对象时少要求一项参数，或为通常用法提供一个合适的默认值，普通调用者就能少做一次选择。再问“即便这件事确实重要，哪几处非知道不可？”区间的两端必须传给文本类；是哪只鼠标、哪个键产生了它们，不必跟着穿过接口。实现者还得处理存储细节，并不妨碍它们对调用者不重要。</p>
+<p><a href="ch08.html#configuration">第 8 章的重传间隔</a>给出了比“设置一个默认值”更进一步的做法：协议可以观察成功请求的响应耗时，据此调整等待时间，管理员就不必跟着负载手动改参数。它却无法从耗时推断哪项业务更紧急。同理，底层若能把一次异常处理到仍然兑现上层承诺，就不必让每层都捕获它；若承诺是“这项临时文件已不在”，<a href="ch10.html#cleanup">权限不足且文件仍在</a>就不是可以悄悄略过的细节。缩小影响范围，不是藏起调用者必须处理的失败。</p>
+</section>
+<section id="emphasis">
+<h2>§21.3　让关键概念出现在判断发生的地方</h2>
+<ol>
+<li><strong>让人看得见。</strong> 名称、接口文档、常用方法的参数都容易被看到。文本删除的参数应当是两个位置；文档要说明按字符之间的缝计位、含起点而不含终点。这样，决定删 <code>AR</code> 的人无需到循环里猜 <code>end</code> 的含义。</li>
+<li><strong>让人反复认得。</strong> 退格、删除选区和批量替换在使用文本接口时都用“位置、区间”这套词。读者每遇到一个新操作都能借用旧知识。反复出现的是同一个概念，不是复制三份端点规则；契约若有变，更不能靠三份注释碰巧同步（对读<a href="ch16.html#one-place">第 16 章 §16.4</a>）。</li>
+<li><strong>让其他部分围绕它组织。</strong> 原书举操作系统的设备驱动接口：成百上千种驱动可能依赖同一份接口，其约定会决定这些驱动如何接入。中心地位取决于有多少结构要随它而定，不取决于声明写了多少行。在编辑器里，UI 把不同命令翻成区间，而不是让存储结构随菜单增减，就是一次方向相反的依赖选择。</li>
+</ol>
+<p>作者还建议倒过来读现有设计：若一种实现细节出现在每个创建对象的地方、每个调用者还都要围绕它写分支，设计实际上已经把它变成了重要事项。“我们的文档说它不重要”改变不了这个事实。要淡化它，得改默认行为或责任边界，让不依赖它的人真的不再遇到它。</p>
+</section>
+<section id="mistakes">
+<h2>§21.4　错把小事当大事，或错把大事藏起来</h2>
+<p><strong>把太多事摆上桌，会增加认知负担。</strong> 原书回看<a href="ch04.html#defaults">第 4 章的 Java I/O</a>：示例中从文件读取序列化对象，还得显式选用并接上缓冲流。作者的判断是多数这类调用者想要缓冲，不值得让人人先研究这项选择。可把常用行为做成默认，把例外留给有需要的人。这不是对所有工作负载的测量，也不是说不接 <code>BufferedInputStream</code> 就连操作系统缓存都没有。类似地，让批量替换也给 <code>delete</code> 填一个 <code>dragDirection</code>，就是让一个从没拖过鼠标的调用者回答假问题。</p>
+<p><strong>该提供的事没有提供，会让人重做或根本想不到要做。</strong> 若文本类只允许整行读写，几个命令都得自己拼接跨行删除前后的两段文字；<a href="ch11.html#selection">第 11 章的 <code>bed\nand</code></a> 删除 <code>[2,5)</code>，去掉 <code>d</code>、LF、<code>a</code> 才得到 <code>bend</code>。另一种遗漏更隐蔽：正拖和反拖都留下 <code>CT</code>，只检查删除结果，一点也看不出撤销时会把一个光标放错。前者是缺能力造成重复劳动，后者是作者说的“未知的未知”：读者甚至不知道还有一条区别要查。</p>
+</section>
+<section id="revise">
+<h2>什么时候改主意？让两次相同的删除接受不同的验收</h2>
+<p>§21.1 对没有把握的设计者有个建议：明确说出自己认为最重要的是什么，真的按它设计，然后看结果。不能只保留几个含糊的方案而不作选择。下面是本站把<a href="ch06.html#history">第 6 章的撤销分组</a>和第 9 章的光标例合在一起所做的检验，位置从 0 起数，撤销的要求是恢复原文、原选区和原光标。</p>
+<ul>
+<li><strong>假设：</strong> 保存删除区间 <code>[1,3)</code> 和被删的 <code>AR</code>，就保存了撤销所需的全部信息。正拖从 1 到 3，反拖从 3 到 1，两次独立操作都从 <code>CART</code> 删到 <code>CT</code>；在位置 1 补回 <code>AR</code> 都能得到 <code>CART</code>。只验文字，这个假设看起来成立。</li>
+<li><strong>反例：</strong> 两次恢复的高亮都应是 <code>[1,3)</code>，可正拖的旧光标在 3，反拖的旧光标在 1。若一律恢复到右端 3，正拖通过、反拖失败。存下来的区间、文字完全相同，单凭它们不可能推回两个不同的答案。</li>
+<li><strong>改哪一层：</strong> 把“原光标在哪”提升为 UI 撤销动作必须保存的状态，与文本动作放进同一撤销组；撤销时先补回 <code>AR</code>，再恢复选区和旧光标。文本删除仍只接收两个有序端点。不必把拖动方向塞进每次 <code>delete</code>，也不必保存整串鼠标事件来还原一个位置。</li>
+</ul>
+<figure class="concept-figure"><a href="../diagrams/exports/ch21-delete-and-undo.svg" target="_blank" rel="noopener" aria-label="放大查看：同一段文字，两条撤销记录"><img src="../diagrams/exports/ch21-delete-and-undo.svg" width="380" height="326" style="min-width:0;max-width:480px;margin-inline:auto" loading="lazy" alt="正拖 1 到 3、反拖 3 到 1 都从位置 1 删到 3（不含 3），从 CART 得到 CT。撤销都应补回 AR 并选中它，但前者须恢复光标 3，后者须恢复光标 1。"></a><figcaption>本站示意｜左右是两次独立操作。中间可以合用一个文本接口；下方需要不同的光标值，说明 UI 的撤销记录不能只留中间那份信息。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/a-philosophy-of-software-design-2nd/diagrams/sources/ch21-delete-and-undo.mmd">可编辑图源</a></figcaption></figure>
+<p>回看这次判断：猜对的是“文本类只须知道删哪里”；猜错的是把它扩大成“整个系统只须知道删哪里”。当新要求改变了验收结果，或者原有调用者为了兑现旧要求不得不反复补同一条信息，就值得重选。反之，若第三种命令也能正确地翻成区间，这是支持保留接口的证据。无论猜中还是猜错，都记下当时哪条线索本可帮助判断；这才是作者所说的从经验里学习，而不是把偶然选对的一次当成定律。</p>
+</section>
+<section id="beyond">
+<h2>§21.5　把同一种判断用在写作里</h2>
+<p>给编辑器写设计说明时，可以一开头就说：“文本层改变区间，UI 恢复交互状态。”再用正拖和反拖解释为什么有两份责任，读者就知道遇到保存光标的代码该去哪里找。若从鼠标事件、容器类型一路列到撤销栈，重要事实即使一个没落，读者仍得替作者选主线。这是原书对技术写作的建议：先选少数关键概念，再让细节回扣它们。作者也把它推及个人精力的分配，用 <em>good taste</em> 指辨认轻重的能力。这是作者倡导的价值判断，不是说某一份优先级清单对每个人、每种系统都正确。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：John Ousterhout，<em>A Philosophy of Software Design</em>，Yaknyam Press 英文第 2 版（2021 年 7 月，v2.0），指定 EPUB，<code>OEBPS/part0025.xhtml</code>（<em>Decide What Matters</em>）。本章无原书插图。</p>
+<ul>
+<li>章首与 §21.1 <code>#a2BK</code>：抽象、命名、性能目标；操作和不变量的两种作用；比较备选，按假设行动并回顾。章内回指 §6.2 <code>part0010.xhtml#a28A</code>、§20.4 <code>part0024.xhtml#a2BG</code>。</li>
+<li>§21.2 <code>#a2BM</code>：少参数、常用默认值，以及把信息、异常、能自动决定的配置限制在需要它们的地方。§21.3 <code>#a2BN</code>：显眼、反复出现、居于结构中心；设备驱动接口是作者的例子。</li>
+<li>§21.4 <code>#a2BP</code>：高估无关参数或缓冲选择，低估必需的信息或能力。§21.5 <code>#a2BR</code>：技术写作、个人选择与判断轻重。<code>#page_172</code> 至 <code>#page_174</code> 是页界，不是小节。</li>
+<li><code>CART</code> 的两次拖选与撤销、<code>bed\nand</code> 的位置、配图及设计说明示范均为本站跨章推演，不是作者报告的程序输出。RAMCloud 的两个常见操作据 §20.4；不把书中的局部性能经验当成通用目标。</li>
+</ul>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="ch20.html" rel="prev"><span class="page-label">← 上一页 · 第 20 章</span><span class="page-title">面向性能做设计</span></a>
+  <a class="page-link next" href="ch22.html" rel="next"><span class="page-label">下一页 · 第 22 章 →</span><span class="page-title">结语</span></a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
