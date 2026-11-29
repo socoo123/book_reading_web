@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="534" viewBox="0 0 720 534" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">两个入口如何遵守同一条预约规则？</title>
+  <desc id="desc">终端表单和批量导入调用同一个 assess。两个窗口只要有一个无效就返回 invalid；都有效才判断有无共同占用的分钟，有则返回 conflict，无则返回 available。</desc>
+  <style>
+    :root { --paper:#fcfbf8; --box:#f3f0e9; --wash:#edf4f3; --ink:#292824; --muted:#595a54; --line:#386d74; }
+    @media (prefers-color-scheme:dark) { :root { --paper:#252524; --box:#343432; --wash:#283b3d; --ink:#eeeae3; --muted:#c4c0b6; --line:#95cbd0; } }
+    text { font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif; fill:var(--ink); text-anchor:middle; font-size:20px; }
+    .small { font-size:17px; fill:var(--muted); } .branch { font-size:17px; fill:var(--line); }
+    .label { font-family:ui-monospace,monospace; font-weight:600; font-size:20px; }
+    .node { fill:var(--box); stroke:var(--muted); stroke-width:1.6; }
+    .rule { fill:var(--wash); stroke:var(--line); stroke-width:2; }
+    .edge { fill:none; stroke:var(--line); stroke-width:2; stroke-linejoin:round; marker-end:url(#arrow); }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 8 5 1 9" stroke="var(--line)" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker></defs>
+  <rect width="720" height="534" fill="var(--paper)"/>
+  <rect class="node" x="72" y="24" width="222" height="48" rx="7"/><text x="183" y="55">终端表单</text>
+  <rect class="node" x="426" y="24" width="222" height="48" rx="7"/><text x="537" y="55">批量导入</text>
+  <path class="edge" d="M183 73 V92 H270 V110"/><path class="edge" d="M537 73 V92 H450 V110"/>
+  <rect class="rule" x="144" y="112" width="432" height="72" rx="7"/>
+  <text x="360" y="142" font-weight="600">统一判定 assess</text><text class="small" x="360" y="168">只接收两个窗口，不读写设备</text>
+  <path class="edge" d="M228 185 V213"/>
+  <path class="rule" d="M228 216 363 256 228 296 93 256 Z"/><text x="228" y="262" font-size="18">两个窗口都有效？</text>
+  <path class="edge" d="M365 256 H449"/><text class="branch" x="408" y="246">否</text>
+  <rect class="node" x="452" y="224" width="198" height="64" rx="7"/><text class="label" x="551" y="249">invalid</text><text class="small" x="551" y="273">窗口无效</text>
+  <path class="edge" d="M228 298 V337"/><text class="branch" x="251" y="326">是</text>
+  <path class="rule" d="M228 340 378 380 228 420 78 380 Z"/><text x="228" y="386" font-size="18">有共同占用的分钟？</text>
+  <path class="edge" d="M380 380 H449"/><text class="branch" x="416" y="369">是</text>
+  <rect class="node" x="452" y="348" width="198" height="64" rx="7"/><text class="label" x="551" y="373">conflict</text><text class="small" x="551" y="397">与该预约冲突</text>
+  <path class="edge" d="M228 422 V451"/><text class="branch" x="251" y="447">否</text>
+  <rect class="node" x="116" y="454" width="224" height="64" rx="7"/><text class="label" x="228" y="479">available</text><text class="small" x="228" y="503">与该预约不冲突</text>
+</svg>

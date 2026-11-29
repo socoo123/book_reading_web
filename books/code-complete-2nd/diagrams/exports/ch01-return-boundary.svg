@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="458" viewBox="0 0 700 458" role="img" aria-labelledby="title desc">
+<title id="title">还书状态由哪些决定支撑？</title>
+<desc id="desc">馆方规定按入箱回执判定，架构约定由借阅服务接收回执并统一判定，两者共同约束实现。独立系统测试从读者看得见的记录核对结果。</desc>
+<style>
+:root{--paper:#fcfbf8;--ink:#292824;--muted:#52534e;--line:#666760;--accent:#2e666d;--wash:#eaf2f1;--neutral:#f3f0e9;}
+@media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#eeeae3;--muted:#cbc7bd;--line:#aaa99e;--accent:#9ad1d1;--wash:#283b3d;--neutral:#32322f;}}
+text{font-family:Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></marker></defs>
+<rect width="700" height="458" fill="var(--paper)"/>
+<rect x="22" y="75" width="316" height="103" rx="11" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<rect x="362" y="75" width="316" height="103" rx="11" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<rect x="52" y="230" width="596" height="90" rx="11" fill="var(--wash)" stroke="var(--accent)" stroke-width="2"/>
+<rect x="52" y="371" width="596" height="69" rx="11" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<path d="M180 181L238 227" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M520 181L462 227" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M350 323L350 367" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="23" y="47" font-size="28" fill="var(--ink)">还书状态由哪些决定支撑？</text>
+<text x="40" y="108" font-size="22" fill="var(--ink)">需求｜馆方定口径</text>
+<text x="40" y="137" font-size="18" fill="var(--muted)">回执日不晚于截止日算按期；</text>
+<text x="40" y="162" font-size="18" fill="var(--muted)">缺回执先待核。</text>
+<text x="380" y="108" font-size="22" fill="var(--ink)">架构｜谁提供依据</text>
+<text x="380" y="137" font-size="18" fill="var(--muted)">还书箱记录入箱时刻；</text>
+<text x="380" y="162" font-size="18" fill="var(--muted)">借阅服务接收回执并判定。</text>
+<text x="76" y="266" font-size="22" fill="var(--accent)">构建｜让程序执行这个约定</text>
+<text x="76" y="299" font-size="18" fill="var(--ink)">写比较函数、接对字段、用边界样例做开发者测试。</text>
+<text x="76" y="401" font-size="22" fill="var(--ink)">独立系统测试｜从读者一端核对</text>
+<text x="76" y="429" font-size="18" fill="var(--muted)">拿回执核对借阅记录，而不只重跑比较函数。</text>
+</svg>

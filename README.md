@@ -1,8 +1,10 @@
 # 架构提升读书笔记
 
-当前接入 **5 本书**，正文沿用 16px。在线阅读：<https://socoo123.github.io/book_reading_web/>。
+当前接入 **6 本书**，正文沿用 16px。在线阅读：<https://socoo123.github.io/book_reading_web/>。
 
 首页书架每本书独占一行，按加入顺序倒序展示。新增书籍时，将卡片放在 `index.html` 的 `.shelf` 最前面，BOOK 编号继续递增，并更新书籍总数。
+
+**第六本《代码大全（第 2 版）》**（Steve McConnell，Microsoft Press 英文第二版，2004）：[书籍概览与七篇目录](books/code-complete-2nd/index.html)、[前言导读](books/code-complete-2nd/preface.html)及第一篇四章已收录：① [认识软件构建](books/code-complete-2nd/chapters/ch01.html)，② [用隐喻理解软件开发](books/code-complete-2nd/chapters/ch02.html)，③ [动手之前，准备到什么程度](books/code-complete-2nd/chapters/ch03.html)，④ [关键构建决策](books/code-complete-2nd/chapters/ch04.html)。底本、页界与分批关键词见[本书计划](books/code-complete-2nd/PLAN.md)；下一关键词：`代码大全2-第02批`。
 
 **第五本《The Staff Engineer’s Path》**（Tanya Reilly，O’Reilly 英文第一版，2022）：[引言导读](books/the-staff-engineers-path/introduction.html)与[三部九章](books/the-staff-engineers-path/index.html#chapters)已收录。可[按手头的问题选读](books/the-staff-engineers-path/index.html#reading-routes)，或查阅[术语对照](books/the-staff-engineers-path/index.html#terms)。
 

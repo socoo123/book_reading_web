@@ -1,0 +1,10 @@
+%% 图 4-1｜两个入口如何遵守同一条预约规则？
+%% 实线表示调用或判定顺序；判断框的分支文字表示条件。
+flowchart TB
+    terminal["终端表单"] --> assess["统一判定 assess<br/>只接收两个窗口，不读写设备"]
+    batch["批量导入"] --> assess
+    assess --> valid{"两个窗口都有效？"}
+    valid -->|否| invalid["invalid<br/>窗口无效"]
+    valid -->|是| overlap{"有共同占用的分钟？"}
+    overlap -->|是| conflict["conflict<br/>与该预约冲突"]
+    overlap -->|否| available["available<br/>与该预约不冲突"]

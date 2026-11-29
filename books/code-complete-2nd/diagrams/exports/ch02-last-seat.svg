@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="408" viewBox="0 0 720 408" role="img" aria-labelledby="title desc">
+<title id="title">同一个席位，两种办理顺序</title><desc id="desc">逐个办理时，甲登记后乙查到已满，只有一条记录；交错办理时，甲乙都先查到空位，再分别登记，出现两条记录。</desc>
+<style>:root{--paper:#fcfbf8;--ink:#292824;--muted:#595a54;--line:#386d74;--wash:#edf4f3;--neutral:#f3f0e9}@media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#eeeae3;--muted:#c4c0b6;--line:#95cbd0;--wash:#283b3d;--neutral:#343432}}text{font-family:Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<defs><marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="720" height="408" fill="var(--paper)"/>
+<text x="24" y="42" font-size="27" fill="var(--ink)">同一个席位，两种办理顺序</text>
+<text x="25" y="75" font-size="18" fill="var(--ink)">前提：只剩一席。每个窗口先查询，再单独新增报名记录。</text>
+<text x="25" y="123" font-size="21" fill="var(--line)">逐个办理：先让甲办完，再让乙来</text>
+<rect x="25" y="140" width="145" height="46" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="36" y="169" font-size="18" fill="var(--ink)">甲：查到空位</text>
+<path d="M174 163h21" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#next)"/>
+<rect x="200" y="140" width="145" height="46" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="211" y="169" font-size="18" fill="var(--ink)">甲：登记成功</text>
+<path d="M349 163h21" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#next)"/>
+<rect x="375" y="140" width="145" height="46" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="386" y="169" font-size="18" fill="var(--ink)">乙：查到已满</text>
+<path d="M524 163h21" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#next)"/>
+<rect x="550" y="140" width="145" height="46" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="561" y="169" font-size="18" fill="var(--ink)">乙：被拒</text>
+<text x="25" y="218" font-size="20" fill="var(--ink)">结果：只有甲收到成功，报名记录共 1 条。</text>
+<text x="25" y="281" font-size="21" fill="var(--line)">交错办理：让两个窗口都在登记前查询</text>
+<rect x="25" y="298" width="145" height="46" rx="8" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<text x="36" y="327" font-size="18" fill="var(--ink)">甲：查到空位</text>
+<path d="M174 321h21" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#next)"/>
+<rect x="200" y="298" width="145" height="46" rx="8" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<text x="211" y="327" font-size="18" fill="var(--ink)">乙：查到空位</text>
+<path d="M349 321h21" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#next)"/>
+<rect x="375" y="298" width="145" height="46" rx="8" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<text x="386" y="327" font-size="18" fill="var(--ink)">甲：登记成功</text>
+<path d="M524 321h21" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#next)"/>
+<rect x="550" y="298" width="145" height="46" rx="8" fill="var(--neutral)" stroke="var(--line)" stroke-width="2"/>
+<text x="561" y="327" font-size="18" fill="var(--ink)">乙：登记成功</text>
+<text x="25" y="376" font-size="20" fill="var(--ink)">反例：甲、乙都收到成功，报名记录共 2 条，超过容量。</text>
+</svg>

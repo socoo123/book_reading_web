@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《代码大全（第 2 版）》第 1 章中文导读：从夜间还书的实例辨认构建、需求、架构和系统测试，理解原书生产率数据的限度。">
+  <title>第 1 章｜认识软件构建 · 代码大全（第 2 版） · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">代码大全（第 2 版）</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 0 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 1 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#boundary">构建的边界：看要做的判断，不看谁在敲键盘</a></li>
+<li><a href="#book-drop">一张夜间还书回执，分清三种决定</a></li>
+<li><a href="#why">为何把一本书用在构建上</a></li>
+<li><a href="#evidence">10–20 倍的历史观察，不能拿来给人打分</a></li>
+<li><a href="#reading">下一步：按问题挑入口</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html" aria-current="page">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 1 章｜认识软件构建</h1><p class="article-deck"><span lang="en">Welcome to Software Construction</span> · 一张夜间还书回执，能帮我们分清哪些判断该写进代码，哪些判断还不能。</p></header>
+<p>5 月 10 日晚，读者把到期的书投入还书箱，拿到了当天的回执。5 月 11 日早晨，馆员完成登记。改借阅系统的人问：“我应该拿哪个日期和截止日比？”这不是一个关于日期比较函数的问题。在写第一行比较代码之前，有人要决定图书馆向读者承诺的究竟是什么。</p>
+<p>这个本站假设贯穿全章。McConnell 要分清的不是“写代码的人”和“不写代码的人”，而是<strong>哪种判断可以通过把程序做细、测好来解决，哪种判断必须先取得别的依据</strong>。如果把两者一概叫作“编程”，要么会漏算真正的构建工作，要么会指望一段正确执行的代码替大家决定什么才算正确。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#boundary">构建的边界：看要做的判断，不看谁在敲键盘</a></li>
+<li><a href="#book-drop">一张夜间还书回执，分清三种决定</a></li>
+<li><a href="#why">为何把一本书用在构建上</a></li>
+<li><a href="#evidence">10–20 倍的历史观察，不能拿来给人打分</a></li>
+<li><a href="#reading">下一步：按问题挑入口</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../index.html">书籍概览</a></li>
+<li><a href="../preface.html">前言导读</a></li>
+<li><a href="ch01.html" aria-current="page">第 1 章｜认识软件构建</a></li>
+<li><a href="ch02.html">第 2 章｜用隐喻理解软件开发</a></li>
+<li><a href="ch03.html">第 3 章｜动手之前，准备到什么程度</a></li>
+<li><a href="ch04.html">第 4 章｜关键构建决策</a></li></ul></nav></details>
+<section id="boundary">
+<h2>构建的边界：看要做的判断，不看谁在敲键盘</h2>
+<p><strong>软件构建（software construction）</strong>指把软件实际做出来的工作，不是狭义的编译、打包，也不等于整个软件开发。McConnell 把编码与调试放在中心，却不喜欢只用 <em lang="en">coding</em> 概括它：这个词容易让人以为设计早已完备，程序员只是把图纸逐行翻译成语法。作者在本书中常用 <em lang="en">programming</em> 指构建；这是一项用语约定，不是说开发中的一切都属于构建。</p>
+<p>看一次改动就知道为什么边界不能画在“写代码”那一刻。动手前要检查需求和架构是否够用，决定先接通哪两个部件、怎样测；动手时要做<strong>详细设计（detailed design）</strong>，定义类和子程序的接口，给变量命名，选取控制结构。提交前还得读同事的代码、让同事审自己的设计，整理注释，把独立开发的部件接在一起，定位错误，必要时调整资源消耗。这些都在影响实际交出的程序。检查设计前提是构建的一部分，不等于构建者可以自行决定业务目标。</p>
+<p><strong>集成（integration）</strong>是把部件接起来；<strong>集成测试（integration testing）</strong>是检验接起来的部件有没有正确配合。单元测试只看一个可隔离的单元。作者把这两类开发者测试都纳入构建；他在这里说的<strong>系统测试（system testing）</strong>则是对整个系统的独立检验。两个模块能交换数据，不能证明读者在真实借阅流程中看到的状态正确。</p>
+<p>按本章的分法，问题定义和需求回答要解决什么、结果应当怎样；体系结构（架构）确定主要部件怎样分工；用户界面设计、项目管理、独立系统测试和维护也各有自己的目的。它们都不是构建的同义词。维护项目里修一个比较运算仍要运用构建技术，但“维护”没有因此变成“写这行代码”。<strong>这里分的是活动，不是职位或日历阶段。</strong> 同一个人在一天里可以来回切换；小项目不必为每一项判断另设一岗，大项目也不能靠删掉岗位名称消除相应风险。</p>
+</section>
+<section id="book-drop">
+<h2>一张夜间还书回执，分清三种决定</h2>
+<p><strong>本站假设。</strong> 某图书馆的书在 5 月 10 日到期。还书箱在投递时扫描并开出回执，馆员次日早晨才把这批书登记入库。为隔离问题，以下日期都按同一图书馆当地日历计算，只判断按期、逾期或待核，不计算罚金。我们手上有两个真实含义不同的日期，而不是一个日期有两种格式。</p>
+<ol>
+<li><strong>需求：哪一天算还书？</strong> 如果以馆员登记日为准，5 月 10 日夜里投递、11 日登记就是逾期；如果读者持有的入箱回执有效，则是按期。这两套代码都能编译，开发者甚至能为两套规则各写一组全绿的测试。馆方在本例中确认：回执上的入箱日不晚于截止日即按期；没有可核回执时先标待核，不用登记日猜。这个承诺应当能对读者说清。</li>
+<li><strong>架构：谁持有这个事实？</strong> 本例约定还书箱产生带借阅标识和投递时刻的记录，借阅服务保留它，并统一判定借阅状态；柜台和读者页面不再各自推断。这里决定的是跨部件的职责和数据约定。若接口只交付登记日，再漂亮的比较函数也无法还原入箱日。馆方不必决定函数签名，写函数的人也不能单方面让另一部件多传一项数据。</li>
+<li><strong>构建：怎样让规则不易用错？</strong> 把投递时刻转换成约定的当地日期后，让一个小函数只接收截止日和回执日，而不接收登记日。先分出回执缺失，再判断日期边界。函数参数名、比较是否包含相等、开发者怎样测，以及接线时取的是哪个字段，才是这一层能直接纠正的事情。</li>
+</ol>
+<figure class="concept-figure"><a href="../diagrams/exports/ch01-return-boundary.svg" target="_blank" rel="noopener" aria-label="放大查看：还书状态由哪些决定支撑？（在新标签页打开）"><img src="../diagrams/exports/ch01-return-boundary.svg" width="700" height="458" loading="lazy" alt="馆方规定按入箱回执判定，架构约定由借阅服务接收回执并统一判定，两者共同约束实现。独立系统测试从读者看得见的记录核对结果。"></a><figcaption>图 1-1｜还书状态由哪些决定支撑？两条上方箭头分别提供判断口径和可用证据；下方箭头表示实现要接受整套系统的独立核对。箭头是依据关系，不是必须一次走完的阶段。这是本站假设，不是原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/code-complete-2nd/diagrams/sources/ch01-return-boundary.excalidraw">可编辑图源</a></figcaption></figure>
+<p>下面是本站的最小实现（Python 3.10 及以上）。三个断言分别防止把截止日当天判晚、把晚一天判早、把缺证据误当成已经逾期。日期转换、回执真伪和借阅标识匹配由调用方处理，不是这三个断言能证明的。</p>
+<pre><code class="language-python">from datetime import date
+
+
+def return_status(due_day: date, receipt_day: date | None) -&gt; str:
+    if receipt_day is None:
+        return &quot;待核&quot;
+    return &quot;按期&quot; if receipt_day &lt;= due_day else &quot;逾期&quot;
+
+
+due = date(2026, 5, 10)
+assert return_status(due, due) == &quot;按期&quot;
+assert return_status(due, date(2026, 5, 11)) == &quot;逾期&quot;
+assert return_status(due, None) == &quot;待核&quot;</code></pre>
+<p><strong>反例：单元测试全过，读者仍被标晚。</strong> 如果借阅服务接线时把登记日传给 <code>receipt_day</code>，函数对收到的 11 日作出的判断完全符合代码，却不是馆方承诺的行为。开发者应把“10 日 22:10 入箱、11 日 09:05 登记”的同一笔借阅送过两个部件，检查实际状态是否为“按期”；这是集成测试。再由独立测试者用整套设备和读者账户走完还书流程，从读者可见记录核对回执，这是系统测试。若业务方后来坚持以登记日为准，先改的是服务承诺及相应验收例，不是把一个失败断言改绿。</p>
+</section>
+<section id="why">
+<h2>为何把一本书用在构建上</h2>
+<p>作者在 §1.2 给出五个理由。它们不是“构建比需求重要五倍”的排名，而是回答：当我们的目标是改善软件质量和开发效率时，为什么从实际做程序的办法入手？</p>
+<ol>
+<li><strong>它占用可观的项目时间。</strong> 作者给出的经验范围是总项目时间的 30%–80%，同时明确比例随项目规模而变。若把设计细化、开发者测试和集成全都排除，只看敲代码的时间，就连这里量的是什么都变了。这个跨度说明值得研究构建，并不替你的项目决定预算。</li>
+<li><strong>它把意图变成可以核对的行为。</strong> 需求与架构为构建提供方向，独立系统测试检查做出的系统。在还书案例中，上游不决定认哪张凭证，下游就没有稳定的判断依据。这种依赖在一次小迭代中同样存在；说构建居中，不等于要求全项目的需求一次冻结。</li>
+<li><strong>构建方法有值得学习的差别。</strong> 作者借个人表现的历史差异说明程序员可以向做得好的人学习。这里要改善的是怎样设计、编写和检查程序；历史数字能说明什么、不能说明什么，下一节单独拆开看。</li>
+<li><strong>源码常是维护者手里最可靠的实现说明。</strong> 需求文档可能早已过时；代码会明确写出比较用的是 <code>&lt;</code> 还是 <code>&lt;=</code>。把回执日和登记日命名清楚，后来者才能发现用错字段。不过代码描述的是实现，不是业务规范：即使读到 <code>&lt;=</code>，也不能据此证明馆方已经同意了这个口径。排查线上行为还要核对实际部署版本、配置与输入，这是本站的使用边界。</li>
+<li><strong>赶工也绕不过实际做出程序。</strong> 项目可能省略正式的需求分析、架构设计、系统测试，却无法在完全没有构建的情况下交出要开发的软件。因此即使项目不够理想，改进这一步也有着力点。这句话是对现实的观察，不是裁掉测试的理由：程序能运行和问题被正确解决，是两个判断。</li>
+</ol>
+<p><strong>本站算例。</strong> 假定某项目预计投入 100 人日，其中依相同口径统计的构建为 40 人日；若仅该部分工作量减少四分之一，且没有新增返工，其余工作不变，总投入就从 100 变成 90 人日，而不是 75。人日是工作量，不是日历工期；有没有缩短交付日期，还得看省下的工作是否挡在交付路径上。这是为了演示分母，不是从原书区间推算出的项目预测。</p>
+</section>
+<section id="evidence">
+<h2>10–20 倍的历史观察，不能拿来给人打分</h2>
+<p>PDF 52–53 中，McConnell 转述 Sackman、Erikson 与 Grant（1968）的研究：在构建活动中观察到的<strong>个人生产率差异</strong>达到 10–20 倍；他也列举了后续研究作为差异存在的依据。这里的比较对象是研究情境下不同人的表现，不是同一个人采用某项技巧前后的变化，更不是整个团队从接单到交付的速度。原书列的是多项研究，不是说它们测的是完全相同的任务、得到完全相同的倍率。</p>
+<p>把观察译成“换掉一人就能快十倍”，至少漏了三步：是否完成同一难度的任务、是否达到相同质量标准、剩余工作是否能随这位程序员一起加速。以还书功能为例，等待馆方确定回执规则的两天属于决策等待；一个人把比较函数从半天写到一小时，并不会自动缩短这两天。反过来，即使代码行数很少，指出接口根本没有入箱时间，也可能避免整轮返工。</p>
+<p><strong>可用的读法</strong>是带着可复查的问题去试一项具体做法。例如在下一批同类借阅改动中，用同一组截止日与缺回执的验收例，记录错传日期是在合并前还是面向读者后才暴露、用了多少返工时间。样本少时把它当定位问题的线索，不拿几个提交或几行代码给人排名。本节仅依据本书对研究的转述，没有用原始实验重新估计倍率。</p>
+</section>
+<section id="reading">
+<h2>下一步：按问题挑入口</h2>
+<p>§1.3 给了三种读法。想顺读，接着看<a href="ch02.html">第 2 章《用隐喻理解软件开发》</a>；想立刻找实现建议，可以从原书第 6 章有关类的讨论进入，再沿交叉引用回读；拿不准建议是否适合自己的项目，则先读<a href="ch03.html">第 3 章《动手之前，准备到什么程度》</a>中辨认软件类型的小节。前一种读法建立全局位置，后两种让具体难题或项目情境决定入口。</p>
+<p>下次有人说“只差几行代码”，拿一条能在两种解释下得到相反答案的记录去问：<strong>我们已经知道正确答案，只是不知道怎么实现；还是根本没决定正确答案是什么？</strong> 前者可以进入详细设计和测试，后者要先找到能定规则的人。若答案已定而数据没到，则先补跨部件的约定。把时间花在真正未解决的那件事上，正是划出构建边界的用意。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Steve McConnell，<em lang="en">Code Complete: A Practical Handbook of Software Construction</em>，英文第 2 版，第 1 章 <em lang="en">Welcome to Software Construction</em>。页码均为本批指定 PDF 从 1 起算的页序，不是印刷页码。</p>
+<ul>
+<li>PDF 47 为章首，借日常建造说明亲手做出东西的含义；§1.1 <em lang="en">What Is Software Construction?</em>（PDF 48–51）区分开发活动，原书图 1-1、1-2（49–50）说明构建及全书关注的重心，50–51 列举构建任务，51 列举非构建活动。</li>
+<li>§1.2 <em lang="en">Why Is Software Construction Important?</em>（PDF 52–53）：52 给出随规模变化的时间占比及构建的中心地位；52–53 转述 1968 年研究并列后续研究；53 讨论源码与赶工项目。本文没有另行核验原始研究，数字不作跨场景承诺。</li>
+<li>§1.3 <em lang="en">How to Read This Book</em>（PDF 54）说明顺读、从第 6 章切入和先看 <em lang="en">Determine the Kind of Software You’re Working On</em> 三条路径。PDF 55 为 <em lang="en">Key Points</em>。</li>
+<li>还书箱故事、馆方规则、组件分工、Python 函数及反例、图 1-1 与人日算例均为本站假设或解释；不是原书案例、插图或实测结果。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="../preface.html" rel="prev"><span class="page-label">← 上一页</span><span class="page-title">前言导读</span></a>
+  <a class="page-link next" href="ch02.html" rel="next"><span class="page-label">下一页 · 第 2 章 →</span><span class="page-title">用隐喻理解软件开发</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览与目录</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

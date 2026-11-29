@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="414" viewBox="0 0 552 414" role="img" aria-labelledby="diagram-title diagram-desc" lang="zh-CN">
+<title id="diagram-title">三次追问，三种风险</title><desc id="diagram-desc">左侧三项准备分别指向省略它的后果：不问问题会把日历当目的，不定需求会让两张凭据都算数，不定架构会让两个入口各自确认。</desc>
+<style>:root{--paper:#fcfbf7;--ink:#262923;--muted:#555c53;--line:#356968;--wash:#edf3ed;--hair:#a9b8ad}@media(prefers-color-scheme:dark){:root{--paper:#222623;--ink:#f1efe9;--muted:#c9cec5;--line:#9cd3c9;--wash:#2a3730;--hair:#637a70}}text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<defs><marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect width="552" height="414" fill="var(--paper)"/>
+<text x="20" y="41" fill="var(--ink)" font-size="28">三次追问，三种风险</text>
+<text x="23" y="82" fill="var(--muted)" font-size="19">漏掉哪一问</text>
+<text x="272" y="82" fill="var(--muted)" font-size="19">可能留下的结果</text>
+<rect x="20" y="96" width="184" height="80" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="34" y="127" fill="var(--line)" font-size="23">问题定义</text>
+<text x="34" y="159" fill="var(--ink)" font-size="19">为什么要做？</text>
+<path d="M214 136h39" stroke="var(--line)" stroke-width="2" fill="none" marker-end="url(#arrow-end)"/>
+<text x="272" y="126" fill="var(--ink)" font-size="23">做好了日历</text>
+<text x="272" y="159" fill="var(--muted)" font-size="20">却没解决重复预约</text>
+<rect x="20" y="201" width="184" height="80" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="34" y="232" fill="var(--line)" font-size="23">需求</text>
+<text x="34" y="264" fill="var(--ink)" font-size="19">怎样才算订到？</text>
+<path d="M214 241h39" stroke="var(--line)" stroke-width="2" fill="none" marker-end="url(#arrow-end)"/>
+<text x="272" y="231" fill="var(--ink)" font-size="23">两个不同确认号</text>
+<text x="272" y="264" fill="var(--muted)" font-size="20">双方都以为算数</text>
+<rect x="20" y="306" width="184" height="80" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="34" y="337" fill="var(--line)" font-size="23">架构</text>
+<text x="34" y="369" fill="var(--ink)" font-size="19">谁能发出确认？</text>
+<path d="M214 346h39" stroke="var(--line)" stroke-width="2" fill="none" marker-end="url(#arrow-end)"/>
+<text x="272" y="336" fill="var(--ink)" font-size="23">两个入口各自发单</text>
+<text x="272" y="369" fill="var(--muted)" font-size="20">交接时才发现冲突</text>
+</svg>
