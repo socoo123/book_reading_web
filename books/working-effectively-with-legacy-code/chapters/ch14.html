@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章｜库依赖让修改变得困难 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="库留在生产环境不换，为什么测试今天就可能需要换掉它？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 14 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">一次调用，两种代价（p. 197）</a></li><li><a href="#section-2">为什么有现成的类，却放不进替身？（pp. 197–198）</a></li><li><a href="#section-3">本站推演：给打印库包多少？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li aria-current="page">库依赖让修改变得困难</li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / DEPENDENCIES ON LIBRARIES ARE KILLING ME</p><h1>第 14 章｜库依赖让修改变得困难</h1><p class="article-deck">库留在生产环境不换，为什么测试今天就可能需要换掉它？</p></header>
+<p>一家供应商提高了授权费，涨到客户再卖这款应用也赚不到钱。团队并非找不到另一家供应商，而是从自家代码里剥出旧库调用，工作量就已接近重写。这是 Feathers 在 p. 197 记下的经历。<strong>买库省下的是第一次实现的成本；把库的具体做法散布到各处，失去的可能是下一次选择的余地。</strong> 两笔账要分开算。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">一次调用，两种代价（p. 197）</a></li><li><a href="#section-2">为什么有现成的类，却放不进替身？（pp. 197–198）</a></li><li><a href="#section-3">本站推演：给打印库包多少？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li aria-current="page">库依赖让修改变得困难</li><li><a href="ch15.html">第 15 章 · 应用里全是 API 调用</a></li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>一次调用，两种代价（p. 197）</h2>
+<p>原书先肯定复用：有现成库能解决问题，往往可以大幅缩短工期。问题出在“我们绝不会换它，所以哪里都可以直接用它”。几年后，没换过也许不是因为它一直最合适，而是因为已经换不起。授权费故事说的是<strong>更换供应商的代价</strong>；本章还问了一个不同的问题：<strong>即使生产环境永远用这一家，今天能不能在测试里不用它？</strong></p>
+<p>看一个调用点就能区分两者。业务代码若接收库提供的接口，测试也许已经能传入替身，无需再包一层。但如果几十个业务签名都暴露了该库特有的对象，换库仍然昂贵。反过来，一处固定调用即使集中得很好，若它每次都启动真实设备，改旁边的一行判断也很难验证。<a href="ch04.html">第 4 章</a>把“不修改该处代码就能改变其行为”的位置叫作接缝（seam）；需要划边界时，先说清是为了换供应商、换测试行为，还是两者都需要。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>为什么有现成的类，却放不进替身？（pp. 197–198）</h2>
+<ul>
+<li><strong>只能有一个实例的困境（once dilemma，p. 198）。</strong> 库假定整个系统只会有一个实例，调用者总是取回同一个真实对象。手头即使有一个假对象，也没有入口让调用者选它。如果类归团队所有，还可以考虑原书提到的 <em>Introduce Static Setter</em>（p. 372）；第三方库未必留了这样的入口，你也不能靠修改自家业务类替它加上。此时可以把“取唯一实例并调用”的动作留在自己的薄包装里，让业务对象接收这个协作者，测试传入另一个实现。生产中照旧只取那一个实例。</li>
+<li><strong>覆写受限的困境（restricted override dilemma，p. 198）。</strong> 这里缺的不是第二个实例，而是能接管那一次调用的手段：类是 <code>final</code> 或 <code>sealed</code>，不能派生；或关键方法不作虚分派，通过原类型调用时不会转到测试子类的实现。这样既难<strong>隔离</strong>真实动作（不让它打印），也难<strong>观察</strong>动作（记下本来要打印什么）。可用的库接口优先；没有接口且确需替换时，让自有包装持有真实对象并转发所需操作，不靠继承闯过限制。</li>
+</ul>
+<p>p. 198 末尾是给<strong>设计库的人</strong>的取舍：如果目的仅仅是让生产代码别随意覆写某个公开方法，团队约定有时就够了，还能给测试留下选择性覆写的余地。这不是说所有方法都应开放，也不是说看到 <code>final</code> 就要包装。若真实实现足够快、结果可控，而且正是测试需要的行为，不能继承并不是眼下的障碍。</p>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>本站推演：给打印库包多少？</h2>
+<p>假设仓库系统要改发货规则：<strong>未放行的订单不送印；已放行的订单，打印队列接受后才标记为「已送印」，拒绝则保留「待送印」。</strong> 设备 SDK 靠全局入口取得打印机；它还附带一个纯内存的校验位函数，另有几十个设备管理方法。下面是同一项修改的选择对照，不是原书程序。</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>已知条件</th>
+<th>选择</th>
+<th>拿什么检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>若 SDK 已提供可传入的队列接口，测试只需控制接受或拒绝，当前没有换厂商的要求</td>
+<td>把队列从外部传入，直接用已有接口</td>
+<td>无设备时让队列拒绝一次，订单能否保持「待送印」？若能，为了同一测试再造一份接口没有新增能力。</td>
+</tr>
+<tr>
+<td>实际 SDK 只能取全局打印机；多个业务入口还认得厂商的作业对象和状态码</td>
+<td>在自家边界只提供“提交标签，返回是否被队列接受”。在边界内部构造厂商作业、调用真实队列、解释状态码</td>
+<td>测试能换入记录器；假设改用第二家 SDK，订单规则和测试不应跟着改参数类型、状态码。若包装仍要求调用者先创建厂商作业，就只藏住了方法名。</td>
+</tr>
+<tr>
+<td>校验位可用固定输入在内存里算出，真实函数在测试中就能用；其余设备管理操作本次根本不用</td>
+<td>校验处保留直接调用，不预先复制整套 SDK</td>
+<td>用一条已知标签及其校验位检查真实函数。给几十个不用的方法也做转发，既不能帮助触发队列拒绝，还多出几十个要随 SDK 维护的签名。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>纸上验收。</strong> 选第二种设计，用能记下标签并返回指定结果的记录器代替队列。分别推演三张初始均为「待送印」的订单，每次用新的记录器：① 未放行 → 记录为空，状态不变；② 已放行、队列接受 → 记录恰有该订单的一张标签，状态变为「已送印」；③ 已放行、队列拒绝 → 同样记录一张，但状态仍为「待送印」。若误把“调用过”写成“接受了”，② 会通过，③ 会揭错。<strong>这些对照只验证订单规则，不验证薄包装翻译得对不对。</strong> 后者要单独与真实 SDK 核对：例如队列明确返回拒绝码时，包装是否也返回拒绝。即便返回接受，也不能凭此宣称纸已经打印出来。</p>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 14 章 <em>Dependencies on Libraries Are Killing Me</em>，印刷 pp. 197–198。p. 197 是授权费经历、库接口与薄包装建议；p. 198 区分唯一实例与覆写受限两种困境，并讨论语言限制和团队约定。原章没有给授权费案例的厂商名称或实现清单。打印流程、选择表和三张订单是本站推演；若已找到接缝，还要选能揭露错误的用例，可接读<a href="ch13.html">第 13 章</a>。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch13.html"><span class="page-label">← 上一页</span><span class="page-title">想改代码，却不知道写什么测试</span></a><a class="page-link next" rel="next" href="ch15.html"><span class="page-label">下一页 →</span><span class="page-title">应用里全是 API 调用</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

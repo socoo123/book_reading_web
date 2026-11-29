@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章｜应用里全是 API 调用 · 有效处理遗留代码 · 架构提升读书笔记</title><meta name="description" content="不连邮箱，怎样知道邮件会转发给谁、主题会不会被重复加上标记？">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><script src="../../../assets/theme.js"></script><script defer src="../../../assets/reader.js"></script><link rel="stylesheet" href="../../../assets/styles.css"></head>
+<body><a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html">有效处理遗留代码</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+<main id="main" class="container reader-container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 15 章</li></ol></nav>
+<div class="reading-layout"><aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2><ul><li><a href="#section-1">邮件列表服务器：沿一封信找出应用自己的决定（pp. 199–203）</a></li><li><a href="#section-2">四项职责：能设置什么，能看见什么？（pp. 203–205）</a></li><li><a href="#section-3">两条治理方向：复制库的形状，还是提取应用的动词？（pp. 205–207）</a></li><li><a href="#section-4">本站离线练习：发送失败，还该给原信打删除标志吗？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li aria-current="page">应用里全是 API 调用</li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></aside>
+<article class="article"><header class="article-header"><p class="eyebrow" lang="en">READING NOTES / MY APPLICATION IS ALL API CALLS</p><h1>第 15 章｜应用里全是 API 调用</h1><p class="article-deck">不连邮箱，怎样知道邮件会转发给谁、主题会不会被重复加上标记？</p></header>
+<p>一封来信的主题是 <code>Re: [list] 周三议程</code>。邮件库知道怎样读取和设置主题，却不会替邮件列表决定：转发时还要不要再加一个 <code>[list]</code>？<strong>库提供了动作，怎样组合这些动作、在什么条件下不做，仍是应用的行为。</strong> 改这个判断，本不该需要一个收得到信的邮箱和一群真的订户。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><ul><li><a href="#section-1">邮件列表服务器：沿一封信找出应用自己的决定（pp. 199–203）</a></li><li><a href="#section-2">四项职责：能设置什么，能看见什么？（pp. 203–205）</a></li><li><a href="#section-3">两条治理方向：复制库的形状，还是提取应用的动词？（pp. 205–207）</a></li><li><a href="#section-4">本站离线练习：发送失败，还该给原信打删除标志吗？</a></li><li><a href="#sources">来源与边界</a></li></ul><h2>本书已收录</h2><ul><li><a href="../preface.html">导读 · 序、前言与引言</a></li><li><a href="ch01.html">第 1 章 · 修改软件</a></li><li><a href="ch02.html">第 2 章 · 在反馈中工作</a></li><li><a href="ch03.html">第 3 章 · 感知与分离</a></li><li><a href="ch04.html">第 4 章 · 接缝模型</a></li><li><a href="ch05.html">第 5 章 · 工具</a></li><li><a href="ch06.html">第 6 章 · 没多少时间，但代码非改不可</a></li><li><a href="ch07.html">第 7 章 · 为什么改一点就要等很久？</a></li><li><a href="ch08.html">第 8 章 · 怎样增加功能？</a></li><li><a href="ch09.html">第 9 章 · 没法把这个类放进测试夹具</a></li><li><a href="ch10.html">第 10 章 · 没法在测试夹具里运行这个方法</a></li><li><a href="ch11.html">第 11 章 · 要做一处改动，该测哪些方法？</a></li><li><a href="ch12.html">第 12 章 · 要在一个区域做许多改动</a></li><li><a href="ch13.html">第 13 章 · 想改代码，却不知道写什么测试</a></li><li><a href="ch14.html">第 14 章 · 库依赖让修改变得困难</a></li><li aria-current="page">应用里全是 API 调用</li><li><a href="ch16.html">第 16 章 · 看不懂代码，不敢动手</a></li><li><a href="ch17.html">第 17 章 · 看不出应用的结构</a></li></ul><p class="toc-note"><a href="../index.html#chapters">全书目录</a></p></nav></details>
+<section id="section-1"><h2><span class="section-number">01</span>邮件列表服务器：沿一封信找出应用自己的决定（pp. 199–203）</h2>
+<p>Feathers 从自建、购买、借用代码的选择讲起。使用现成的库省掉了实现协议的工作，却留下两种困难：调用多到盖住了应用自己的结构；库又不归我们改，不能随意给它的方法换个更贴切的名字。书中的 Java <code>MailingListServer</code> 是一个连作者也不保证能工作的清单，不是生产邮件服务器范本。从入口到一封来信，能读出以下路径：</p>
+<ul>
+<li><strong>先让系统跑起来（pp. 200–201）。</strong> <code>main</code> 读八个命令行参数，从 <code>roster.txt</code> 建立名单。循环中通过 POP3 获取收件箱，以可读写模式打开；一轮检查结束后，按给定秒数休眠。打开名单失败会直接退出；并非所有错误都会重试。</li>
+<li><strong>决定哪些信进入转发（pp. 201–202）。</strong> 有消息时取出一批，跳过已带 <code>DELETED</code> 标志的信。再用 <code>roster.containsOneOf(message.getFrom())</code> 查发件地址：其中有一个在名单里才继续。可见的是<strong>地址匹配</strong>，不是已经验证了发件人的身份。因名单不符而跳过的信，在这段代码里不会被标记删除。</li>
+<li><strong>构造的是一封新信（p. 202）。</strong> 新信取原信的第一个发件地址；<code>Reply-To</code> 和 <code>To</code> 写列表地址，<code>BCC</code> 写名单地址。主题中<strong>任意位置</strong>已有 <code>[list]</code> 就保留，否则才在开头加 <code>[list]</code>。代码还取原发送日期、写 <code>X-Loop</code> 头，按是否为 <code>Multipart</code> 处理内容。能看到写头，不能由此推断已经实现了环路检测。</li>
+<li><strong>交给传输，再处理原信（pp. 201–202）。</strong> <code>transport.sendMessage</code> 的收件地址实参是名单，不是把可见的 <code>To</code> 抄过去。只有该调用正常返回，下一行才给原信设 <code>DELETED</code> 标志。<code>process</code> 的 <code>finally</code> 中以 <code>folder.close(true)</code> 请求关闭并清除已标记的信，再关闭 <code>store</code>。设标志、实际清除、收件人最终收到邮件，是三件不同的事；这段顺序也不是“不丢不重”的投递保证。</li>
+</ul>
+<p>原书在 p. 203 的做法是先不用库名，用几句话说出这段程序替我们做什么。若答案只是“定期收信、按名单发信”，再追问一个足以改变结果的问题：<strong>寄往同一个列表的两封信，什么情况下只转发其中一封？</strong> 这样就能看见名单筛选；比较新旧两封信，又能看见主题和收件规则。所谓计算核心，不一定是算术，也可能正是这些选择。</p>
+</section>
+<section id="section-2"><h2><span class="section-number">02</span>四项职责：能设置什么，能看见什么？（pp. 203–205）</h2>
+<p>原书分出四项工作：接收来信并逐封送入系统、发送一封信、按来信和名单构造转发、定时唤醒检查。图 15.1 让 <code>ListDriver</code> 决定何时叫 <code>MailReceiver</code> 查信，接收者把信交给 <code>MessageProcessor</code>；转发者构造新信，依赖 <code>MailService</code> 来发，真正使用传输 API 的是 <code>MailSender</code>。这样换上记录发送请求的 <code>FakeMailSender</code>，就能单独运行转发者。<strong>不必为了测试主题就先替换所有邮件类型</strong>：若能在内存中构造一封输入消息、读出输出字段，消息对象即使仍是 JavaMail 的，也不要求实际投递。反过来，仅仅允许替换发送者，并不能让一个写死休眠的驱动器按测试的心意醒来。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch15-mail-seam.svg" title="打开原尺寸图示"><img alt="转发器把新邮件交给发送接口，生产实现投递，测试实现只记录" src="../diagrams/exports/ch15-mail-seam.svg" width="386" height="248" style="min-width:0;max-width:386px;margin-inline:auto"></a><figcaption>本站图 15-1｜这里只画发送侧，箭头表示转发请求的去向。生产时接上真正的发送者，测试时改接记录器；这是二选一的装配，不是一封信先记录、再投递的两个步骤。记录能告诉我们转发者要求发什么，不能证明 SMTP 投递成功。</figcaption></figure>
+<p>可以用三个问题检查这条拆分线。下面是本站对原例的分析，不是三个互斥的模块：</p>
+<div class="table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>问什么</th>
+<th>邮件例里的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可观察的规则：决定错了，我能看到什么不同？</td>
+<td>给定 <code>Re: [list] 议程</code>，看交给发送者的新主题是否多了一个标记；给定名单外来信，看有没有发送请求。不必断言内部调用了几次 <code>getSubject()</code>。</td>
+</tr>
+<tr>
+<td>可控性：我能稳定地让那种情况发生吗？</td>
+<td>注入指定的来信、名单，把发送者换成可记录或可抛错的实现；若只测一轮收信，就直接触发一轮，不要等线程睡醒。能安排失败是控制；能看到原信是否被标记，是观察。两者缺一，因果就说不清。</td>
+</tr>
+<tr>
+<td>外部协议：哪件事仍要由真实两端共同证实？</td>
+<td>记录器能证实“应用要求向这些地址发”，不能证实 SMTP 服务接受了这些地址、MIME 消息在传输后仍符合预期，或 POP3 收件箱关闭后原信确已清除。要验证这些约定，应另外让真实适配代码与受控邮件服务交互，并观察服务端结果。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="section-3"><h2><span class="section-number">03</span>两条治理方向：复制库的形状，还是提取应用的动词？（pp. 205–207）</h2>
+<p><strong>方向一：为 API 建接口并包裹它（Skin and Wrap the API）。</strong> 给要隔开的库操作做尽量同形的自有接口，让薄包装把调用委托给原库；生产用包装，测试换假实现。保留签名（<em>Preserve Signatures</em>，书中指向 p. 312）可以减少无测试搬动时无意改错参数的机会。API 较小、希望应用不再直接依赖它，或原先只能通过真实 API 运行而写不出测试时，这笔机械工作可能很划算。最后仍有一层“我们的调用确实交给了那个库方法”的委托，不能指望替身测试替它作证。</p>
+<p>邮件例说明了成本从哪里冒出来：<code>Transport</code> 不是应用自己 <code>new</code> 出来的，而是向 <code>Session</code> 索取的。只写一个 <code>Transport</code> 包装，原调用点照样先碰真实 <code>Session</code>；<code>Session</code> 又是 <code>final</code>，不能靠继承换掉它。<strong>不能继承不等于不能组合包装</strong>，但现在连获取对象的路径、返回的类型也得考虑。作者因此认为这个复杂 API 不太适合逐层照包；没有可靠的重构工具时，低风险的机械改动仍可能是较安全的选择。</p>
+<p><strong>方向二：按职责提取（Responsibility-Based Extraction）。</strong> 不从“该给 <code>Session</code> 做几个接口”起步，而问“这几行合起来，是为了做什么”。pp. 205–206 的答案是“发送一封信”：把准备 SMTP 会话、取得并连接 <code>Transport</code>、用名单地址发送的代码提入 <code>MailSender.sendMessage(message)</code>；主机信息和名单留给 <code>MailSender</code>，准备会话是它的私事。调用者从此只需说“发这封信”，不必复述连接过程。适用于 API 复杂而有安全的提取方法工具，或有把握手工小步提取的场合。</p>
+<p><strong>协议校勘。</strong> 按 <a href="https://javaee.github.io/javamail/docs/api/javax/mail/Session.html">JavaMail 的 <code>Session</code> API 文档</a>（核对日期：2026-11-29），<code>getDefaultInstance</code> 只在首次创建默认会话时采用传入的 <code>Properties</code>。不能因为 p. 206 的 <code>getSMTPSession()</code> 每次都新建属性表，就认为它每次都会重新配置会话；但清单还显式传了主机名给 <code>connect</code>，也不能据此断定它一定连错主机。</p>
+<p>后一条路减少了调用者需要知道的事，<strong>并不自动增加被提取部分的可测性</strong>。如果顺手把名单筛选、主题改写也扫进必须联网的发送方法，方法名变好懂了，改主题仍得联网。<a href="ch14.html">第 14 章</a>讨论的是怎样管理对库的依赖；这里要额外决定应用自己的职责放哪儿。两条路可以接起来：给传输调用留一层薄委托以便替换，在上层用“转发给名单”这样的接口表达意图。不要为了改一行主题先镜像整套 JavaMail，也不要把原来的长函数只改名为 <code>forward()</code> 就算收工。</p>
+</section>
+<section id="section-4"><h2><span class="section-number">04</span>本站离线练习：发送失败，还该给原信打删除标志吗？</h2>
+<p>以下是<strong>原例的局部行为模型，不是 JavaMail 的模拟器</strong>。只保留发件地址、主题、名单，以及两个能在边界上观察到的动作：请求发送、给原信设标志。测试把输入直接交给一次处理，把发送替换成记录器；不读文件，不等时钟，不接网络。保存为 <code>relay_test.py</code>，运行 <code>python3 relay_test.py -v</code>（仅用标准库）。</p>
+<pre><code class="language-python">import unittest
+from unittest.mock import Mock
+
+
+def relay_one(authors, subject, roster, send, mark_deleted):
+    if not any(address in roster for address in authors):
+        return
+    outgoing = subject if &quot;[list]&quot; in subject else &quot;[list] &quot; + subject
+    send(outgoing, roster)
+    mark_deleted()
+
+
+class RelayTest(unittest.TestCase):
+    def setUp(self):
+        self.roster = frozenset({&quot;lin&quot;, &quot;mei&quot;})
+        self.send = Mock()
+        self.mark_deleted = Mock()
+
+    def relay(self, authors, subject):
+        relay_one(authors, subject, self.roster, self.send, self.mark_deleted)
+
+    def test_one_listed_author_is_enough(self):
+        self.relay([&quot;guest&quot;, &quot;mei&quot;], &quot;议程&quot;)
+        self.send.assert_called_once_with(&quot;[list] 议程&quot;, self.roster)
+        self.mark_deleted.assert_called_once_with()
+
+    def test_marker_in_middle_is_kept(self):
+        self.relay([&quot;lin&quot;], &quot;Re: [list] 议程&quot;)
+        self.send.assert_called_once_with(&quot;Re: [list] 议程&quot;, self.roster)
+
+    def test_outsider_is_neither_forwarded_nor_marked(self):
+        self.relay([&quot;guest&quot;], &quot;议程&quot;)
+        self.send.assert_not_called()
+        self.mark_deleted.assert_not_called()
+
+    def test_send_error_leaves_original_unmarked(self):
+        self.send.side_effect = OSError(&quot;发送未正常返回&quot;)
+        with self.assertRaises(OSError):
+            self.relay([&quot;lin&quot;], &quot;议程&quot;)
+        self.mark_deleted.assert_not_called()
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre>
+<p>原样预期四项通过。试做两次<strong>独立的</strong>改坏实验，每次先恢复原样：</p>
+<ol>
+<li>把 <code>"[list]" in subject</code> 改成 <code>subject.startswith("[list]")</code>。预期只有主题居中的用例失败：记录器拿到的是 <code>[list] Re: [list] 议程</code>。一个没有标记的普通主题区分不了这两种实现。</li>
+<li>只把 <code>mark_deleted()</code> 移到 <code>send(outgoing, roster)</code> 的正前方。成功时两个动作仍各做一次；只有发送出错的用例能看出原信被提前标记。异常由记录器按需制造，不靠刚好断网。这里测试的是失败时<strong>不做哪件事</strong>，不是证明失败后一定会重试，或证明远端从来没有收到该信。</li>
+</ol>
+</section>
+<details class="source-note" id="sources"><summary>来源与边界</summary>
+<p>底本：Michael C. Feathers，<em>Working Effectively with Legacy Code</em>，Prentice Hall PTR，2004 年 9 月首印，Part II，第 15 章 <em>My Application Is All API Calls</em>。印刷 pp. 199–207，p. 208 有意留白。<code>MailingListServer</code> 是 pp. 200–202 的示例，四项职责及图 15.1 在 pp. 203–205；图中转发类名为 <code>MailForwarder</code>，相邻正文写作 <code>MessageForwarder</code>，这里均称“转发者”。两种改法及取舍见 pp. 205–207。</p>
+<p>三个诊断问题、协议验证建议及 Python 练习为本站讲解。练习假定输入是尚未标记删除、主题为字符串的一封信，不涵盖 JavaMail 消息类型、批处理、连接、真实清除或最终送达；它只能检验这段模型所表达的应用决定。若要保护正在改的真实代码，应像<a href="ch13.html">第 13 章</a>那样从真实入口刻画现状，而不能把对模型的断言直接当成对遗留系统的证据。</p>
+</details>
+<nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" rel="prev" href="ch14.html"><span class="page-label">← 上一页</span><span class="page-title">库依赖让修改变得困难</span></a><a class="page-link next" rel="next" href="ch16.html"><span class="page-label">下一页 →</span><span class="page-title">看不懂代码，不敢动手</span></a></nav></article></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>

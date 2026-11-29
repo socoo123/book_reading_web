@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="248" viewBox="0 0 386 248" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">一次票数更新，要通知几个会话？</title>
+  <desc id="desc">桌面上方一张投票管理器卡，下方两组服务端会话卡，每组叠着自己的输入、输出连接卡。箭头表示管理器把票数更新分别交给两个已登记的会话。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --rule:#647d6d; --field:#f3f0e7; --method:#e2ede4; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --rule:#a5b9aa; --field:#35392f; --method:#2b4436; } }
+    text { fill:var(--ink); font:15px system-ui,"PingFang SC",sans-serif; }
+    .label { font-weight:650; } .hint { font-size:13px; } .card { fill:var(--field); stroke:var(--rule); stroke-width:1.4; }
+    .focus { fill:var(--method); stroke:var(--rule); stroke-width:1.4; }
+    .arrow { fill:none; stroke:var(--rule); stroke-width:1.8; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="386" height="248" fill="var(--paper)"/>
+  <g text-anchor="middle"><rect class="focus" x="123" y="12" width="140" height="40" rx="5"/><text class="label" x="193" y="37">投票管理器</text></g>
+  <path class="arrow" d="M169 53v16H87v24"/><path class="arrow" d="M217 53v16h82v24"/>
+  <g><rect class="card" x="10" y="99" width="138" height="75" rx="4"/><text class="label" x="20" y="121">服务端会话 A</text>
+    <rect class="card" x="28" y="135" width="138" height="60" rx="4"/><text x="38" y="158">入连接 A</text>
+    <rect class="card" x="46" y="170" width="138" height="42" rx="4"/><text x="56" y="196">出连接 A</text>
+    <rect class="card" x="202" y="99" width="138" height="75" rx="4"/><text class="label" x="212" y="121">服务端会话 B</text>
+    <rect class="card" x="220" y="135" width="138" height="60" rx="4"/><text x="230" y="158">入连接 B</text>
+    <rect class="card" x="238" y="170" width="138" height="42" rx="4"/><text x="248" y="196">出连接 B</text></g>
+  <text x="14" y="236" class="hint">箭头：通知新票数。卡片上的字代替讲解者的手势。</text>
+</svg>

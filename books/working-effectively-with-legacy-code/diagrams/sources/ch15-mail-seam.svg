@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="248" viewBox="0 0 386 248" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">转发规则在哪里交出邮件？</title>
+  <desc id="desc">转发器通过 MailService 交出新邮件。生产时只有实际发送器接收请求；测试时只装记录器，观察新邮件的内容而不连接 SMTP。</desc>
+  <style>
+    :root { color-scheme:light dark; --paper:#fcfbf7; --ink:#26352e; --rule:#647d6d; --field:#f3f0e7; --method:#e2ede4; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#202623; --ink:#f3f4ec; --rule:#a5b9aa; --field:#35392f; --method:#2b4436; } }
+    text { fill:var(--ink); font:15px system-ui,"PingFang SC",sans-serif; }
+    .label { font-weight:650; } .hint { font-size:13px; } .card { fill:var(--field); stroke:var(--rule); stroke-width:1.4; }
+    .focus { fill:var(--method); stroke:var(--rule); stroke-width:1.4; }
+    .arrow { fill:none; stroke:var(--rule); stroke-width:1.8; marker-end:url(#tip); }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--rule)"/></marker></defs>
+  <rect width="386" height="248" fill="var(--paper)"/>
+  <g text-anchor="middle">
+    <rect class="focus" x="84" y="10" width="218" height="43" rx="6"/><text class="label" x="193" y="37">转发器：构造新邮件</text>
+    <path class="arrow" d="M193 54v28"/>
+    <rect class="card" x="84" y="87" width="218" height="38" rx="6"/><text x="193" y="111">发送接口 · MailService</text>
+    <path class="arrow" d="M193 126v15H97v31"/><path class="arrow" stroke-dasharray="4 3" d="M193 141h96v31"/>
+    <rect class="card" x="12" y="177" width="170" height="58" rx="6"/><text class="label" x="97" y="200">生产装配 · 发送器</text><text class="hint" x="97" y="222">经 SMTP 请求投递</text>
+    <rect class="focus" x="204" y="177" width="170" height="58" rx="6"/><text class="label" x="289" y="200">测试装配 · 记录器</text><text class="hint" x="289" y="222">留下交来的邮件供断言</text>
+  </g>
+</svg>

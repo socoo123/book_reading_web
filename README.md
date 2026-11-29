@@ -12,6 +12,8 @@
 
 第 04 批从“测哪里”走到“怎么知道测对了”：[追踪一处改动的影响](books/working-effectively-with-legacy-code/chapters/ch11.html)，不把计数正确误当成索引内容正确；[为多处改动选择拦截点](books/working-effectively-with-legacy-code/chapters/ch12.html)，分清只看账单和还要看库存的条件；[用刻画测试记录旧行为](books/working-effectively-with-legacy-code/chapters/ch13.html)，用能暴露截断的输入检验重构。
 
+第 05 批从依赖走向结构：[库依赖让修改变得困难](books/working-effectively-with-legacy-code/chapters/ch14.html)区分换供应商与测试时换实现；[应用里全是 API 调用](books/working-effectively-with-legacy-code/chapters/ch15.html)从邮件收发中找出转发规则；[看不懂代码，不敢动手](books/working-effectively-with-legacy-code/chapters/ch16.html)用清单批注和可丢弃的试改核对猜测；[看不出应用的结构](books/working-effectively-with-legacy-code/chapters/ch17.html)用系统故事和空白卡片推演新职责该由谁承担。
+
 **第七本《软件设计的哲学（第 2 版）》**（John Ousterhout，Yaknyam Press 英文第二版，2021）：[书籍概览](books/a-philosophy-of-software-design-2nd/index.html)与[分批计划与交接](books/a-philosophy-of-software-design-2nd/PLAN.md)。已收录前言、全部 22 章及书末两份索引。
 
 - 用一次预约规则变更诊断复杂性：[前言：怎样练习设计判断](books/a-philosophy-of-software-design-2nd/preface.html)、[引言：软件设计的核心是复杂性](books/a-philosophy-of-software-design-2nd/chapters/ch01.html)、[复杂性的本质](books/a-philosophy-of-software-design-2nd/chapters/ch02.html)、[仅有可运行的代码还不够](books/a-philosophy-of-software-design-2nd/chapters/ch03.html)。
