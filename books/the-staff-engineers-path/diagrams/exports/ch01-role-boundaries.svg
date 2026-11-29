@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="485" viewBox="0 0 720 485" role="img" aria-labelledby="title desc">
+<title id="title">范围内的工作，谁来牵头？</title>
+<desc id="desc">结算可靠性的范围内，对账口径分歧因跨组无人牵头而成为 Staff 的当前重点；导出延迟已有负责人，仍由团队主导。范围外的故障只在需要时临时支援。</desc>
+<style>:root{--paper:#fcfbf8;--ink:#292824;--muted:#595a54;--line:#386d74;--wash:#edf4f3;--neutral:#f3f0e9;} @media(prefers-color-scheme:dark){:root{--paper:#252524;--ink:#eeeae3;--muted:#c4c0b6;--line:#95cbd0;--wash:#283b3d;--neutral:#343432}} text{font-family:Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" stroke="var(--line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker></defs>
+<rect width="720" height="485" fill="var(--paper)"/>
+<text x="32" y="51" font-size="28" fill="var(--ink)">在职责范围内，就要亲自接手吗？</text>
+<path d="M 35 87 Q 360 86.1 685 87 Q 694 87 694 96 L 694 341 Q 694 350 685 350 Q 360 350.8 35 350 Q 26 350 26 341 L 26 96 Q 26 87 35 87 Z" fill="none" stroke="var(--line)" stroke-width="2"/>
+<text x="48" y="125" font-size="22" fill="var(--line)">日常范围｜结算可靠性</text>
+<text x="58" y="184" font-size="22" fill="var(--ink)">跨组对账口径不一致</text>
+<text x="395" y="184" font-size="22" fill="var(--ink)">报表导出延迟</text>
+<path d="M76 204 l0 54" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="94" y="232" font-size="18" fill="var(--muted)">还没人牵头核对</text>
+<path d="M415 204 l0 54" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="433" y="232" font-size="18" fill="var(--muted)">已有负责人能交付</text>
+<path d="M 59 270 Q 188 269.1 317 270 Q 326 270 326 279 L 326 316 Q 326 325 317 325 Q 188 325.8 59 325 Q 50 325 50 316 L 50 279 Q 50 270 59 270 Z" fill="var(--wash)" stroke="var(--line)" stroke-width="2"/>
+<text x="66" y="306" font-size="22" fill="var(--ink)">当前重点：我牵头</text>
+<path d="M 397 270 Q 528 269.1 659 270 Q 668 270 668 279 L 668 316 Q 668 325 659 325 Q 528 325.8 397 325 Q 388 325 388 316 L 388 279 Q 388 270 397 270 Z" fill="var(--neutral)" stroke="var(--muted)" stroke-width="2"/>
+<text x="404" y="306" font-size="22" fill="var(--ink)">团队主导：按需评审</text>
+<text x="46" y="393" font-size="21" fill="var(--line)">范围外｜临时例外</text>
+<text x="48" y="442" font-size="21" fill="var(--ink)">登录服务突发故障</text>
+<path d="M242 433 l120 0" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+<text x="382" y="442" font-size="21" fill="var(--ink)">按需支援，事后交回</text>
+</svg>

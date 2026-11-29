@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 章｜形成技术方向 · The Staff Engineer’s Path · 中文读书笔记</title>
+  <meta name="description" content="用夜间告警与原书的 SockMatcher 案例，分清技术愿景和策略，看懂如何取舍、何时不必写文档，以及怎样让决定获得资源。">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html" lang="en">The Staff Engineer’s Path</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 3 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页目录"><h2>本页目录</h2><ul>
+<li><a href="#which-document">先问哪一个决定卡住了</a></li>
+<li><a href="#vision">把愿景写成未来的一次值班</a></li>
+<li><a href="#strategy">用诊断、方针和行动串起取舍</a></li>
+<li><a href="#sponsorship">动笔前，谁能把人和时间留出来？</a></li>
+<li><a href="#writing">让草稿有机会被事实推翻</a></li>
+<li><a href="#decision">达成足够共识，不等所有人都满意</a></li>
+<li><a href="#sockmatcher">SockMatcher 为什么没有先拆单体？</a></li>
+<li><a href="#launch">发布以后，看谁在用它决定工作</a></li>
+      </ul><p class="toc-note"><a href="../index.html">← 书籍概览</a></p></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 3 章｜形成技术方向</h1><p class="article-deck"><span lang="en">Creating the Big Picture</span> · 同事下次遇到分歧时，能不能不等你来就做出取舍？</p></header>
+<p>全员会前，有人提议讨论一个屡次出故障的系统。Reilly 回忆，她准备答复时几乎同时收到三条私信：一位同事希望她说明团队正在增员、增加副本，另一位希望她提醒大家迁出已列入弃用计划的系统，第三位请她为研究系统演进方向的工作组征集成员。三种说法各有道理，给出的行动信号却互相矛盾。可一个业务团队如果现在要上线，还该不该接入这个系统？</p>
+<p><a href="ch02.html">第 2 章「读懂组织的三张地图」</a>教人找出现有的目标与路径。第 3 章处理找完之后的两种结果：已经有一个大家理解且愿意执行的方向，就回去做事；如果不同团队还在按互相矛盾的前提工作，Staff 工程师要做的不是替每个人做决定，而是弄清楚哪些决定必须一起做。</p>
+        <details class="mobile-toc"><summary>本页目录 · 8 个小节</summary><nav aria-label="移动端本页目录"><ul>
+<li><a href="#which-document">先问哪一个决定卡住了</a></li>
+<li><a href="#vision">把愿景写成未来的一次值班</a></li>
+<li><a href="#strategy">用诊断、方针和行动串起取舍</a></li>
+<li><a href="#sponsorship">动笔前，谁能把人和时间留出来？</a></li>
+<li><a href="#writing">让草稿有机会被事实推翻</a></li>
+<li><a href="#decision">达成足够共识，不等所有人都满意</a></li>
+<li><a href="#sockmatcher">SockMatcher 为什么没有先拆单体？</a></li>
+<li><a href="#launch">发布以后，看谁在用它决定工作</a></li>
+        </ul></nav></details>
+        <section id="which-document">
+<h2><span class="section-number">01</span>先问哪一个决定卡住了</h2>
+<p>各团队自己决定，常常比等高层批准更快。问题出在一个团队得到好处，代价却落在别处。人人都为本次上线加一个兼容分支，没有哪个团队单独承担得起清理公共逻辑的成本；半年后，所有人的上线都变慢。更隐蔽的信号是：不同设计默许不同的未来，同一场架构争论在每次代码评审里重演，却从不属于任何一次修改的范围。</p>
+<p><strong>先请受影响的两组人各说一次：你们以为接下来要作什么决定，依据是什么？</strong> 如果双方根本没听到上次的结论，转发决定、讲清适用范围就够了。如果分歧只在一个接口应由谁维护，找有权限的人定下来，记进设计说明即可。能在一次讨论、设计文档的目标段，甚至合并请求的说明里解决的事，不值得再设一个跨团队写作项目。</p>
+<p>如果分歧在于“完成后应该是什么样”，缺的是<strong>技术愿景（technical vision）</strong>；如果大家想去同一个地方，却绕不过同一批障碍，缺的更像是<strong>技术策略（technical strategy）</strong>。两者可以搭配，也可以独立存在，不必按公司、部门、团队逐层各交两份文档。判断标准不是文档齐不齐，而是缺的那一份能不能改变具体决定。</p>
+        </section>
+        <section id="vision">
+<h2><span class="section-number">02</span>把愿景写成未来的一次值班</h2>
+<p>愿景描述主要问题已解决时，人、技术与流程会是什么样子。不妨暂时搁下“怎样迁移”，否则讨论很快就会缩到某个工具眼下能做什么；也不能只说“更可靠、更先进”，因为哪种方案都能宣称符合它。作者看重的是一个可信、具体、有立场的未来，让不同团队有空间各自找路，却不会走向互相冲突的终点。</p>
+<p><strong>笔记假设：夜间告警。</strong> 两个业务组共用值班轮班表。今天一笔结算失败，值班同事要在多个群里喊人，等熟悉系统的老同事出现。可以把愿景写成这样：即使是刚接班的同事，看到关键结算告警也能找到接手的团队；对方未响应时，他知道下一步找谁，不需要猜今晚谁在线。它既说了谁的处境变好，也排除了“在群公告里留下某位专家的名字”这种看似省事的办法。</p>
+<p>这段话没规定一定换告警平台。把责任团队和升级联系人附在现有告警上，或者另设可查询的归属目录，都可能实现愿景；哪种值得投入，要看障碍是什么。愿景也有边界：这里承诺的是有人接住关键结算告警，不是从此不出故障，也不是替所有业务规定值班制度。</p>
+        </section>
+        <section id="strategy">
+<h2><span class="section-number">03</span>用诊断、方针和行动串起取舍</h2>
+<p>作者借用 Richard Rumelt 对策略内核的划分。<strong>诊断（diagnosis）</strong>从许多事实中找出最能解释困境的关系；<strong>指导方针（guiding policy）</strong>说明集中力量攻哪一处；<strong>相互配合的行动（coherent actions）</strong>把这种偏好变成人手、顺序和具体改变。少了诊断，项目清单难以排序；少了行动，有见地的诊断也不算一套能走的路。</p>
+<p>继续上面的笔记假设。先翻看最近几次误派记录，并询问当班的人。假如发现告警发得很快，时间却花在旧服务转手后追查负责人，那么诊断是“归属在交接时失真”，而非“通知工具太旧”。方针可以是“先让关键结算服务的归属可信，再提高自动派单程度”。于是两组各派出熟悉服务的人核对现有归属，在服务交接时明确由接收方更改记录，再让一次轮班演练检验新人能否找对人。这几件事补的是同一个缺口。</p>
+<p>在这个假设下，采购自动派单工具先不进本期计划：用旧名单自动派，只会更快地找到错的人。反过来，如果记录表明归属一直准确，主要时间花在消息没有送达，就要换诊断，不是逼同事按原方案补名单。<strong>测试策略的方法，是摆出一件也有好处的事，看团队能否说清为什么不先做它，以及哪条新证据会让答案改变。</strong></p>
+        </section>
+        <section id="sponsorship">
+<h2><span class="section-number">04</span>动笔前，谁能把人和时间留出来？</h2>
+<p>许多组织并不缺点子，缺的是能让几个团队一起行动的选择。先去问谁已经试过，为什么停下。若已有可信的人带头，可以共同负责、补上他们欠缺的经验，或干脆退出，把时间留给更需要自己的地方。自己的方案好一点，不一定抵得过让大家重新站队的代价；反过来，觉得现有方案会造成实质伤害时，也不该为了和气而背书。</p>
+<p>这时可以用<a href="ch01.html">第 1 章「说清自己的职责」</a>谈过的影响范围来划界：问题跨了哪些团队，谁有一手经验，谁真能同意调整这些团队的投入？原书把后者称为<strong>发起支持者（sponsor）</strong>，通常是该范围内能分配人手和预算的经理或高层。对 Staff 工程师，问题是“有没有人愿意为方向让出别的工作”，而不只是“有没有资深同事认可我的技术判断”。对经理，支持意味着说得出为了这件事可以推迟什么、决策卡住时谁来裁决。职位名称不能代替这种权限。</p>
+<p>作者偏好小核心组：两到四人能持续把工作做完；受影响的同行、反对者、一线维护者不必全都来每场会，可以参与访谈或审早期草稿。先约定要交付什么、覆盖谁、由谁整合、僵持时谁拍板，以及大家真能拿出多少时间。如果所需权限超出支持者的范围，或业务不肯腾出资源，就加入能补足这些条件的人、缩小题目，或不做。筹备写作本身也在花本可用于其他项目的时间。</p>
+        </section>
+        <section id="writing">
+<h2><span class="section-number">05</span>让草稿有机会被事实推翻</h2>
+<p>写作不是先闭门成稿，再请人签字。把公司现有目标、已经承诺的交付和较小团队的计划放在一起，看哪些是必须继承的约束；再问眼下什么最痛、什么运转得很好不宜牺牲、什么问题如果再拖两年会变得难以挽回。不能因为下一代架构图漂亮，就把今天已做到的可靠性悄悄花掉。</p>
+<p>去找承担后果的人，而不只找和自己开会最多的人。早期问“上次发布最难的是什么？”，比问“你支持我们拆服务吗？”更可能得到未知的信息。等有了粗略判断，再带着草稿问“哪段描述跟你经历的不符？我漏问了什么？”一人主笔容易连贯，但资历越深，草稿越容易被当作定论；标明还没决定的地方，请最接近系统的人举反例。若几个人分别起草，就预先指定整合者，每一稿都是材料，不是哪一稿获胜。</p>
+<p>留出不参加会议的思考时间。能用原型或记录区分两个解释，就去取证；不能试验的，就同执行团队推演代价。诊断、方针、行动分别成形时，把选项和关键分歧简短讲给支持者，尤其要说出准备不做什么。这样发现方向错误时，还有机会重写，而不是在发布会上头一次听到反对。迭代也要有截止点：下一轮访谈只在重复同一批信息时，可以定稿，并约好以后重看。</p>
+        </section>
+        <section id="decision">
+<h2><span class="section-number">06</span>达成足够共识，不等所有人都满意</h2>
+<p>说“质量比糟糕的交付重要”没有作取舍，因为没人想要糟糕的交付。作者介绍的 <strong>even over</strong> 写法，把两个都值得追求的好处放在一起。拿值班例子说，“优先保证关键告警有人接手，即使第一批覆盖的服务少一些”，就让团队知道，面对“先接入一百个未经核对的服务”和“先核准十个重要服务”时，本阶段会选哪边。这里的数量只用于笔记假设，不是建议的门槛。</p>
+<p>先讲清这个选择让谁付出代价，再请反对者具体说说：“这个方案哪一点让你无法执行？”原书借用互联网工程任务组（IETF）的 <strong>rough consensus（粗略共识）</strong>：不要求每个人把方案当作第一选择，但不能把沉默当作同意。发现重大风险就先改案。如果在公司里仍无法收束，作者建议由事先约定的决策人定夺，而不是把每一个分歧都升级给离现场更远的支持者。</p>
+<p><strong>术语边界。</strong> 作者在 PDF 164 用“大多数人同意”描述工作组的情形，并没有主张投票。<a href="https://www.rfc-editor.org/info/rfc7282/">RFC 7282</a> 第 3、6、7 节解释得更精确：判断依据是技术异议有没有被逐项认真处理，而不是赞成者占几成。一个人指出的致命缺陷不能用多数票盖过去；小组有充分理由不接受一项建议，也不必等提出者满意。它是一份解释性文献（Informational），不是企业决策程序。核查日期：2026-11-29。</p>
+<p>“不决定”也会让在建项目继续背负多套假设。可以有意等：例如错选的损害很大，而下周一次小试就能分辨两个方案。写下等什么证据、谁去找、什么时候回来定，以及等待期间接受什么代价。决定以后，把方案缺点、放弃的替代选项和可纠正的条件一起留下。下一位同事指出相同缺点时，就能从已有权衡继续谈，而不是从头争个输赢。</p>
+        </section>
+        <section id="sockmatcher">
+<h2><span class="section-number">07</span>SockMatcher 为什么没有先拆单体？</h2>
+<p><strong>原书虚构案例，不是作者公司的实录。</strong> SockMatcher 最初帮人给落单的袜子配对，后来手套、纽扣也被做成“袜子的一种”。现在要给保鲜盒配盖，产品团队既想独立开发，又绕不开共享的计费与个性化逻辑。维护者的报警电话不断，新品还要在年内上线。把单体拆成微服务、给数据库分片、修登录、加快匹配，各有理由。要解的却不是“我们能否列出好建议”。</p>
+<p><strong>两次失败提供了两种证据。</strong> Pierre 花几个月画好完整方案，别的团队不同意取舍，也不想替他实施；Geneva 先召集了愿意合作的人，却在长时间没有定论的会议里失去了他们。新一轮努力因此没有再画全公司架构蓝图。负责新品的主管 Jesse 愿意在不耽误上线的条件下支持；小组借用前人的材料，与他们保持联系，把范围收在一年内的单体演进和这次新品发布，而不是替所有团队规定实现。</p>
+<p><strong>访谈改变了问题的排序。</strong> 名人带来百倍流量的宕机很醒目，实际在故事里，这些尖峰每月造成的停机时间很短。更常见的是多个团队动到同一段计费或个性化逻辑，普通代码缺陷就能波及其他产品，修复还得等约三小时的发布流程。曾经多加一道测试，反而拖长了发出修复的时间。由此得到的诊断不是“单体天然不行”，而是“每加一种商品，就再增加一组容易互相干扰的改动”。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch03-strategy-choice.svg" aria-label="放大图 3-1：SockMatcher 的策略取舍"><img src="../diagrams/exports/ch03-strategy-choice.svg" alt="两个条件共同限定方针：新品会反复改动共享逻辑，保鲜盒又须年内上线。因此选渐进隔离并试点，不选全面拆服务。" width="700" height="448" loading="lazy"></a><figcaption>图 3-1 · 从上面两条已知条件读到中间的方针，再比较下面两个选项。实线是本期投入，虚线是评估过但没有采用的路线。虚线不表示永远放弃；期限或障碍改变，选择也可以改变。 <a href="../diagrams/exports/ch03-strategy-choice.svg">查看大图</a> · <a href="https://github.com/socoo123/book_reading_web/blob/main/books/the-staff-engineers-path/diagrams/sources/ch03-strategy-choice.excalidraw">可编辑图源</a></figcaption></figure>
+<p><strong>方针要能筛掉诱人的替代方案。</strong> 小组选的是让新品能安全、方便地接入计费与个性化。全面拆服务并非毫无收益，但在故事给定的估计下至少要三年，短期仍得修改共享逻辑，还会让一些团队第一次独立值班。另一条路是改善匹配算法：它对用户有用，却不能让新品绕开当前的交付瓶颈。因此这些工作都没有被偷塞进本期策略。这不是说流量永远不重要；作者在注释里提醒，如果错过名人流量造成重大的商业损失，排序可能会变。</p>
+<p><strong>行动必须能同时成立。</strong> 先用功能开关让团队可以分批开放改动、出错就关，不必再等一次完整发布；让两个共享组件的团队把新品先接进现有系统，再带它试用可以自助接入的新方式。既要重构又要接客户，不能靠同一批人加班两遍：Jesse 从新品的编制里拨人给这两个团队。各团队仍能选自己的实现，比如计费做成可选配置，个性化把产品逻辑隔离进插件。故事结尾，保鲜盒上线，下一种桌游配件可以复用新的接入方式。<strong>这个虚构结果说明行动如何配合，不是证明所有单体都该这样改。</strong></p>
+        </section>
+        <section id="launch">
+<h2><span class="section-number">08</span>发布以后，看谁在用它决定工作</h2>
+<p>定稿是从“几位作者的主张”到“组织所选方向”的交接。让有权为这个范围作承诺的人公开认可它，可以是在季度目标中引用、向全员介绍，或在正式发布处署名。给读者一个明确的现行版本和反馈入口。用一个他们每天遇到的场景说明做完后谁少等一次、为什么眼下值得付出代价；再用一句容易复述的话提醒方向。短句帮助同事记住推理，不能取代对代价的说明。</p>
+<p>公开认可与实际排人是两件事。问经理：下个周期有哪些人的排期已经改变？问执行团队：新需求来了，还有哪些决定可以自己作，哪个请求应该推迟？如果大家赞同文件，却没人能释放原有职责，那还是一份提议。即使转交实施，Staff 工程师也可以跟进第一批项目，看约定有没有在现实中走样。</p>
+<p>最后，看作者不在场时发生什么：同事能否用同一个理由作出具体但未被预先规定的决定？业务方向、团队能力或诊断依据发生变化时，要让提出反例的人有地方说话。作者建议大约一年后重看，发现无效则更早；更新时讲清新事实和它改变了哪项取舍，不要悄悄替换结论。<strong>有用的方向既能让人今天动手，也允许明天有依据地改道。</strong></p>
+        </section>
+        <details class="source-note" id="sources"><summary>来源与原书对应</summary><ul>
+<li>Tanya Reilly，<em>The Staff Engineer’s Path: A Guide for Individual Contributors Navigating Growth and Change</em>，O’Reilly 英文第一版（2022），第 3 章 <em>Creating the Big Picture</em>。以下均为指定 PDF 从 1 起算的页序，不是纸书页码；中文章名、术语与小标题为本站译写。</li>
+<li>章首与 <em>The Scenario: SockMatcher Needs a Plan</em>，PDF 128–133：全员会来自作者回忆；袜子配对公司由作者虚构，二者不要混作实录。</li>
+<li><em>What’s a Vision? What’s a Strategy?</em>、<em>What’s a Technical Vision?</em>、<em>What’s a Technical Strategy?</em>、<em>Do You Really Need Vision and Strategy Documents?</em>，PDF 133–142；关于反复评审和写小策略作练习的补充见 PDF 189 注 3、5。策略三部分为 Reilly 在 PDF 139–140 对 Richard Rumelt 的引介。值班、服务交接、派单工具和覆盖数量均为笔记假设。</li>
+<li><em>The Approach</em>，PDF 142–155：<em>Embrace the Boring Ideas</em>、<em>Join an Expedition in Progress</em>（143–147），<em>Get a Sponsor</em>、<em>Choose Your Core Group</em>（147–150），<em>Set Scope</em>、<em>Make Sure It’s Achievable</em>、<em>Make It Official</em>（150–155）。</li>
+<li><em>The Writing Loop</em>，PDF 155–162：已有约束、起草方式、访谈和思考；<em>Make Decisions</em>，PDF 162–166：取舍、粗略共识、推迟与记录；<em>Get Aligned and Stay Aligned</em>、<em>Create the Final Draft</em>，PDF 166–171：提前逐方沟通、形成可复述的故事、选择表达形式。</li>
+<li><em>The Launch</em> 下的 <em>Make It Official</em>、<em>Keep It Fresh</em>，PDF 171–173：公开认可、人员与预算、定期复看。</li>
+<li><em>Case Study: SockMatcher</em>，PDF 173–188：<em>Approach</em>（174–180）、<em>The Writing</em>（180–186）、<em>The Launch</em>（186–188）。<em>To Recap</em> 在 PDF 188，章末注释延至 189；关于尖峰流量价值的条件见 PDF 189 注 12。图为笔记据该虚构案例重新组织的决策关系，不是原书插图。</li>
+        </ul></details>
+        <nav class="chapter-pagination" aria-label="章节翻页"><a class="page-link prev" href="ch02.html" rel="prev"><span class="page-label">← 上一章 · 第 2 章</span><span class="page-title">读懂组织的三张地图</span></a><a class="page-link next" href="../index.html"><span class="page-label">返回目录 →</span><span class="page-title">书籍概览</span></a><a class="pagination-home" href="../introduction.html">引言导读</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="442" viewBox="0 0 846 442" role="img" aria-labelledby="title desc">
+<title id="title">同一次回执服务迁移，要查清什么？</title>
+<desc id="desc">同一次迁移的三种证据：定位图把发送服务放回门店接单流程；地形图区分值班同事的风险意见与发布负责人的切流决定；藏宝图要求小流量试点之后回到门店查验及时可见的回执。</desc>
+<style>:root{--paper:#fcfaf5;--ink:#302d28;--mute:#585750;--edge:#8b8376;--accent:#285f5d;--wash:#e7efea;--sand:#f4efe5;}@media(prefers-color-scheme:dark){:root{--paper:#222421;--ink:#f1ebe1;--mute:#c6c3b8;--edge:#b0a89a;--accent:#a0d9ce;--wash:#293f3c;--sand:#37352f;}}text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="846" height="442" fill="var(--paper)"/>
+<text x="24" y="40" text-anchor="start" font-size="26" fill="var(--ink)">同一次回执服务迁移，要查清什么？</text>
+<text x="25" y="71" text-anchor="start" font-size="17" fill="var(--mute)">假设场景：交易产品组与平台组把回执发送服务迁往新集群。</text>
+<path d="M24 91 L822 91" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
+<text x="151" y="123" text-anchor="middle" font-size="21" fill="var(--accent)">01　定位图</text>
+<text x="151" y="153" text-anchor="middle" font-size="16" fill="var(--mute)">我在哪里？</text>
+<text x="423" y="123" text-anchor="middle" font-size="21" fill="var(--accent)">02　地形图</text>
+<text x="423" y="153" text-anchor="middle" font-size="16" fill="var(--mute)">这里如何运作？</text>
+<text x="695" y="123" text-anchor="middle" font-size="21" fill="var(--accent)">03　藏宝图</text>
+<text x="695" y="153" text-anchor="middle" font-size="16" fill="var(--mute)">我们要去哪里？</text>
+<path d="M286 105 L286 399" fill="none" stroke="var(--edge)" stroke-width="1"/>
+<path d="M558 105 L558 399" fill="none" stroke="var(--edge)" stroke-width="1"/>
+<path d="M39 177 Q150.5 176 263 177 Q272 177 272 186 Q273 254.0 272 322 Q272 331 263 331 Q150.5 332 38 331 Q29 331 29 322 Q28 254.0 29 186 Q29 177 39 177Z" fill="var(--sand)" stroke="var(--edge)" stroke-width="1.6"/>
+<text x="43" y="204" text-anchor="start" font-size="18" fill="var(--ink)">门店按时接单</text>
+<path d="M64 224 Q153.5 223 244 224 Q253 224 253 233 Q254 269.5 253 306 Q253 315 244 315 Q153.5 316 63 315 Q54 315 54 306 Q53 269.5 54 233 Q54 224 64 224Z" fill="var(--paper)" stroke="var(--edge)" stroke-width="1.6"/>
+<text x="68" y="248" text-anchor="start" font-size="17" fill="var(--ink)">门店看到回执</text>
+<path d="M90 266 Q158.0 265 227 266 Q236 266 236 275 Q237 283.0 236 291 Q236 300 227 300 Q158.0 301 89 300 Q80 300 80 291 Q79 283.0 80 275 Q80 266 90 266Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="158" y="288" text-anchor="middle" font-size="17" fill="var(--accent)">回执发送服务</text>
+<path d="M350 172 Q423.5 171 498 172 Q507 172 507 181 Q508 188.5 507 196 Q507 205 498 205 Q423.5 206 349 205 Q340 205 340 196 Q339 188.5 340 181 Q340 172 350 172Z" fill="var(--sand)" stroke="var(--edge)" stroke-width="1.6"/>
+<text x="423.5" y="194" text-anchor="middle" font-size="17" fill="var(--ink)">两组值班同事</text>
+<path d="M376 209 L376 237" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M371.8 230.2 L376 237 L380.2 230.2" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="389" y="226" text-anchor="start" font-size="15" fill="var(--mute)">说明回退风险</text>
+<path d="M350 241 Q423.5 240 498 241 Q507 241 507 250 Q508 257.5 507 265 Q507 274 498 274 Q423.5 275 349 274 Q340 274 340 265 Q339 257.5 340 250 Q340 241 350 241Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="423.5" y="263" text-anchor="middle" font-size="17" fill="var(--ink)">发布负责人</text>
+<path d="M376 278 L376 306" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<path d="M371.8 299.2 L376 306 L380.2 299.2" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="389" y="295" text-anchor="start" font-size="15" fill="var(--mute)">决定放行或暂停</text>
+<path d="M350 310 Q423.5 309 498 310 Q507 310 507 319 Q508 326.5 507 334 Q507 343 498 343 Q423.5 344 349 343 Q340 343 340 334 Q339 326.5 340 319 Q340 310 350 310Z" fill="var(--paper)" stroke="var(--edge)" stroke-width="1.6"/>
+<text x="423.5" y="332" text-anchor="middle" font-size="17" fill="var(--ink)">切换试点流量</text>
+<path d="M612 177 Q694.5 176 778 177 Q787 177 787 186 Q788 203.0 787 220 Q787 229 778 229 Q694.5 230 611 229 Q602 229 602 220 Q601 203.0 602 186 Q602 177 612 177Z" fill="var(--sand)" stroke="var(--edge)" stroke-width="1.6"/>
+<text x="694.5" y="197" text-anchor="middle" font-size="15" fill="var(--mute)">里程碑</text>
+<text x="694.5" y="219" text-anchor="middle" font-size="17" fill="var(--ink)">试点流量迁走</text>
+<path d="M632 234 L632 271" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<path d="M627.8 264.2 L632 271 L636.2 264.2" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="650" y="256" text-anchor="start" font-size="16" fill="var(--mute)">查高峰回执</text>
+<path d="M592 278 Q695.0 277 799 278 Q808 278 808 287 Q809 310.5 808 334 Q808 343 799 343 Q695.0 344 591 343 Q582 343 582 334 Q581 310.5 582 287 Q582 278 592 278Z" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="695" y="300" text-anchor="middle" font-size="15" fill="var(--mute)">要达到的结果</text>
+<text x="695" y="327" text-anchor="middle" font-size="18" fill="var(--accent)">门店及时看到回执</text>
+<text x="151" y="373" text-anchor="middle" font-size="15" fill="var(--mute)">向谁核实</text>
+<text x="151" y="397" text-anchor="middle" font-size="16" fill="var(--ink)">门店、客服、业务负责人</text>
+<text x="423" y="373" text-anchor="middle" font-size="15" fill="var(--mute)">向谁核实</text>
+<text x="423" y="397" text-anchor="middle" font-size="16" fill="var(--ink)">值班同事、发布负责人</text>
+<text x="695" y="373" text-anchor="middle" font-size="15" fill="var(--mute)">向谁核实</text>
+<text x="695" y="397" text-anchor="middle" font-size="16" fill="var(--ink)">产品与平台负责人、门店</text>
+<path d="M24 408 L822 408" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
+<text x="24" y="430" text-anchor="start" font-size="16" fill="var(--accent)">能批准切流，不等于已经证明迁移值得做。</text>
+</svg>

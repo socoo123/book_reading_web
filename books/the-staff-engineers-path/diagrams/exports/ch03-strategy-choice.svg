@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 448" width="700" height="448" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">为什么先改计费与个性化？</title>
+  <desc id="desc">两个条件共同限定方针：新品会反复改动共享逻辑，保鲜盒又须年内上线。因此选渐进隔离并试点，不选全面拆服务。 实线表示本期投入，虚线表示考虑后未选。</desc>
+  <style>:root{--paper:#fcfbf8;--ink:#292824;--muted:#605b51;--line:#746d5e;--soft:#efede7;--accent:#87452f;--wash:#f4ebdd} @media (prefers-color-scheme:dark){:root{--paper:#252524;--ink:#e6e3dc;--muted:#c0bcb3;--line:#aca596;--soft:#2d2c29;--accent:#e1a78b;--wash:#383027}}</style>
+  <rect x="0" y="0" width="700" height="448" fill="var(--paper)"/>
+  <g stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M34 88 Q175.68 88.7 331 88.4 Q340 88.9 339.9 98 L340.2 151 Q339.8 160 330 159.85 Q166.20000000000002 160.7 33 160 Q23.9 159.7 24.2 150 L24 98 Q24.2 89 34 88 Z" fill="var(--soft)" stroke="var(--line)"/>
+  <path d="M370 88 Q511.68 87.3 667 88.4 Q676 88.9 675.9 98 L676.2 151 Q675.8 160 666 159.85 Q502.20000000000005 159.3 369 160 Q359.9 159.7 360.2 150 L360 98 Q360.2 89 370 88 Z" fill="var(--soft)" stroke="var(--line)"/>
+  <path d="M141 207 Q341.24 207.7 560 207.4 Q569 207.9 568.9 217 L569.2 264 Q568.8 273 559 272.85 Q328.1 273.7 140 273 Q130.9 272.7 131.2 263 L131 217 Q131.2 208 141 207 Z" fill="var(--wash)" stroke="var(--accent)"/>
+  <path d="M34 338 Q175.68 337.3 331 338.4 Q340 338.9 339.9 348 L340.2 415 Q339.8 424 330 423.85 Q166.20000000000002 423.3 33 424 Q23.9 423.7 24.2 414 L24 348 Q24.2 339 34 338 Z" fill="var(--soft)" stroke="var(--accent)"/>
+  <path d="M370 338 Q511.68 338.7 667 338.4 Q676 338.9 675.9 348 L676.2 415 Q675.8 424 666 423.85 Q502.20000000000005 424.7 369 424 Q359.9 423.7 360.2 414 L360 348 Q360.2 339 370 338 Z" fill="var(--paper)" stroke="var(--line)" stroke-dasharray="7 6"/>
+  <g fill="none" stroke="var(--line)"><path d="M178 162 Q207 181 242 201"/><path d="M235.5 192.3 L242 201 231.2 199.8"/></g>
+  <g fill="none" stroke="var(--line)"><path d="M522 162 Q493 181 458 201"/><path d="M468.8 199.8 L458 201 464.5 192.3"/></g>
+  <g fill="none" stroke="var(--accent)"><path d="M247 279 Q220 302 179 332"/><path d="M189.6 329.6 L179 332 184.5 322.6"/></g>
+  <g fill="none" stroke="var(--line)"><path d="M453 279 Q480 302 521 332" stroke-dasharray="7 6"/><path d="M515.5 322.6 L521 332 510.4 329.6"/></g>
+  </g>
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <text x="24" y="40.44" font-size="26" fill="var(--ink)">为什么先改计费与个性化？</text>
+  <text x="24" y="68.03999999999999" font-size="16" fill="var(--muted)">SockMatcher · 原书虚构案例</text>
+  <text x="44" y="113.03999999999999" font-size="16" fill="var(--muted)">诊断</text>
+  <text x="44" y="142.92" font-size="18" fill="var(--ink)">新品反复改动两处共享逻辑</text>
+  <text x="380" y="113.03999999999999" font-size="16" fill="var(--muted)">约束</text>
+  <text x="380" y="142.92" font-size="18" fill="var(--ink)">保鲜盒必须年内上线</text>
+  <text x="151" y="230.04" font-size="16" fill="var(--accent)">指导方针</text>
+  <text x="151" y="259.86" font-size="19" fill="var(--ink)">让新品能安全、方便地接入这两个组件</text>
+  <text x="44" y="362.04" font-size="16" fill="var(--accent)">本期投入</text>
+  <text x="44" y="388.92" font-size="18" fill="var(--ink)">逐步隔离产品逻辑，保鲜盒先试</text>
+  <text x="44" y="414.04" font-size="16" fill="var(--muted)">可小步上线，出错也能回退</text>
+  <text x="380" y="362.04" font-size="16" fill="var(--muted)">未选路线</text>
+  <text x="380" y="388.92" font-size="18" fill="var(--ink)">把整个单体拆成独立服务</text>
+  <text x="380" y="414.04" font-size="16" fill="var(--muted)">耗时太长，仍须改共享逻辑</text>
+  </g>
+</svg>

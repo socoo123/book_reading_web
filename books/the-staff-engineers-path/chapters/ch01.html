@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Staff Engineer’s Path 第 1 章中文导读：区分 Staff 的影响范围、角色形态和当前重点，与团队和经理明确各自的责任。">
+  <title>第 1 章｜说清自己的职责 · The Staff Engineer’s Path · 架构提升读书笔记</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/theme.js"></script>
+  <script src="../../../assets/reader.js" defer></script>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header reader-header"><div class="container header-inner">
+    <a class="brand" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C8.5 3.8 5.8 3.6 2.5 4.5v14c3.3-.9 6-.7 9.5 1 3.5-1.7 6.2-1.9 9.5-1v-14c-3.3-.9-6-.7-9.5 1Zm0 0v14"/></svg>书架</a>
+    <a class="reader-book-title" href="../index.html" lang="en">The Staff Engineer’s Path</a>
+    <div class="theme-control" role="group" aria-label="外观" hidden><button type="button" data-theme-value="system" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16Z"/></svg><span class="sr-only">跟随系统</span></button><button type="button" data-theme-value="light" title="浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg><span class="sr-only">浅色</span></button><button type="button" data-theme-value="dark" title="深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></svg><span class="sr-only">深色</span></button></div>
+  </div></header>
+  <main id="main" class="container reader-container">
+    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">书架</a></li><li><a href="../index.html">书籍概览</a></li><li aria-current="page">第 1 章</li></ol></nav>
+    <div class="reading-layout">
+      <aside class="toc"><nav aria-label="本页与本书目录"><h2>本页目录</h2>
+<ul><li><a href="#why-staff">什么时候需要一位 Staff 工程师</a></li>
+<li><a href="#working-with-others">技术领导、人员管理和团队交付怎么分</a></li>
+<li><a href="#scope-and-reporting">影响范围不等于汇报线</a></li>
+<li><a href="#shape">同一范围，可以有不同的工作方式</a></li>
+<li><a href="#primary-focus">挑重点：如果我不去，这件事会怎样</a></li>
+<li><a href="#agreement">把分歧写进一页岗位约定</a></li>
+<li><a href="#exceptions">遇到例外，先救场，再重谈常态</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../index.html">书籍概览</a></li>
+<li><a href="../introduction.html">引言导读</a></li>
+<li><a href="ch01.html" aria-current="page">第 1 章｜说清自己的职责</a></li>
+<li><a href="ch02.html">第 2 章｜读懂组织的三张地图</a></li>
+<li><a href="ch03.html">第 3 章｜形成技术方向</a></li></ul></nav></aside>
+      <article class="article">
+        <header class="article-header"><h1>第 1 章｜说清自己的职责</h1><p class="article-deck"><span lang="en">What Would You Say You Do Here?</span> · 谁需要你的判断，谁仍然负责决定，这一阵子你把时间用在哪里？</p></header>
+<p>假设你刚升任 Staff 工程师。结算组希望你接下最棘手的开发任务，经理希望你解决结算和账务两组之间积压已久的对账分歧，而你以为最有用的是去主持架构评审。三件事都有价值。但如果到季末才发现，经理一直在等一个你从未打算交付的结果，问题不在于你还不够努力。</p>
+<p>Reilly 给出的起点，是把自己对岗位的理解写出来，让别人有机会纠正。要谈清三件不同的事：<strong>影响范围（scope）</strong>是哪些领域的成败需要你持续留意；<strong>角色形态（shape）</strong>是你主要怎样贡献；<strong>当前重点（primary focus）</strong>是眼下哪一个结果值得你优先投入。知道自己是“结算组的技术负责人”，还不足以回答其中任何一个问题。下面用这个假设的对账问题，走过一次可以和团队、经理实际进行的谈话。</p>
+<details class="mobile-toc"><summary>本页与本书目录</summary><nav aria-label="移动端目录"><h2>本页目录</h2>
+<ul><li><a href="#why-staff">什么时候需要一位 Staff 工程师</a></li>
+<li><a href="#working-with-others">技术领导、人员管理和团队交付怎么分</a></li>
+<li><a href="#scope-and-reporting">影响范围不等于汇报线</a></li>
+<li><a href="#shape">同一范围，可以有不同的工作方式</a></li>
+<li><a href="#primary-focus">挑重点：如果我不去，这件事会怎样</a></li>
+<li><a href="#agreement">把分歧写进一页岗位约定</a></li>
+<li><a href="#exceptions">遇到例外，先救场，再重谈常态</a></li>
+<li><a href="#sources">原书定位与案例说明</a></li></ul>
+<h2>本书目录</h2>
+<ul><li><a href="../index.html">书籍概览</a></li>
+<li><a href="../introduction.html">引言导读</a></li>
+<li><a href="ch01.html" aria-current="page">第 1 章｜说清自己的职责</a></li>
+<li><a href="ch02.html">第 2 章｜读懂组织的三张地图</a></li>
+<li><a href="ch03.html">第 3 章｜形成技术方向</a></li></ul></nav></details>
+<section id="why-staff">
+<h2>什么时候需要一位 Staff 工程师</h2>
+<p><strong>个人贡献者（individual contributor，IC）</strong>是区别于人员管理的职业路线，不是单独工作的人。作者用 Staff 指许多公司在 Senior（高级工程师）之上的首个技术领导职级，用 Staff+ 泛指 Senior 以上的技术职级。Senior 本身可以是长期、有价值的位置；转去带人也不天然高一级。这是理解本书的用语，不是各公司通用的职级换算表。正式头衔不能代替贡献，但也不是多余的：它能表明组织赋予的信任，尤其能减少那些常被误判为初级的同事反复证明自己的负担。</p>
+<p>为什么不让每个团队选对自己最有利的方案？原书有个选软件的例子：A 容易安装，B 要多花两个开发迭代。若只算安装时间，A 显然赢；但 A 会持续给法务和安全团队增加工作，身份认证也需要 IT 和平台长期特殊处理。<strong>局部最优</strong>不是团队犯了低级错误，而是它算得很认真，却只算了自己的账。Staff 的工作是找到那些承担后续成本的人，把一次投入和长期代价放在同一张桌上；不是因为自己头衔高，就把 A 否掉。</p>
+<p>同样的问题也出现在交付和工程习惯上。跨团队项目的各块都有负责人，交界处却可能两边都等对方动手；需要有人理解整体设计，追到真正遗漏的依赖，而不只是收集进度。当受尊敬的工程师为了赶工跳过测试，哪怕团队手册写得再好，新同事学到的也是“测试可以省”。有人肯在实际评审中演示如何把风险发现得更早，这才会改变下一次交付。这是作者从全局判断、跨组执行和帮助他人成长三方面解释岗位价值的理由。</p>
+<p>需要这些工作，不等于一定要新增这个头衔。一个小团队的经理或 CTO 如果确实掌握技术细节、也有时间照顾团队，就可以兼顾。规模增大后，把每项决定都送往管理层，会让别人等得更久，也可能让下属不愿反驳经理的技术主张。分开两条路线，是为了让有根据的技术判断得到时间和空间。<strong>如果仍按满负荷开发的产出来安排 Staff，再要求他额外做上述工作，实际上并没有为组织需要的那份职责腾出时间。</strong></p>
+</section>
+<section id="working-with-others">
+<h2>技术领导、人员管理和团队交付怎么分</h2>
+<p>技术领导是一份结果责任，不必以拥有下属或亲自设计所有东西为前提。作者要求 Staff 能深入细节、比较代价、说明风险，并确保重要的技术决定有人做、做得有依据、形成共识并留下记录。一个团队已经有合适的设计负责人时，好的贡献可能是请未来的维护者一起检视失败场景，再让负责人完善方案，而不是把文档拿过来重写。内向不是障碍；能否尊重合作者、说清自己的判断并听懂反例，才会影响别人是否愿意合作。</p>
+<ul>
+<li><strong>和经理分。</strong> Staff 通常不管理绩效、决定晋升或批准休假，但能辅导同事并向经理提供具体的技术反馈。经理掌握人员安排，重大技术决策不能缺少他们；他们负责人员，并不意味着他们应该独自裁定每处设计。回到开头的假设：两边系统的哪些行为需要一起查，是技术判断；是否为这项调查调整本周两组排期，必须和有权调配相应人员的经理谈。</li>
+<li><strong>和团队分。</strong> 明确哪些决定由系统的负责人在本地做，哪些因为影响另一组而需要一起做。Staff 可以负责召集和补足信息，但「会被咨询」不是「每一步都要他批准」。如果设计仍有分歧，应提前说清谁在听完意见后作决定、如何记录，而不是默认在场职级最高的人拍板。</li>
+<li><strong>和技术项目经理（TPM）分。</strong> 按作者在本章的区分，TPM 关心交付，Staff 关心系统设计、工程质量和它能否被长期维护。两人都会沟通、发现阻碍；区别在于，即使里程碑全绿，如果没人判断旧系统能否安全退场，技术责任仍有缺口。实际组织的分工可不同，先问谁在承担这两种结果，再谈职位名称。</li>
+</ul>
+<p>作者所谓<strong>自主（autonomy）</strong>，是经理带来业务背景和约束，你也主动告诉经理哪些技术问题值得解决。它既不是等领任务，也不是避开经理另起炉灶。即使是高层交办的需求，如果你看到会伤害业务的后果，仍有责任提出异议；要让人听得进去，就把风险的依据、可选路径和需要谁参与一起说出来。</p>
+</section>
+<section id="scope-and-reporting">
+<h2>影响范围不等于汇报线</h2>
+<p>汇报线回答“谁是我的经理”，范围回答“哪些团队或领域作重要决定时，我应该知情、出声并帮忙承担后果”。在范围内，不只看产出，也要看谁在承担风险、谁没有足够话语权、哪项棘手工作能成为下一位负责人的成长机会。向总监汇报并不自动意味着要管整个部门；分配给一个团队，也可能只是以它为落脚点，部分时间服务别组。先把这些隐含假设讲明白。</p>
+<p>向较高层汇报，比较容易提前接触几个部门共同面对的问题，却可能很少得到经理的时间；如果连团队内部的小分歧都要请总监裁决，反而损害团队判断。向一线经理汇报，更容易获得具体辅导和支持，却可能只看到局部优先级。若工作横跨两组，而绩效反馈只来自其中一组，不妨先请经理帮助建立与其上级的定期沟通，说明是为了了解更广的目标，不是越级告状。若取舍长期冲突，再讨论调整范围或汇报关系。<strong>汇报得高，不是更有价值的同义词。</strong></p>
+<p><strong>范围太宽的信号</strong>不是日程很忙，而是你插手过许多事，却说不出哪件事因你而完整解决；别人也习惯等你到场才决定。每项临时请求都要重新权衡，和任何一组都难以建立深厚关系。可以缩回一个有明确受益者的领域，把一个问题带到别人能接手的程度。<strong>范围太窄的信号</strong>则是：你为了占满时间把普通方案复杂化，或总是抢先替同事答完难题，组织中更需要判断的地方却等不到你。只负责一个领域不一定窄：若它是决定业务成败的核心系统，深耕一处完全可能是最合适的范围。</p>
+</section>
+<section id="shape">
+<h2>同一范围，可以有不同的工作方式</h2>
+<p>偏深还是偏广，描述的是做事方式，不是能力高低。两位工程师都可以服务结算领域：一位潜入遗留账本追清多年形成的不变量，另一位往返多个团队，把各自晦涩的约束整理成能共同执行的规则。前者需要连续的专注时间，后者需要出现在真正作决定的讨论里。如果要一个人同时在所有会议露面、又长期不中断地深挖一处，矛盾在岗位设计，不在时间管理。</p>
+<p>作者借用 Yonatan Zunger 的四种工作来拆开“技术之外的事”：核心技术解决怎么做；产品判断厘清为什么值得做；项目推进让工作不被依赖卡住；与人有关的工作让团队成员能合作并成长。Staff 会用到这四类能力，但不等于兼任四个岗位，更不等于接管他人的人事责任。知道自己不擅长追进度，可以和擅长的人搭档；不能因为自己喜欢调试，就假设没人跟的依赖会消失。</p>
+<p>原书还借用 Will Larson 的四种角色原型：<strong>Tech Lead</strong> 和经理结对带动团队执行，<strong>Architect</strong> 照看关键领域的技术方向与质量，<strong>Solver</strong> 集中解决一个特别难的问题，<strong>Right Hand</strong> 补足组织领导者来不及承担的工作。它们是帮你表述偏好的参照，不是晋升次序，也不要求四选一。亲自写多少代码同样没有固定比例：如果亲手重放一笔错误交易才能确认原因，就动手；如果别人已经能实现，而两个团队还没人就错误的含义达成一致，继续自己写功能只是更快获得熟悉的反馈。</p>
+<p>谈形态时也谈自己需要的反馈。跨团队决定的效果可能几个月才显现，可以请了解背景的经理定期给出诚实反馈，而非把提交数当替代。少数岗位会让技术带头人同时带直属下属，作者称为 <strong>tech lead manager（TLM）</strong>。如果这是你的安排，要明确留出照顾人的时间，而不是把两份全职责任悄悄叠起来。不想带人，也不等于可以不和人合作。</p>
+</section>
+<section id="primary-focus">
+<h2>挑重点：如果我不去，这件事会怎样</h2>
+<p>原书把选重点拆成两问。第一，<strong>这件事为什么对组织重要？</strong> 不要只看是否是高层赞助的大项目：翻旧日志、追一条没人能解释的差异，可能正是让团队敢继续交付的前提。第二，<strong>它为什么需要我？</strong> 假如现有负责人就能完成，第五个资深顾问可能只会增加一次评审。反过来，如果每组都能修自己的代码，争议却恰好卡在两者交界，你的跨组关系和技术判断就有用武之地。重要性说明事值得做；没有你就缺失的贡献，才解释为什么由你来做。</p>
+<p><strong>笔记假设，接续开头的结算场景。</strong> 两组各自看过本地流水，仍不能判断一笔跨日退款在两张日报上不同，是预期的入账时差，还是一笔漏记。此时 Staff 可以牵头把同一笔交易从头走一遍，请双方指出各自记账的时点，让能决定业务口径的人确认哪些差异可接受。另有报表导出延迟，影响用户但已有一位工程师能独立修复。后者仍在你的关注范围内；你可以和负责人约定什么情况需要咨询，却不必代写修复。区别不在两项工作谁更高级，而在是谁承担哪种尚无人承担的责任。</p>
+<figure class="concept-figure"><a href="../diagrams/exports/ch01-role-boundaries.svg" target="_blank" rel="noopener" aria-label="放大查看：范围、重点与例外（在新标签页打开）"><img src="../diagrams/exports/ch01-role-boundaries.svg" width="720" height="485" loading="lazy" alt="结算可靠性的范围内，对账口径分歧因跨组无人牵头而成为 Staff 的当前重点；导出延迟已有负责人，仍由团队主导。范围外的故障只在需要时临时支援。"></a><figcaption>图 1-1｜范围、重点与例外。上方外框是平常要留意的领域，实线沿各自的理由通向不同负责人；下方虚线只表示临时支援，不改变默认归属。这是笔记假设的分工，不是原书插图。 <a href="https://github.com/socoo123/book_reading_web/blob/main/books/the-staff-engineers-path/diagrams/sources/ch01-role-boundaries.excalidraw">可编辑图源</a></figcaption></figure>
+<p>这不是要求 Staff 只做“非我不可”的事，否则连陪同接手的人走一遍流程都不该做了。一个实用的退出条件是：当双方值班工程师可以凭同一份规则区分正常时差和漏记，并知道找谁处理时，把日常核查交还各组。此后再遇到跨组新情况，才讨论是否需要重新介入。这样既没有在问题未解时甩手，也没有把每次对账变成新的签字关口。</p>
+</section>
+<section id="agreement">
+<h2>把分歧写进一页岗位约定</h2>
+<p>在章末，作者介绍了从 Cian Synnott 学到的做法：先写下自己理解的工作，再和经理核对，不要等绩效评估才发现差异。原书的 <strong>Ali 是示例角色</strong>：Ali 关注零售销售工程组的技术方向，在一个跨团队项目中是顾问而非总负责人，另外还有架构评审、培养同事和值班的职责。示例列出了投入的大致比例、活动举例和成功的样子。比例不是标准答案；有用的是别人读完后知道，哪件事可以找 Ali，哪件事不该等 Ali 来带。</p>
+<p><strong>笔记假设：结算工程师给经理和两组负责人的讨论稿。</strong> 以下是一份可能谈成的安排，不是原书模板，也不是已经发生的改进。</p>
+<ul>
+<li><strong>我的范围与授权。</strong> 关注结算与账务交界处的可靠性；我推动跨组差异有明确处理办法。各组负责人保留组内实现决定。涉及入账口径时由指定的业务负责人确认，我不以技术头衔代替业务裁决。</li>
+<li><strong>这一阶段的主责。</strong> 在下次月结前，我和两组各一名熟悉流水的工程师，选取双方解释不一致的退款，明确何时应当出现差异、何时必须排查。经理负责与对方经理谈可用人手；人员还未确认，不把上面这句写成两组已经承诺的排期。</li>
+<li><strong>明确让出什么。</strong> 报表导出问题由原负责人推进，需要时我评审；暂不接全组每周的通用架构评审主持。如果经理仍希望我负责赶上导出功能的期限，一起决定哪一项原承诺延期，以及谁去告知受影响的人。</li>
+<li><strong>怎么认出成功、何时重谈。</strong> 月结前让两组值班工程师不靠我、分别判断同一批样例，并核对处理结果；若结论不同，就检查是数据不足、规则没定还是没有实施负责人。共同规则和接手人都明确后，把时间交还下一件重点。若在此之前发现只是单组实现错误，也可以提前交还该组，而非为保住项目继续开跨组会议。</li>
+</ul>
+<p>真正的对齐不是请经理给文字盖章。先让经理指出“按这份安排，你以为我会做、其实我没写的是什么”；再请两组负责人各用自己的话说一遍，下次遇到一笔可疑退款先找谁、遇到导出问题又找谁。如果回答不同，把分歧落实为一个需要决定的取舍。单靠你和自己的经理也不能替另一组承诺人力；把未达成的部分标出来，找有权作承诺的人谈。谈成后将同一份短稿分享给相关人，等目标、资源或风险变化时再改。</p>
+</section>
+<section id="exceptions">
+<h2>遇到例外，先救场，再重谈常态</h2>
+<p>原书 “Is That Your Job?” 里有个鲜明的反例：2012 年 Squarespace 的数据中心断电，作者转述同事们把燃料搬上十七层楼，帮助站点维持运行。这说明职责的目的在组织成果，而不是保护岗位措辞；它不是一份要求工程师照做的应急规程。对日常团队更常见的版本，是故障处理缺一个能解释系统的人，或一个新同事已经卡了几天。这时先看自己能否确实帮上忙，不用先证明事项在职责清单里。</p>
+<p>临时支援之后，问一句：“这次结束后由谁接手，原来的重点是否仍成立？” 如果同类事故反复挤掉约好的工作，就该把隐形职责和相应时间摆上桌；反过来，偶尔救一次场也不意味着今后所有类似问题都归你。<strong>好的岗位约定既能让人预测你的投入，也能在情况改变时被改写。</strong> 如果连“哪件事对组织重要”都没有把握，下一步不是把范围写得更宽，而是照<a href="ch02.html">第 2 章《读懂组织的三张地图》</a>的方法，弄清组织目标、依赖和各方对目的地的理解。</p>
+</section>
+<details class="source-note" id="sources"><summary>原书定位与案例说明</summary>
+<p>底本：Tanya Reilly，The Staff Engineer’s Path，O’Reilly 英文第一版（2022），第 1 章 “What Would You Say You Do Here?”。以下均为 PDF 阅读器从 1 起算的页序，不是纸书页码。</p>
+<ul>
+<li>章首与 <em lang="en">What Even Is a Staff Engineer?</em>（PDF 29–35），其中 <em lang="en">A Note About Titles</em> 在 33–34：双路线、职称的作用与局限。</li>
+<li><em lang="en">Why Do We Need Engineers Who Can See the Big Picture?</em>（PDF 35–39）、<em lang="en">Why Do We Need Engineers Who Lead Projects That Cross Multiple Teams?</em>（39–42）、<em lang="en">Why Do We Need Engineers Who Are a Good Influence?</em>（42–44）：A/B 选型、跨组技术责任、榜样及其时间成本。</li>
+<li><em lang="en">Enough Philosophy. What’s My Job?</em>（PDF 44–50）：<em lang="en">You’re Not a Manager, but You Are a Leader</em>（44–47）、<em lang="en">You’re in a “Technical” Role</em>（48–49）、<em lang="en">You Aim to Be Autonomous</em>（49–50）、<em lang="en">You Set Technical Direction</em> 与 <em lang="en">You Communicate Often and Well</em>（均在 50）。</li>
+<li><em lang="en">Understanding Your Role</em>（PDF 50 起）：<em lang="en">Where in the Organization Do You Sit?</em>（51–54）谈汇报线；<em lang="en">What’s Your Scope?</em>（54–58）谈范围过宽与过窄；<em lang="en">What Shape Is Your Role?</em>（58–63）讨论深广偏好、四类工作、编码、反馈、TLM 和角色原型。</li>
+<li><em lang="en">What’s Your Primary Focus?</em>（PDF 63–65）中 <em lang="en">What’s important?</em> 与 <em lang="en">What needs you?</em> 提出选题的两问；<em lang="en">Aligning on Scope, Shape, and Primary Focus</em>（65–67）含 Ali 的岗位说明示例（66–67）。</li>
+<li><em lang="en">Is That Your Job?</em>（PDF 68）含数据中心断电的故事；<em lang="en">To Recap</em> 从 68 页底开始，69 页为小结，69–70 为章末注释。结算对账、报表延迟、月结前的岗位约定及图 1-1 均为本站假设，用来演示如何运用原书建议。</li>
+</ul></details>
+<nav class="chapter-pagination" aria-label="章节翻页">
+  <a class="page-link prev" href="../introduction.html" rel="prev"><span class="page-label">← 上一页</span><span class="page-title">引言导读</span></a>
+  <a class="page-link next" href="ch02.html" rel="next"><span class="page-label">下一页 · 第 2 章 →</span><span class="page-title">读懂组织的三张地图</span></a>
+  <a class="pagination-home" href="../index.html">书籍概览与目录</a>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>个人书架 / 中文读书笔记</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
